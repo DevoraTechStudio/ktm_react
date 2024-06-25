@@ -1,0 +1,17 @@
+current directory: /Users/dreamworld/Documents/KTM/vendor/bundle/ruby/3.1.0/gems/strscan-3.1.0/ext/strscan
+/Users/dreamworld/.rbenv/versions/3.1.0/bin/ruby -I /Users/dreamworld/.rbenv/versions/3.1.0/lib/ruby/3.1.0 -r ./siteconf20240611-89155-w8ldaa.rb extconf.rb
+checking for onig_region_memsize() in ruby.h... yes
+checking for rb_reg_onig_match() in ruby.h... no
+creating Makefile
+
+current directory: /Users/dreamworld/Documents/KTM/vendor/bundle/ruby/3.1.0/gems/strscan-3.1.0/ext/strscan
+make DESTDIR\= clean
+
+current directory: /Users/dreamworld/Documents/KTM/vendor/bundle/ruby/3.1.0/gems/strscan-3.1.0/ext/strscan
+make DESTDIR\=
+compiling strscan.c
+linking shared-object strscan.bundle
+
+current directory: /Users/dreamworld/Documents/KTM/vendor/bundle/ruby/3.1.0/gems/strscan-3.1.0/ext/strscan
+make DESTDIR\= install
+/usr/bin/install -c -m 0755 strscan.bundle ./.gem.20240611-89155-uw3f1g

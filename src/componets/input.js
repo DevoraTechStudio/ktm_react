@@ -1,0 +1,119 @@
+import React, { useState } from 'react';
+import {
+  Image,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import { RFValue } from 'react-native-responsive-fontsize';
+import { Colors } from '../constant/colors';
+import { Medium, Regular } from '../constant/styles';
+
+const Input = ({
+  placeholder,
+  onChangeText,
+  value,
+  iconSource,
+  title,
+  style,
+  rightIcon,
+  onPress,
+  error,
+  validation,
+  width,
+  tintColor,
+  ...rest
+}) => {
+  const [isFocused, setIsFocused] = useState(false);
+
+  const handleFocus = () => {
+    setIsFocused(true);
+  };
+
+  const handleBlur = () => {
+    setIsFocused(false);
+  };
+
+  return (
+    <View style={{ marginHorizontal: 24 }}>
+      <Text style={styles.title}>{title}<Text style={{ color: Colors.red }}>{validation}</Text></Text>
+      <View style={[styles.container, style, isFocused && styles.focused, { width: width }]}>
+        {iconSource && (
+          <Image
+            source={iconSource}
+            style={[
+              styles.img,
+              { tintColor: isFocused ? Colors.primary : Colors.textGray },
+            ]}
+          />
+        )}
+        <TextInput
+          value={value}
+          onChangeText={onChangeText}
+          placeholderTextColor={Colors.textGray}
+          placeholder={placeholder}
+          style={styles.input}
+          onFocus={handleFocus}
+          onBlur={handleBlur}
+
+          {...rest}
+        />
+        {rightIcon && (
+          <TouchableOpacity onPress={onPress}>
+            <Image
+              source={rightIcon}
+              style={[
+                styles.img,
+                { tintColor: tintColor ? tintColor : isFocused ? Colors.primary : Colors.textGray },
+              ]}
+            />
+          </TouchableOpacity>
+        )}
+      </View>
+      <Text style={styles.error}>{error}</Text>
+    </View>
+  );
+};
+
+export default Input;
+
+const styles = StyleSheet.create({
+  container: {
+    height: RFValue(45),
+    borderWidth: 1,
+    borderColor: Colors.gray1,
+    borderRadius: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingHorizontal: 10,
+    marginTop: RFValue(5),
+  },
+  focused: {
+    // backgroundColor: Colors.primaryopacity,
+    borderColor: Colors.primary,
+  },
+  input: {
+    flex: 1,
+    color: Colors.black,
+    fontFamily: Medium,
+  },
+  title: {
+    fontSize: RFValue(15),
+    fontFamily: Medium,
+    color: Colors.black,
+    marginTop: RFValue(5),
+  },
+  img: {
+    height: RFValue(20),
+    width: RFValue(20),
+    marginRight: 10,
+  },
+  error: {
+    color: Colors.red,
+    fontSize: RFValue(12),
+    fontFamily: Regular,
+    marginTop: RFValue(1),
+  },
+});

@@ -1,0 +1,37 @@
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React from 'react';
+import { Colors } from '../constant/colors';
+import { RFValue } from 'react-native-responsive-fontsize';
+import { SemiBold } from '../constant/styles';
+
+const CustomButton = ({ title, position, marginBottom, onPress, marginTop,bottom }) => {
+    return (
+        <TouchableOpacity
+            onPress={onPress}
+            style={{
+                backgroundColor: Colors.primary,
+                height: RFValue(50),
+                justifyContent: 'center',
+                alignItems: 'center',
+                borderRadius: 10,
+                position: position,
+                marginBottom: marginBottom,
+                marginHorizontal: 24,
+                marginTop: marginTop,
+                bottom:bottom
+            }}>
+            <Text
+                style={{
+                    fontSize: RFValue(15),
+                    fontFamily: SemiBold,
+                    color: Colors.white,
+                }}>
+                {title}
+            </Text>
+        </TouchableOpacity>
+    );
+};
+
+export default CustomButton;
+
+const styles = StyleSheet.create({});

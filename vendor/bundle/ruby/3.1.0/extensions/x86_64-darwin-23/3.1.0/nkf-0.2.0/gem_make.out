@@ -1,0 +1,15 @@
+current directory: /Users/dreamworld/Documents/KTM/vendor/bundle/ruby/3.1.0/gems/nkf-0.2.0/ext/nkf
+/Users/dreamworld/.rbenv/versions/3.1.0/bin/ruby -I /Users/dreamworld/.rbenv/versions/3.1.0/lib/ruby/3.1.0 -r ./siteconf20240611-89155-wdbfaq.rb extconf.rb
+creating Makefile
+
+current directory: /Users/dreamworld/Documents/KTM/vendor/bundle/ruby/3.1.0/gems/nkf-0.2.0/ext/nkf
+make DESTDIR\= clean
+
+current directory: /Users/dreamworld/Documents/KTM/vendor/bundle/ruby/3.1.0/gems/nkf-0.2.0/ext/nkf
+make DESTDIR\=
+compiling nkf.c
+linking shared-object nkf.bundle
+
+current directory: /Users/dreamworld/Documents/KTM/vendor/bundle/ruby/3.1.0/gems/nkf-0.2.0/ext/nkf
+make DESTDIR\= install
+/usr/bin/install -c -m 0755 nkf.bundle ./.gem.20240611-89155-p0v539
