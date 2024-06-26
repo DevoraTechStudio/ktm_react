@@ -11,7 +11,6 @@ import Otp from '../screens/otp';
 import Password from '../screens/password';
 import Home from '../screens/home';
 import UploadLicence from '../screens/uploadLicence';
-import TruckInfo from '../screens/truckInfo';
 import EditProfile from '../screens/editProfile';
 import DrawerScreen from './drawer';
 import Setting from '../screens/setting';
@@ -36,12 +35,12 @@ const screens = () => {
                     <Stack.Screen name="Password" component={Password} />
                     {/* <Stack.Screen name="BottamScreens" component={BottamScreens} /> */}
                     <Stack.Screen name="UploadLicence" component={UploadLicence} />
-                    <Stack.Screen name="TruckInfo" component={TruckInfo} />
+                    
                     <Stack.Screen name="EditProfile" component={EditProfile} />
                     <Stack.Screen name="DrawerScreen" component={DrawerScreen} />
                     {/* <Stack.Screen name="Home" component={Home} /> */}
                     <Stack.Screen name="Setting" component={Setting} />
-                    <Stack.Screen name="Notification" component={Notification} />
+                 
                     <Stack.Screen name="Profile" component={Profile} />
                     <Stack.Screen name="LeaveForm" component={LeaveForm} />
                 </Stack.Navigator>

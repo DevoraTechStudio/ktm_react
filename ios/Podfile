@@ -39,8 +39,8 @@ target 'KTM' do
   end
   
   pre_install do |installer|
-    $RNMapboxMaps.pre_install(installer)
-    $RNMapboxMaps.post_install(installer)
+    # $RNMapboxMaps.pre_install(installer)
+    # $RNMapboxMaps.post_install(installer)
   end
   
 end

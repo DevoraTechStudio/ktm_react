@@ -9,14 +9,14 @@
 9        android:targetSdkVersion="34" />
 10
 11    <uses-permission android:name="android.permission.INTERNET" />
-11-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/android/app/src/main/AndroidManifest.xml:3:5-67
-11-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/android/app/src/main/AndroidManifest.xml:3:22-64
+11-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:3:5-67
+11-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:3:22-64
 12    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" /> <!-- Include only if your app benefits from precise location access. -->
-12-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/android/app/src/main/AndroidManifest.xml:4:1-77
-12-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/android/app/src/main/AndroidManifest.xml:4:18-74
+12-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:4:1-77
+12-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:4:18-74
 13    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-13-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/android/app/src/main/AndroidManifest.xml:7:3-77
-13-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/android/app/src/main/AndroidManifest.xml:7:20-74
+13-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:7:3-77
+13-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:7:20-74
 14    <!--
 15    This manifest file is used only by Gradle to configure debug-only capabilities
 16    for React Native Apps.
@@ -57,67 +57,67 @@
 34-->[androidx.core:core:1.9.0] /Users/dreamworld/.gradle/caches/transforms-4/87830af1e79e08b3a747b6560ebd8bd7/transformed/core-1.9.0/AndroidManifest.xml:26:22-94
 35
 36    <application
-36-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/android/app/src/main/AndroidManifest.xml:9:5-28:19
+36-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:9:5-28:19
 37        android:name="com.ktm.MainApplication"
-37-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/android/app/src/main/AndroidManifest.xml:10:7-38
+37-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:10:7-38
 38        android:allowBackup="false"
-38-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/android/app/src/main/AndroidManifest.xml:14:7-34
+38-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:14:7-34
 39        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
 39-->[androidx.core:core:1.9.0] /Users/dreamworld/.gradle/caches/transforms-4/87830af1e79e08b3a747b6560ebd8bd7/transformed/core-1.9.0/AndroidManifest.xml:28:18-86
 40        android:debuggable="true"
 41        android:extractNativeLibs="false"
 42        android:icon="@mipmap/ic_launcher"
-42-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/android/app/src/main/AndroidManifest.xml:12:7-41
+42-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:12:7-41
 43        android:label="@string/app_name"
-43-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/android/app/src/main/AndroidManifest.xml:11:7-39
+43-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:11:7-39
 44        android:roundIcon="@mipmap/ic_launcher_round"
-44-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/android/app/src/main/AndroidManifest.xml:13:7-52
+44-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:13:7-52
 45        android:theme="@style/AppTheme"
-45-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/android/app/src/main/AndroidManifest.xml:15:7-38
+45-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:15:7-38
 46        android:usesCleartextTraffic="true" >
-46-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/android/app/src/debug/AndroidManifest.xml:6:9-44
+46-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/debug/AndroidManifest.xml:6:9-44
 47        <activity
-47-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/android/app/src/main/AndroidManifest.xml:16:7-27:18
+47-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:16:7-27:18
 48            android:name="com.ktm.MainActivity"
-48-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/android/app/src/main/AndroidManifest.xml:17:9-37
+48-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:17:9-37
 49            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
-49-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/android/app/src/main/AndroidManifest.xml:19:9-118
+49-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:19:9-118
 50            android:exported="true"
-50-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/android/app/src/main/AndroidManifest.xml:22:9-32
+50-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:22:9-32
 51            android:label="@string/app_name"
-51-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/android/app/src/main/AndroidManifest.xml:18:9-41
+51-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:18:9-41
 52            android:launchMode="singleTask"
-52-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/android/app/src/main/AndroidManifest.xml:20:9-40
+52-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:20:9-40
 53            android:windowSoftInputMode="adjustResize" >
-53-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/android/app/src/main/AndroidManifest.xml:21:9-51
+53-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:21:9-51
 54            <intent-filter>
-54-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/android/app/src/main/AndroidManifest.xml:23:9-26:25
+54-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:23:9-26:25
 55                <action android:name="android.intent.action.MAIN" />
-55-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/android/app/src/main/AndroidManifest.xml:24:13-65
-55-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/android/app/src/main/AndroidManifest.xml:24:21-62
+55-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:24:13-65
+55-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:24:21-62
 56
 57                <category android:name="android.intent.category.LAUNCHER" />
-57-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/android/app/src/main/AndroidManifest.xml:25:13-73
-57-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/android/app/src/main/AndroidManifest.xml:25:23-70
+57-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:25:13-73
+57-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:25:23-70
 58            </intent-filter>
 59        </activity>
 60
 61        <provider
-61-->[:react-native-image-picker] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/node_modules/react-native-image-picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:8:9-16:20
+61-->[:react-native-image-picker] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-image-picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:8:9-16:20
 62            android:name="com.imagepicker.ImagePickerProvider"
-62-->[:react-native-image-picker] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/node_modules/react-native-image-picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:9:13-63
+62-->[:react-native-image-picker] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-image-picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:9:13-63
 63            android:authorities="com.ktm.imagepickerprovider"
-63-->[:react-native-image-picker] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/node_modules/react-native-image-picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:10:13-71
+63-->[:react-native-image-picker] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-image-picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:10:13-71
 64            android:exported="false"
-64-->[:react-native-image-picker] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/node_modules/react-native-image-picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:11:13-37
+64-->[:react-native-image-picker] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-image-picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:11:13-37
 65            android:grantUriPermissions="true" >
-65-->[:react-native-image-picker] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/node_modules/react-native-image-picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:12:13-47
+65-->[:react-native-image-picker] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-image-picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:12:13-47
 66            <meta-data
-66-->[:react-native-image-picker] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/node_modules/react-native-image-picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:13:13-15:70
+66-->[:react-native-image-picker] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-image-picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:13:13-15:70
 67                android:name="android.support.FILE_PROVIDER_PATHS"
-67-->[:react-native-image-picker] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/node_modules/react-native-image-picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:14:17-67
+67-->[:react-native-image-picker] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-image-picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:14:17-67
 68                android:resource="@xml/imagepicker_provider_paths" />
-68-->[:react-native-image-picker] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/node_modules/react-native-image-picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:15:17-67
+68-->[:react-native-image-picker] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-image-picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:15:17-67
 69        </provider>
 70
 71        <activity

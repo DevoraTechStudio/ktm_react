@@ -1,0 +1,6 @@
+module Pods_KTM {
+  umbrella header "Pods-KTM-umbrella.h"
+
+  export *
+  module * { export * }
+}

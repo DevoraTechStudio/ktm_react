@@ -9,5 +9,6 @@ export const Colors={
     gray3:'#EDEDED',
     gray4:'#ECECEC',
     red:'#FF3E3E',
+    bluegray:'#68778A'
 
 }

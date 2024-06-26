@@ -4,23 +4,6 @@
             "outputFile": "com.ktm.app-mergeDebugResources-40:/values-fr/values-fr.xml",
             "map": [
                 {
-                    "source": "/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/KTM/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values-fr/values-fr.xml",
-                    "from": {
-                        "startLines": "2,3,4,5,6,7,8,9,10,11,12",
-                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4",
-                        "startOffsets": "55,119,185,250,317,362,435,484,551,607,657",
-                        "endColumns": "63,65,64,66,44,72,48,66,55,49,66",
-                        "endOffsets": "114,180,245,312,357,430,479,546,602,652,719"
-                    },
-                    "to": {
-                        "startLines": "34,40,41,45,46,78,79,80,114,132,135",
-                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4",
-                        "startOffsets": "3100,3643,3709,4007,4074,7106,7179,7228,10010,11481,11683",
-                        "endColumns": "63,65,64,66,44,72,48,66,55,49,66",
-                        "endOffsets": "3159,3704,3769,4069,4114,7174,7223,7290,10061,11526,11745"
-                    }
-                },
-                {
                     "source": "/Users/dreamworld/.gradle/caches/transforms-4/87830af1e79e08b3a747b6560ebd8bd7/transformed/core-1.9.0/res/values-fr/values-fr.xml",
                     "from": {
                         "startLines": "2",
@@ -35,6 +18,23 @@
                         "startOffsets": "11220",
                         "endColumns": "100",
                         "endOffsets": "11316"
+                    }
+                },
+                {
+                    "source": "/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values-fr/values-fr.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7,8,9,10,11,12",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,119,185,250,317,362,435,484,551,607,657",
+                        "endColumns": "63,65,64,66,44,72,48,66,55,49,66",
+                        "endOffsets": "114,180,245,312,357,430,479,546,602,652,719"
+                    },
+                    "to": {
+                        "startLines": "34,40,41,45,46,78,79,80,114,132,135",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "3100,3643,3709,4007,4074,7106,7179,7228,10010,11481,11683",
+                        "endColumns": "63,65,64,66,44,72,48,66,55,49,66",
+                        "endOffsets": "3159,3704,3769,4069,4114,7174,7223,7290,10061,11526,11745"
                     }
                 },
                 {

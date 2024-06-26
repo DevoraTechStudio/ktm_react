@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
         // backgroundColor:'red',
         alignItems: 'center',
         // marginTop:60
-        marginTop: Platform.OS == 'android' ? 20 : 8
+        marginTop: Platform.OS == 'android' ? 35 : 8
         // marginTop: Platform.OS == 'android' ? 60 : 8
     },
 });
