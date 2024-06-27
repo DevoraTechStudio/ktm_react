@@ -15,7 +15,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "462E1A68F880507D7481B0EA92B399E1"
-               BuildableName = "libMapboxMaps.a"
+               BuildableName = "MapboxMaps.framework"
                BlueprintName = "MapboxMaps"
                ReferencedContainer = "container:Pods.xcodeproj">
             </BuildableReference>

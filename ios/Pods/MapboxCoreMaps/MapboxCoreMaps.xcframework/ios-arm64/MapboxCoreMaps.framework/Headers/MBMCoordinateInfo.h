@@ -25,7 +25,7 @@ __attribute__((visibility ("default")))
 @property (nonatomic, readonly) CLLocationCoordinate2D coordinate;
 
 /** A flag indicating whether the screen coordinate is on the map surface or not. */
-@property (nonatomic, readonly, getter=isIsOnSurface) BOOL isOnSurface;
+@property (nonatomic, readonly) BOOL isOnSurface;
 
 
 @end

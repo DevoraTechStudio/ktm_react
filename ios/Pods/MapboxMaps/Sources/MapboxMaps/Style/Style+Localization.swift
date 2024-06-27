@@ -1,7 +1,7 @@
 @_implementationOnly import MapboxCommon_Private
 
 /// Support for localization of labels
-extension Style {
+extension StyleManager {
 
     /// This function creates an expression that will localize the `textField` property of a `SymbolLayer`
     /// - Parameter locale: The`Locale` to update the map to
@@ -107,8 +107,8 @@ extension Style {
         let expressionAbbr = try NSRegularExpression(pattern: "\\[\"get\",\\s*\"abbr\"\\]",
                                                      options: .caseInsensitive)
 
-        if case .expression(let textField) = symbolLayer.textField {
-            var stringExpression = String(decoding: try JSONEncoder().encode(textField), as: UTF8.self)
+        if case .expression(let textField) = symbolLayer.textField,
+           var stringExpression = String(data: try JSONEncoder().encode(textField), encoding: .utf8) {
             stringExpression.updateOnceExpression(replacement: replacement, regex: expressionCoalesce)
             stringExpression.updateExpression(replacement: replacement, regex: expressionAbbr)
 

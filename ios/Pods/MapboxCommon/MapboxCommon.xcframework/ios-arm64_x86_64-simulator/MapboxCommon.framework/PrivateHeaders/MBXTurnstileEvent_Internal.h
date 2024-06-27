@@ -13,12 +13,8 @@ __attribute__((visibility ("default")))
 // This class provides custom init which should be called
 + (nonnull instancetype)new NS_UNAVAILABLE;
 
-- (nonnull instancetype)initWithSkuId:(MBXUserSKUIdentifier)skuId
-                        sdkIdentifier:(nonnull NSString *)sdkIdentifier
-                           sdkVersion:(nonnull NSString *)sdkVersion;
+- (nonnull instancetype)initWithSkuId:(MBXUserSKUIdentifier)skuId;
 
 @property (nonatomic, readonly) MBXUserSKUIdentifier skuId;
-@property (nonatomic, readonly, nonnull, copy) NSString *sdkIdentifier;
-@property (nonatomic, readonly, nonnull, copy) NSString *sdkVersion;
 
 @end

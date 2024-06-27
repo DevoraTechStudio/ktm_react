@@ -2,7 +2,7 @@
 
 #import <Foundation/Foundation.h>
 
-@protocol MBXBillingServiceInterface;
+@class MBXBillingService;
 
 NS_SWIFT_NAME(BillingServiceFactory)
 __attribute__((visibility ("default")))
@@ -15,6 +15,6 @@ __attribute__((visibility ("default")))
 + (nonnull instancetype)new NS_UNAVAILABLE;
 
 + (void)reset;
-+ (nonnull id<MBXBillingServiceInterface>)getInstance __attribute((ns_returns_retained));
++ (nonnull MBXBillingService *)getInstance __attribute((ns_returns_retained));
 
 @end

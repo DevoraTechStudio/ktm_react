@@ -58,7 +58,7 @@ const EditProfile = ({navigation}) => {
                     // onChangeText={(txt) => {
                     //     setPassword(txt);
                     // }}
-                    title={'First Name'}
+                    title={'Full Name'}
                     placeholder="Josh"
                 // secureTextEntry={show ? true : false}
                 // rightIcon={show ? IMAGES.eyeoff : IMAGES.eye}
@@ -66,7 +66,7 @@ const EditProfile = ({navigation}) => {
                 // color={Colors.black}
                 // error={passwordError}
                 />
-                <Input
+                {/* <Input
                     // value={password}
                     // onChangeText={(txt) => {
                     //     setPassword(txt);
@@ -91,7 +91,7 @@ const EditProfile = ({navigation}) => {
                 // onPress={() => setShow(!show)}
                 // color={Colors.black}
                 // error={passwordError}
-                />
+                /> */}
                 <Input
                     // value={password}
                     // onChangeText={(txt) => {

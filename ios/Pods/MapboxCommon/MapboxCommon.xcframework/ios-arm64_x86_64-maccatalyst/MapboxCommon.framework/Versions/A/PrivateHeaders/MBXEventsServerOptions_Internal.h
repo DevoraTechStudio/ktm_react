@@ -3,6 +3,7 @@
 #import <Foundation/Foundation.h>
 
 @class MBXDeferredDeliveryServiceOptions;
+@class MBXSdkInformation;
 
 NS_SWIFT_NAME(EventsServerOptions)
 __attribute__((visibility ("default")))
@@ -14,12 +15,10 @@ __attribute__((visibility ("default")))
 // This class provides custom init which should be called
 + (nonnull instancetype)new NS_UNAVAILABLE;
 
-- (nonnull instancetype)initWithToken:(nonnull NSString *)token
-                    userAgentFragment:(nonnull NSString *)userAgentFragment
-       deferredDeliveryServiceOptions:(nullable MBXDeferredDeliveryServiceOptions *)deferredDeliveryServiceOptions;
+- (nonnull instancetype)initWithSdkInformation:(nonnull MBXSdkInformation *)sdkInformation
+                deferredDeliveryServiceOptions:(nullable MBXDeferredDeliveryServiceOptions *)deferredDeliveryServiceOptions;
 
-@property (nonatomic, readonly, nonnull, copy) NSString *token;
-@property (nonatomic, readonly, nonnull, copy) NSString *userAgentFragment;
+@property (nonatomic, readonly, nonnull) MBXSdkInformation *sdkInformation;
 @property (nonatomic, readonly, nullable) MBXDeferredDeliveryServiceOptions *deferredDeliveryServiceOptions;
 
 - (BOOL)isEqualToEventsServerOptions:(nonnull MBXEventsServerOptions *)other;

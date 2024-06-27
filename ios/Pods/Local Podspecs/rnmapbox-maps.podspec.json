@@ -11,12 +11,12 @@
   },
   "license": "MIT",
   "platforms": {
-    "ios": "11.0"
+    "ios": "12.4"
   },
   "header_dir": "rnmapbox_maps",
   "dependencies": {
     "MapboxMaps": [
-      "~> 10.18.2"
+      "= 11.0.0"
     ],
     "Turf": [
 

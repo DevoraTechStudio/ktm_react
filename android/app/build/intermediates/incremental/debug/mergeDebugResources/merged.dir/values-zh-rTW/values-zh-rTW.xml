@@ -45,19 +45,6 @@
     <string gender="unknown" name="imagebutton_description">圖像，按鈕</string>
     <string name="item_view_role_description">分頁標籤</string>
     <string gender="unknown" name="link_description">連結</string>
-    <string name="mapbox_attributionErrorNoBrowser">設備中未安裝任何瀏覽器，不能打開該網頁。</string>
-    <string name="mapbox_attributionTelemetryMessage">您的匿名數據幫助OpenStreetMap和Mapbox的地圖變得更好。</string>
-    <string name="mapbox_attributionTelemetryNegative">不再參與</string>
-    <string name="mapbox_attributionTelemetryNeutral">更多資訊</string>
-    <string name="mapbox_attributionTelemetryPositive">繼續參與</string>
-    <string name="mapbox_attributionTelemetryTitle">讓Mapbox地圖變得更好</string>
-    <string name="mapbox_attributionsDialogTitle">Powered by Mapbox</string>
-    <string name="mapbox_compassContentDescription">地圖指南針。啟動可將地圖旋轉重置為北。</string>
-    <string name="mapbox_privacy_policy">Mapbox隱私權政策</string>
-    <string name="mapbox_telemetryImproveMap">完善地圖</string>
-    <string name="mapbox_telemetrySettings">Telemetry設置</string>
-    <string name="mapbox_warning_attribution_disabled">如果您使用來自需要歸因的來源的數據，則必須啟用歸因。有關更多詳細信息，請參閱 https://docs.mapbox.com/help/getting-started/attribution/。</string>
-    <string name="mapbox_warning_logo_disabled">根據我們的服務條款，Mapbox 標誌字標必須保持啟用。有關更多詳細信息，請參閱 https://www.mapbox.com/legal/tos。</string>
     <string name="material_clock_toggle_content_description">選取上午或下午</string>
     <string name="material_hour_selection">請選取時段</string>
     <string name="material_hour_suffix">%1$s 點</string>

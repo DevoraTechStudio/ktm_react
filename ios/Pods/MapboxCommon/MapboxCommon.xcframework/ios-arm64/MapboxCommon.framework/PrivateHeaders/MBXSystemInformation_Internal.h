@@ -21,10 +21,21 @@ __attribute__((visibility ("default")))
                       applicationVersion:(nonnull NSString *)applicationVersion
                   applicationBuildNumber:(nonnull NSString *)applicationBuildNumber
                                   device:(nonnull NSString *)device
+                            architecture:(nonnull NSString *)architecture
+                              deviceInfo:(nonnull NSString *)deviceInfo
                      applicationDataPath:(nonnull NSString *)applicationDataPath
                         isPhysicalDevice:(BOOL)isPhysicalDevice
-                defaultMapboxAccessToken:(nullable NSString *)defaultMapboxAccessToken
                     applicationCachePath:(nonnull NSString *)applicationCachePath;
+
+/**
+ * @return pretty device name string. If device, architecture, and deviceInfo are present format is
+ * `device (architecture; deviceInfo)`. In case some of the fields are empty or architecture value is `unknown`
+ * possible formats are: `device (architecture)`, `device (deviceInfo)`, `device`.
+ * Normally `device` field should not be empty if `SystemInformation` is properly initialized.
+ * But in case `SystemInformation` is created manually and device field is empty possible formats are
+ * `(architecture; deviceInfo)`, `(architecture)`, `(deviceInfo)` or empty in case all fields are empty.
+ */
+- (nonnull NSString *)getPrettyDeviceName __attribute((ns_returns_retained));
 
 @property (nonatomic, readonly) MBXPlatform platform;
 @property (nonatomic, readonly, nonnull, copy) NSString *platformName;
@@ -34,9 +45,10 @@ __attribute__((visibility ("default")))
 @property (nonatomic, readonly, nonnull, copy) NSString *applicationVersion;
 @property (nonatomic, readonly, nonnull, copy) NSString *applicationBuildNumber;
 @property (nonatomic, readonly, nonnull, copy) NSString *device;
+@property (nonatomic, readonly, nonnull, copy) NSString *architecture;
+@property (nonatomic, readonly, nonnull, copy) NSString *deviceInfo;
 @property (nonatomic, readonly, nonnull, copy) NSString *applicationDataPath;
-@property (nonatomic, readonly, getter=isIsPhysicalDevice) BOOL isPhysicalDevice;
-@property (nonatomic, readonly, nullable, copy) NSString *defaultMapboxAccessToken;
+@property (nonatomic, readonly) BOOL isPhysicalDevice;
 @property (nonatomic, readonly, nonnull, copy) NSString *applicationCachePath;
 
 @end

@@ -47,19 +47,6 @@
     <string gender="unknown" name="imagebutton_description">Mygtukas, vaizdas</string>
     <string name="item_view_role_description">Skirtukas</string>
     <string gender="unknown" name="link_description">Nuoroda</string>
-    <string name="mapbox_attributionErrorNoBrowser">Įrenginyje neįdiegta žiniatinklio naršyklė, negalima atidaryti tinklalapio.</string>
-    <string name="mapbox_attributionTelemetryMessage">Pateikdami anoniminius naudojimo duomenis, padedate tobulinti „OpenStreetMap“ ir „Mapbox“ žemėlapius.</string>
-    <string name="mapbox_attributionTelemetryNegative">Nustokite dalyvauti</string>
-    <string name="mapbox_attributionTelemetryNeutral">Daugiau informacijos</string>
-    <string name="mapbox_attributionTelemetryPositive">Dalyvauti</string>
-    <string name="mapbox_attributionTelemetryTitle">Patobulinkite „Mapbox“ žemėlapius</string>
-    <string name="mapbox_attributionsDialogTitle">Parengta naudojant „Mapbox Maps“.</string>
-    <string name="mapbox_compassContentDescription">Žemėlapio kompasas. Suaktyvinkite, kad iš naujo nustatytumėte žemėlapio pasukimą į šiaurę.</string>
-    <string name="mapbox_privacy_policy">„Mapbox“ privatumo politika</string>
-    <string name="mapbox_telemetryImproveMap">Patobulinkite šį žemėlapį</string>
-    <string name="mapbox_telemetrySettings">„Mapbox“ telemetrija</string>
-    <string name="mapbox_warning_attribution_disabled">Priskyrimas turi būti įgalintas, jei naudojate duomenis iš šaltinių, kuriems to reikia. Daugiau informacijos rasite adresu https://docs.mapbox.com/help/getting-started/attribution/.</string>
-    <string name="mapbox_warning_logo_disabled">Žodis „Mapbox“ logotipas turi likti įjungtas pagal mūsų paslaugų teikimo sąlygas. Daugiau informacijos rasite adresu https://www.mapbox.com/legal/tos.</string>
     <string name="material_clock_toggle_content_description">Pasirinkite „iki pietų“ arba „po pietų“</string>
     <string name="material_hour_selection">Pasirinkite valandą</string>
     <string name="material_hour_suffix">%1$s val.</string>

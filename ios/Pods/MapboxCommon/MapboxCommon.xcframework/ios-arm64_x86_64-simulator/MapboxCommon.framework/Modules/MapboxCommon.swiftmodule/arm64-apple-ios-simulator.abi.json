@@ -16,6 +16,20 @@
       },
       {
         "kind": "Import",
+        "name": "CoreLocation",
+        "printedName": "CoreLocation",
+        "declKind": "Import",
+        "moduleName": "MapboxCommon"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "MapboxCommon"
+      },
+      {
+        "kind": "Import",
         "name": "MapboxCommon_Private",
         "printedName": "MapboxCommon_Private",
         "declKind": "Import",
@@ -205,305 +219,213 @@
         ]
       },
       {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "MapboxCommon"
+      },
+      {
         "kind": "TypeDecl",
-        "name": "SettingsServiceInterface",
-        "printedName": "SettingsServiceInterface",
+        "name": "DataRef",
+        "printedName": "DataRef",
         "children": [
           {
-            "kind": "Function",
-            "name": "set",
-            "printedName": "set(key:value:)",
+            "kind": "Var",
+            "name": "data",
+            "printedName": "data",
             "children": [
               {
                 "kind": "TypeNominal",
-                "name": "Result",
-                "printedName": "Swift.Result<(), MapboxCommon.SettingsServiceError>",
+                "name": "Data",
+                "printedName": "Foundation.Data",
+                "usr": "s:10Foundation4DataV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "c:@M@MapboxCommon@objc(cs)MBXDataRef(py)data",
+            "mangledName": "$s12MapboxCommon7DataRefC4data10Foundation0C0Vvp",
+            "moduleName": "MapboxCommon",
+            "declAttributes": [
+              "Final",
+              "HasStorage",
+              "AccessControl",
+              "ObjC"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
                 "children": [
                   {
                     "kind": "TypeNominal",
-                    "name": "Void",
-                    "printedName": "()"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "SettingsServiceError",
-                    "printedName": "MapboxCommon.SettingsServiceError",
-                    "usr": "s:12MapboxCommon20SettingsServiceErrorV"
+                    "name": "Data",
+                    "printedName": "Foundation.Data",
+                    "usr": "s:10Foundation4DataV"
                   }
                 ],
-                "usr": "s:s6ResultO"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "String",
-                "printedName": "Swift.String",
-                "usr": "s:SS"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "GenericTypeParam",
-                "printedName": "τ_1_0"
+                "declKind": "Accessor",
+                "usr": "c:@M@MapboxCommon@objc(cs)MBXDataRef(im)data",
+                "mangledName": "$s12MapboxCommon7DataRefC4data10Foundation0C0Vvg",
+                "moduleName": "MapboxCommon",
+                "implicit": true,
+                "declAttributes": [
+                  "Final",
+                  "ObjC"
+                ],
+                "accessorKind": "get"
               }
-            ],
-            "declKind": "Func",
-            "usr": "s:12MapboxCommon24SettingsServiceInterfaceP3set3key5values6ResultOyytAA0cD5ErrorVGSS_qd__tlF",
-            "mangledName": "$s12MapboxCommon24SettingsServiceInterfaceP3set3key5values6ResultOyytAA0cD5ErrorVGSS_qd__tlF",
-            "moduleName": "MapboxCommon",
-            "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : MapboxCommon.SettingsServiceInterface>",
-            "sugared_genericSig": "<Self, T where Self : MapboxCommon.SettingsServiceInterface>",
-            "protocolReq": true,
-            "declAttributes": [
-              "RawDocComment"
-            ],
-            "reqNewWitnessTableEntry": true,
-            "funcSelfKind": "NonMutating"
+            ]
           },
           {
-            "kind": "Function",
-            "name": "get",
-            "printedName": "get(key:type:)",
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(data:)",
             "children": [
               {
                 "kind": "TypeNominal",
-                "name": "Result",
-                "printedName": "Swift.Result<τ_1_0, MapboxCommon.SettingsServiceError>",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "GenericTypeParam",
-                    "printedName": "τ_1_0"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "SettingsServiceError",
-                    "printedName": "MapboxCommon.SettingsServiceError",
-                    "usr": "s:12MapboxCommon20SettingsServiceErrorV"
-                  }
-                ],
-                "usr": "s:s6ResultO"
+                "name": "DataRef",
+                "printedName": "MapboxCommon.DataRef",
+                "usr": "c:@M@MapboxCommon@objc(cs)MBXDataRef"
               },
               {
                 "kind": "TypeNominal",
-                "name": "String",
-                "printedName": "Swift.String",
-                "usr": "s:SS"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "Metatype",
-                "printedName": "τ_1_0.Type",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "GenericTypeParam",
-                    "printedName": "τ_1_0"
-                  }
-                ]
+                "name": "Data",
+                "printedName": "Foundation.Data",
+                "usr": "s:10Foundation4DataV"
               }
             ],
-            "declKind": "Func",
-            "usr": "s:12MapboxCommon24SettingsServiceInterfaceP3get3key4types6ResultOyqd__AA0cD5ErrorVGSS_qd__mtlF",
-            "mangledName": "$s12MapboxCommon24SettingsServiceInterfaceP3get3key4types6ResultOyqd__AA0cD5ErrorVGSS_qd__mtlF",
+            "declKind": "Constructor",
+            "usr": "c:@M@MapboxCommon@objc(cs)MBXDataRef(im)initWithData:",
+            "mangledName": "$s12MapboxCommon7DataRefC4dataAC10Foundation0C0V_tcfc",
             "moduleName": "MapboxCommon",
-            "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : MapboxCommon.SettingsServiceInterface>",
-            "sugared_genericSig": "<Self, T where Self : MapboxCommon.SettingsServiceInterface>",
-            "protocolReq": true,
             "declAttributes": [
-              "RawDocComment"
+              "AccessControl",
+              "ObjC"
             ],
-            "reqNewWitnessTableEntry": true,
-            "funcSelfKind": "NonMutating"
+            "init_kind": "Designated"
           },
           {
-            "kind": "Function",
-            "name": "get",
-            "printedName": "get(key:type:defaultValue:)",
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
             "children": [
               {
                 "kind": "TypeNominal",
-                "name": "Result",
-                "printedName": "Swift.Result<τ_1_0, MapboxCommon.SettingsServiceError>",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "GenericTypeParam",
-                    "printedName": "τ_1_0"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "SettingsServiceError",
-                    "printedName": "MapboxCommon.SettingsServiceError",
-                    "usr": "s:12MapboxCommon20SettingsServiceErrorV"
-                  }
-                ],
-                "usr": "s:s6ResultO"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "String",
-                "printedName": "Swift.String",
-                "usr": "s:SS"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "Metatype",
-                "printedName": "τ_1_0.Type",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "GenericTypeParam",
-                    "printedName": "τ_1_0"
-                  }
-                ]
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "GenericTypeParam",
-                "printedName": "τ_1_0"
+                "name": "DataRef",
+                "printedName": "MapboxCommon.DataRef",
+                "usr": "c:@M@MapboxCommon@objc(cs)MBXDataRef"
               }
             ],
-            "declKind": "Func",
-            "usr": "s:12MapboxCommon24SettingsServiceInterfaceP3get3key4type12defaultValues6ResultOyqd__AA0cD5ErrorVGSS_qd__mqd__tlF",
-            "mangledName": "$s12MapboxCommon24SettingsServiceInterfaceP3get3key4type12defaultValues6ResultOyqd__AA0cD5ErrorVGSS_qd__mqd__tlF",
+            "declKind": "Constructor",
+            "usr": "c:@M@MapboxCommon@objc(cs)MBXDataRef(im)init",
+            "mangledName": "$s12MapboxCommon7DataRefCACycfc",
             "moduleName": "MapboxCommon",
-            "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : MapboxCommon.SettingsServiceInterface>",
-            "sugared_genericSig": "<Self, T where Self : MapboxCommon.SettingsServiceInterface>",
-            "protocolReq": true,
+            "overriding": true,
+            "implicit": true,
+            "objc_name": "init",
             "declAttributes": [
-              "RawDocComment"
+              "Dynamic",
+              "ObjC",
+              "Override"
             ],
-            "reqNewWitnessTableEntry": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
-            "kind": "Function",
-            "name": "erase",
-            "printedName": "erase(key:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Result",
-                "printedName": "Swift.Result<(), MapboxCommon.SettingsServiceError>",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Void",
-                    "printedName": "()"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "SettingsServiceError",
-                    "printedName": "MapboxCommon.SettingsServiceError",
-                    "usr": "s:12MapboxCommon20SettingsServiceErrorV"
-                  }
-                ],
-                "usr": "s:s6ResultO"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "String",
-                "printedName": "Swift.String",
-                "usr": "s:SS"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:12MapboxCommon24SettingsServiceInterfaceP5erase3keys6ResultOyytAA0cD5ErrorVGSS_tF",
-            "mangledName": "$s12MapboxCommon24SettingsServiceInterfaceP5erase3keys6ResultOyytAA0cD5ErrorVGSS_tF",
-            "moduleName": "MapboxCommon",
-            "genericSig": "<τ_0_0 where τ_0_0 : MapboxCommon.SettingsServiceInterface>",
-            "sugared_genericSig": "<Self where Self : MapboxCommon.SettingsServiceInterface>",
-            "protocolReq": true,
-            "declAttributes": [
-              "RawDocComment"
-            ],
-            "reqNewWitnessTableEntry": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
-            "kind": "Function",
-            "name": "has",
-            "printedName": "has(key:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Result",
-                "printedName": "Swift.Result<Swift.Bool, MapboxCommon.SettingsServiceError>",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Bool",
-                    "printedName": "Swift.Bool",
-                    "usr": "s:Sb"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "SettingsServiceError",
-                    "printedName": "MapboxCommon.SettingsServiceError",
-                    "usr": "s:12MapboxCommon20SettingsServiceErrorV"
-                  }
-                ],
-                "usr": "s:s6ResultO"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "String",
-                "printedName": "Swift.String",
-                "usr": "s:SS"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:12MapboxCommon24SettingsServiceInterfaceP3has3keys6ResultOySbAA0cD5ErrorVGSS_tF",
-            "mangledName": "$s12MapboxCommon24SettingsServiceInterfaceP3has3keys6ResultOySbAA0cD5ErrorVGSS_tF",
-            "moduleName": "MapboxCommon",
-            "genericSig": "<τ_0_0 where τ_0_0 : MapboxCommon.SettingsServiceInterface>",
-            "sugared_genericSig": "<Self where Self : MapboxCommon.SettingsServiceInterface>",
-            "protocolReq": true,
-            "declAttributes": [
-              "RawDocComment"
-            ],
-            "reqNewWitnessTableEntry": true,
-            "funcSelfKind": "NonMutating"
+            "init_kind": "Designated"
           }
         ],
-        "declKind": "Protocol",
-        "usr": "s:12MapboxCommon24SettingsServiceInterfaceP",
-        "mangledName": "$s12MapboxCommon24SettingsServiceInterfaceP",
+        "declKind": "Class",
+        "usr": "c:@M@MapboxCommon@objc(cs)MBXDataRef",
+        "mangledName": "$s12MapboxCommon7DataRefC",
         "moduleName": "MapboxCommon",
+        "objc_name": "MBXDataRef",
         "declAttributes": [
           "AccessControl",
-          "RawDocComment"
+          "ObjCMembers",
+          "ObjC"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "hasMissingDesignatedInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          }
         ]
       },
       {
         "kind": "TypeDecl",
-        "name": "DownloadError",
-        "printedName": "DownloadError",
+        "name": "MapboxOptions",
+        "printedName": "MapboxOptions",
         "children": [
           {
             "kind": "Var",
-            "name": "errorDescription",
-            "printedName": "errorDescription",
+            "name": "accessToken",
+            "printedName": "accessToken",
             "children": [
               {
                 "kind": "TypeNominal",
-                "name": "Optional",
-                "printedName": "Swift.String?",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "String",
-                    "printedName": "Swift.String",
-                    "usr": "s:SS"
-                  }
-                ],
-                "usr": "s:Sq"
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
               }
             ],
             "declKind": "Var",
-            "usr": "s:So16MBXDownloadErrorC12MapboxCommonE16errorDescriptionSSSgvp",
-            "mangledName": "$sSo16MBXDownloadErrorC12MapboxCommonE16errorDescriptionSSSgvp",
+            "usr": "s:So16MBXMapboxOptionsC12MapboxCommonE11accessTokenSSvpZ",
+            "mangledName": "$sSo16MBXMapboxOptionsC12MapboxCommonE11accessTokenSSvpZ",
             "moduleName": "MapboxCommon",
+            "static": true,
             "declAttributes": [
+              "Final",
               "AccessControl",
               "RawDocComment"
             ],
@@ -516,34 +438,81 @@
                 "children": [
                   {
                     "kind": "TypeNominal",
-                    "name": "Optional",
-                    "printedName": "Swift.String?",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "String",
-                        "printedName": "Swift.String",
-                        "usr": "s:SS"
-                      }
-                    ],
-                    "usr": "s:Sq"
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
                   }
                 ],
                 "declKind": "Accessor",
-                "usr": "s:So16MBXDownloadErrorC12MapboxCommonE16errorDescriptionSSSgvg",
-                "mangledName": "$sSo16MBXDownloadErrorC12MapboxCommonE16errorDescriptionSSSgvg",
+                "usr": "s:So16MBXMapboxOptionsC12MapboxCommonE11accessTokenSSvgZ",
+                "mangledName": "$sSo16MBXMapboxOptionsC12MapboxCommonE11accessTokenSSvgZ",
                 "moduleName": "MapboxCommon",
+                "static": true,
+                "declAttributes": [
+                  "Final"
+                ],
                 "isFromExtension": true,
                 "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So16MBXMapboxOptionsC12MapboxCommonE11accessTokenSSvsZ",
+                "mangledName": "$sSo16MBXMapboxOptionsC12MapboxCommonE11accessTokenSSvsZ",
+                "moduleName": "MapboxCommon",
+                "static": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "isFromExtension": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So16MBXMapboxOptionsC12MapboxCommonE11accessTokenSSvMZ",
+                "mangledName": "$sSo16MBXMapboxOptionsC12MapboxCommonE11accessTokenSSvMZ",
+                "moduleName": "MapboxCommon",
+                "static": true,
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "isFromExtension": true,
+                "accessorKind": "_modify"
               }
             ]
           }
         ],
         "declKind": "Class",
-        "usr": "c:objc(cs)MBXDownloadError",
+        "usr": "c:objc(cs)MBXMapboxOptions",
         "moduleName": "MapboxCommon",
         "isOpen": true,
-        "objc_name": "MBXDownloadError",
+        "objc_name": "MBXMapboxOptions",
         "declAttributes": [
           "ObjC",
           "Dynamic"
@@ -603,222 +572,311 @@
             "printedName": "CustomDebugStringConvertible",
             "usr": "s:s28CustomDebugStringConvertibleP",
             "mangledName": "$ss28CustomDebugStringConvertibleP"
-          },
-          {
-            "kind": "Conformance",
-            "name": "LocalizedError",
-            "printedName": "LocalizedError",
-            "usr": "s:10Foundation14LocalizedErrorP",
-            "mangledName": "$s10Foundation14LocalizedErrorP"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Error",
-            "printedName": "Error",
-            "usr": "s:s5ErrorP",
-            "mangledName": "$ss5ErrorP"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Sendable",
-            "printedName": "Sendable",
-            "usr": "s:s8SendableP",
-            "mangledName": "$ss8SendableP"
           }
         ]
       },
       {
         "kind": "TypeDecl",
-        "name": "DownloadStatus",
-        "printedName": "DownloadStatus",
+        "name": "NSExceptionHandler",
+        "printedName": "NSExceptionHandler",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "try",
+            "printedName": "try(callback:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "() throws -> τ_0_0",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:So19MBXExceptionHandlerC12MapboxCommonE3try8callbackxxyKXE_tKlFZ",
+            "mangledName": "$sSo19MBXExceptionHandlerC12MapboxCommonE3try8callbackxxyKXE_tKlFZ",
+            "moduleName": "MapboxCommon",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<T>",
+            "static": true,
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "DiscardableResult"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:objc(cs)MBXExceptionHandler",
+        "moduleName": "MapboxCommon",
+        "isOpen": true,
+        "objc_name": "MBXExceptionHandler",
+        "declAttributes": [
+          "ObjC",
+          "Dynamic"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "isExternal": true,
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "Location",
+        "printedName": "Location",
         "children": [
           {
             "kind": "Constructor",
             "name": "init",
-            "printedName": "init(downloadId:state:error:totalBytes:receivedBytes:transferredBytes:downloadOptions:httpResult:)",
+            "printedName": "init(coordinate:timestamp:altitude:horizontalAccuracy:verticalAccuracy:speed:speedAccuracy:bearing:bearingAccuracy:floor:source:extra:)",
             "children": [
               {
                 "kind": "TypeNominal",
-                "name": "DownloadStatus",
-                "printedName": "MapboxCommon.DownloadStatus",
-                "usr": "c:objc(cs)MBXDownloadStatus"
+                "name": "Location",
+                "printedName": "MapboxCommon.Location",
+                "usr": "c:objc(cs)MBXLocation"
               },
               {
                 "kind": "TypeNominal",
-                "name": "UInt64",
-                "printedName": "Swift.UInt64",
-                "usr": "s:s6UInt64V"
+                "name": "CLLocationCoordinate2D",
+                "printedName": "CoreLocation.CLLocationCoordinate2D",
+                "usr": "c:@S@CLLocationCoordinate2D"
               },
               {
                 "kind": "TypeNominal",
-                "name": "DownloadState",
-                "printedName": "MapboxCommon.DownloadState",
-                "usr": "c:@E@MBXDownloadState"
+                "name": "Date",
+                "printedName": "Foundation.Date",
+                "hasDefaultArg": true,
+                "usr": "s:10Foundation4DateV"
               },
               {
                 "kind": "TypeNominal",
                 "name": "Optional",
-                "printedName": "MapboxCommon.DownloadError?",
+                "printedName": "Swift.Double?",
                 "children": [
                   {
                     "kind": "TypeNominal",
-                    "name": "DownloadError",
-                    "printedName": "MapboxCommon.DownloadError",
-                    "usr": "c:objc(cs)MBXDownloadError"
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
                   }
                 ],
+                "hasDefaultArg": true,
                 "usr": "s:Sq"
               },
               {
                 "kind": "TypeNominal",
                 "name": "Optional",
-                "printedName": "Swift.UInt64?",
+                "printedName": "Swift.Double?",
                 "children": [
                   {
                     "kind": "TypeNominal",
-                    "name": "UInt64",
-                    "printedName": "Swift.UInt64",
-                    "usr": "s:s6UInt64V"
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
                   }
                 ],
+                "hasDefaultArg": true,
                 "usr": "s:Sq"
               },
               {
                 "kind": "TypeNominal",
-                "name": "UInt64",
-                "printedName": "Swift.UInt64",
-                "usr": "s:s6UInt64V"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "UInt64",
-                "printedName": "Swift.UInt64",
-                "usr": "s:s6UInt64V"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "DownloadOptions",
-                "printedName": "MapboxCommon.DownloadOptions",
-                "usr": "c:objc(cs)MBXDownloadOptions"
+                "name": "Optional",
+                "printedName": "Swift.Double?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
               },
               {
                 "kind": "TypeNominal",
                 "name": "Optional",
-                "printedName": "Swift.Result<MapboxCommon.HttpResponseData, MapboxCommon.HttpRequestError>?",
+                "printedName": "Swift.Double?",
                 "children": [
                   {
                     "kind": "TypeNominal",
-                    "name": "Result",
-                    "printedName": "Swift.Result<MapboxCommon.HttpResponseData, MapboxCommon.HttpRequestError>",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "HttpResponseData",
-                        "printedName": "MapboxCommon.HttpResponseData",
-                        "usr": "c:objc(cs)MBXHttpResponseData"
-                      },
-                      {
-                        "kind": "TypeNominal",
-                        "name": "HttpRequestError",
-                        "printedName": "MapboxCommon.HttpRequestError",
-                        "usr": "c:objc(cs)MBXHttpRequestError"
-                      }
-                    ],
-                    "usr": "s:s6ResultO"
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
                   }
                 ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Double?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Double?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Double?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Int?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Any?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "hasDefaultArg": true,
                 "usr": "s:Sq"
               }
             ],
             "declKind": "Constructor",
-            "usr": "s:So17MBXDownloadStatusC12MapboxCommonE10downloadId5state5error10totalBytes08receivedJ0011transferredJ00E7Options10httpResultABs6UInt64V_So0A5StateVSo0A5ErrorCSgAMSgA2MSo0aM0Cs0O0OySo19MBXHttpResponseDataCSo0s7RequestR0CGSgtcfc",
-            "mangledName": "$sSo17MBXDownloadStatusC12MapboxCommonE10downloadId5state5error10totalBytes08receivedJ0011transferredJ00E7Options10httpResultABs6UInt64V_So0A5StateVSo0A5ErrorCSgAMSgA2MSo0aM0Cs0O0OySo19MBXHttpResponseDataCSo0s7RequestR0CGSgtcfc",
-            "moduleName": "MapboxCommon",
-            "declAttributes": [
-              "Convenience",
-              "AccessControl",
-              "RawDocComment"
-            ],
-            "isFromExtension": true,
-            "init_kind": "Convenience"
-          },
-          {
-            "kind": "Constructor",
-            "name": "init",
-            "printedName": "init(error:totalBytes:downloadOptions:httpResult:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "DownloadStatus",
-                "printedName": "MapboxCommon.DownloadStatus",
-                "usr": "c:objc(cs)MBXDownloadStatus"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "Optional",
-                "printedName": "MapboxCommon.DownloadError?",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "DownloadError",
-                    "printedName": "MapboxCommon.DownloadError",
-                    "usr": "c:objc(cs)MBXDownloadError"
-                  }
-                ],
-                "usr": "s:Sq"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "Optional",
-                "printedName": "Swift.UInt64?",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "UInt64",
-                    "printedName": "Swift.UInt64",
-                    "usr": "s:s6UInt64V"
-                  }
-                ],
-                "usr": "s:Sq"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "DownloadOptions",
-                "printedName": "MapboxCommon.DownloadOptions",
-                "usr": "c:objc(cs)MBXDownloadOptions"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "Optional",
-                "printedName": "Swift.Result<MapboxCommon.HttpResponseData, MapboxCommon.HttpRequestError>?",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Result",
-                    "printedName": "Swift.Result<MapboxCommon.HttpResponseData, MapboxCommon.HttpRequestError>",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "HttpResponseData",
-                        "printedName": "MapboxCommon.HttpResponseData",
-                        "usr": "c:objc(cs)MBXHttpResponseData"
-                      },
-                      {
-                        "kind": "TypeNominal",
-                        "name": "HttpRequestError",
-                        "printedName": "MapboxCommon.HttpRequestError",
-                        "usr": "c:objc(cs)MBXHttpRequestError"
-                      }
-                    ],
-                    "usr": "s:s6ResultO"
-                  }
-                ],
-                "usr": "s:Sq"
-              }
-            ],
-            "declKind": "Constructor",
-            "usr": "s:So17MBXDownloadStatusC12MapboxCommonE5error10totalBytes15downloadOptions10httpResultABSo0A5ErrorCSg_s6UInt64VSgSo0aI0Cs0K0OySo19MBXHttpResponseDataCSo0n7RequestL0CGSgtcfc",
-            "mangledName": "$sSo17MBXDownloadStatusC12MapboxCommonE5error10totalBytes15downloadOptions10httpResultABSo0A5ErrorCSg_s6UInt64VSgSo0aI0Cs0K0OySo19MBXHttpResponseDataCSo0n7RequestL0CGSgtcfc",
+            "usr": "s:So11MBXLocationC12MapboxCommonE10coordinate9timestamp8altitude18horizontalAccuracy08verticalH05speed0jH07bearing0kH05floor6source5extraABSo22CLLocationCoordinate2DV_10Foundation4DateVSdSgA6USiSgSSSgypSgtcfc",
+            "mangledName": "$sSo11MBXLocationC12MapboxCommonE10coordinate9timestamp8altitude18horizontalAccuracy08verticalH05speed0jH07bearing0kH05floor6source5extraABSo22CLLocationCoordinate2DV_10Foundation4DateVSdSgA6USiSgSSSgypSgtcfc",
             "moduleName": "MapboxCommon",
             "declAttributes": [
               "Convenience",
@@ -830,41 +888,19 @@
           },
           {
             "kind": "Var",
-            "name": "httpResult",
-            "printedName": "httpResult",
+            "name": "coordinate",
+            "printedName": "coordinate",
             "children": [
               {
                 "kind": "TypeNominal",
-                "name": "Optional",
-                "printedName": "Swift.Result<MapboxCommon.HttpResponseData, MapboxCommon.HttpRequestError>?",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Result",
-                    "printedName": "Swift.Result<MapboxCommon.HttpResponseData, MapboxCommon.HttpRequestError>",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "HttpResponseData",
-                        "printedName": "MapboxCommon.HttpResponseData",
-                        "usr": "c:objc(cs)MBXHttpResponseData"
-                      },
-                      {
-                        "kind": "TypeNominal",
-                        "name": "HttpRequestError",
-                        "printedName": "MapboxCommon.HttpRequestError",
-                        "usr": "c:objc(cs)MBXHttpRequestError"
-                      }
-                    ],
-                    "usr": "s:s6ResultO"
-                  }
-                ],
-                "usr": "s:Sq"
+                "name": "CLLocationCoordinate2D",
+                "printedName": "CoreLocation.CLLocationCoordinate2D",
+                "usr": "c:@S@CLLocationCoordinate2D"
               }
             ],
             "declKind": "Var",
-            "usr": "s:So17MBXDownloadStatusC12MapboxCommonE10httpResults0F0OySo19MBXHttpResponseDataCSo0G12RequestErrorCGSgvp",
-            "mangledName": "$sSo17MBXDownloadStatusC12MapboxCommonE10httpResults0F0OySo19MBXHttpResponseDataCSo0G12RequestErrorCGSgvp",
+            "usr": "s:So11MBXLocationC12MapboxCommonE10coordinateSo22CLLocationCoordinate2DVvp",
+            "mangledName": "$sSo11MBXLocationC12MapboxCommonE10coordinateSo22CLLocationCoordinate2DVvp",
             "moduleName": "MapboxCommon",
             "declAttributes": [
               "AccessControl",
@@ -879,36 +915,14 @@
                 "children": [
                   {
                     "kind": "TypeNominal",
-                    "name": "Optional",
-                    "printedName": "Swift.Result<MapboxCommon.HttpResponseData, MapboxCommon.HttpRequestError>?",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Result",
-                        "printedName": "Swift.Result<MapboxCommon.HttpResponseData, MapboxCommon.HttpRequestError>",
-                        "children": [
-                          {
-                            "kind": "TypeNominal",
-                            "name": "HttpResponseData",
-                            "printedName": "MapboxCommon.HttpResponseData",
-                            "usr": "c:objc(cs)MBXHttpResponseData"
-                          },
-                          {
-                            "kind": "TypeNominal",
-                            "name": "HttpRequestError",
-                            "printedName": "MapboxCommon.HttpRequestError",
-                            "usr": "c:objc(cs)MBXHttpRequestError"
-                          }
-                        ],
-                        "usr": "s:s6ResultO"
-                      }
-                    ],
-                    "usr": "s:Sq"
+                    "name": "CLLocationCoordinate2D",
+                    "printedName": "CoreLocation.CLLocationCoordinate2D",
+                    "usr": "c:@S@CLLocationCoordinate2D"
                   }
                 ],
                 "declKind": "Accessor",
-                "usr": "s:So17MBXDownloadStatusC12MapboxCommonE10httpResults0F0OySo19MBXHttpResponseDataCSo0G12RequestErrorCGSgvg",
-                "mangledName": "$sSo17MBXDownloadStatusC12MapboxCommonE10httpResults0F0OySo19MBXHttpResponseDataCSo0G12RequestErrorCGSgvg",
+                "usr": "s:So11MBXLocationC12MapboxCommonE10coordinateSo22CLLocationCoordinate2DVvg",
+                "mangledName": "$sSo11MBXLocationC12MapboxCommonE10coordinateSo22CLLocationCoordinate2DVvg",
                 "moduleName": "MapboxCommon",
                 "isFromExtension": true,
                 "accessorKind": "get"
@@ -917,27 +931,70 @@
           },
           {
             "kind": "Var",
-            "name": "totalBytes",
-            "printedName": "totalBytes",
+            "name": "timestamp",
+            "printedName": "timestamp",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Date",
+                "printedName": "Foundation.Date",
+                "usr": "s:10Foundation4DateV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So11MBXLocationC12MapboxCommonE9timestamp10Foundation4DateVvp",
+            "mangledName": "$sSo11MBXLocationC12MapboxCommonE9timestamp10Foundation4DateVvp",
+            "moduleName": "MapboxCommon",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Date",
+                    "printedName": "Foundation.Date",
+                    "usr": "s:10Foundation4DateV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So11MBXLocationC12MapboxCommonE9timestamp10Foundation4DateVvg",
+                "mangledName": "$sSo11MBXLocationC12MapboxCommonE9timestamp10Foundation4DateVvg",
+                "moduleName": "MapboxCommon",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "altitude",
+            "printedName": "altitude",
             "children": [
               {
                 "kind": "TypeNominal",
                 "name": "Optional",
-                "printedName": "Swift.UInt64?",
+                "printedName": "Swift.Double?",
                 "children": [
                   {
                     "kind": "TypeNominal",
-                    "name": "UInt64",
-                    "printedName": "Swift.UInt64",
-                    "usr": "s:s6UInt64V"
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
                   }
                 ],
                 "usr": "s:Sq"
               }
             ],
             "declKind": "Var",
-            "usr": "s:So17MBXDownloadStatusC12MapboxCommonE10totalBytess6UInt64VSgvp",
-            "mangledName": "$sSo17MBXDownloadStatusC12MapboxCommonE10totalBytess6UInt64VSgvp",
+            "usr": "s:So11MBXLocationC12MapboxCommonE8altitudeSdSgvp",
+            "mangledName": "$sSo11MBXLocationC12MapboxCommonE8altitudeSdSgvp",
             "moduleName": "MapboxCommon",
             "declAttributes": [
               "AccessControl",
@@ -953,21 +1010,434 @@
                   {
                     "kind": "TypeNominal",
                     "name": "Optional",
-                    "printedName": "Swift.UInt64?",
+                    "printedName": "Swift.Double?",
                     "children": [
                       {
                         "kind": "TypeNominal",
-                        "name": "UInt64",
-                        "printedName": "Swift.UInt64",
-                        "usr": "s:s6UInt64V"
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
                       }
                     ],
                     "usr": "s:Sq"
                   }
                 ],
                 "declKind": "Accessor",
-                "usr": "s:So17MBXDownloadStatusC12MapboxCommonE10totalBytess6UInt64VSgvg",
-                "mangledName": "$sSo17MBXDownloadStatusC12MapboxCommonE10totalBytess6UInt64VSgvg",
+                "usr": "s:So11MBXLocationC12MapboxCommonE8altitudeSdSgvg",
+                "mangledName": "$sSo11MBXLocationC12MapboxCommonE8altitudeSdSgvg",
+                "moduleName": "MapboxCommon",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "horizontalAccuracy",
+            "printedName": "horizontalAccuracy",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Double?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So11MBXLocationC12MapboxCommonE18horizontalAccuracySdSgvp",
+            "mangledName": "$sSo11MBXLocationC12MapboxCommonE18horizontalAccuracySdSgvp",
+            "moduleName": "MapboxCommon",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Double?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So11MBXLocationC12MapboxCommonE18horizontalAccuracySdSgvg",
+                "mangledName": "$sSo11MBXLocationC12MapboxCommonE18horizontalAccuracySdSgvg",
+                "moduleName": "MapboxCommon",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "verticalAccuracy",
+            "printedName": "verticalAccuracy",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Double?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So11MBXLocationC12MapboxCommonE16verticalAccuracySdSgvp",
+            "mangledName": "$sSo11MBXLocationC12MapboxCommonE16verticalAccuracySdSgvp",
+            "moduleName": "MapboxCommon",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Double?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So11MBXLocationC12MapboxCommonE16verticalAccuracySdSgvg",
+                "mangledName": "$sSo11MBXLocationC12MapboxCommonE16verticalAccuracySdSgvg",
+                "moduleName": "MapboxCommon",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "speed",
+            "printedName": "speed",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Double?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So11MBXLocationC12MapboxCommonE5speedSdSgvp",
+            "mangledName": "$sSo11MBXLocationC12MapboxCommonE5speedSdSgvp",
+            "moduleName": "MapboxCommon",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Double?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So11MBXLocationC12MapboxCommonE5speedSdSgvg",
+                "mangledName": "$sSo11MBXLocationC12MapboxCommonE5speedSdSgvg",
+                "moduleName": "MapboxCommon",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "speedAccuracy",
+            "printedName": "speedAccuracy",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Double?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So11MBXLocationC12MapboxCommonE13speedAccuracySdSgvp",
+            "mangledName": "$sSo11MBXLocationC12MapboxCommonE13speedAccuracySdSgvp",
+            "moduleName": "MapboxCommon",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Double?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So11MBXLocationC12MapboxCommonE13speedAccuracySdSgvg",
+                "mangledName": "$sSo11MBXLocationC12MapboxCommonE13speedAccuracySdSgvg",
+                "moduleName": "MapboxCommon",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "bearing",
+            "printedName": "bearing",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Double?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So11MBXLocationC12MapboxCommonE7bearingSdSgvp",
+            "mangledName": "$sSo11MBXLocationC12MapboxCommonE7bearingSdSgvp",
+            "moduleName": "MapboxCommon",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Double?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So11MBXLocationC12MapboxCommonE7bearingSdSgvg",
+                "mangledName": "$sSo11MBXLocationC12MapboxCommonE7bearingSdSgvg",
+                "moduleName": "MapboxCommon",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "bearingAccuracy",
+            "printedName": "bearingAccuracy",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Double?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So11MBXLocationC12MapboxCommonE15bearingAccuracySdSgvp",
+            "mangledName": "$sSo11MBXLocationC12MapboxCommonE15bearingAccuracySdSgvp",
+            "moduleName": "MapboxCommon",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Double?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So11MBXLocationC12MapboxCommonE15bearingAccuracySdSgvg",
+                "mangledName": "$sSo11MBXLocationC12MapboxCommonE15bearingAccuracySdSgvg",
+                "moduleName": "MapboxCommon",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "floor",
+            "printedName": "floor",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Int?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:So11MBXLocationC12MapboxCommonE5floorSiSgvp",
+            "mangledName": "$sSo11MBXLocationC12MapboxCommonE5floorSiSgvp",
+            "moduleName": "MapboxCommon",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Int?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:So11MBXLocationC12MapboxCommonE5floorSiSgvg",
+                "mangledName": "$sSo11MBXLocationC12MapboxCommonE5floorSiSgvg",
                 "moduleName": "MapboxCommon",
                 "isFromExtension": true,
                 "accessorKind": "get"
@@ -976,10 +1446,10 @@
           }
         ],
         "declKind": "Class",
-        "usr": "c:objc(cs)MBXDownloadStatus",
+        "usr": "c:objc(cs)MBXLocation",
         "moduleName": "MapboxCommon",
         "isOpen": true,
-        "objc_name": "MBXDownloadStatus",
+        "objc_name": "MBXLocation",
         "declAttributes": [
           "ObjC",
           "Dynamic"
@@ -1203,13 +1673,19 @@
           {
             "kind": "Constructor",
             "name": "init",
-            "printedName": "init(request:result:)",
+            "printedName": "init(identifier:request:result:)",
             "children": [
               {
                 "kind": "TypeNominal",
                 "name": "HttpResponse",
                 "printedName": "MapboxCommon.HttpResponse",
                 "usr": "c:objc(cs)MBXHttpResponse"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UInt64",
+                "printedName": "Swift.UInt64",
+                "usr": "s:s6UInt64V"
               },
               {
                 "kind": "TypeNominal",
@@ -1239,8 +1715,8 @@
               }
             ],
             "declKind": "Constructor",
-            "usr": "s:So15MBXHttpResponseC12MapboxCommonE7request6resultABSo0A7RequestC_s6ResultOySo0aB4DataCSo0aG5ErrorCGtcfc",
-            "mangledName": "$sSo15MBXHttpResponseC12MapboxCommonE7request6resultABSo0A7RequestC_s6ResultOySo0aB4DataCSo0aG5ErrorCGtcfc",
+            "usr": "s:So15MBXHttpResponseC12MapboxCommonE10identifier7request6resultABs6UInt64V_So0A7RequestCs6ResultOySo0aB4DataCSo0aI5ErrorCGtcfc",
+            "mangledName": "$sSo15MBXHttpResponseC12MapboxCommonE10identifier7request6resultABs6UInt64V_So0A7RequestCs6ResultOySo0aB4DataCSo0aI5ErrorCGtcfc",
             "moduleName": "MapboxCommon",
             "declAttributes": [
               "Convenience",
@@ -1391,6 +1867,310 @@
       },
       {
         "kind": "TypeDecl",
+        "name": "SettingsService",
+        "printedName": "SettingsService",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "set",
+            "printedName": "set(key:value:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Result",
+                "printedName": "Swift.Result<(), MapboxCommon.SettingsServiceError>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SettingsServiceError",
+                    "printedName": "MapboxCommon.SettingsServiceError",
+                    "usr": "s:12MapboxCommon20SettingsServiceErrorV"
+                  }
+                ],
+                "usr": "s:s6ResultO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:So18MBXSettingsServiceC12MapboxCommonE3set3key5values6ResultOyytAC08SettingsB5ErrorVGSS_xtlF",
+            "mangledName": "$sSo18MBXSettingsServiceC12MapboxCommonE3set3key5values6ResultOyytAC08SettingsB5ErrorVGSS_xtlF",
+            "moduleName": "MapboxCommon",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<T>",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "get",
+            "printedName": "get(key:type:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Result",
+                "printedName": "Swift.Result<τ_0_0, MapboxCommon.SettingsServiceError>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SettingsServiceError",
+                    "printedName": "MapboxCommon.SettingsServiceError",
+                    "usr": "s:12MapboxCommon20SettingsServiceErrorV"
+                  }
+                ],
+                "usr": "s:s6ResultO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Metatype",
+                "printedName": "τ_0_0.Type",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:So18MBXSettingsServiceC12MapboxCommonE3get3key4types6ResultOyxAC08SettingsB5ErrorVGSS_xmtlF",
+            "mangledName": "$sSo18MBXSettingsServiceC12MapboxCommonE3get3key4types6ResultOyxAC08SettingsB5ErrorVGSS_xmtlF",
+            "moduleName": "MapboxCommon",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<T>",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "get",
+            "printedName": "get(key:type:defaultValue:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Result",
+                "printedName": "Swift.Result<τ_0_0, MapboxCommon.SettingsServiceError>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SettingsServiceError",
+                    "printedName": "MapboxCommon.SettingsServiceError",
+                    "usr": "s:12MapboxCommon20SettingsServiceErrorV"
+                  }
+                ],
+                "usr": "s:s6ResultO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Metatype",
+                "printedName": "τ_0_0.Type",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:So18MBXSettingsServiceC12MapboxCommonE3get3key4type12defaultValues6ResultOyxAC08SettingsB5ErrorVGSS_xmxtlF",
+            "mangledName": "$sSo18MBXSettingsServiceC12MapboxCommonE3get3key4type12defaultValues6ResultOyxAC08SettingsB5ErrorVGSS_xmxtlF",
+            "moduleName": "MapboxCommon",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<T>",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "erase",
+            "printedName": "erase(key:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Result",
+                "printedName": "Swift.Result<(), MapboxCommon.SettingsServiceError>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SettingsServiceError",
+                    "printedName": "MapboxCommon.SettingsServiceError",
+                    "usr": "s:12MapboxCommon20SettingsServiceErrorV"
+                  }
+                ],
+                "usr": "s:s6ResultO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:So18MBXSettingsServiceC12MapboxCommonE5erase3keys6ResultOyytAC08SettingsB5ErrorVGSS_tF",
+            "mangledName": "$sSo18MBXSettingsServiceC12MapboxCommonE5erase3keys6ResultOyytAC08SettingsB5ErrorVGSS_tF",
+            "moduleName": "MapboxCommon",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "has",
+            "printedName": "has(key:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Result",
+                "printedName": "Swift.Result<Swift.Bool, MapboxCommon.SettingsServiceError>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SettingsServiceError",
+                    "printedName": "MapboxCommon.SettingsServiceError",
+                    "usr": "s:12MapboxCommon20SettingsServiceErrorV"
+                  }
+                ],
+                "usr": "s:s6ResultO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:So18MBXSettingsServiceC12MapboxCommonE3has3keys6ResultOySbAC08SettingsB5ErrorVGSS_tF",
+            "mangledName": "$sSo18MBXSettingsServiceC12MapboxCommonE3has3keys6ResultOySbAC08SettingsB5ErrorVGSS_tF",
+            "moduleName": "MapboxCommon",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "c:objc(cs)MBXSettingsService",
+        "moduleName": "MapboxCommon",
+        "isOpen": true,
+        "objc_name": "MBXSettingsService",
+        "declAttributes": [
+          "ObjC",
+          "Dynamic"
+        ],
+        "superclassUsr": "c:objc(cs)NSObject",
+        "isExternal": true,
+        "inheritsConvenienceInitializers": true,
+        "superclassNames": [
+          "ObjectiveC.NSObject"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CVarArg",
+            "printedName": "CVarArg",
+            "usr": "s:s7CVarArgP",
+            "mangledName": "$ss7CVarArgP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObservingPublishing",
+            "printedName": "_KeyValueCodingAndObservingPublishing",
+            "usr": "s:10Foundation37_KeyValueCodingAndObservingPublishingP",
+            "mangledName": "$s10Foundation37_KeyValueCodingAndObservingPublishingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_KeyValueCodingAndObserving",
+            "printedName": "_KeyValueCodingAndObserving",
+            "usr": "s:10Foundation27_KeyValueCodingAndObservingP",
+            "mangledName": "$s10Foundation27_KeyValueCodingAndObservingP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomStringConvertible",
+            "printedName": "CustomStringConvertible",
+            "usr": "s:s23CustomStringConvertibleP",
+            "mangledName": "$ss23CustomStringConvertibleP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "CustomDebugStringConvertible",
+            "printedName": "CustomDebugStringConvertible",
+            "usr": "s:s28CustomDebugStringConvertibleP",
+            "mangledName": "$ss28CustomDebugStringConvertibleP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
         "name": "SettingsServiceFactory",
         "printedName": "SettingsServiceFactory",
         "children": [
@@ -1401,9 +2181,9 @@
             "children": [
               {
                 "kind": "TypeNominal",
-                "name": "SettingsServiceInterface",
-                "printedName": "MapboxCommon.SettingsServiceInterface",
-                "usr": "s:12MapboxCommon24SettingsServiceInterfaceP"
+                "name": "SettingsService",
+                "printedName": "MapboxCommon.SettingsService",
+                "usr": "c:objc(cs)MBXSettingsService"
               },
               {
                 "kind": "TypeNominal",
@@ -1413,8 +2193,8 @@
               }
             ],
             "declKind": "Func",
-            "usr": "s:So25MBXSettingsServiceFactoryC12MapboxCommonE11getInstance11storageTypeAC08SettingsB9Interface_pSo0ab7StorageI0V_tFZ",
-            "mangledName": "$sSo25MBXSettingsServiceFactoryC12MapboxCommonE11getInstance11storageTypeAC08SettingsB9Interface_pSo0ab7StorageI0V_tFZ",
+            "usr": "s:So25MBXSettingsServiceFactoryC12MapboxCommonE11getInstance11storageTypeSo0aB0CSo0ab7StorageI0V_tFZ",
+            "mangledName": "$sSo25MBXSettingsServiceFactoryC12MapboxCommonE11getInstance11storageTypeSo0aB0CSo0ab7StorageI0V_tFZ",
             "moduleName": "MapboxCommon",
             "static": true,
             "declAttributes": [
@@ -1494,5 +2274,13 @@
     ],
     "json_format_version": 8
   },
-  "ConstValues": []
+  "ConstValues": [
+    {
+      "filePath": "\/Users\/distiller\/project\/vendor\/mapbox-bindgen\/src\/support\/mapbox\/bindgen\/swift\/DataRef.swift",
+      "kind": "StringLiteral",
+      "offset": 63,
+      "length": 7,
+      "value": "\"MapboxCommon.DataRef\""
+    }
+  ]
 }

@@ -45,19 +45,6 @@
     <string gender="unknown" name="imagebutton_description">Кнопка, відарыс</string>
     <string name="item_view_role_description">Укладка</string>
     <string gender="unknown" name="link_description">Спасылка</string>
-    <string name="mapbox_attributionErrorNoBrowser">На прыладзе адсутнічае вэб-браўзер, нельга паказаць вэб-старонку.</string>
-    <string name="mapbox_attributionTelemetryMessage">Вы дапамагаеце паляпшаць карты OpenStreetMap і Mapbox, падаючы абязлічаныя даныя аб выкарыстанні.</string>
-    <string name="mapbox_attributionTelemetryNegative">Спыніць удзел</string>
-    <string name="mapbox_attributionTelemetryNeutral">Дадатковая інфармацыя</string>
-    <string name="mapbox_attributionTelemetryPositive">Удзельнічаць</string>
-    <string name="mapbox_attributionTelemetryTitle">Зрабіць карты Mapbox лепей</string>
-    <string name="mapbox_attributionsDialogTitle">Hа платформе Mapbox Maps</string>
-    <string name="mapbox_compassContentDescription">Компас. Актывуйце, каб разгарнуць карту на поўнач.</string>
-    <string name="mapbox_privacy_policy">Палітыка прыватнасці Mapbox</string>
-    <string name="mapbox_telemetryImproveMap">Палепшыць карту</string>
-    <string name="mapbox_telemetrySettings">Mapbox Тэлеметрыя</string>
-    <string name="mapbox_warning_attribution_disabled">Атрыбуцыя павінна быць уключана пры выкарыстанні даных з крыніц, якія патрабуюць гэтага. Дадатковая інфармацыя: https://docs.mapbox.com/help/getting-started/attribution/.</string>
-    <string name="mapbox_warning_logo_disabled">Лагатып Mapbox павінен заставацца бачным у адпаведнасці з нашымі Ўмовамі абслугоўвання. Дадатковая інфармацыя: https://www.mapbox.com/legal/tos.</string>
     <string name="material_clock_toggle_content_description">Выберыце AM (да паўдня) або PM (пасля паўдня)</string>
     <string name="material_hour_selection">Выберыце гадзіну</string>
     <string name="material_hour_suffix">%1$s гадз</string>

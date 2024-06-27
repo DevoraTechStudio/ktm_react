@@ -1,64 +1,60 @@
 // This file is generated.
 import Foundation
+import os
 @_implementationOnly import MapboxCommon_Private
 
 /// An instance of `PolygonAnnotationManager` is responsible for a collection of `PolygonAnnotation`s.
 public class PolygonAnnotationManager: AnnotationManagerInternal {
+    typealias OffsetCalculatorType = OffsetPolygonCalculator
 
-    // MARK: - Annotations
+    public var sourceId: String { id }
 
-    /// The collection of ``PolygonAnnotation`` being managed.
-    public var annotations: [PolygonAnnotation] {
-        get {
-            let allAnnotations = mainAnnotations.merging(draggedAnnotations) { $1 }
-            return Array(allAnnotations.values)
-        }
-        set {
-            mainAnnotations = newValue.reduce(into: [:]) { partialResult, annotation in
-                partialResult[annotation.id] = annotation
-            }
-
-            draggedAnnotations = [:]
-            annotationBeingDragged = nil
-            needsSyncDragSource = true
-        }
-    }
-
-    /// The collection of ``PolygonAnnotation`` that has been dragged.
-    private var draggedAnnotations: [String: PolygonAnnotation] = [:]
-    /// The collection of ``PolygonAnnotation`` in the main source.
-    private var mainAnnotations: [String: PolygonAnnotation] = [:] {
-        didSet {
-            needsSyncSourceAndLayer = true
-        }
-    }
-
-    private var needsSyncSourceAndLayer = false
-    private var needsSyncDragSource = false
-
-    // MARK: - Interaction
-
-    /// Set this delegate in order to be called back if a tap occurs on an annotation being managed by this manager.
-    /// - NOTE: This annotation manager listens to tap events via the `GestureManager.singleTapGestureRecognizer`.
-    public weak var delegate: AnnotationInteractionDelegate?
-
-    // MARK: - AnnotationManager protocol conformance
-
-    public let sourceId: String
-
-    public let layerId: String
+    public var layerId: String { id }
 
     public let id: String
 
-    // MARK: - Setup / Lifecycle
+    /// The collection of ``PolygonAnnotation`` being managed.
+    public var annotations: [PolygonAnnotation] {
+        get { mainAnnotations + draggedAnnotations }
+        set {
+            mainAnnotations = newValue
+            draggedAnnotations.removeAll(keepingCapacity: true)
+            draggedAnnotationIndex = nil
+        }
+    }
 
-    /// Dependency required to add sources/layers to the map
+    /// Set this delegate in order to be called back if a tap occurs on an annotation being managed by this manager.
+    /// - NOTE: This annotation manager listens to tap events via the `GestureManager.singleTapGestureRecognizer`.
+    @available(*, deprecated, message: "Use tapHandler property of Annotation")
+    public weak var delegate: AnnotationInteractionDelegate? {
+        get { _delegate }
+        set { _delegate = newValue }
+    }
+    private weak var _delegate: AnnotationInteractionDelegate?
+
+    // Deps
     private let style: StyleProtocol
+    private let offsetCalculator: OffsetCalculatorType
+
+    // Private state
+
+    /// Currently displayed (synced) annotations.
+    private var displayedAnnotations: [PolygonAnnotation] = []
+
+    /// Updated, non-moved annotations. On next display link they will be diffed with `displayedAnnotations` and updated.
+    private var mainAnnotations = [PolygonAnnotation]() {
+        didSet { syncSourceOnce.reset() }
+    }
+
+    /// When annotation is moved for the first time, it migrates to this array from mainAnnotations.
+    private var draggedAnnotations = [PolygonAnnotation]() {
+        didSet { syncDragSourceOnce.reset() }
+    }
 
     /// Storage for common layer properties
-    private var layerProperties: [String: Any] = [:] {
+    internal var layerProperties: [String: Any] = [:] {
         didSet {
-            needsSyncSourceAndLayer = true
+            syncLayerOnce.reset()
         }
     }
 
@@ -67,43 +63,36 @@ public class PolygonAnnotationManager: AnnotationManagerInternal {
     /// the subsequent sync.
     private var previouslySetLayerPropertyKeys: Set<String> = []
 
-    private let displayLinkParticipant = DelegatingDisplayLinkParticipant()
+    private var draggedAnnotationIndex: Array<PolygonAnnotation>.Index?
+    private var destroyOnce = Once()
+    private var syncSourceOnce = Once(happened: true)
+    private var syncDragSourceOnce = Once(happened: true)
+    private var syncLayerOnce = Once(happened: true)
+    private var insertDraggedLayerAndSourceOnce = Once()
+    private var dragId: String { id + "_drag" }
+    private var displayLinkToken: AnyCancelable?
 
-    private weak var displayLinkCoordinator: DisplayLinkCoordinator?
+    var allLayerIds: [String] { [layerId, dragId] }
 
-    private let offsetPolygonCalculator: OffsetPolygonCalculator
-
-    private var annotationBeingDragged: PolygonAnnotation?
-
-    private var isDestroyed = false
-    private let dragLayerId: String
-    private let dragSourceId: String
-
-    var allLayerIds: [String] { [layerId, dragLayerId] }
+    /// In SwiftUI isDraggable and isSelected are disabled.
+    var isSwiftUI = false
 
     internal init(id: String,
                   style: StyleProtocol,
                   layerPosition: LayerPosition?,
-                  displayLinkCoordinator: DisplayLinkCoordinator,
-                  offsetPolygonCalculator: OffsetPolygonCalculator) {
+                  displayLink: Signal<Void>,
+                  offsetCalculator: OffsetCalculatorType) {
         self.id = id
-        self.sourceId = id
-        self.layerId = id
         self.style = style
-        self.displayLinkCoordinator = displayLinkCoordinator
-        self.offsetPolygonCalculator = offsetPolygonCalculator
-        self.dragLayerId = id + "_drag-layer"
-        self.dragSourceId = id + "_drag-source"
+        self.offsetCalculator = offsetCalculator
 
         do {
             // Add the source with empty `data` property
-            var source = GeoJSONSource()
-            source.data = .empty
-            try style.addSource(source, id: sourceId)
+            let source = GeoJSONSource(id: sourceId)
+            try style.addSource(source)
 
             // Add the correct backing layer for this annotation type
-            var layer = FillLayer(id: layerId)
-            layer.source = sourceId
+            let layer = FillLayer(id: layerId, source: sourceId)
             try style.addPersistentLayer(layer, layerPosition: layerPosition)
         } catch {
             Log.error(
@@ -111,55 +100,69 @@ public class PolygonAnnotationManager: AnnotationManagerInternal {
                 category: "Annotations")
         }
 
-        self.displayLinkParticipant.delegate = self
-
-        displayLinkCoordinator.add(displayLinkParticipant)
+        displayLinkToken = displayLink.observe { [weak self] in
+            self?.syncSourceAndLayerIfNeeded()
+        }
     }
 
     internal func destroy() {
-        guard !isDestroyed else {
-            return
+        guard destroyOnce.continueOnce() else { return }
+
+        displayLinkToken?.cancel()
+
+        func wrapError(_ what: String, _ body: () throws -> Void) {
+            do {
+                try body()
+            } catch {
+                Log.warning(
+                    forMessage: "Failed to remove \(what) for PolygonAnnotationManager with id \(id) due to error: \(error)",
+                    category: "Annotations")
+            }
         }
-        isDestroyed = true
 
-        removeDragSourceAndLayer()
-
-        do {
+        wrapError("layer") {
             try style.removeLayer(withId: layerId)
-        } catch {
-            Log.warning(
-                forMessage: "Failed to remove layer for PolygonAnnotationManager with id \(id) due to error: \(error)",
-                category: "Annotations")
         }
-        do {
+
+        wrapError("source") {
             try style.removeSource(withId: sourceId)
-        } catch {
-            Log.warning(
-                forMessage: "Failed to remove source for PolygonAnnotationManager with id \(id) due to error: \(error)",
-                category: "Annotations")
         }
-        displayLinkCoordinator?.remove(displayLinkParticipant)
+
+        if insertDraggedLayerAndSourceOnce.happened {
+            wrapError("drag source and layer") {
+                try style.removeLayer(withId: dragId)
+                try style.removeSource(withId: dragId)
+            }
+        }
     }
 
     // MARK: - Sync annotations to map
 
-    /// Synchronizes the backing source and layer with the current `annotations`
-    /// and common layer properties. This method is called automatically with
-    /// each display link, but it may also be called manually in situations
-    /// where the backing source and layer need to be updated earlier.
-    public func syncSourceAndLayerIfNeeded() {
-        guard needsSyncSourceAndLayer, !isDestroyed else {
-            return
-        }
-        needsSyncSourceAndLayer = false
-        let allAnnotations = annotations
+    private func syncSource() {
+        guard syncSourceOnce.continueOnce() else { return }
+
+        let diff = mainAnnotations.diff(from: displayedAnnotations, id: \.id)
+        syncLayerOnce.reset(if: !diff.isEmpty)
+        style.apply(annotationsDiff: diff, sourceId: sourceId, feature: \.feature)
+        displayedAnnotations = mainAnnotations
+    }
+
+    private func syncDragSource() {
+        guard syncDragSourceOnce.continueOnce() else { return }
+
+        let fc = FeatureCollection(features: draggedAnnotations.map(\.feature))
+        style.updateGeoJSONSource(withId: dragId, geoJSON: .featureCollection(fc))
+    }
+
+    private func syncLayer() {
+        guard syncLayerOnce.continueOnce() else { return }
 
         // Construct the properties dictionary from the annotations
-        let dataDrivenLayerPropertyKeys = Set(allAnnotations.flatMap(\.layerProperties.keys))
+        let dataDrivenLayerPropertyKeys = Set(annotations.flatMap(\.layerProperties.keys))
         let dataDrivenProperties = Dictionary(
             uniqueKeysWithValues: dataDrivenLayerPropertyKeys
                 .map { (key) -> (String, Any) in
-                    (key, ["get", key, ["get", "layerProperties"]])
+                    (key, ["get", key, ["get", "layerProperties"]] as [Any])
                 })
 
         // Merge the common layer properties
@@ -168,7 +171,7 @@ public class PolygonAnnotationManager: AnnotationManagerInternal {
         // Construct the properties dictionary to reset any properties that are no longer used
         let unusedPropertyKeys = previouslySetLayerPropertyKeys.subtracting(newLayerProperties.keys)
         let unusedProperties = Dictionary(uniqueKeysWithValues: unusedPropertyKeys.map { (key) -> (String, Any) in
-            (key, Style.layerPropertyDefaultValue(for: .fill, property: key).value)
+            (key, StyleManager.layerPropertyDefaultValue(for: .fill, property: key).value)
         })
 
         // Store the new set of property keys
@@ -180,33 +183,28 @@ public class PolygonAnnotationManager: AnnotationManagerInternal {
         // make a single call into MapboxCoreMaps to set layer properties
         do {
             try style.setLayerProperties(for: layerId, properties: allLayerProperties)
+            if !draggedAnnotations.isEmpty {
+                try style.setLayerProperties(for: dragId, properties: allLayerProperties)
+            }
         } catch {
             Log.error(
                 forMessage: "Could not set layer properties in PolygonAnnotationManager due to error \(error)",
                 category: "Annotations")
         }
-
-        // build and update the source data
-        do {
-            let featureCollection = FeatureCollection(features: mainAnnotations.values.map(\.feature))
-            try style.updateGeoJSONSource(withId: sourceId, geoJSON: .featureCollection(featureCollection))
-        } catch {
-            Log.error(
-                forMessage: "Could not update annotations in PolygonAnnotationManager due to error: \(error)",
-                category: "Annotations")
-        }
     }
 
-    private func syncDragSourceIfNeeded() {
-        guard !isDestroyed, needsSyncDragSource else { return }
+    func syncSourceAndLayerIfNeeded() {
+        guard !destroyOnce.happened else { return }
 
-        needsSyncDragSource = false
-        if style.sourceExists(withId: dragSourceId) {
-            updateDragSource()
+        OSLog.platform.withIntervalSignpost(SignpostName.mapViewDisplayLink, "Participant: PolygonAnnotationManager") {
+            syncSource()
+            syncDragSource()
+            syncLayer()
         }
     }
 
     // MARK: - Common layer properties
+
 
     /// Whether or not the fill should be antialiased.
     public var fillAntialias: Bool? {
@@ -215,6 +213,16 @@ public class PolygonAnnotationManager: AnnotationManagerInternal {
         }
         set {
             layerProperties["fill-antialias"] = newValue
+        }
+    }
+
+    /// Controls the intensity of light emitted on the source features. This property works only with 3D light, i.e. when `lights` root property is defined.
+    public var fillEmissiveStrength: Double? {
+        get {
+            return layerProperties["fill-emissive-strength"] as? Double
+        }
+        set {
+            layerProperties["fill-emissive-strength"] = newValue
         }
     }
 
@@ -238,117 +246,93 @@ public class PolygonAnnotationManager: AnnotationManagerInternal {
         }
     }
 
+    /// 
+    /// Slot for the underlying layer.
+    ///
+    /// Use this property to position the annotations relative to other map features if you use Mapbox Standard Style.
+    /// See <doc:Migrate-to-v11##21-The-Mapbox-Standard-Style> for more info.
+    public var slot: String? {
+        get {
+            return layerProperties["slot"] as? String
+        }
+        set {
+            layerProperties["slot"] = newValue
+        }
+    }
+
     // MARK: - User interaction handling
 
-    /// Returns the first annotation matching the set of given `featureIdentifiers`.
-    private func findAnnotation(from featureIdentifiers: [String], where predicate: (PolygonAnnotation) -> Bool) -> PolygonAnnotation? {
-        for featureIdentifier in featureIdentifiers {
-            if let annotation = mainAnnotations[featureIdentifier] ?? draggedAnnotations[featureIdentifier], predicate(annotation) {
-                return annotation
-            }
-        }
-        return nil
-    }
+    internal func handleTap(with featureId: String, context: MapContentGestureContext) -> Bool {
+        let tappedIndex = annotations.firstIndex { $0.id == featureId }
+        guard let tappedIndex else { return false }
+        var tappedAnnotation = annotations[tappedIndex]
+        tappedAnnotation.isSelected.toggle()
 
-    internal func handleQueriedFeatureIds(_ queriedFeatureIds: [String]) {
-        guard annotations.map(\.id).contains(where: queriedFeatureIds.contains(_:)) else {
-            return
+        if !isSwiftUI {
+            // In-place update of annotations is not supported in SwiftUI.
+            // Use the .onTapGesture {} to update annotations on call side.
+            self.annotations[tappedIndex] = tappedAnnotation
         }
 
-        var tappedAnnotations: [PolygonAnnotation] = []
-        var annotations: [PolygonAnnotation] = []
-
-        for var annotation in self.annotations {
-            if queriedFeatureIds.contains(annotation.id) {
-                annotation.isSelected.toggle()
-                tappedAnnotations.append(annotation)
-            }
-            annotations.append(annotation)
-        }
-
-        self.annotations = annotations
-
-        delegate?.annotationManager(
+        _delegate?.annotationManager(
             self,
-            didDetectTappedAnnotations: tappedAnnotations)
+            didDetectTappedAnnotations: [tappedAnnotation])
+
+        return tappedAnnotation.tapHandler?(context) ?? false
     }
 
-    private func updateDragSource() {
-        do {
-            if let annotationBeingDragged = annotationBeingDragged {
-                draggedAnnotations[annotationBeingDragged.id] = annotationBeingDragged
+    func handleLongPress(with featureId: String, context: MapContentGestureContext) -> Bool {
+        annotations.first {
+            $0.id == featureId
+        }?.longPressHandler?(context) ?? false
+    }
+
+    internal func handleDragBegin(with featureIdentifier: String, context: MapContentGestureContext) -> Bool {
+        guard !isSwiftUI else { return false }
+
+        let predicate = { (annotation: PolygonAnnotation) -> Bool in
+            annotation.id == featureIdentifier && annotation.isDraggable
+        }
+
+        if let idx = draggedAnnotations.firstIndex(where: predicate) {
+            draggedAnnotationIndex = idx
+            return true
+        }
+
+        if let idx = mainAnnotations.lastIndex(where: predicate) {
+            let annotation = mainAnnotations.remove(at: idx)
+            draggedAnnotations.append(annotation)
+            draggedAnnotationIndex = draggedAnnotations.endIndex - 1
+
+            insertDraggedLayerAndSourceOnce {
+                let source = GeoJSONSource(id: dragId)
+                let layer = FillLayer(id: dragId, source: dragId)
+                do {
+                    try style.addSource(source)
+                    try style.addPersistentLayer(layer, layerPosition: .above(layerId))
+                } catch {
+                    Log.error(forMessage: "Add drag source/layer \(error)", category: "Annotations")
+                }
             }
-            try style.updateGeoJSONSource(withId: dragSourceId, geoJSON: .featureCollection(.init(features: draggedAnnotations.values.map(\.feature))))
-        } catch {
-            Log.error(forMessage: "Failed to update drag source. Error: \(error)")
+            return true
         }
-    }
-
-    private func updateDragLayer() {
-        do {
-            // copy the existing layer as the drag layer
-            var properties = try style.layerProperties(for: layerId)
-            properties[SymbolLayer.RootCodingKeys.id.rawValue] = dragLayerId
-            properties[SymbolLayer.RootCodingKeys.source.rawValue] = dragSourceId
-
-            if style.layerExists(withId: dragLayerId) {
-                try style.setLayerProperties(for: dragLayerId, properties: properties)
-            } else {
-                try style.addPersistentLayer(with: properties, layerPosition: .above(layerId))
-            }
-        } catch {
-            Log.error(forMessage: "Failed to update the layer to style. Error: \(error)")
-        }
-    }
-
-    private func removeDragSourceAndLayer() {
-        do {
-            try style.removeLayer(withId: dragLayerId)
-            try style.removeSource(withId: dragSourceId)
-        } catch {
-            Log.error(forMessage: "Failed to remove drag layer. Error: \(error)")
-        }
-    }
-
-    internal func handleDragBegin(with featureIdentifiers: [String]) {
-        guard let annotation = findAnnotation(from: featureIdentifiers, where: { $0.isDraggable }) else { return }
-
-        do {
-            if !style.sourceExists(withId: dragSourceId) {
-                var dragSource = GeoJSONSource()
-                dragSource.data = .empty
-                try style.addSource(dragSource, id: dragSourceId)
-            }
-
-            annotationBeingDragged = annotation
-            mainAnnotations[annotation.id] = nil
-
-            updateDragSource()
-            updateDragLayer()
-        } catch {
-            Log.error(forMessage: "Failed to create the drag source to style. Error: \(error)")
-        }
+        return false
     }
 
     internal func handleDragChanged(with translation: CGPoint) {
-        guard let annotationBeingDragged = annotationBeingDragged,
-        let offsetPoint = offsetPolygonCalculator.geometry(for: translation, from: annotationBeingDragged.polygon) else {
+        guard !isSwiftUI,
+              let draggedAnnotationIndex,
+              draggedAnnotationIndex < draggedAnnotations.endIndex,
+              let polygon = offsetCalculator.geometry(for: translation, from: draggedAnnotations[draggedAnnotationIndex].polygon) else {
             return
         }
 
-        self.annotationBeingDragged?.polygon = offsetPoint
-        updateDragSource()
+        draggedAnnotations[draggedAnnotationIndex].polygon = polygon
     }
 
     internal func handleDragEnded() {
-        annotationBeingDragged = nil
-    }
-}
-
-extension PolygonAnnotationManager: DelegatingDisplayLinkParticipantDelegate {
-    func participate(for participant: DelegatingDisplayLinkParticipant) {
-        syncSourceAndLayerIfNeeded()
-        syncDragSourceIfNeeded()
+        guard !isSwiftUI else { return }
+        draggedAnnotationIndex = nil
     }
 }
 

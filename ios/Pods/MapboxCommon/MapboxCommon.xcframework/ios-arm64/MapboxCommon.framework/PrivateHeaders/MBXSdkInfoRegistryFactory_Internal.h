@@ -2,7 +2,7 @@
 
 #import <Foundation/Foundation.h>
 
-@protocol MBXSdkInfoRegistryInterface;
+@class MBXSdkInfoRegistry;
 
 NS_SWIFT_NAME(SdkInfoRegistryFactory)
 __attribute__((visibility ("default")))
@@ -14,7 +14,7 @@ __attribute__((visibility ("default")))
 // This class provides custom init which should be called
 + (nonnull instancetype)new NS_UNAVAILABLE;
 
-+ (nonnull id<MBXSdkInfoRegistryInterface>)getInstance __attribute((ns_returns_retained));
++ (nonnull MBXSdkInfoRegistry *)getInstance __attribute((ns_returns_retained));
 + (void)reset;
 
 @end

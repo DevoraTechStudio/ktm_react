@@ -6,7 +6,7 @@ import CoreLocation
 /**
  A [Point geometry](https://datatracker.ietf.org/doc/html/rfc7946#section-3.1.2) represents a single position.
  */
-public struct Point: Equatable, ForeignMemberContainer, Sendable {
+public struct Point: Equatable, ForeignMemberContainer {
     /**
      The position at which the point is located.
      

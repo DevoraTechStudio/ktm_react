@@ -45,19 +45,6 @@
     <string gender="unknown" name="imagebutton_description">Бутон, изображение</string>
     <string name="item_view_role_description">Раздел</string>
     <string gender="unknown" name="link_description">Връзка</string>
-    <string name="mapbox_attributionErrorNoBrowser">Няма инсталиран уеб браузър на устройството, не може да отвори уеб страница.</string>
-    <string name="mapbox_attributionTelemetryMessage">Вие помагате да направим картите на OpenStreetMap и Mapbox по-добри, като предоставяте анонимни данни за употребата.</string>
-    <string name="mapbox_attributionTelemetryNegative">Спрете да участвате</string>
-    <string name="mapbox_attributionTelemetryNeutral">Повече информация</string>
-    <string name="mapbox_attributionTelemetryPositive">Участвайте</string>
-    <string name="mapbox_attributionTelemetryTitle">Направете Mapbox Maps по-добри</string>
-    <string name="mapbox_attributionsDialogTitle">Осъществено от Mapbox Maps</string>
-    <string name="mapbox_compassContentDescription">Компас на картата. Активирайте, за да нулирате завъртането на картата на север.</string>
-    <string name="mapbox_privacy_policy">Правила за поверителност на Mapbox</string>
-    <string name="mapbox_telemetryImproveMap">Подобрете тази карта</string>
-    <string name="mapbox_telemetrySettings">Телеметрия на Mapbox</string>
-    <string name="mapbox_warning_attribution_disabled">Приписването трябва да е активирано, ако използвате данни от източници, които го изискват. Вижте https://docs.mapbox.com/help/getting-started/attribution/ за повече подробности.</string>
-    <string name="mapbox_warning_logo_disabled">Словната марка на логото на Mapbox трябва да остане активирана в съответствие с нашите Условия за ползване. Вижте https://www.mapbox.com/legal/tos за повече подробности.</string>
     <string name="material_clock_toggle_content_description">Изберете AM или PM</string>
     <string name="material_hour_selection">Изберете час</string>
     <string name="material_hour_suffix">%1$s часа</string>

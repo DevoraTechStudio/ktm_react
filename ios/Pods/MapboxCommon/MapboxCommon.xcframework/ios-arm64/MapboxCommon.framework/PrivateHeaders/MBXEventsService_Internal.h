@@ -4,6 +4,7 @@
 #import <MapboxCommon/MBXEventsServiceResponseCallback_Internal.h>
 #import <MapboxCommon/MBXFlushOperationResultCallback_Internal.h>
 
+@class MBXCrashEvent;
 @class MBXEvent;
 @class MBXEventsServerOptions;
 @class MBXTurnstileEvent;
@@ -24,6 +25,8 @@ __attribute__((visibility ("default")))
 - (void)unregisterObserverForObserver:(nonnull id<MBXEventsServiceObserver>)observer;
 - (void)sendTurnstileEventForTurnstileEvent:(nonnull MBXTurnstileEvent *)turnstileEvent
                                    callback:(nullable MBXEventsServiceResponseCallback)callback;
+- (void)sendCrashEventForCrashEvent:(nonnull MBXCrashEvent *)crashEvent
+                           callback:(nullable MBXEventsServiceResponseCallback)callback;
 - (void)sendEventForEvent:(nonnull MBXEvent *)event
                  callback:(nullable MBXEventsServiceResponseCallback)callback;
 - (void)flushForCallback:(nullable MBXFlushOperationResultCallback)callback;

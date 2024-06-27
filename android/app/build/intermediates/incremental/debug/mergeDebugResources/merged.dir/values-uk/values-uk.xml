@@ -47,19 +47,6 @@
     <string gender="unknown" name="imagebutton_description">Кнопка, зображення</string>
     <string name="item_view_role_description">Вкладка</string>
     <string gender="unknown" name="link_description">Посилання</string>
-    <string name="mapbox_attributionErrorNoBrowser">На пристрої не встановлено веб-браузер, не вдається відкрити веб-сторінку.</string>
-    <string name="mapbox_attributionTelemetryMessage">Ви допомагаєте покращити OpenStreetMap та Mapbox надаючи анонімні дані про користування.</string>
-    <string name="mapbox_attributionTelemetryNegative">Припинити участь</string>
-    <string name="mapbox_attributionTelemetryNeutral">Більше інформації</string>
-    <string name="mapbox_attributionTelemetryPositive">Брати участь</string>
-    <string name="mapbox_attributionTelemetryTitle">Зробимо мапи Mapbox кращими</string>
-    <string name="mapbox_attributionsDialogTitle">Мапи від Mapbox</string>
-    <string name="mapbox_compassContentDescription">Компас. Активуйте, щоб скинути обертання карти на північ.</string>
-    <string name="mapbox_privacy_policy">Політика конфіденційності Mapbox</string>
-    <string name="mapbox_telemetryImproveMap">Поліпшити картку</string>
-    <string name="mapbox_telemetrySettings">Mapbox Телеметрія</string>
-    <string name="mapbox_warning_attribution_disabled">Атрибуцію потрібно ввімкнути, якщо ви використовуєте дані з джерел, які її потребують. Додаткову інформацію див. на сторінці https://docs.mapbox.com/help/getting-started/attribution/.</string>
-    <string name="mapbox_warning_logo_disabled">Словесний знак логотипа Mapbox має залишатися ввімкненим відповідно до наших Умов використання. Додаткову інформацію див. на сторінці https://www.mapbox.com/legal/tos.</string>
     <string name="material_clock_toggle_content_description">Виберіть ДП чи ПП</string>
     <string name="material_hour_selection">Вибрати годину</string>
     <string name="material_hour_suffix">%1$s год</string>

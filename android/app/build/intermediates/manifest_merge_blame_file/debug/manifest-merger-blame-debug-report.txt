@@ -22,39 +22,39 @@
 16    for React Native Apps.
 17    -->
 18    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-18-->[com.facebook.react:react-android:0.74.2] /Users/dreamworld/.gradle/caches/transforms-4/a4ac84d4c22572df274331fedf517695/transformed/jetified-react-android-0.74.2-debug/AndroidManifest.xml:16:5-78
-18-->[com.facebook.react:react-android:0.74.2] /Users/dreamworld/.gradle/caches/transforms-4/a4ac84d4c22572df274331fedf517695/transformed/jetified-react-android-0.74.2-debug/AndroidManifest.xml:16:22-75
+18-->[com.facebook.react:react-android:0.74.2] /Users/dreamworld/.gradle/caches/transforms-4/c427c4eb73481d4b7a933a9080bd21d1/transformed/jetified-react-android-0.74.2-debug/AndroidManifest.xml:16:5-78
+18-->[com.facebook.react:react-android:0.74.2] /Users/dreamworld/.gradle/caches/transforms-4/c427c4eb73481d4b7a933a9080bd21d1/transformed/jetified-react-android-0.74.2-debug/AndroidManifest.xml:16:22-75
 19
 20    <uses-feature
-20-->[com.mapbox.maps:android-core:11.4.0] /Users/dreamworld/.gradle/caches/transforms-4/6bf45620ec7c993a0d9a34ff25af8b50/transformed/jetified-android-core-11.4.0/AndroidManifest.xml:10:5-12:35
-21        android:glEsVersion="0x00030000"
-21-->[com.mapbox.maps:android-core:11.4.0] /Users/dreamworld/.gradle/caches/transforms-4/6bf45620ec7c993a0d9a34ff25af8b50/transformed/jetified-android-core-11.4.0/AndroidManifest.xml:11:9-41
+20-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:10:5-12:35
+21        android:glEsVersion="0x00020000"
+21-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:11:9-41
 22        android:required="true" />
-22-->[com.mapbox.maps:android-core:11.4.0] /Users/dreamworld/.gradle/caches/transforms-4/6bf45620ec7c993a0d9a34ff25af8b50/transformed/jetified-android-core-11.4.0/AndroidManifest.xml:12:9-32
+22-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:12:9-32
 23    <uses-feature
-23-->[com.mapbox.maps:android-core:11.4.0] /Users/dreamworld/.gradle/caches/transforms-4/6bf45620ec7c993a0d9a34ff25af8b50/transformed/jetified-android-core-11.4.0/AndroidManifest.xml:13:5-15:36
+23-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:13:5-15:36
 24        android:name="android.hardware.wifi"
-24-->[com.mapbox.maps:android-core:11.4.0] /Users/dreamworld/.gradle/caches/transforms-4/6bf45620ec7c993a0d9a34ff25af8b50/transformed/jetified-android-core-11.4.0/AndroidManifest.xml:14:9-45
+24-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:14:9-45
 25        android:required="false" />
-25-->[com.mapbox.maps:android-core:11.4.0] /Users/dreamworld/.gradle/caches/transforms-4/6bf45620ec7c993a0d9a34ff25af8b50/transformed/jetified-android-core-11.4.0/AndroidManifest.xml:15:9-33
+25-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:15:9-33
 26
 27    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-27-->[com.mapbox.maps:android-core:11.4.0] /Users/dreamworld/.gradle/caches/transforms-4/6bf45620ec7c993a0d9a34ff25af8b50/transformed/jetified-android-core-11.4.0/AndroidManifest.xml:18:5-79
-27-->[com.mapbox.maps:android-core:11.4.0] /Users/dreamworld/.gradle/caches/transforms-4/6bf45620ec7c993a0d9a34ff25af8b50/transformed/jetified-android-core-11.4.0/AndroidManifest.xml:18:22-76
+27-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:18:5-79
+27-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:18:22-76
 28    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-28-->[com.mapbox.maps:android-core:11.4.0] /Users/dreamworld/.gradle/caches/transforms-4/6bf45620ec7c993a0d9a34ff25af8b50/transformed/jetified-android-core-11.4.0/AndroidManifest.xml:19:5-76
-28-->[com.mapbox.maps:android-core:11.4.0] /Users/dreamworld/.gradle/caches/transforms-4/6bf45620ec7c993a0d9a34ff25af8b50/transformed/jetified-android-core-11.4.0/AndroidManifest.xml:19:22-73
+28-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:19:5-76
+28-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:19:22-73
 29
 30    <permission
-30-->[androidx.core:core:1.9.0] /Users/dreamworld/.gradle/caches/transforms-4/87830af1e79e08b3a747b6560ebd8bd7/transformed/core-1.9.0/AndroidManifest.xml:22:5-24:47
+30-->[androidx.core:core:1.9.0] /Users/dreamworld/.gradle/caches/transforms-4/15a55b0b512b857256e2c5c5d4e7e10e/transformed/core-1.9.0/AndroidManifest.xml:22:5-24:47
 31        android:name="com.ktm.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-31-->[androidx.core:core:1.9.0] /Users/dreamworld/.gradle/caches/transforms-4/87830af1e79e08b3a747b6560ebd8bd7/transformed/core-1.9.0/AndroidManifest.xml:23:9-81
+31-->[androidx.core:core:1.9.0] /Users/dreamworld/.gradle/caches/transforms-4/15a55b0b512b857256e2c5c5d4e7e10e/transformed/core-1.9.0/AndroidManifest.xml:23:9-81
 32        android:protectionLevel="signature" />
-32-->[androidx.core:core:1.9.0] /Users/dreamworld/.gradle/caches/transforms-4/87830af1e79e08b3a747b6560ebd8bd7/transformed/core-1.9.0/AndroidManifest.xml:24:9-44
+32-->[androidx.core:core:1.9.0] /Users/dreamworld/.gradle/caches/transforms-4/15a55b0b512b857256e2c5c5d4e7e10e/transformed/core-1.9.0/AndroidManifest.xml:24:9-44
 33
 34    <uses-permission android:name="com.ktm.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
-34-->[androidx.core:core:1.9.0] /Users/dreamworld/.gradle/caches/transforms-4/87830af1e79e08b3a747b6560ebd8bd7/transformed/core-1.9.0/AndroidManifest.xml:26:5-97
-34-->[androidx.core:core:1.9.0] /Users/dreamworld/.gradle/caches/transforms-4/87830af1e79e08b3a747b6560ebd8bd7/transformed/core-1.9.0/AndroidManifest.xml:26:22-94
+34-->[androidx.core:core:1.9.0] /Users/dreamworld/.gradle/caches/transforms-4/15a55b0b512b857256e2c5c5d4e7e10e/transformed/core-1.9.0/AndroidManifest.xml:26:5-97
+34-->[androidx.core:core:1.9.0] /Users/dreamworld/.gradle/caches/transforms-4/15a55b0b512b857256e2c5c5d4e7e10e/transformed/core-1.9.0/AndroidManifest.xml:26:22-94
 35
 36    <application
 36-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:9:5-28:19
@@ -63,7 +63,7 @@
 38        android:allowBackup="false"
 38-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:14:7-34
 39        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-39-->[androidx.core:core:1.9.0] /Users/dreamworld/.gradle/caches/transforms-4/87830af1e79e08b3a747b6560ebd8bd7/transformed/core-1.9.0/AndroidManifest.xml:28:18-86
+39-->[androidx.core:core:1.9.0] /Users/dreamworld/.gradle/caches/transforms-4/15a55b0b512b857256e2c5c5d4e7e10e/transformed/core-1.9.0/AndroidManifest.xml:28:18-86
 40        android:debuggable="true"
 41        android:extractNativeLibs="false"
 42        android:icon="@mipmap/ic_launcher"
@@ -88,8 +88,8 @@
 51-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:18:9-41
 52            android:launchMode="singleTask"
 52-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:20:9-40
-53            android:windowSoftInputMode="adjustResize" >
-53-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:21:9-51
+53            android:windowSoftInputMode="adjustPan" >
+53-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:21:9-48
 54            <intent-filter>
 54-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:23:9-26:25
 55                <action android:name="android.intent.action.MAIN" />
@@ -121,75 +121,76 @@
 69        </provider>
 70
 71        <activity
-71-->[com.facebook.react:react-android:0.74.2] /Users/dreamworld/.gradle/caches/transforms-4/a4ac84d4c22572df274331fedf517695/transformed/jetified-react-android-0.74.2-debug/AndroidManifest.xml:19:9-21:40
+71-->[com.facebook.react:react-android:0.74.2] /Users/dreamworld/.gradle/caches/transforms-4/c427c4eb73481d4b7a933a9080bd21d1/transformed/jetified-react-android-0.74.2-debug/AndroidManifest.xml:19:9-21:40
 72            android:name="com.facebook.react.devsupport.DevSettingsActivity"
-72-->[com.facebook.react:react-android:0.74.2] /Users/dreamworld/.gradle/caches/transforms-4/a4ac84d4c22572df274331fedf517695/transformed/jetified-react-android-0.74.2-debug/AndroidManifest.xml:20:13-77
+72-->[com.facebook.react:react-android:0.74.2] /Users/dreamworld/.gradle/caches/transforms-4/c427c4eb73481d4b7a933a9080bd21d1/transformed/jetified-react-android-0.74.2-debug/AndroidManifest.xml:20:13-77
 73            android:exported="false" />
-73-->[com.facebook.react:react-android:0.74.2] /Users/dreamworld/.gradle/caches/transforms-4/a4ac84d4c22572df274331fedf517695/transformed/jetified-react-android-0.74.2-debug/AndroidManifest.xml:21:13-37
+73-->[com.facebook.react:react-android:0.74.2] /Users/dreamworld/.gradle/caches/transforms-4/c427c4eb73481d4b7a933a9080bd21d1/transformed/jetified-react-android-0.74.2-debug/AndroidManifest.xml:21:13-37
 74
 75        <provider
-75-->[androidx.emoji2:emoji2:1.2.0] /Users/dreamworld/.gradle/caches/transforms-4/d216c3c7842e130e7f72897594f87a2e/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:24:9-32:20
+75-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:22:9-30:20
 76            android:name="androidx.startup.InitializationProvider"
-76-->[androidx.emoji2:emoji2:1.2.0] /Users/dreamworld/.gradle/caches/transforms-4/d216c3c7842e130e7f72897594f87a2e/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:25:13-67
+76-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:23:13-67
 77            android:authorities="com.ktm.androidx-startup"
-77-->[androidx.emoji2:emoji2:1.2.0] /Users/dreamworld/.gradle/caches/transforms-4/d216c3c7842e130e7f72897594f87a2e/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:26:13-68
+77-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:24:13-68
 78            android:exported="false" >
-78-->[androidx.emoji2:emoji2:1.2.0] /Users/dreamworld/.gradle/caches/transforms-4/d216c3c7842e130e7f72897594f87a2e/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:27:13-37
+78-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:25:13-37
 79            <meta-data
-79-->[androidx.emoji2:emoji2:1.2.0] /Users/dreamworld/.gradle/caches/transforms-4/d216c3c7842e130e7f72897594f87a2e/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:29:13-31:52
-80                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-80-->[androidx.emoji2:emoji2:1.2.0] /Users/dreamworld/.gradle/caches/transforms-4/d216c3c7842e130e7f72897594f87a2e/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:30:17-75
+79-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:27:13-29:52
+80                android:name="com.mapbox.maps.loader.MapboxMapsInitializer"
+80-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:28:17-76
 81                android:value="androidx.startup" />
-81-->[androidx.emoji2:emoji2:1.2.0] /Users/dreamworld/.gradle/caches/transforms-4/d216c3c7842e130e7f72897594f87a2e/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:31:17-49
-82            <meta-data
-82-->[com.mapbox.maps:android-core:11.4.0] /Users/dreamworld/.gradle/caches/transforms-4/6bf45620ec7c993a0d9a34ff25af8b50/transformed/jetified-android-core-11.4.0/AndroidManifest.xml:27:13-29:52
-83                android:name="com.mapbox.maps.loader.MapboxMapsInitializer"
-83-->[com.mapbox.maps:android-core:11.4.0] /Users/dreamworld/.gradle/caches/transforms-4/6bf45620ec7c993a0d9a34ff25af8b50/transformed/jetified-android-core-11.4.0/AndroidManifest.xml:28:17-76
-84                android:value="androidx.startup" /> <!-- This entry makes MapboxSDKCommonInitializer discoverable. -->
-84-->[com.mapbox.maps:android-core:11.4.0] /Users/dreamworld/.gradle/caches/transforms-4/6bf45620ec7c993a0d9a34ff25af8b50/transformed/jetified-android-core-11.4.0/AndroidManifest.xml:29:17-49
-85            <meta-data
-85-->[com.mapbox.common:common:24.4.0] /Users/dreamworld/.gradle/caches/transforms-4/d4b1615c3e1c77a0d5f8a9e196fdb029/transformed/jetified-common-24.4.0/AndroidManifest.xml:19:13-21:52
-86                android:name="com.mapbox.common.MapboxSDKCommonInitializer"
-86-->[com.mapbox.common:common:24.4.0] /Users/dreamworld/.gradle/caches/transforms-4/d4b1615c3e1c77a0d5f8a9e196fdb029/transformed/jetified-common-24.4.0/AndroidManifest.xml:20:17-76
-87                android:value="androidx.startup" />
-87-->[com.mapbox.common:common:24.4.0] /Users/dreamworld/.gradle/caches/transforms-4/d4b1615c3e1c77a0d5f8a9e196fdb029/transformed/jetified-common-24.4.0/AndroidManifest.xml:21:17-49
-88            <meta-data
-88-->[androidx.lifecycle:lifecycle-process:2.4.1] /Users/dreamworld/.gradle/caches/transforms-4/f9999dab8f2f560d938f8962a3d4b43d/transformed/jetified-lifecycle-process-2.4.1/AndroidManifest.xml:31:13-33:52
-89                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-89-->[androidx.lifecycle:lifecycle-process:2.4.1] /Users/dreamworld/.gradle/caches/transforms-4/f9999dab8f2f560d938f8962a3d4b43d/transformed/jetified-lifecycle-process-2.4.1/AndroidManifest.xml:32:17-78
-90                android:value="androidx.startup" />
-90-->[androidx.lifecycle:lifecycle-process:2.4.1] /Users/dreamworld/.gradle/caches/transforms-4/f9999dab8f2f560d938f8962a3d4b43d/transformed/jetified-lifecycle-process-2.4.1/AndroidManifest.xml:33:17-49
-91        </provider>
-92
-93        <receiver
-93-->[com.mapbox.common:common:24.4.0] /Users/dreamworld/.gradle/caches/transforms-4/d4b1615c3e1c77a0d5f8a9e196fdb029/transformed/jetified-common-24.4.0/AndroidManifest.xml:24:9-31:20
-94            android:name="com.mapbox.common.location.LocationUpdatesReceiver"
-94-->[com.mapbox.common:common:24.4.0] /Users/dreamworld/.gradle/caches/transforms-4/d4b1615c3e1c77a0d5f8a9e196fdb029/transformed/jetified-common-24.4.0/AndroidManifest.xml:25:13-78
-95            android:enabled="true"
-95-->[com.mapbox.common:common:24.4.0] /Users/dreamworld/.gradle/caches/transforms-4/d4b1615c3e1c77a0d5f8a9e196fdb029/transformed/jetified-common-24.4.0/AndroidManifest.xml:26:13-35
-96            android:exported="false" >
-96-->[com.mapbox.common:common:24.4.0] /Users/dreamworld/.gradle/caches/transforms-4/d4b1615c3e1c77a0d5f8a9e196fdb029/transformed/jetified-common-24.4.0/AndroidManifest.xml:27:13-37
-97            <intent-filter>
-97-->[com.mapbox.common:common:24.4.0] /Users/dreamworld/.gradle/caches/transforms-4/d4b1615c3e1c77a0d5f8a9e196fdb029/transformed/jetified-common-24.4.0/AndroidManifest.xml:28:13-30:29
-98                <action android:name="com.mapbox.common.location.LocationUpdatesReceiver.ACTION_PROCESS_LOCATION_UPDATES" />
-98-->[com.mapbox.common:common:24.4.0] /Users/dreamworld/.gradle/caches/transforms-4/d4b1615c3e1c77a0d5f8a9e196fdb029/transformed/jetified-common-24.4.0/AndroidManifest.xml:29:17-125
-98-->[com.mapbox.common:common:24.4.0] /Users/dreamworld/.gradle/caches/transforms-4/d4b1615c3e1c77a0d5f8a9e196fdb029/transformed/jetified-common-24.4.0/AndroidManifest.xml:29:25-122
-99            </intent-filter>
-100        </receiver>
-101
-102        <service
-102-->[com.mapbox.common:common:24.4.0] /Users/dreamworld/.gradle/caches/transforms-4/d4b1615c3e1c77a0d5f8a9e196fdb029/transformed/jetified-common-24.4.0/AndroidManifest.xml:33:9-35:40
-103            android:name="com.mapbox.common.LifecycleService"
-103-->[com.mapbox.common:common:24.4.0] /Users/dreamworld/.gradle/caches/transforms-4/d4b1615c3e1c77a0d5f8a9e196fdb029/transformed/jetified-common-24.4.0/AndroidManifest.xml:34:13-62
-104            android:exported="false" />
-104-->[com.mapbox.common:common:24.4.0] /Users/dreamworld/.gradle/caches/transforms-4/d4b1615c3e1c77a0d5f8a9e196fdb029/transformed/jetified-common-24.4.0/AndroidManifest.xml:35:13-37
-105
-106        <meta-data
-106-->[com.facebook.soloader:soloader:0.10.5] /Users/dreamworld/.gradle/caches/transforms-4/546799af1ae34c6a94d7a5a65482cfa1/transformed/jetified-soloader-0.10.5/AndroidManifest.xml:12:9-14:37
-107            android:name="com.facebook.soloader.enabled"
-107-->[com.facebook.soloader:soloader:0.10.5] /Users/dreamworld/.gradle/caches/transforms-4/546799af1ae34c6a94d7a5a65482cfa1/transformed/jetified-soloader-0.10.5/AndroidManifest.xml:13:13-57
-108            android:value="false" />
-108-->[com.facebook.soloader:soloader:0.10.5] /Users/dreamworld/.gradle/caches/transforms-4/546799af1ae34c6a94d7a5a65482cfa1/transformed/jetified-soloader-0.10.5/AndroidManifest.xml:14:13-34
-109    </application>
-110
-111</manifest>
+81-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:29:17-49
+82            <!-- This entry makes MapboxSDKCommonInitializer discoverable. -->
+83            <meta-data
+83-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/ba3dfd9488c56fccefe8de0e02ebdcca/transformed/jetified-common-23.10.0/AndroidManifest.xml:21:13-23:52
+84                android:name="com.mapbox.common.MapboxSDKCommonInitializer"
+84-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/ba3dfd9488c56fccefe8de0e02ebdcca/transformed/jetified-common-23.10.0/AndroidManifest.xml:22:17-76
+85                android:value="androidx.startup" />
+85-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/ba3dfd9488c56fccefe8de0e02ebdcca/transformed/jetified-common-23.10.0/AndroidManifest.xml:23:17-49
+86            <meta-data
+86-->[androidx.emoji2:emoji2:1.2.0] /Users/dreamworld/.gradle/caches/transforms-4/9a17036a711f2b06b16694b7040b3d7d/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:29:13-31:52
+87                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+87-->[androidx.emoji2:emoji2:1.2.0] /Users/dreamworld/.gradle/caches/transforms-4/9a17036a711f2b06b16694b7040b3d7d/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:30:17-75
+88                android:value="androidx.startup" />
+88-->[androidx.emoji2:emoji2:1.2.0] /Users/dreamworld/.gradle/caches/transforms-4/9a17036a711f2b06b16694b7040b3d7d/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:31:17-49
+89            <meta-data
+89-->[androidx.lifecycle:lifecycle-process:2.4.1] /Users/dreamworld/.gradle/caches/transforms-4/e791f13b9b476e991923e5cea0bc786f/transformed/jetified-lifecycle-process-2.4.1/AndroidManifest.xml:31:13-33:52
+90                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+90-->[androidx.lifecycle:lifecycle-process:2.4.1] /Users/dreamworld/.gradle/caches/transforms-4/e791f13b9b476e991923e5cea0bc786f/transformed/jetified-lifecycle-process-2.4.1/AndroidManifest.xml:32:17-78
+91                android:value="androidx.startup" />
+91-->[androidx.lifecycle:lifecycle-process:2.4.1] /Users/dreamworld/.gradle/caches/transforms-4/e791f13b9b476e991923e5cea0bc786f/transformed/jetified-lifecycle-process-2.4.1/AndroidManifest.xml:33:17-49
+92        </provider>
+93
+94        <receiver
+94-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/ba3dfd9488c56fccefe8de0e02ebdcca/transformed/jetified-common-23.10.0/AndroidManifest.xml:26:9-33:20
+95            android:name="com.mapbox.common.location.LocationUpdatesReceiver"
+95-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/ba3dfd9488c56fccefe8de0e02ebdcca/transformed/jetified-common-23.10.0/AndroidManifest.xml:27:13-78
+96            android:enabled="true"
+96-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/ba3dfd9488c56fccefe8de0e02ebdcca/transformed/jetified-common-23.10.0/AndroidManifest.xml:28:13-35
+97            android:exported="false" >
+97-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/ba3dfd9488c56fccefe8de0e02ebdcca/transformed/jetified-common-23.10.0/AndroidManifest.xml:29:13-37
+98            <intent-filter>
+98-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/ba3dfd9488c56fccefe8de0e02ebdcca/transformed/jetified-common-23.10.0/AndroidManifest.xml:30:13-32:29
+99                <action android:name="com.mapbox.common.location.LocationUpdatesReceiver.ACTION_PROCESS_LOCATION_UPDATES" />
+99-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/ba3dfd9488c56fccefe8de0e02ebdcca/transformed/jetified-common-23.10.0/AndroidManifest.xml:31:17-125
+99-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/ba3dfd9488c56fccefe8de0e02ebdcca/transformed/jetified-common-23.10.0/AndroidManifest.xml:31:25-122
+100            </intent-filter>
+101        </receiver>
+102
+103        <service
+103-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/ba3dfd9488c56fccefe8de0e02ebdcca/transformed/jetified-common-23.10.0/AndroidManifest.xml:35:9-37:40
+104            android:name="com.mapbox.common.LifecycleService"
+104-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/ba3dfd9488c56fccefe8de0e02ebdcca/transformed/jetified-common-23.10.0/AndroidManifest.xml:36:13-62
+105            android:exported="false" />
+105-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/ba3dfd9488c56fccefe8de0e02ebdcca/transformed/jetified-common-23.10.0/AndroidManifest.xml:37:13-37
+106
+107        <meta-data
+107-->[com.facebook.soloader:soloader:0.10.5] /Users/dreamworld/.gradle/caches/transforms-4/a501bf8407351de6c4593d71924fdd07/transformed/jetified-soloader-0.10.5/AndroidManifest.xml:12:9-14:37
+108            android:name="com.facebook.soloader.enabled"
+108-->[com.facebook.soloader:soloader:0.10.5] /Users/dreamworld/.gradle/caches/transforms-4/a501bf8407351de6c4593d71924fdd07/transformed/jetified-soloader-0.10.5/AndroidManifest.xml:13:13-57
+109            android:value="false" />
+109-->[com.facebook.soloader:soloader:0.10.5] /Users/dreamworld/.gradle/caches/transforms-4/a501bf8407351de6c4593d71924fdd07/transformed/jetified-soloader-0.10.5/AndroidManifest.xml:14:13-34
+110    </application>
+111
+112</manifest>

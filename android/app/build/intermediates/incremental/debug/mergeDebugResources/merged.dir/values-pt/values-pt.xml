@@ -33,19 +33,6 @@
     <string gender="unknown" name="image_description">Imagem</string>
     <string gender="unknown" name="imagebutton_description">Botão, imagem</string>
     <string gender="unknown" name="link_description">Link</string>
-    <string name="mapbox_attributionErrorNoBrowser">Nenhum navegador da web instalado no dispositivo, não é possível abrir a página da web.</string>
-    <string name="mapbox_attributionTelemetryMessage">Você está ajudando a melhorar os mapas OpenStreetMap e Mapbox, contribuindo com dados de uso anônimos.</string>
-    <string name="mapbox_attributionTelemetryNegative">Pare de participar</string>
-    <string name="mapbox_attributionTelemetryNeutral">Mais informações</string>
-    <string name="mapbox_attributionTelemetryPositive">Participar</string>
-    <string name="mapbox_attributionTelemetryTitle">Torne os mapas Mapbox melhores</string>
-    <string name="mapbox_attributionsDialogTitle">Desenvolvido por Mapbox Maps</string>
-    <string name="mapbox_compassContentDescription">Bússola do mapa. Ative para redefinir a rotação do mapa para Norte.</string>
-    <string name="mapbox_privacy_policy">Política de Privacidade da Mapbox</string>
-    <string name="mapbox_telemetryImproveMap">Melhore este mapa</string>
-    <string name="mapbox_telemetrySettings">Telemetria Mapbox</string>
-    <string name="mapbox_warning_attribution_disabled">A atribuição deverá ser habilitada se você usar dados de fontes que a exijam. Consulte https://docs.mapbox.com/help/getting-started/attribution/ para obter mais detalhes.</string>
-    <string name="mapbox_warning_logo_disabled">A marca do logotipo Mapbox deve permanecer habilitada de acordo com nossos Termos de Serviço. Consulte https://www.mapbox.com/legal/tos para obter mais detalhes.</string>
     <string gender="unknown" name="menu_description">Menu</string>
     <string gender="unknown" name="menubar_description">Barra do menu</string>
     <string gender="unknown" name="menuitem_description">Item do menu</string>

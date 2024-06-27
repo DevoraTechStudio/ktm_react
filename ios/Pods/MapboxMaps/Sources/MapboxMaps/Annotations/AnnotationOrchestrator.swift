@@ -23,6 +23,12 @@ public protocol AnnotationManager: AnyObject {
 
     /// The id of the layer that this manager is responsible for.
     var layerId: String { get }
+
+    /// Slot for the underlying layer.
+    ///
+    /// Use this property to position the annotations relative to other map features if you use Mapbox Standard Style.
+    /// See <doc:Migrate-to-v11##21-The-Mapbox-Standard-Style> for more info.
+    var slot: String? { get set }
 }
 
 internal protocol AnnotationManagerInternal: AnnotationManager {
@@ -30,16 +36,29 @@ internal protocol AnnotationManagerInternal: AnnotationManager {
 
     func destroy()
 
-    func handleQueriedFeatureIds(_ queriedFeatureIds: [String])
+    func handleTap(with featureId: String, context: MapContentGestureContext) -> Bool
 
-    func handleDragBegin(with featureIdentifiers: [String])
+    func handleLongPress(with featureId: String, context: MapContentGestureContext) -> Bool
+
+    func handleDragBegin(with featureId: String, context: MapContentGestureContext) -> Bool
 
     func handleDragChanged(with translation: CGPoint)
 
     func handleDragEnded()
 }
 
+struct AnnotationGestureHandlers: Equatable {
+    static func == (lhs: AnnotationGestureHandlers, rhs: AnnotationGestureHandlers) -> Bool {
+        return true
+    }
+
+    var tap: ((MapContentGestureContext) -> Bool)?
+    var longPress: ((MapContentGestureContext) -> Bool)?
+}
+
 /// A delegate that is called when a tap is detected on an annotation (or on several of them).
+///
+/// - Important: This protocol is deprecated, use`tapHandler` property of `Annotation`.
 public protocol AnnotationInteractionDelegate: AnyObject {
 
     /// This method is invoked when a tap gesture is detected on an annotation

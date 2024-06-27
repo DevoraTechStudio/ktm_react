@@ -47,19 +47,6 @@
     <string gender="unknown" name="imagebutton_description">Кнопка, изображение</string>
     <string name="item_view_role_description">Вкладка</string>
     <string gender="unknown" name="link_description">Ссылка</string>
-    <string name="mapbox_attributionErrorNoBrowser">На устройстве нет веб-браузера, нельзя показать веб-страницу.</string>
-    <string name="mapbox_attributionTelemetryMessage">Вы помогаете улучшать карты OpenStreetMap и Mapbox, предоставляя обезличенные данные об использовании.</string>
-    <string name="mapbox_attributionTelemetryNegative">Прекратить участие</string>
-    <string name="mapbox_attributionTelemetryNeutral">Дополнительная информация</string>
-    <string name="mapbox_attributionTelemetryPositive">Участвовать</string>
-    <string name="mapbox_attributionTelemetryTitle">Сделать карты Mapbox лучше</string>
-    <string name="mapbox_attributionsDialogTitle">Предоставлено Mapbox Maps</string>
-    <string name="mapbox_compassContentDescription">Компас. Активируйте, чтобы развернуть карту на север.</string>
-    <string name="mapbox_privacy_policy">Политика конфиденциальности Mapbox</string>
-    <string name="mapbox_telemetryImproveMap">Улучшить карту</string>
-    <string name="mapbox_telemetrySettings">Mapbox Телеметрия</string>
-    <string name="mapbox_warning_attribution_disabled">Атрибуция должна быть включена при использовании данных из источников, требующих этого. Дополнительная информация: https://docs.mapbox.com/help/getting-started/attribution/.</string>
-    <string name="mapbox_warning_logo_disabled">Логотип Mapbox должен оставаться видимым в соответствии с нашими Условиями обслуживания. Дополнительная информация: https://www.mapbox.com/legal/tos.</string>
     <string name="material_clock_toggle_content_description">Выберите AM (до полудня) или PM (после полудня)</string>
     <string name="material_hour_selection">Выберите час</string>
     <string name="material_hour_suffix">%1$s ч.</string>

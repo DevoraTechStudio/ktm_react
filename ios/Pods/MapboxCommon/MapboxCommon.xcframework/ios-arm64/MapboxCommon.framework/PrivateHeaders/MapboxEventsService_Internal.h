@@ -5,6 +5,7 @@
 #import "MBXEventsServiceError_Internal.h"
 #import "MBXEvent_Internal.h"
 #import "MBXTurnstileEvent_Internal.h"
+#import "MBXCrashEvent_Internal.h"
 #import "MBXEventsServerOptions_Internal.h"
 #import "MBXEventsService_Internal.h"
 #import "MBXEventsServiceObserver_Internal.h"

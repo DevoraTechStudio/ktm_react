@@ -13,11 +13,11 @@ __attribute__((visibility ("default")))
 // This class provides custom init which should be called
 + (nonnull instancetype)new NS_UNAVAILABLE;
 
-- (nonnull instancetype)initWithUrl:(nonnull NSString *)url
-                             domain:(MBXTileDataDomain)domain;
+- (nonnull instancetype)initWithDomain:(MBXTileDataDomain)domain
+                                   url:(nonnull NSString *)url;
 
-@property (nonatomic, readonly, nonnull, copy) NSString *url;
 @property (nonatomic, readonly) MBXTileDataDomain domain;
+@property (nonatomic, readonly, nonnull, copy) NSString *url;
 
 - (BOOL)isEqualToResourceDescription:(nonnull MBXResourceDescription *)other;
 

@@ -45,19 +45,6 @@
     <string gender="unknown" name="image_description">Obraz</string>
     <string gender="unknown" name="imagebutton_description">Przycisk, obraz</string>
     <string name="item_view_role_description">Karta</string>
-    <string name="mapbox_attributionErrorNoBrowser">Na urządzeniu nie jest zainstalowana przeglądarka internetowa, nie można otworzyć strony internetowej.</string>
-    <string name="mapbox_attributionTelemetryMessage">Pomagasz ulepszyć mapy OpenStreetMap i Mapbox, przekazując anonimowe dane o użytkowaniu.</string>
-    <string name="mapbox_attributionTelemetryNegative">Przestań brać udział</string>
-    <string name="mapbox_attributionTelemetryNeutral">Więcej informacji</string>
-    <string name="mapbox_attributionTelemetryPositive">Brać udział</string>
-    <string name="mapbox_attributionTelemetryTitle">Ulepszaj mapy Mapbox</string>
-    <string name="mapbox_attributionsDialogTitle">Obsługiwane przez mapy Mapbox</string>
-    <string name="mapbox_compassContentDescription">Mapa kompasu. Aktywuj, aby zresetować obrót mapy na północ.</string>
-    <string name="mapbox_privacy_policy">Polityka prywatności Mapboxa</string>
-    <string name="mapbox_telemetryImproveMap">Popraw tę mapę</string>
-    <string name="mapbox_telemetrySettings">Telemetria Mapboxa</string>
-    <string name="mapbox_warning_attribution_disabled">Atrybucja musi być włączona, jeśli korzystasz z danych ze źródeł, które tego wymagają. Więcej szczegółów można znaleźć na stronie https://docs.mapbox.com/help/getting-started/attribution/.</string>
-    <string name="mapbox_warning_logo_disabled">Znak słowny logo Mapbox musi pozostać włączony zgodnie z naszymi Warunkami świadczenia usług. Więcej szczegółów można znaleźć na stronie https://www.mapbox.com/legal/tos.</string>
     <string name="material_clock_toggle_content_description">Wybierz: przed południem czy po południu</string>
     <string name="material_hour_selection">Wybierz godzinę</string>
     <string name="material_hour_suffix">%1$s</string>

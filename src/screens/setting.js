@@ -5,23 +5,23 @@ import Header from '../componets/header'
 import { IMAGES } from '../constant/images'
 import { SemiBold } from '../constant/styles'
 const DATA = [
-  { title: 'Trucks and Trailer Info', icon: IMAGES.truck },
-  { title: 'Driving licence', icon: IMAGES.licence },
+  // { title: 'Trucks and Trailer Info', icon: IMAGES.truck },
+  // { title: 'Driving licence', icon: IMAGES.licence },
   { title: 'Leave Form', icon: IMAGES.form },
 ]
 const Setting = ({ navigation }) => {
   const renderItem = ({ item, index }) => (
     <TouchableOpacity
 
-    onPress={() => {
-      if (index === 0) {
+      onPress={() => {
+        if (index === 0) {
           navigation.navigate("TruckInfo");
-      } else if (index === 1) {
+        } else if (index === 1) {
           navigation.navigate("UploadLicence");
-      } else {
+        } else {
           navigation.navigate("LeaveForm");
-      }
-  }} 
+        }
+      }}
       style={styles.item}>
       <Image source={item.icon} style={styles.icon} />
       <View style={styles.textContainer}>
@@ -40,7 +40,7 @@ const Setting = ({ navigation }) => {
         title={"Setting"}
       />
       <FlatList
-      bounces={false}
+        bounces={false}
         data={DATA}
         renderItem={renderItem}
         contentContainerStyle={{ marginTop: 20 }}

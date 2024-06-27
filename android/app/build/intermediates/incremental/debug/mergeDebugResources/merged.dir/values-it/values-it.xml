@@ -44,19 +44,6 @@
     <string gender="unknown" name="image_description">Immagine</string>
     <string gender="unknown" name="imagebutton_description">Pulsante, Immagine</string>
     <string name="item_view_role_description">Scheda</string>
-    <string name="mapbox_attributionErrorNoBrowser">Nessun browser Web installato sul dispositivo, impossibile aprire la pagina Web.</string>
-    <string name="mapbox_attributionTelemetryMessage">Stai contribuendo a migliorare le mappe OpenStreetMap e Mapbox fornendo dati di utilizzo anonimi.</string>
-    <string name="mapbox_attributionTelemetryNegative">Smettere di partecipare</string>
-    <string name="mapbox_attributionTelemetryNeutral">Ulteriori informazioni</string>
-    <string name="mapbox_attributionTelemetryPositive">Partecipare</string>
-    <string name="mapbox_attributionTelemetryTitle">Migliora le mappe Mapbox</string>
-    <string name="mapbox_attributionsDialogTitle">Fornito da Mapbox Maps</string>
-    <string name="mapbox_compassContentDescription">Bussola della mappa. Attiva per reimpostare la rotazione della mappa verso Nord.</string>
-    <string name="mapbox_privacy_policy">Informativa sulla privacy di Mapbox</string>
-    <string name="mapbox_telemetryImproveMap">Migliora questa mappa</string>
-    <string name="mapbox_telemetrySettings">Telemetria Mapbox</string>
-    <string name="mapbox_warning_attribution_disabled">L\'attribuzione deve essere abilitata se utilizzi dati provenienti da origini che la richiedono. Vedi https://docs.mapbox.com/help/getting-started/attribution/ per maggiori dettagli.</string>
-    <string name="mapbox_warning_logo_disabled">Il marchio denominativo del logo Mapbox deve rimanere abilitato in conformità con i nostri Termini di servizio. Vedi https://www.mapbox.com/legal/tos per maggiori dettagli.</string>
     <string name="material_clock_toggle_content_description">Seleziona AM o PM</string>
     <string name="material_hour_selection">Seleziona l\'ora</string>
     <string name="material_hour_suffix">%1$s in punto</string>

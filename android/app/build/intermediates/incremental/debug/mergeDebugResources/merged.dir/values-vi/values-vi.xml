@@ -45,19 +45,6 @@
     <string gender="unknown" name="imagebutton_description">Nút, Hình ảnh</string>
     <string name="item_view_role_description">Thẻ</string>
     <string gender="unknown" name="link_description">Liên kết</string>
-    <string name="mapbox_attributionErrorNoBrowser">Không có trình duyệt web được cài đặt trên thiết bị, không thể mở trang web.</string>
-    <string name="mapbox_attributionTelemetryMessage">Bạn đang giúp cải thiện bản đồ OpenStreetMap và Mapbox bằng cách đóng góp dữ liệu sử dụng ẩn danh.</string>
-    <string name="mapbox_attributionTelemetryNegative">Ngừng tham gia</string>
-    <string name="mapbox_attributionTelemetryNeutral">Thêm thông tin</string>
-    <string name="mapbox_attributionTelemetryPositive">Tham gia</string>
-    <string name="mapbox_attributionTelemetryTitle">Làm cho bản đồ Mapbox tốt hơn</string>
-    <string name="mapbox_attributionsDialogTitle">Được hỗ trợ bởi Mapbox Maps</string>
-    <string name="mapbox_compassContentDescription">La bàn bản đồ. Kích hoạt để đặt lại vòng xoay bản đồ về hướng Bắc.</string>
-    <string name="mapbox_privacy_policy">Chính sách quyền riêng tư của Mapbox</string>
-    <string name="mapbox_telemetryImproveMap">Cải thiện bản đồ này</string>
-    <string name="mapbox_telemetrySettings">Đo từ xa Mapbox</string>
-    <string name="mapbox_warning_attribution_disabled">Thuộc tính phải được bật nếu bạn sử dụng dữ liệu từ các nguồn yêu cầu nó. Xem https://docs.mapbox.com/help/getting-started/attribution/ để biết thêm chi tiết.</string>
-    <string name="mapbox_warning_logo_disabled">Nhãn từ biểu tượng Mapbox phải luôn được bật theo Điều khoản dịch vụ của chúng tôi. Xem https://www.mapbox.com/legal/tos để biết thêm chi tiết.</string>
     <string name="material_clock_toggle_content_description">Chọn SA hoặc CH</string>
     <string name="material_hour_selection">Chọn giờ</string>
     <string name="material_hour_suffix">%1$s giờ</string>

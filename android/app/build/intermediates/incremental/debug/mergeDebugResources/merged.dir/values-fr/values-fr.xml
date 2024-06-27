@@ -49,19 +49,6 @@
     <string gender="unknown" name="imagebutton_description">Bouton, image</string>
     <string name="item_view_role_description">Tabulation</string>
     <string gender="unknown" name="link_description">Lien</string>
-    <string name="mapbox_attributionErrorNoBrowser">Aucun navigateur Web n\'est installé sur l\'appareil, impossible d\'ouvrir la page Web.</string>
-    <string name="mapbox_attributionTelemetryMessage">Vous contribuez à améliorer les cartes OpenStreetMap et Mapbox en fournissant des données d\'utilisation anonymes.</string>
-    <string name="mapbox_attributionTelemetryNegative">Arrêter de participer</string>
-    <string name="mapbox_attributionTelemetryNeutral">Plus d\'informations</string>
-    <string name="mapbox_attributionTelemetryPositive">Participer</string>
-    <string name="mapbox_attributionTelemetryTitle">Améliorer les cartes Mapbox</string>
-    <string name="mapbox_attributionsDialogTitle">Développé par Mapbox Maps</string>
-    <string name="mapbox_compassContentDescription">Boussole cartographique. Activez pour réinitialiser la rotation de la carte vers le Nord.</string>
-    <string name="mapbox_privacy_policy">Politique de confidentialité de Mapbox</string>
-    <string name="mapbox_telemetryImproveMap">Améliorer cette carte</string>
-    <string name="mapbox_telemetrySettings">Télémétrie Mapbox</string>
-    <string name="mapbox_warning_attribution_disabled">L\'attribution doit être activée si vous utilisez des données provenant de sources qui l\'exigent. Voir https://docs.mapbox.com/help/getting-started/attribution/ pour plus de détails.</string>
-    <string name="mapbox_warning_logo_disabled">Le logo du logo Mapbox doit rester activé conformément à nos conditions d\'utilisation. Voir https://www.mapbox.com/legal/tos pour plus de détails.</string>
     <string name="material_clock_toggle_content_description">Sélectionner le format AM ou PM</string>
     <string name="material_hour_selection">Sélectionnez une heure</string>
     <string name="material_hour_suffix">%1$s h</string>

@@ -45,19 +45,6 @@
     <string gender="unknown" name="imagebutton_description">버튼, 이미지</string>
     <string name="item_view_role_description">탭</string>
     <string gender="unknown" name="link_description">링크</string>
-    <string name="mapbox_attributionErrorNoBrowser">기기에 웹 브라우저가 설치되어 있지 않아 웹 페이지를 열 수 없습니다.</string>
-    <string name="mapbox_attributionTelemetryMessage">익명의 사용 데이터를 제공하여 OpenStreetMap 및 Mapbox 지도를 개선하는 데 도움을 주고 계십니다.</string>
-    <string name="mapbox_attributionTelemetryNegative">참여 중지</string>
-    <string name="mapbox_attributionTelemetryNeutral">더 많은 정보</string>
-    <string name="mapbox_attributionTelemetryPositive">참가하다</string>
-    <string name="mapbox_attributionTelemetryTitle">Mapbox 지도를 더 좋게 만들기</string>
-    <string name="mapbox_attributionsDialogTitle">Mapbox 지도 제공</string>
-    <string name="mapbox_compassContentDescription">지도 나침반. 지도 회전을 북쪽으로 재설정하려면 활성화하세요.</string>
-    <string name="mapbox_privacy_policy">Mapbox 개인정보 보호정책</string>
-    <string name="mapbox_telemetryImproveMap">이 지도를 개선하세요</string>
-    <string name="mapbox_telemetrySettings">Mapbox 원격 측정</string>
-    <string name="mapbox_warning_attribution_disabled">기여가 필요한 소스의 데이터를 사용하는 경우 기여를 활성화해야 합니다. 자세한 내용은 https://docs.mapbox.com/help/getting-started/attribution/ 을 참조하세요.</string>
-    <string name="mapbox_warning_logo_disabled">Mapbox 로고 워드마크는 서비스 약관에 따라 활성화된 상태로 유지되어야 합니다. 자세한 내용은 https://www.mapbox.com/legal/tos를 참조하세요.</string>
     <string name="material_clock_toggle_content_description">오전 또는 오후를 선택하세요.</string>
     <string name="material_hour_selection">시간 선택</string>
     <string name="material_hour_suffix">%1$s시 정각</string>

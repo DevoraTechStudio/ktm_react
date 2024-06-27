@@ -66,7 +66,7 @@ const CustomDrawerContent = (props) => {
         General
       </Text>
       <DrawerItem
-        label="Home"
+        label="Dashboard"
         onPress={() => navigation.navigate("Home")}
         labelStyle={styles.drawerItemLabel}
         style={styles.drawerItem}
@@ -78,32 +78,32 @@ const CustomDrawerContent = (props) => {
         onPress={() => navigation.navigate("MapViewScreen")}
         labelStyle={styles.drawerItemLabel}
         style={styles.drawerItem}
-        icon={() => <Image source={IMAGES.mapview} style={styles.icon} />}
+        icon={() => <Image source={IMAGES.mapview} style={styles.icon1} />}
       />
       <DrawerItem
         label="Deliveries"
         onPress={() => navigation.navigate("Delivery")}
         labelStyle={styles.drawerItemLabel}
         style={styles.drawerItem}
-        icon={() => <Image source={IMAGES.delivery} style={styles.icon} />}
+        icon={() => <Image source={IMAGES.delivery} style={styles.icon1} />}
       />
       <DrawerItem
         label="Financial Dashboard"
-        onPress={() => navigation.navigate("Delivery")}
+        onPress={() => navigation.navigate("Financial")}
         labelStyle={styles.drawerItemLabel}
         style={styles.drawerItem}
         icon={() => <Image source={IMAGES.dashboard} style={styles.icon} />}
       />
       <DrawerItem
         label="Truck Info"
-        onPress={() => navigation.navigate("Delivery")}
+        onPress={() => navigation.navigate("TruckInfo")}
         labelStyle={styles.drawerItemLabel}
         style={styles.drawerItem}
         icon={() => <Image source={IMAGES.truck} style={styles.icon} />}
       />
       <DrawerItem
         label="Trailer Info"
-        onPress={() => navigation.navigate("Delivery")}
+        onPress={() => navigation.navigate("Trailer")}
         labelStyle={styles.drawerItemLabel}
         style={styles.drawerItem}
         icon={() => <Image source={IMAGES.trailer} style={styles.icon} />}
@@ -116,11 +116,6 @@ const CustomDrawerContent = (props) => {
         icon={() => (
           <View>
             <Image source={IMAGES.message} style={styles.icon} />
-            {/* {unreadMessagesCount > 0 && (
-              <View style={styles.badge}>
-                <Text style={styles.badgeText}>{unreadMessagesCount}</Text>
-              </View>
-            )} */}
           </View>
         )}
       />
@@ -130,6 +125,13 @@ const CustomDrawerContent = (props) => {
         labelStyle={styles.drawerItemLabel}
         style={styles.drawerItem}
         icon={() => <Image source={IMAGES.notification3} style={styles.icon} />}
+      />
+      <DrawerItem
+        label="Setting"
+        onPress={() => navigation.navigate("Setting")}
+        labelStyle={styles.drawerItemLabel}
+        style={styles.drawerItem}
+        icon={() => <Image source={IMAGES.setting1} style={styles.icon} />}
       />
       {/* <DrawerItem
                 label="Setting"
@@ -147,12 +149,12 @@ const CustomDrawerContent = (props) => {
           borderRadius: 7,
           paddingHorizontal: 15,
           paddingVertical: 8,
-          marginTop:heightPercentageToDP(8),marginBottom:20
+          marginTop:heightPercentageToDP(1),marginBottom:20
         //   position:'absolute',bottom:20
         }}
       >
         <Image style={{ height: 25, width: 25 }} source={IMAGES.logout3} />
-        <Text style={[styles.text, { fontSize: 16,paddingLeft:10 ,fontFamily:Regular}]}>Log Out</Text>
+        <Text style={[styles.text, { fontSize: 14,paddingLeft:10 ,fontFamily:Regular}]}>Log Out</Text>
       </View>
     </DrawerContentScrollView>
   );
@@ -213,6 +215,7 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     alignSelf: "center",
     fontSize: 12,
+    color: Colors.bluegray,
   },
   closeButton: {
     position: "absolute",
@@ -239,8 +242,12 @@ const styles = StyleSheet.create({
     right: 15,
   },
   icon: {
-    width: 26,
-    height: 26,
+    width: 24,
+    height: 24,
+  },
+  icon1: {
+    width: 22,
+    height: 22,
   },
 });
 

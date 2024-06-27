@@ -50,7 +50,7 @@ public typealias LocationDegrees = Double
 /**
  A geographic coordinate with its components measured in degrees.
  */
-public struct LocationCoordinate2D: Sendable {
+public struct LocationCoordinate2D {
     /**
      The latitude in degrees.
      */

@@ -16,3 +16,4 @@
 #import "MBXTileRegionBooleanCallback_Internal.h"
 #import "MBXResourceLoadProgressCallback_Internal.h"
 #import "MBXResourceLoadResultCallback_Internal.h"
+#import "MBXTileRegion_Internal.h"

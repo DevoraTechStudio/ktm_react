@@ -4,7 +4,7 @@
             "outputFile": "com.ktm.app-mergeDebugResources-40:/values-bn/values-bn.xml",
             "map": [
                 {
-                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/cebfc7a382e31d3a7c240ec6d84bab9f/transformed/material-1.6.1/res/values-bn/values-bn.xml",
+                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/c1b08a1643435cabc6cb19612a94dedf/transformed/material-1.6.1/res/values-bn/values-bn.xml",
                     "from": {
                         "startLines": "2,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -23,7 +23,24 @@
                     }
                 },
                 {
-                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/8105255314de6b42f4187f1edb390a21/transformed/appcompat-1.6.1/res/values-bn/values-bn.xml",
+                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/15a55b0b512b857256e2c5c5d4e7e10e/transformed/core-1.9.0/res/values-bn/values-bn.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "100",
+                        "endOffsets": "151"
+                    },
+                    "to": {
+                        "startLines": "109",
+                        "startColumns": "4",
+                        "startOffsets": "9007",
+                        "endColumns": "100",
+                        "endOffsets": "9103"
+                    }
+                },
+                {
+                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/28c8c3b2c5e8ea7f5e764277adee685f/transformed/appcompat-1.6.1/res/values-bn/values-bn.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -40,7 +57,7 @@
                     }
                 },
                 {
-                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/a4ac84d4c22572df274331fedf517695/transformed/jetified-react-android-0.74.2-debug/res/values-bn/values-bn.xml",
+                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/c427c4eb73481d4b7a933a9080bd21d1/transformed/jetified-react-android-0.74.2-debug/res/values-bn/values-bn.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -54,23 +71,6 @@
                         "startOffsets": "3006,3464,3698,3836,3904,4045,4991,5058,5132,7957,8040,8120,8190,8356,8436,8511,8599,8686,8761,8837,8912,9108,9184,9261,9331",
                         "endColumns": "72,76,71,67,79,67,66,73,76,82,79,69,78,79,74,87,86,74,75,74,94,75,76,69,72",
                         "endOffsets": "3074,3536,3765,3899,3979,4108,5053,5127,5204,8035,8115,8185,8264,8431,8506,8594,8681,8756,8832,8907,9002,9179,9256,9326,9399"
-                    }
-                },
-                {
-                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/87830af1e79e08b3a747b6560ebd8bd7/transformed/core-1.9.0/res/values-bn/values-bn.xml",
-                    "from": {
-                        "startLines": "2",
-                        "startColumns": "4",
-                        "startOffsets": "55",
-                        "endColumns": "100",
-                        "endOffsets": "151"
-                    },
-                    "to": {
-                        "startLines": "109",
-                        "startColumns": "4",
-                        "startOffsets": "9007",
-                        "endColumns": "100",
-                        "endOffsets": "9103"
                     }
                 }
             ]

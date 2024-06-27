@@ -49,19 +49,6 @@
     <string gender="unknown" name="image_description">Afbeelding</string>
     <string gender="unknown" name="imagebutton_description">Knop, afbeelding</string>
     <string name="item_view_role_description">Tabblad</string>
-    <string name="mapbox_attributionErrorNoBrowser">Er is geen webbrowser geïnstalleerd op het apparaat. Kan webpagina niet openen.</string>
-    <string name="mapbox_attributionTelemetryMessage">U helpt OpenStreetMap- en Mapbox-kaarten beter te maken door anonieme gebruiksgegevens bij te dragen.</string>
-    <string name="mapbox_attributionTelemetryNegative">Stop met deelnemen</string>
-    <string name="mapbox_attributionTelemetryNeutral">Meer informatie</string>
-    <string name="mapbox_attributionTelemetryPositive">Deelnemen</string>
-    <string name="mapbox_attributionTelemetryTitle">Maak Mapbox-kaarten beter</string>
-    <string name="mapbox_attributionsDialogTitle">Mogelijk gemaakt door Mapbox Maps</string>
-    <string name="mapbox_compassContentDescription">Kaart kompas. Activeer om de kaartrotatie naar het noorden te resetten.</string>
-    <string name="mapbox_privacy_policy">Mapbox-privacybeleid</string>
-    <string name="mapbox_telemetryImproveMap">Verbeter deze kaart</string>
-    <string name="mapbox_telemetrySettings">Mapbox-telemetrie</string>
-    <string name="mapbox_warning_attribution_disabled">Attributie moet zijn ingeschakeld als u gegevens gebruikt uit bronnen waarvoor dit vereist is. Zie https://docs.mapbox.com/help/getting-started/attribution/ voor meer details.</string>
-    <string name="mapbox_warning_logo_disabled">Het Mapbox-logowoordmerk moet ingeschakeld blijven in overeenstemming met onze Servicevoorwaarden. Zie https://www.mapbox.com/legal/tos voor meer details.</string>
     <string name="material_clock_toggle_content_description">Selecteer a.m. of p.m.</string>
     <string name="material_hour_selection">Selecteer uur</string>
     <string name="material_hour_suffix">%1$s uur</string>

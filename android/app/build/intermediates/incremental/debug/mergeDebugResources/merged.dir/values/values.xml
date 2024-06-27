@@ -1389,7 +1389,6 @@
     <item name="action_bar_spinner" type="id"/>
     <item name="action_menu_divider" type="id"/>
     <item name="action_menu_presenter" type="id"/>
-    <item name="composeView" type="id"/>
     <item name="fragment_container_view_tag" type="id"/>
     <item name="ghost_view" type="id"/>
     <item name="ghost_view_holder" type="id"/>
@@ -1626,18 +1625,19 @@
     <string name="mapbox_access_token" ns1:ignore="UnusedResources" translatable="false">sk.eyJ1IjoiYWtpYmx1ZTEyMyIsImEiOiJjbHhjdHdxY3UzcnU2Mm1zZG0xbmw5b245In0.3krR9dmAbr3kGoXQsHcywA</string>
     <string name="mapbox_attributionErrorNoBrowser">No web browser installed on device, can\'t open web page.</string>
     <string name="mapbox_attributionTelemetryMessage">You are helping to make OpenStreetMap and Mapbox maps better by contributing anonymous usage data.</string>
-    <string name="mapbox_attributionTelemetryNegative">Stop participating</string>
+    <string name="mapbox_attributionTelemetryNegative">Disagree</string>
     <string name="mapbox_attributionTelemetryNeutral">More info</string>
-    <string name="mapbox_attributionTelemetryPositive">Participate</string>
+    <string name="mapbox_attributionTelemetryPositive">Agree</string>
     <string name="mapbox_attributionTelemetryTitle">Make Mapbox Maps Better</string>
     <string name="mapbox_attributionsDialogTitle">Powered by Mapbox Maps</string>
     <string name="mapbox_compassContentDescription">Map compass. Activate to reset the map rotation to North.</string>
+    <string name="mapbox_myLocationViewContentDescription">Location View. This shows your location on the map.</string>
     <string name="mapbox_privacy_policy">Mapbox Privacy Policy</string>
     <string name="mapbox_telemetryImproveMap">Improve This Map</string>
     <string name="mapbox_telemetryLink" translatable="false">https://www.mapbox.com/telemetry/</string>
-    <string name="mapbox_telemetrySettings">Mapbox Telemetry</string>
+    <string name="mapbox_telemetrySettings">Telemetry Settings</string>
     <string name="mapbox_warning_attribution_disabled">Attribution must be enabled if you use data from sources that require it. See https://docs.mapbox.com/help/getting-started/attribution/ for more details.</string>
-    <string name="mapbox_warning_logo_disabled">The Mapbox logo wordmark must remain enabled in accordance with our Terms of Service. See https://www.mapbox.com/legal/tos for more details.</string>
+    <string name="mapbox_warning_logo_disabled" translatable="false">The Mapbox logo wordmark must remain enabled in accordance with our Terms of Service. See https://www.mapbox.com/legal/tos for more details.</string>
     <string name="material_clock_display_divider" translatable="false">:</string>
     <string description="Description for the toggle to choose between AM and PM [CHAR_LIMIT=NONE] " name="material_clock_toggle_content_description">Select AM or PM</string>
     <string description="Description for button to switch to select the hour [CHAR_LIMIT=NONE]" name="material_hour_selection">Select hour</string>
@@ -11517,17 +11517,17 @@
             <flag name="start" value="0x00800003"/>
             
             <flag name="end" value="0x00800005"/>
-        </attr><attr format="dimension" name="mapbox_scaleBarMarginLeft"/><attr format="dimension" name="mapbox_scaleBarMarginTop"/><attr format="dimension" name="mapbox_scaleBarMarginRight"/><attr format="dimension" name="mapbox_scaleBarMarginBottom"/><attr format="color" name="mapbox_scaleBarTextColor"/><attr format="color" name="mapbox_scaleBarPrimaryColor"/><attr format="color" name="mapbox_scaleBarSecondaryColor"/><attr format="dimension" name="mapbox_scaleBarBorderWidth"/><attr format="dimension" name="mapbox_scaleBarHeight"/><attr format="dimension" name="mapbox_scaleBarTextBarMargin"/><attr format="dimension" name="mapbox_scaleBarTextBorderWidth"/><attr format="dimension" name="mapbox_scaleBarTextSize"/><attr format="boolean" name="mapbox_scaleBarIsMetricUnits"/><attr format="integer" name="mapbox_scaleBarRefreshInterval"/><attr format="boolean" name="mapbox_scaleBarShowTextBorder"/><attr format="float" name="mapbox_scaleBarRatio"/><attr format="boolean" name="mapbox_scaleBarUseContinuousRendering"/><attr format="boolean" name="mapbox_locationComponentEnabled"/><attr format="boolean" name="mapbox_locationComponentPulsingEnabled"/><attr format="color" name="mapbox_locationComponentPulsingColor"/><attr format="dimension" name="mapbox_locationComponentPulsingMaxRadius"/><attr format="boolean" name="mapbox_locationComponentShowAccuracyRing"/><attr format="color" name="mapbox_locationComponentAccuracyRingColor"/><attr format="color" name="mapbox_locationComponentAccuracyRingBorderColor"/><attr format="string" name="mapbox_locationComponentLayerAbove"/><attr format="string" name="mapbox_locationComponentLayerBelow"/><attr format="boolean" name="mapbox_locationComponentPuckBearingEnabled"/><attr format="enum" name="mapbox_locationComponentPuckBearing">
+        </attr><attr format="dimension" name="mapbox_scaleBarMarginLeft"/><attr format="dimension" name="mapbox_scaleBarMarginTop"/><attr format="dimension" name="mapbox_scaleBarMarginRight"/><attr format="dimension" name="mapbox_scaleBarMarginBottom"/><attr format="color" name="mapbox_scaleBarTextColor"/><attr format="color" name="mapbox_scaleBarPrimaryColor"/><attr format="color" name="mapbox_scaleBarSecondaryColor"/><attr format="dimension" name="mapbox_scaleBarBorderWidth"/><attr format="dimension" name="mapbox_scaleBarHeight"/><attr format="dimension" name="mapbox_scaleBarTextBarMargin"/><attr format="dimension" name="mapbox_scaleBarTextBorderWidth"/><attr format="dimension" name="mapbox_scaleBarTextSize"/><attr format="boolean" name="mapbox_scaleBarIsMetricUnits"/><attr format="integer" name="mapbox_scaleBarRefreshInterval"/><attr format="boolean" name="mapbox_scaleBarShowTextBorder"/><attr format="float" name="mapbox_scaleBarRatio"/><attr format="boolean" name="mapbox_scaleBarUseContinuousRendering"/><attr format="boolean" name="mapbox_locationComponentEnabled"/><attr format="boolean" name="mapbox_locationComponentPulsingEnabled"/><attr format="color" name="mapbox_locationComponentPulsingColor"/><attr format="dimension" name="mapbox_locationComponentPulsingMaxRadius"/><attr format="boolean" name="mapbox_locationComponentShowAccuracyRing"/><attr format="color" name="mapbox_locationComponentAccuracyRingColor"/><attr format="color" name="mapbox_locationComponentAccuracyRingBorderColor"/><attr format="string" name="mapbox_locationComponentLayerAbove"/><attr format="string" name="mapbox_locationComponentLayerBelow"/><attr format="boolean" name="mapbox_locationComponentPuckBearingEnabled"/><attr format="enum" name="mapbox_locationComponentPuckBearingSource">
           
           <enum name="heading" value="0"/>
           
           <enum name="course" value="1"/>
-        </attr><attr format="string" name="mapbox_locationComponentSlot"/><attr format="enum" name="mapbox_locationComponentLocationPuck">
+        </attr><attr format="enum" name="mapbox_locationComponentLocationPuck">
           
           <enum name="location_puck_2_d" value="0"/>
           
           <enum name="location_puck_3_d" value="1"/>
-        </attr><attr format="reference" name="mapbox_locationComponentLocationPuckLocationPuck2DTopImage"/><attr format="reference" name="mapbox_locationComponentLocationPuckLocationPuck2DBearingImage"/><attr format="reference" name="mapbox_locationComponentLocationPuckLocationPuck2DShadowImage"/><attr format="string" name="mapbox_locationComponentLocationPuckLocationPuck2DScaleExpression"/><attr format="float" name="mapbox_locationComponentLocationPuckLocationPuck2DOpacity"/><attr format="string" name="mapbox_locationComponentLocationPuckLocationPuck3DModelUri"/><attr format="float" name="mapbox_locationComponentLocationPuckLocationPuck3DPosition_lon"/><attr format="float" name="mapbox_locationComponentLocationPuckLocationPuck3DPosition_lat"/><attr format="float" name="mapbox_locationComponentLocationPuckLocationPuck3DModelOpacity"/><attr format="float" name="mapbox_locationComponentLocationPuckLocationPuck3DModelScale_x"/><attr format="float" name="mapbox_locationComponentLocationPuckLocationPuck3DModelScale_y"/><attr format="float" name="mapbox_locationComponentLocationPuckLocationPuck3DModelScale_z"/><attr format="string" name="mapbox_locationComponentLocationPuckLocationPuck3DModelScaleExpression"/><attr format="float" name="mapbox_locationComponentLocationPuckLocationPuck3DModelTranslation_lon"/><attr format="float" name="mapbox_locationComponentLocationPuckLocationPuck3DModelTranslation_lat"/><attr format="float" name="mapbox_locationComponentLocationPuckLocationPuck3DModelTranslation_z"/><attr format="float" name="mapbox_locationComponentLocationPuckLocationPuck3DModelRotation_x"/><attr format="float" name="mapbox_locationComponentLocationPuckLocationPuck3DModelRotation_y"/><attr format="float" name="mapbox_locationComponentLocationPuckLocationPuck3DModelRotation_z"/><attr format="boolean" name="mapbox_locationComponentLocationPuckLocationPuck3DModelCastShadows"/><attr format="boolean" name="mapbox_locationComponentLocationPuckLocationPuck3DModelReceiveShadows"/><attr format="enum" name="mapbox_locationComponentLocationPuckLocationPuck3DModelScaleMode"/><attr format="float" name="mapbox_locationComponentLocationPuckLocationPuck3DModelEmissiveStrength"/><attr format="string" name="mapbox_locationComponentLocationPuckLocationPuck3DModelEmissiveStrengthExpression"/><attr format="boolean" name="mapbox_attributionEnabled"/><attr format="color" name="mapbox_attributionIconColor"/><attr name="mapbox_attributionGravity">
+        </attr><attr format="reference" name="mapbox_locationComponentLocationPuckLocationPuck2DTopImage"/><attr format="reference" name="mapbox_locationComponentLocationPuckLocationPuck2DBearingImage"/><attr format="reference" name="mapbox_locationComponentLocationPuckLocationPuck2DShadowImage"/><attr format="string" name="mapbox_locationComponentLocationPuckLocationPuck2DScaleExpression"/><attr format="float" name="mapbox_locationComponentLocationPuckLocationPuck2DOpacity"/><attr format="string" name="mapbox_locationComponentLocationPuckLocationPuck3DModelUri"/><attr format="float" name="mapbox_locationComponentLocationPuckLocationPuck3DPosition_lon"/><attr format="float" name="mapbox_locationComponentLocationPuckLocationPuck3DPosition_lat"/><attr format="float" name="mapbox_locationComponentLocationPuckLocationPuck3DModelOpacity"/><attr format="float" name="mapbox_locationComponentLocationPuckLocationPuck3DModelScale_x"/><attr format="float" name="mapbox_locationComponentLocationPuckLocationPuck3DModelScale_y"/><attr format="float" name="mapbox_locationComponentLocationPuckLocationPuck3DModelScale_z"/><attr format="string" name="mapbox_locationComponentLocationPuckLocationPuck3DModelScaleExpression"/><attr format="float" name="mapbox_locationComponentLocationPuckLocationPuck3DModelTranslation_lon"/><attr format="float" name="mapbox_locationComponentLocationPuckLocationPuck3DModelTranslation_lat"/><attr format="float" name="mapbox_locationComponentLocationPuckLocationPuck3DModelTranslation_z"/><attr format="float" name="mapbox_locationComponentLocationPuckLocationPuck3DModelRotation_x"/><attr format="float" name="mapbox_locationComponentLocationPuckLocationPuck3DModelRotation_y"/><attr format="float" name="mapbox_locationComponentLocationPuckLocationPuck3DModelRotation_z"/><attr format="boolean" name="mapbox_attributionEnabled"/><attr format="color" name="mapbox_attributionIconColor"/><attr name="mapbox_attributionGravity">
             
             <flag name="top" value="0x30"/>
             
@@ -11647,12 +11647,12 @@
             <enum name="downwards" value="2"/>
             
             <enum name="lefttwards" value="3"/>
-        </attr><attr format="boolean" name="mapbox_mapCrossSourceCollisionsEnabled"/><attr format="float" name="mapbox_mapPixelRatio"/><attr format="enum" name="mapbox_mapSurface">
+        </attr><attr format="boolean" name="mapbox_mapCrossSourceCollisionsEnabled"/><attr format="boolean" name="mapbox_optimizeForTerrainEnabled"/><attr format="float" name="mapbox_mapPixelRatio"/><attr format="enum" name="mapbox_mapSurface">
             
             <enum name="surface_view" value="0"/>
             
             <enum name="texture_view" value="1"/>
-        </attr><attr format="integer" name="mapbox_mapAntialiasingSampleCount"/><attr format="string" name="mapbox_mapName"/><attr format="string" name="mapbox_mapFontFamily"/><attr format="enum" name="mapbox_mapGlyphRasterizationMode">
+        </attr><attr format="integer" name="mapbox_mapAntialiasingSampleCount"/><attr format="string" name="mapbox_resourcesAccessToken"/><attr format="string" name="mapbox_resourcesBaseUrl"/><attr format="string" name="mapbox_mapFontFamily"/><attr format="enum" name="mapbox_mapGlyphRasterizationMode">
             
             <enum name="no_glyphs_rasterized_locally" value="0"/>
             

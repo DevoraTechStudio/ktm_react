@@ -24,8 +24,8 @@ internal protocol AnnotationManagerFactoryProtocol: AnyObject {
 }
 
 internal final class AnnotationManagerFactory: AnnotationManagerFactoryProtocol {
+    private var displayLink: Signal<Void>
     private let style: StyleProtocol
-    private weak var displayLinkCoordinator: DisplayLinkCoordinator?
     private let offsetPointCalculator: OffsetPointCalculator
     private let offsetPolygonCalculator: OffsetPolygonCalculator
     private let offsetLineStringCalculator: OffsetLineStringCalculator
@@ -33,12 +33,12 @@ internal final class AnnotationManagerFactory: AnnotationManagerFactoryProtocol 
     private lazy var imagesManager = AnnotationImagesManager(style: style)
 
     internal init(style: StyleProtocol,
-                  displayLinkCoordinator: DisplayLinkCoordinator,
+                  displayLink: Signal<Void>,
                   offsetPointCalculator: OffsetPointCalculator,
                   offsetPolygonCalculator: OffsetPolygonCalculator,
                   offsetLineStringCalculator: OffsetLineStringCalculator) {
         self.style = style
-        self.displayLinkCoordinator = displayLinkCoordinator
+        self.displayLink = displayLink
         self.offsetPointCalculator = offsetPointCalculator
         self.offsetPolygonCalculator = offsetPolygonCalculator
         self.offsetLineStringCalculator = offsetLineStringCalculator
@@ -48,58 +48,46 @@ internal final class AnnotationManagerFactory: AnnotationManagerFactoryProtocol 
         id: String,
         layerPosition: LayerPosition?,
         clusterOptions: ClusterOptions?) -> AnnotationManagerInternal {
-            guard let displayLinkCoordinator = displayLinkCoordinator else {
-                fatalError("DisplayLinkCoordinator must be present when creating an annotation manager")
-            }
             return PointAnnotationManager(
                 id: id,
                 style: style,
                 layerPosition: layerPosition,
-                displayLinkCoordinator: displayLinkCoordinator,
+                displayLink: displayLink,
                 clusterOptions: clusterOptions,
                 imagesManager: imagesManager,
-                offsetPointCalculator: offsetPointCalculator)
+                offsetCalculator: offsetPointCalculator)
         }
 
     internal func makePolygonAnnotationManager(
         id: String,
         layerPosition: LayerPosition?) -> AnnotationManagerInternal {
-            guard let displayLinkCoordinator = displayLinkCoordinator else {
-                fatalError("DisplayLinkCoordinator must be present when creating an annotation manager")
-            }
             return PolygonAnnotationManager(
                 id: id,
                 style: style,
                 layerPosition: layerPosition,
-                displayLinkCoordinator: displayLinkCoordinator,
-                offsetPolygonCalculator: offsetPolygonCalculator)
+                displayLink: displayLink,
+                offsetCalculator: offsetPolygonCalculator)
         }
 
     internal func makePolylineAnnotationManager(
         id: String,
         layerPosition: LayerPosition?) -> AnnotationManagerInternal {
-            guard let displayLinkCoordinator = displayLinkCoordinator else {
-                fatalError("DisplayLinkCoordinator must be present when creating an annotation manager")
-            }
             return PolylineAnnotationManager(
                 id: id,
                 style: style,
                 layerPosition: layerPosition,
-                displayLinkCoordinator: displayLinkCoordinator,
-                offsetLineStringCalculator: offsetLineStringCalculator)
+                displayLink: displayLink,
+                offsetCalculator: offsetLineStringCalculator)
         }
 
     internal func makeCircleAnnotationManager(
         id: String,
         layerPosition: LayerPosition?) -> AnnotationManagerInternal {
-            guard let displayLinkCoordinator = displayLinkCoordinator else {
-                fatalError("DisplayLinkCoordinator must be present when creating an annotation manager")
-            }
             return CircleAnnotationManager(
                 id: id,
                 style: style,
                 layerPosition: layerPosition,
-                displayLinkCoordinator: displayLinkCoordinator,
-                offsetPointCalculator: offsetPointCalculator)
+                displayLink: displayLink,
+                offsetCalculator: offsetPointCalculator)
         }
 }

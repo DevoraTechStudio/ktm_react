@@ -1,4 +1,4 @@
-module Turf {
+framework module Turf {
   umbrella header "Turf-umbrella.h"
 
   export *

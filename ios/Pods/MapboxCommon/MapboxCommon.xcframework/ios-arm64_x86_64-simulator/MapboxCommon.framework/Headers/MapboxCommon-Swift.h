@@ -230,6 +230,7 @@ using UInt = size_t;
 #if __has_warning("-Watimport-in-framework-header")
 #pragma clang diagnostic ignored "-Watimport-in-framework-header"
 #endif
+@import ObjectiveC;
 #endif
 
 #endif
@@ -250,6 +251,19 @@ using UInt = size_t;
 #endif
 
 #if defined(__OBJC__)
+@class NSData;
+
+SWIFT_CLASS_NAMED("DataRef")
+@interface MBXDataRef : NSObject
+@property (nonatomic, readonly, copy) NSData * _Nonnull data;
+- (nonnull instancetype)initWithData:(NSData * _Nonnull)data OBJC_DESIGNATED_INITIALIZER;
+- (nonnull instancetype)initWithBytesNoCopy:(void * _Nonnull)bytesNoCopy count:(NSInteger)count deallocator:(void (^ _Nonnull)(void * _Nonnull, NSInteger))deallocator OBJC_DESIGNATED_INITIALIZER;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+@end
+
+
+
 
 
 
@@ -495,6 +509,7 @@ using UInt = size_t;
 #if __has_warning("-Watimport-in-framework-header")
 #pragma clang diagnostic ignored "-Watimport-in-framework-header"
 #endif
+@import ObjectiveC;
 #endif
 
 #endif
@@ -515,6 +530,19 @@ using UInt = size_t;
 #endif
 
 #if defined(__OBJC__)
+@class NSData;
+
+SWIFT_CLASS_NAMED("DataRef")
+@interface MBXDataRef : NSObject
+@property (nonatomic, readonly, copy) NSData * _Nonnull data;
+- (nonnull instancetype)initWithData:(NSData * _Nonnull)data OBJC_DESIGNATED_INITIALIZER;
+- (nonnull instancetype)initWithBytesNoCopy:(void * _Nonnull)bytesNoCopy count:(NSInteger)count deallocator:(void (^ _Nonnull)(void * _Nonnull, NSInteger))deallocator OBJC_DESIGNATED_INITIALIZER;
+- (nonnull instancetype)init SWIFT_UNAVAILABLE;
++ (nonnull instancetype)new SWIFT_UNAVAILABLE_MSG("-init is unavailable");
+@end
+
+
+
 
 
 

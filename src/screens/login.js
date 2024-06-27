@@ -1,4 +1,4 @@
-import { Dimensions, Image, StatusBar, StyleSheet, Text, View } from 'react-native'
+import { Dimensions, Image, KeyboardAvoidingView, StatusBar, StyleSheet, Text, View } from 'react-native'
 import React, { useState } from 'react'
 import { IMAGES } from '../constant/images'
 import { Medium, bottamText } from '../constant/styles';
@@ -51,6 +51,7 @@ const Login = ({ navigation }) => {
   return (
     <View style={{ flex: 1, backgroundColor: Colors.white }}>
       <StatusBar translucent backgroundColor="transparent" barStyle={'dark-content'} />
+      <KeyboardAvoidingView style={{flex:1}}>
       <Image source={IMAGES.login} style={{ height: height <= 700 ? '39%' : '36%', width: '100%', resizeMode: 'stretch' }} />
       <Input
         value={email}
@@ -79,6 +80,7 @@ const Login = ({ navigation }) => {
       <CustomButton onPress={handleLogin} title={'Log In'} marginTop={30} />
       <Text onPress={() => navigation.navigate("EmailVerification")} style={{ marginHorizontal: 24, alignSelf: 'center', marginTop: 20, fontFamily: Medium, fontSize: RFValue(15), color: Colors.black }}>Forgot Password?</Text>
       <Text style={bottamText}>Kathmandu Logistics LLC Copyright</Text>
+      </KeyboardAvoidingView>
     </View>
   )
 }

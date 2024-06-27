@@ -1,12 +1,8 @@
 // swiftlint:disable file_length
-@_exported import MapboxCoreMaps
-@_exported import MapboxCommon
-@_exported import MetalKit
-@_exported import Turf
-@_implementationOnly import MapboxCoreMaps_Private
 @_implementationOnly import MapboxCommon_Private
 import UIKit
 import os
+import MetalKit
 
 // swiftlint:disable:next type_body_length
 open class MapView: UIView {
@@ -30,7 +26,6 @@ open class MapView: UIView {
     /// The `camera` object manages a camera's view lifecycle.
     public private(set) var camera: CameraAnimationsManager!
     private var cameraAnimatorsRunner: CameraAnimatorsRunnerProtocol!
-    private let cameraAnimatorsRunnerEnablable: MutableEnablableProtocol
 
     /// The `location`object handles location events of the map.
     public private(set) var location: LocationManager!
@@ -41,12 +36,12 @@ open class MapView: UIView {
     /// Manages the configuration of custom view annotations on the map.
     public private(set) var viewAnnotations: ViewAnnotationManager!
 
-    /// ``Viewport`` is a high-level and extensible API for driving the map camera. It
+    /// ``ViewportManager`` provides a high-level and extensible API for driving the map camera. It
     /// provides built-in states for following the location puck and showing an overview of
     /// a GeoJSON geometry, and enables the creation of custom states. Transitions
     /// between states can be animated with a built-in default transition and via custom
     /// transitions.
-    public private(set) var viewport: Viewport!
+    public private(set) var viewport: ViewportManager!
 
     /// Controls the display of attribution dialogs
     private var attributionDialogManager: AttributionDialogManager!
@@ -83,10 +78,7 @@ open class MapView: UIView {
     private let cameraViewContainerView = UIView()
 
     /// Holds ViewAnnotation views
-    private let viewAnnotationContainerView = SubviewInteractionOnlyView()
-
-    /// Resource options for this map view
-    internal let resourceOptions: ResourceOptions
+    private let viewAnnotationContainerView = ViewAnnotationsContainer()
 
     private var needsDisplayRefresh: Bool = false
     private var displayLink: DisplayLinkProtocol?
@@ -94,6 +86,11 @@ open class MapView: UIView {
     /// Holding onto this value that comes from `MapOptions` since there is a race condition between
     /// getting a `MetalView`, and intializing a `MapView`
     private var pixelRatio: CGFloat = 0.0
+
+    /// Sample count to control multisample anti-aliasing (MSAA) option for rendering.
+    ///
+    /// - SeeAlso: ``MapInitOptions/antialiasingSampleCount``
+    private let antialiasingSampleCount: Int
 
     @IBInspectable private var styleURI__: String = ""
 
@@ -103,15 +100,15 @@ open class MapView: UIView {
 
     private let dependencyProvider: MapViewDependencyProviderProtocol
 
-    private let displayLinkParticipants = WeakSet<DisplayLinkParticipant>()
+    private let displayLinkSignalSubject = SignalSubject<Void>()
+    private let safeAreaSignalSubject = CurrentValueSignalSubject(UIEdgeInsets())
 
     private let notificationCenter: NotificationCenterProtocol
     private let bundle: BundleProtocol
 
-    /*** The preferred frames per second used for map rendering.
-        NOTE: `MapView.preferredFrameRateRange` is available for iOS 15.0 and above.
-     */
-    @available(iOS, deprecated: 1000000)
+    /// The preferred frames per second used for map rendering.
+    /// - Note: ``preferredFrameRateRange`` is available for iOS 15.0 and above.
+    @available(iOS, deprecated: 15, message: "Use preferredFrameRateRange instead.")
     public var preferredFramesPerSecond: Int {
         get {
             return _preferredFramesPerSecond ?? displayLink?.preferredFramesPerSecond ?? 0
@@ -169,45 +166,49 @@ open class MapView: UIView {
     }
 
     /// The map's current camera
+    @available(*, deprecated, renamed: "mapboxMap.cameraState")
     public var cameraState: CameraState {
         return mapboxMap.cameraState
     }
 
     /// The map's current anchor, calculated after applying padding (if it exists)
+    @available(*, deprecated, renamed: "mapboxMap.anchor")
     public var anchor: CGPoint {
         return mapboxMap.anchor
     }
 
+    /// Debug options for the current ``MapView`` and it's native ``MapboxMap``.
+    public var debugOptions: MapViewDebugOptions = [] {
+        didSet {
+            mapboxMap._debugOptions = debugOptions.nativeDebugOptions
+            ornaments.showCameraDebug = debugOptions.contains(.camera)
+            ornaments.showPaddingDebug = debugOptions.contains(.padding)
+            viewAnnotationContainerView.subviewDebugFrames = debugOptions.contains(.collision)
+        }
+    }
+
     internal let attributionUrlOpener: AttributionURLOpener
 
-    internal let applicationStateProvider: Provider<UIApplication.State>?
+    internal let applicationStateProvider: Ref<UIApplication.State>?
 
     internal let eventsManager: EventsManagerProtocol
 
     /// Initialize a MapView
     /// - Parameters:
     ///   - frame: frame for the MapView.
-    ///   - mapInitOptions: `MapInitOptions`; default uses
-    ///    `ResourceOptionsManager.default` to retrieve a shared default resource option, including the access token.
+    ///   - mapInitOptions: The options to initialize the Maps API with.
     @available(iOSApplicationExtension, unavailable)
     public init(frame: CGRect, mapInitOptions: MapInitOptions = MapInitOptions()) {
         let trace = OSLog.platform.beginInterval("MapView.init")
-        defer { trace.end() }
-        let orientationProvider: InterfaceOrientationProvider
-        if #available(iOS 13, *) {
-            orientationProvider = DefaultInterfaceOrientationProvider()
-        } else {
-            orientationProvider = UIApplicationInterfaceOrientationProvider()
-        }
+        defer { trace?.end() }
 
-        dependencyProvider = MapViewDependencyProvider(interfaceOrientationProvider: orientationProvider)
+        dependencyProvider = MapViewDependencyProvider()
         attributionUrlOpener = DefaultAttributionURLOpener()
         applicationStateProvider = .global
         notificationCenter = dependencyProvider.notificationCenter
         bundle = dependencyProvider.bundle
-        cameraAnimatorsRunnerEnablable = dependencyProvider.cameraAnimatorsRunnerEnablable
-        resourceOptions = mapInitOptions.resourceOptions
-        eventsManager = dependencyProvider.makeEventsManager(accessToken: resourceOptions.accessToken)
+        eventsManager = dependencyProvider.makeEventsManager()
+        self.antialiasingSampleCount = mapInitOptions.antialiasingSampleCount
         super.init(frame: frame)
         commonInit(mapInitOptions: mapInitOptions, overridingStyleURI: nil)
     }
@@ -215,51 +216,32 @@ open class MapView: UIView {
     /// Initialize a MapView
     /// - Parameters:
     ///   - frame: frame for the MapView.
-    ///   - mapInitOptions: `MapInitOptions`; default uses
-    ///    `ResourceOptionsManager.default` to retrieve a shared default resource option, including the access token.
+    ///   - mapInitOptions: The options to initialize the Maps API with.
     ///   - orientationProvider: User interface orientation provider
     ///   - urlOpener: Attribution URL opener
-    @available(iOS, deprecated: 13, message: "Use init(frame:mapInitOptions:urlOpener:) instead")
+    @available(iOS, unavailable, message: "Use init(frame:mapInitOptions:urlOpener:) instead")
     public init(frame: CGRect,
                 mapInitOptions: MapInitOptions = MapInitOptions(),
-                orientationProvider: InterfaceOrientationProvider,
-                urlOpener: AttributionURLOpener) {
-        let trace = OSLog.platform.beginInterval("MapView.init")
-        defer { trace.end() }
-        dependencyProvider = MapViewDependencyProvider(interfaceOrientationProvider: orientationProvider)
-        attributionUrlOpener = urlOpener
-        self.applicationStateProvider = nil
-        notificationCenter = dependencyProvider.notificationCenter
-        bundle = dependencyProvider.bundle
-        cameraAnimatorsRunnerEnablable = dependencyProvider.cameraAnimatorsRunnerEnablable
-        resourceOptions = mapInitOptions.resourceOptions
-        eventsManager = dependencyProvider.makeEventsManager(accessToken: resourceOptions.accessToken)
-        super.init(frame: frame)
-        commonInit(mapInitOptions: mapInitOptions, overridingStyleURI: nil)
-    }
+                orientationProvider: Void,
+                urlOpener: AttributionURLOpener) { fatalError("Shouldn't be called") }
 
     /// Initialize a MapView
     /// - Parameters:
     ///   - frame: frame for the MapView.
-    ///   - mapInitOptions: `MapInitOptions`; default uses
-    ///    `ResourceOptionsManager.default` to retrieve a shared default resource option, including the access token.
+    ///   - mapInitOptions: The options to initialize the Maps API with.
     ///   - urlOpener: Attribution URL opener
-    @available(iOS 13.0, *)
     public init(frame: CGRect,
                 mapInitOptions: MapInitOptions = MapInitOptions(),
                 urlOpener: AttributionURLOpener) {
         let trace = OSLog.platform.beginInterval("MapView.init")
-        defer { trace.end() }
-        dependencyProvider = MapViewDependencyProvider(
-            interfaceOrientationProvider: DefaultInterfaceOrientationProvider()
-        )
+        defer { trace?.end() }
+        dependencyProvider = MapViewDependencyProvider()
         attributionUrlOpener = urlOpener
         self.applicationStateProvider = nil
         notificationCenter = dependencyProvider.notificationCenter
         bundle = dependencyProvider.bundle
-        cameraAnimatorsRunnerEnablable = dependencyProvider.cameraAnimatorsRunnerEnablable
-        resourceOptions = mapInitOptions.resourceOptions
-        eventsManager = dependencyProvider.makeEventsManager(accessToken: resourceOptions.accessToken)
+        eventsManager = dependencyProvider.makeEventsManager()
+        antialiasingSampleCount = mapInitOptions.antialiasingSampleCount
         super.init(frame: frame)
         commonInit(mapInitOptions: mapInitOptions, overridingStyleURI: nil)
     }
@@ -267,22 +249,18 @@ open class MapView: UIView {
     @available(iOSApplicationExtension, unavailable)
     required public init?(coder: NSCoder) {
         let trace = OSLog.platform.beginInterval("MapView.init")
-        defer { trace.end() }
-        let orientationProvider: InterfaceOrientationProvider
-        if #available(iOS 13, *) {
-            orientationProvider = DefaultInterfaceOrientationProvider()
-        } else {
-            orientationProvider = UIApplicationInterfaceOrientationProvider()
-        }
+        defer { trace?.end() }
 
-        dependencyProvider = MapViewDependencyProvider(interfaceOrientationProvider: orientationProvider)
+        dependencyProvider = MapViewDependencyProvider()
         notificationCenter = dependencyProvider.notificationCenter
         bundle = dependencyProvider.bundle
-        cameraAnimatorsRunnerEnablable = dependencyProvider.cameraAnimatorsRunnerEnablable
         attributionUrlOpener = DefaultAttributionURLOpener()
         applicationStateProvider = .global
-        resourceOptions = ResourceOptionsManager.default.resourceOptions
-        eventsManager = dependencyProvider.makeEventsManager(accessToken: resourceOptions.accessToken)
+        eventsManager = dependencyProvider.makeEventsManager()
+
+        let defaultMapInitOptions = MapInitOptions()
+        antialiasingSampleCount = defaultMapInitOptions.antialiasingSampleCount
+
         super.init(coder: coder)
     }
 
@@ -290,17 +268,16 @@ open class MapView: UIView {
                   mapInitOptions: MapInitOptions,
                   dependencyProvider: MapViewDependencyProviderProtocol,
                   urlOpener: AttributionURLOpener,
-                  applicationStateProvider: Provider<UIApplication.State>?) {
+                  applicationStateProvider: Ref<UIApplication.State>?) {
         let trace = OSLog.platform.beginInterval("MapView.init")
-        defer { trace.end() }
+        defer { trace?.end() }
         self.dependencyProvider = dependencyProvider
         attributionUrlOpener = urlOpener
         self.applicationStateProvider = applicationStateProvider
         notificationCenter = dependencyProvider.notificationCenter
         bundle = dependencyProvider.bundle
-        cameraAnimatorsRunnerEnablable = dependencyProvider.cameraAnimatorsRunnerEnablable
-        resourceOptions = mapInitOptions.resourceOptions
-        eventsManager = dependencyProvider.makeEventsManager(accessToken: resourceOptions.accessToken)
+        eventsManager = dependencyProvider.makeEventsManager()
+        antialiasingSampleCount = mapInitOptions.antialiasingSampleCount
         super.init(frame: frame)
         commonInit(mapInitOptions: mapInitOptions, overridingStyleURI: nil)
     }
@@ -312,7 +289,6 @@ open class MapView: UIView {
         fatalError("This initializer should not be called.")
     }
 
-    // swiftlint:disable:next function_body_length
     private func commonInit(mapInitOptions: MapInitOptions, overridingStyleURI: URL?) {
         checkForMetalSupport()
 
@@ -326,15 +302,17 @@ open class MapView: UIView {
                 viewportMode: original.__viewportMode,
                 orientation: original.__orientation,
                 crossSourceCollisions: original.__crossSourceCollisions,
-                optimizeForTerrain: original.__optimizeForTerrain,
                 size: Size(width: Float(bounds.width), height: Float(bounds.height)),
                 pixelRatio: original.pixelRatio,
                 glyphsRasterizationOptions: original.glyphsRasterizationOptions)
+
+            // Use the overriding style URI if provided (currently from IB)
+            let resolvedStyleURI = overridingStyleURI.map { StyleURI(url: $0) } ?? mapInitOptions.styleURI
+
             resolvedMapInitOptions = MapInitOptions(
-                resourceOptions: mapInitOptions.resourceOptions,
                 mapOptions: resolvedMapOptions,
                 cameraOptions: mapInitOptions.cameraOptions,
-                styleURI: mapInitOptions.styleURI,
+                styleURI: resolvedStyleURI,
                 styleJSON: mapInitOptions.styleJSON)
         } else {
             resolvedMapInitOptions = mapInitOptions
@@ -346,8 +324,7 @@ open class MapView: UIView {
         mapClient.delegate = self
         mapboxMap = MapboxMap(
             mapClient: mapClient,
-            mapInitOptions: resolvedMapInitOptions,
-            mapboxObservableProvider: dependencyProvider.mapboxObservableProvider)
+            mapInitOptions: resolvedMapInitOptions)
 
         subscribeToLifecycleNotifications()
         notificationCenter.addObserver(self,
@@ -355,14 +332,10 @@ open class MapView: UIView {
                                        name: UIApplication.didReceiveMemoryWarningNotification,
                                        object: nil)
 
-        // Use the overriding style URI if provided (currently from IB)
-        if let initialStyleURI = overridingStyleURI,
-           let styleURI = StyleURI(url: initialStyleURI) {
-            mapboxMap.loadStyleURI(styleURI)
-        } else if let initialStyleJSON = resolvedMapInitOptions.styleJSON {
-            mapboxMap.loadStyleJSON(initialStyleJSON)
+        if let initialStyleJSON = resolvedMapInitOptions.styleJSON {
+            mapboxMap.mapStyle = MapStyle(json: initialStyleJSON)
         } else if let initialStyleURI = resolvedMapInitOptions.styleURI {
-            mapboxMap.loadStyleURI(initialStyleURI)
+            mapboxMap.mapStyle = MapStyle(uri: initialStyleURI)
         }
 
         if let cameraOptions = resolvedMapInitOptions.cameraOptions {
@@ -373,21 +346,12 @@ open class MapView: UIView {
             insertSubview(viewAnnotationContainerView, aboveSubview: metalView)
         }
 
-        viewAnnotationContainerView.translatesAutoresizingMaskIntoConstraints = false
-        NSLayoutConstraint.activate([
-            viewAnnotationContainerView.topAnchor.constraint(equalTo: topAnchor),
-            viewAnnotationContainerView.bottomAnchor.constraint(equalTo: bottomAnchor),
-            viewAnnotationContainerView.leftAnchor.constraint(equalTo: leftAnchor),
-            viewAnnotationContainerView.rightAnchor.constraint(equalTo: rightAnchor)
-        ])
+        addConstrained(child: viewAnnotationContainerView, add: false)
 
         cameraViewContainerView.isHidden = true
         addSubview(cameraViewContainerView)
 
         sendInitialTelemetryEvents()
-
-        // false until added to a window and display link is created
-        cameraAnimatorsRunnerEnablable.isEnabled = false
 
         // Set up managers
         setupManagers()
@@ -400,6 +364,7 @@ open class MapView: UIView {
 
     // swiftlint:disable:next function_body_length
     internal func setupManagers() {
+
         // Initialize/Configure camera manager first since Gestures needs it as dependency
         cameraAnimatorsRunner = dependencyProvider.makeCameraAnimatorsRunner(
             mapboxMap: mapboxMap)
@@ -409,10 +374,23 @@ open class MapView: UIView {
             cameraAnimatorsRunner: cameraAnimatorsRunner)
         camera = CameraAnimationsManager(impl: internalCamera)
 
+        let annotationsImpl = dependencyProvider.makeAnnotationOrchestratorImpl(
+            in: self,
+            mapboxMap: mapboxMap,
+            mapFeatureQueryable: mapboxMap,
+            style: mapboxMap,
+            displayLink: displayLinkSignalSubject.signal
+        )
+        annotations = AnnotationOrchestrator(
+            impl: annotationsImpl
+        )
+
         // Initialize/Configure gesture manager
         gestures = dependencyProvider.makeGestureManager(
             view: self,
             mapboxMap: mapboxMap,
+            mapFeatureQueryable: mapboxMap,
+            annotations: annotationsImpl,
             cameraAnimationsManager: internalCamera)
 
         // Initialize the attribution manager
@@ -424,7 +402,7 @@ open class MapView: UIView {
         ornaments = OrnamentsManager(
             options: OrnamentOptions(),
             view: self,
-            mapboxMap: mapboxMap,
+            onCameraChanged: mapboxMap.onCameraChanged,
             cameraAnimationsManager: internalCamera,
             infoButtonOrnamentDelegate: attributionDialogManager,
             logoView: LogoView(logoSize: .regular()),
@@ -433,50 +411,39 @@ open class MapView: UIView {
             attributionButton: InfoButtonOrnament())
 
         // Initialize/Configure location source and location manager
-        let locationProducer = dependencyProvider.makeLocationProducer(
-            mayRequestWhenInUseAuthorization: bundle.infoDictionary?["NSLocationWhenInUseUsageDescription"] != nil,
-            userInterfaceOrientationView: self)
-        let interpolatedLocationProducer = dependencyProvider.makeInterpolatedLocationProducer(
-            locationProducer: locationProducer,
-            displayLinkCoordinator: self)
-        location = dependencyProvider.makeLocationManager(
-            locationProducer: locationProducer,
-            interpolatedLocationProducer: interpolatedLocationProducer,
-            style: mapboxMap.style,
-            mapboxMap: mapboxMap,
-            displayLinkCoordinator: self)
-
-        annotations = AnnotationOrchestrator(
-            impl: dependencyProvider.makeAnnotationOrchestratorImpl(
-                in: self,
-                mapboxMap: mapboxMap,
-                mapFeatureQueryable: mapboxMap,
-                style: mapboxMap.style,
-                displayLinkCoordinator: self
-            )
+        location = LocationManager(
+            interfaceOrientationView: .weakRef(self),
+            displayLink: displayLinkSignalSubject.signal,
+            styleManager: mapboxMap,
+            mapboxMap: mapboxMap
         )
 
         // Initialize/Configure view annotations manager
         viewAnnotations = ViewAnnotationManager(
             containerView: viewAnnotationContainerView,
-            mapboxMap: mapboxMap)
+            mapboxMap: mapboxMap,
+            displayLink: displayLinkSignalSubject.signal)
 
-        viewport = Viewport(
-            impl: dependencyProvider.makeViewportImpl(
+        let safeAreaSignal = safeAreaSignalSubject.signal.skipRepeats()
+
+        viewport = ViewportManager(
+            impl: dependencyProvider.makeViewportManagerImpl(
                 mapboxMap: mapboxMap,
                 cameraAnimationsManager: internalCamera,
+                safeAreaInsets: safeAreaSignal,
+                isDefaultCameraInitialized: mapboxMap.isDefaultCameraInitialized,
                 anyTouchGestureRecognizer: gestures.anyTouchGestureRecognizer,
                 doubleTapGestureRecognizer: gestures.doubleTapToZoomInGestureRecognizer,
                 doubleTouchGestureRecognizer: gestures.doubleTouchToZoomOutGestureRecognizer),
-            interpolatedLocationProducer: interpolatedLocationProducer,
+            onPuckRender: location.onPuckRender,
             cameraAnimationsManager: internalCamera,
-            mapboxMap: mapboxMap)
+            mapboxMap: mapboxMap,
+            styleManager: mapboxMap)
     }
 
     deinit {
         displayLink?.invalidate()
-        cameraAnimatorsRunner.cancelAnimations()
-        cameraAnimatorsRunnerEnablable.isEnabled = false
+        cameraAnimatorsRunner.isEnabled = false
     }
 
     private func subscribeToLifecycleNotifications() {
@@ -601,12 +568,16 @@ open class MapView: UIView {
         if let metalView = metalView {
             mapboxMap.size = metalView.bounds.size
         }
+        safeAreaSignalSubject.value = self.safeAreaInsets
     }
 
     @_spi(Metrics) public var metricsReporter: MapViewMetricsReporter?
     private func updateFromDisplayLink(displayLink: CADisplayLink) {
-        let trace = OSLog.platform.beginInterval("MapView.displayLink")
-        defer { trace.end() }
+        let displayLinkTrace = OSLog.platform.beginInterval(SignpostName.mapViewDisplayLink,
+                                                            beginMessage: "CADisplayLink update")
+        defer {
+            displayLinkTrace?.end()
+        }
 
         metricsReporter?.beforeDisplayLinkCallback(displayLink: displayLink)
         defer { metricsReporter?.afterDisplayLinkCallback(displayLink: displayLink) }
@@ -615,18 +586,21 @@ open class MapView: UIView {
             return
         }
 
-        for participant in displayLinkParticipants.allObjects {
-            participant.participate()
+        OSLog.platform.withIntervalSignpost(SignpostName.mapViewDisplayLink, "DisplayLink participants") {
+            displayLinkSignalSubject.send()
         }
-        trace.event(message: "Participants")
 
-        cameraAnimatorsRunner.update()
-        trace.event(message: "Camera animations")
+        OSLog.platform.withIntervalSignpost(SignpostName.mapViewDisplayLink, "Camera animator runner") {
+            cameraAnimatorsRunner.update()
+        }
 
         if needsDisplayRefresh {
             needsDisplayRefresh = false
-            let trace = OSLog.platform.beginInterval("MetalView.draw")
-            defer { trace.end() }
+            let drawTrace = OSLog.platform.beginInterval(SignpostName.mapViewDisplayLink,
+                                                         beginMessage: "Draw")
+            defer {
+                drawTrace?.end()
+            }
             metricsReporter?.beforeMetalViewDrawCallback(metalView: metalView)
             metalView?.draw()
             metricsReporter?.afterMetalViewDrawCallback(metalView: metalView)
@@ -656,8 +630,7 @@ open class MapView: UIView {
         displayLink = nil
 
         guard let window = window else {
-            cameraAnimatorsRunner.cancelAnimations()
-            cameraAnimatorsRunnerEnablable.isEnabled = false
+            cameraAnimatorsRunner.isEnabled = false
             return
         }
 
@@ -669,12 +642,11 @@ open class MapView: UIView {
             selector: #selector(ForwardingDisplayLinkTarget.update(with:)))
 
         guard let displayLink = displayLink else {
-            cameraAnimatorsRunner.cancelAnimations()
-            cameraAnimatorsRunnerEnablable.isEnabled = false
+            cameraAnimatorsRunner.isEnabled = false
             return
         }
 
-        cameraAnimatorsRunnerEnablable.isEnabled = true
+        cameraAnimatorsRunner.isEnabled = true
 
         updateDisplayLinkPreferredFramesPerSecond()
 
@@ -707,10 +679,7 @@ extension MapView: DelegatingMapClientDelegate {
         }
 
         needsDisplayRefresh = true
-    }
-
-    internal func scheduleTask(forTask task: @escaping Task) {
-        fatalError("scheduleTask is not supported")
+        OSLog.platform.signpostEvent("Set needs redraw")
     }
 
     internal func getMetalView(for metalDevice: MTLDevice?) -> MTKView? {
@@ -726,6 +695,7 @@ extension MapView: DelegatingMapClientDelegate {
         metalView.isPaused = true
         metalView.enableSetNeedsDisplay = false
         metalView.presentsWithTransaction = false
+        metalView.sampleCount = antialiasingSampleCount
 
         insertSubview(metalView, at: 0)
 
@@ -756,12 +726,6 @@ extension MapView: DelegatingMapClientDelegate {
     }
 }
 
-extension MapView: DisplayLinkCoordinator {
-    func add(_ participant: DisplayLinkParticipant) {
-        displayLinkParticipants.add(participant)
-    }
-
-    func remove(_ participant: DisplayLinkParticipant) {
-        displayLinkParticipants.remove(participant)
-    }
+extension MapView {
+    var __displayLinkSignalForTests: Signal<Void> { displayLinkSignalSubject.signal }
 }

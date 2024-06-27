@@ -44,19 +44,6 @@
     <string gender="unknown" name="image_description">Billede</string>
     <string gender="unknown" name="imagebutton_description">Knap, billede</string>
     <string name="item_view_role_description">Fane</string>
-    <string name="mapbox_attributionErrorNoBrowser">Ingen webbrowser installeret på enheden, kan ikke åbne websiden.</string>
-    <string name="mapbox_attributionTelemetryMessage">Du er med til at gøre OpenStreetMap- og Mapbox-kort bedre ved at bidrage med anonyme brugsdata.</string>
-    <string name="mapbox_attributionTelemetryNegative">Stop med at deltage</string>
-    <string name="mapbox_attributionTelemetryNeutral">Mere info</string>
-    <string name="mapbox_attributionTelemetryPositive">Deltage</string>
-    <string name="mapbox_attributionTelemetryTitle">Gør Mapbox Maps bedre</string>
-    <string name="mapbox_attributionsDialogTitle">Drevet af Mapbox Maps</string>
-    <string name="mapbox_compassContentDescription">Kort kompas. Aktiver for at nulstille kortrotationen til nord.</string>
-    <string name="mapbox_privacy_policy">Mapbox Privatlivspolitik</string>
-    <string name="mapbox_telemetryImproveMap">Forbedre dette kort</string>
-    <string name="mapbox_telemetrySettings">Mapbox Telemetri</string>
-    <string name="mapbox_warning_attribution_disabled">Tilskrivning skal være aktiveret, hvis du bruger data fra kilder, der kræver det. Se https://docs.mapbox.com/help/getting-started/attribution/ for flere detaljer.</string>
-    <string name="mapbox_warning_logo_disabled">Mapbox-logoets ordmærke skal forblive aktiveret i overensstemmelse med vores servicevilkår. Se https://www.mapbox.com/legal/tos for flere detaljer.</string>
     <string name="material_clock_toggle_content_description">Vælg AM eller PM</string>
     <string name="material_hour_selection">Vælg time</string>
     <string name="material_hour_suffix">klokken %1$s</string>

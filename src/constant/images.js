@@ -51,4 +51,10 @@ export const IMAGES = {
     trailer: require('../assets/images/trailer.png'),
     mapview: require('../assets/images/mapview.png'),
     message: require('../assets/images/message.png'),
+    miles: require('../assets/images/miles.png'),
+    round: require('../assets/images/round.png'),
+    roundlocation: require('../assets/images/roundlocation.png'),
+    f: require('../assets/images/f.png'),
+    user1: require('../assets/images/user1.png'),
+    truck1: require('../assets/images/truck1.png'),
 }

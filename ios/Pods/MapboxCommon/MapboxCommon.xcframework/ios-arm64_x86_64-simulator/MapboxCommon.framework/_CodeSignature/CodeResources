@@ -8,37 +8,25 @@
 		<data>
 		9HeBhWG2Qd28Fz0N1+/WwRrlbh0=
 		</data>
+		<key>Headers/MBXAccuracyLevel.h</key>
+		<data>
+		T+06Sjn8WUgYT7HbmEMqk72uaws=
+		</data>
 		<key>Headers/MBXCancelable.h</key>
 		<data>
-		wSbw6ZEWwI4IDMJxXo/fU3xPLic=
+		aw38rIPSXilfpYvcyKQlnxJVRYI=
 		</data>
-		<key>Headers/MBXDataRef.h</key>
+		<key>Headers/MBXCoordinate2D.h</key>
 		<data>
-		RlugCkj6luxkFYUB5MuOG2zSyhg=
+		Ds8K233a83QfifzBb0nUd9EHgmk=
 		</data>
-		<key>Headers/MBXDownloadError.h</key>
+		<key>Headers/MBXDeviceLocationProvider.h</key>
 		<data>
-		0vX1V/JVobVbyi3c2TdoXFxZMwA=
+		zURgJi79bswNJt7WeB7JUN8XbmY=
 		</data>
-		<key>Headers/MBXDownloadErrorCode.h</key>
+		<key>Headers/MBXExceptionHandler.h</key>
 		<data>
-		fFXLLpdVUuTVcFe63untPcGrh/I=
-		</data>
-		<key>Headers/MBXDownloadOptions.h</key>
-		<data>
-		/SJh5pIhP4FW0JU89e+jAn3vUDQ=
-		</data>
-		<key>Headers/MBXDownloadState.h</key>
-		<data>
-		mDS24BXEr3Vu3vn38HZ4mMKB91M=
-		</data>
-		<key>Headers/MBXDownloadStatus.h</key>
-		<data>
-		OHrpD9N3kv4cuhCNXthQdaxTNcc=
-		</data>
-		<key>Headers/MBXDownloadStatusCallback.h</key>
-		<data>
-		fd2DqGd/DXBmvowfmyQj5hr0TMA=
+		p6h8Im2Hqh07h7ky5z4m7wCwmyc=
 		</data>
 		<key>Headers/MBXFeature.h</key>
 		<data>
@@ -48,9 +36,9 @@
 		<data>
 		ueqs8wKmVhcTq09WUOaaMEIImTY=
 		</data>
-		<key>Headers/MBXHttpHeaders.h</key>
+		<key>Headers/MBXGetLocationCallback.h</key>
 		<data>
-		j4qhGeS1UPIax8SMOmSiT6Ishxg=
+		tlEYmpLgi3O5fHZbvbReP0PJ2xo=
 		</data>
 		<key>Headers/MBXHttpMethod.h</key>
 		<data>
@@ -58,7 +46,7 @@
 		</data>
 		<key>Headers/MBXHttpRequest.h</key>
 		<data>
-		escXd2NjGzww6gsAFh+L8j5+XoY=
+		oEvkuWgjk52XPyjgVsSB+jT8B7A=
 		</data>
 		<key>Headers/MBXHttpRequestError.h</key>
 		<data>
@@ -68,9 +56,17 @@
 		<data>
 		O/RwQdaCj0gphqwoH/SH7jDuvR0=
 		</data>
+		<key>Headers/MBXHttpRequestFlags.h</key>
+		<data>
+		C2HFzbdxb8ZThPvAo42VBGlR0G0=
+		</data>
+		<key>Headers/MBXHttpRequestOrResponse.h</key>
+		<data>
+		j3bz3lQiwXCaBLbvAxfCyQnsNpk=
+		</data>
 		<key>Headers/MBXHttpResponse.h</key>
 		<data>
-		PoCMZ/HSPvemndVFDqxSfyXEjnc=
+		Sri+zheT9VnaQDYnNOq97UZGxa4=
 		</data>
 		<key>Headers/MBXHttpResponseCallback.h</key>
 		<data>
@@ -78,59 +74,35 @@
 		</data>
 		<key>Headers/MBXHttpResponseData.h</key>
 		<data>
-		H0O0ar4liOEvU4w66iUnVHufaEo=
+		ijU8mjIVHeSnQrN28q+gKOQIpdk=
 		</data>
 		<key>Headers/MBXHttpServiceFactory.h</key>
 		<data>
-		6vTFHB2ea1ldNaxqULQJcELokFI=
+		fhDOM2TWXi5mh+ZoFuILH2ClP4c=
 		</data>
 		<key>Headers/MBXHttpServiceInterceptorInterface.h</key>
 		<data>
-		fPkqMt2gDtkmFwUYtyCLSgBzIGo=
+		iDt30pBrZHIBJZUEuOO1OUMTFSw=
 		</data>
-		<key>Headers/MBXHttpServiceInterface.h</key>
+		<key>Headers/MBXHttpServiceInterceptorRequestContinuation.h</key>
 		<data>
-		8DtfWSEL3fQDENTQBiw0QhJ2VSk=
+		IForJGoG1Ct96s97WBM9yUeYUm0=
 		</data>
-		<key>Headers/MBXLiveTrackingActivityType.h</key>
+		<key>Headers/MBXHttpServiceInterceptorResponseContinuation.h</key>
 		<data>
-		mFCUE9f1Fa4KcqMjcCCi0hUDT9s=
+		q01+5JjWTpzZfXFJBacXZdW/K5E=
 		</data>
-		<key>Headers/MBXLiveTrackingClientAccuracyCategory.h</key>
+		<key>Headers/MBXIntervalSettings.h</key>
 		<data>
-		ZljGVthHfNWIso+Dg2YU/gCKevs=
+		vxnhuoQMaWjon+uxn4F/iQXYQqc=
 		</data>
-		<key>Headers/MBXLiveTrackingClientCapabilities.h</key>
+		<key>Headers/MBXLocation+Additions.h</key>
 		<data>
-		ULhPXORK454OvqJqeHQfVdk7mIA=
-		</data>
-		<key>Headers/MBXLiveTrackingClientLifecycleMode.h</key>
-		<data>
-		JLiU4S/asLir3rHPv9HJfy/uNz4=
-		</data>
-		<key>Headers/MBXLiveTrackingClientMinimumDisplacementCategory.h</key>
-		<data>
-		ZWabc9MK5uTbSP1SOYKUpLZhWVw=
-		</data>
-		<key>Headers/MBXLiveTrackingClientSettings.h</key>
-		<data>
-		Tj0IWnMswamP+0Yhh/nMXjtltAM=
-		</data>
-		<key>Headers/MBXLiveTrackingClients.h</key>
-		<data>
-		XZbtgoxLFD+4LYhBIHIse3IRd6c=
-		</data>
-		<key>Headers/MBXLiveTrackingState.h</key>
-		<data>
-		u28mg0N3ATJnhTr67cbu9Vn37Zg=
+		LwYOnn6wUWqLqyVyN8XRB8tujXI=
 		</data>
 		<key>Headers/MBXLocation.h</key>
 		<data>
-		dfGvQRm1e9fw8aMUmJhf4NI0AFk=
-		</data>
-		<key>Headers/MBXLocationClientStartStopCallback.h</key>
-		<data>
-		+69dtShfPGPfSSReghBDlzo1oPk=
+		b/KB6QW1vZJziac50L+VVKzaEkk=
 		</data>
 		<key>Headers/MBXLocationError.h</key>
 		<data>
@@ -144,9 +116,21 @@
 		<data>
 		pwUUAgvCA2lN65txwFrtyQHx5Yo=
 		</data>
+		<key>Headers/MBXLocationObserver.h</key>
+		<data>
+		Fei7kA57ew2D5WLDU7I03Tn6qAs=
+		</data>
+		<key>Headers/MBXLocationProvider.h</key>
+		<data>
+		OprNeE6+rmDxgKxKGIotEhdXOkY=
+		</data>
+		<key>Headers/MBXLocationProviderRequest.h</key>
+		<data>
+		VxL1oK4TrmScVYUJUUjkbXeJQ0Y=
+		</data>
 		<key>Headers/MBXLocationServiceFactory.h</key>
 		<data>
-		aAXPw2h5IT+JC0PMgrLxusFr8cs=
+		r6RBpwMbLxWfmNvYeIrNhuK1xVQ=
 		</data>
 		<key>Headers/MBXLocationServiceObserver.h</key>
 		<data>
@@ -168,6 +152,10 @@
 		<data>
 		h1qwwyXHMTsXRrrS1FqcwlJ3XXE=
 		</data>
+		<key>Headers/MBXMapboxOptions.h</key>
+		<data>
+		vv3vsaLgT0msWhD3EpyyD22W1ZE=
+		</data>
 		<key>Headers/MBXNetworkRestriction.h</key>
 		<data>
 		bgeZA7YXSQYIJ9LilYjqByS7ZbY=
@@ -180,13 +168,17 @@
 		<data>
 		M3XPb8MV1y8G/GH4cVI140fkRas=
 		</data>
-		<key>Headers/MBXResultCallback.h</key>
+		<key>Headers/MBXSdkInformation.h</key>
 		<data>
-		Lf0SAXTCTigkiSCFtW6BQS6QD70=
+		BJ4srLuskIEknJw1hHuUPGgk70U=
+		</data>
+		<key>Headers/MBXSettingsService.h</key>
+		<data>
+		NRp4NfRdsXMYGsH6NOwheDHIxHk=
 		</data>
 		<key>Headers/MBXSettingsServiceFactory.h</key>
 		<data>
-		Yvi9W2SLfA6Wtp6Qvk+iySI6QBU=
+		HGiwv1J4uWVICSA6St1CQiaYnbE=
 		</data>
 		<key>Headers/MBXSettingsServiceStorageType.h</key>
 		<data>
@@ -198,7 +190,7 @@
 		</data>
 		<key>Headers/MBXTileRegion.h</key>
 		<data>
-		Am7SwHFgjUASYeuYNIxGPAfB5B0=
+		Dl7EdYJzIzwGqCwabz3hezpRc0k=
 		</data>
 		<key>Headers/MBXTileRegionError.h</key>
 		<data>
@@ -210,7 +202,7 @@
 		</data>
 		<key>Headers/MBXTileRegionLoadOptions.h</key>
 		<data>
-		Kns2jxyjXiJw4pnMqH9zMzLe3U0=
+		xFJx7fhPrd8qA52ZwccX385bX7o=
 		</data>
 		<key>Headers/MBXTileRegionLoadProgress.h</key>
 		<data>
@@ -222,51 +214,15 @@
 		</data>
 		<key>Headers/MBXTileStore.h</key>
 		<data>
-		0Wa69zKg7s58iQyfgS/XyM5e+Q0=
+		eqvm2wXLoR7TzYA7B9CSvUEdduQ=
 		</data>
 		<key>Headers/MBXTileStoreOptions.h</key>
 		<data>
-		jFdNA4IdXwMrfl9RDtV9xR7Tqzs=
+		EA7nIV0nGWZx0J3WbhDcFUFsqAg=
 		</data>
 		<key>Headers/MBXTilesetDescriptor.h</key>
 		<data>
 		6AKVxURM44Co5hsAzncJqdsQtrU=
-		</data>
-		<key>Headers/MBXUAComponents.h</key>
-		<data>
-		Pgk0pnIxCxxVXSYJvO/tHlCINxQ=
-		</data>
-		<key>Headers/MBXUploadError.h</key>
-		<data>
-		y7qKu7j3XIRZT45K2fs3cDfhaDA=
-		</data>
-		<key>Headers/MBXUploadErrorCode.h</key>
-		<data>
-		hsV0VuVvrMpeu7beHmWyRyv3HEc=
-		</data>
-		<key>Headers/MBXUploadOptions.h</key>
-		<data>
-		PD5NA9NgGfhSBD0XiBdVYQGAd0o=
-		</data>
-		<key>Headers/MBXUploadServiceFactory.h</key>
-		<data>
-		CgCLT/BIiwgjD3eIYs+YMuLjxJI=
-		</data>
-		<key>Headers/MBXUploadServiceInterface.h</key>
-		<data>
-		f++gQeD/XFo5htY0LJKryyLVpVI=
-		</data>
-		<key>Headers/MBXUploadState.h</key>
-		<data>
-		QzmmmduD/771g1c3nUqpCCHN43g=
-		</data>
-		<key>Headers/MBXUploadStatus.h</key>
-		<data>
-		sMHC6VPzqqmTqcxq5Jq8J6M22wc=
-		</data>
-		<key>Headers/MBXUploadStatusCallback.h</key>
-		<data>
-		fsDkXWTpnbSjKrcmBRTUJdJK/BQ=
 		</data>
 		<key>Headers/MBXValueConverter.h</key>
 		<data>
@@ -278,31 +234,39 @@
 		</data>
 		<key>Headers/MapboxCommon-Swift.h</key>
 		<data>
-		if4tkhS5bQwQe1VOgkmGm1OsXdE=
+		kOUJYy9ocpt+ToVvOCuML6nqFjU=
 		</data>
 		<key>Headers/MapboxCommon.h</key>
 		<data>
-		E71qfxXGCtwoVpFaKUNZUC34hsg=
+		igI84bE0vgfnExY73RyE3E7md8g=
 		</data>
 		<key>Headers/MapboxHttp.h</key>
 		<data>
-		qS31cmi0sNEuw9wnX77UMIJmymU=
+		ExlkHBE7t1yhE+W75G91SGpMWow=
 		</data>
 		<key>Headers/MapboxLocation.h</key>
 		<data>
-		w3GWOL6tqHComFsWXr9eXN7FzkU=
+		Se0izA9zAAnezOVKdX77EsTQZ8Q=
 		</data>
 		<key>Headers/MapboxLogging.h</key>
 		<data>
 		BPsBKzqNKAGfV5R8QW3jkqoq4rs=
 		</data>
+		<key>Headers/MapboxMapboxOptions.h</key>
+		<data>
+		t3oK35N1VXZiD2of6rDkfYSct+8=
+		</data>
 		<key>Headers/MapboxOfflineSwitch.h</key>
 		<data>
 		QTXL0qYWv2OBP9ib1fbmDYq75YM=
 		</data>
+		<key>Headers/MapboxSdkInformation.h</key>
+		<data>
+		10Ea9WPXVfWfjcXetX6SSXtrERc=
+		</data>
 		<key>Headers/MapboxSettingsService.h</key>
 		<data>
-		SV1o5SjfkeIa6v4mElR5bVB6YkY=
+		djh53woT6H/pTcsMUrq0DQ/bg9Q=
 		</data>
 		<key>Headers/MapboxTileStore.h</key>
 		<data>
@@ -312,57 +276,53 @@
 		<data>
 		2RR2uVsDA5kuBrssS7P0u/ptE5o=
 		</data>
-		<key>Headers/MapboxUpload.h</key>
-		<data>
-		u+j1z0S7o9SsizdRK8Jbh84VgXw=
-		</data>
 		<key>Headers/MapboxValue.h</key>
 		<data>
 		aEJrkLY7/R1NKcreM6V0EXVloWg=
 		</data>
 		<key>Info.plist</key>
 		<data>
-		MFM1l2QDN2mwKcH9rn/kkPsQgXE=
+		JVb9Ja0pGfKuariwoBgHPErVCkg=
 		</data>
 		<key>Modules/MapboxCommon.swiftmodule/arm64-apple-ios-simulator.abi.json</key>
 		<data>
-		5jQJYXWyPXX2UqW5EoSQHerJd38=
+		X8von1rFHoe/hvktW+AzwkQe+1I=
 		</data>
 		<key>Modules/MapboxCommon.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		jXbLSMvGsqr7ftdtBma3QLnO3po=
+		8uWh/8aUECmx3WjTU3odnGNQmSg=
 		</data>
 		<key>Modules/MapboxCommon.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		jArPW8QfsBUgV97AT7Gzzal/xjw=
+		xrY1n1mFfKYnsTiNFDCynZpLr/o=
 		</data>
 		<key>Modules/MapboxCommon.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		jXbLSMvGsqr7ftdtBma3QLnO3po=
+		8uWh/8aUECmx3WjTU3odnGNQmSg=
 		</data>
 		<key>Modules/MapboxCommon.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		8eh3z/iYtng4wTwk8xeUJG52eOc=
+		RZhbtbWYTLEoRU2y5Xqx4NFFINU=
 		</data>
 		<key>Modules/MapboxCommon.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<data>
-		5jQJYXWyPXX2UqW5EoSQHerJd38=
+		X8von1rFHoe/hvktW+AzwkQe+1I=
 		</data>
 		<key>Modules/MapboxCommon.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<data>
-		M02znSrpetN5ICcNB5+cnudRuJk=
+		rcDjva2yv1dkV4KecD2MmBLXErg=
 		</data>
 		<key>Modules/MapboxCommon.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<data>
-		TsGUG2CdOnqjjK4+JZVCwIIF5hQ=
+		Sm98eORv18bBWhiPEFkheteCf6g=
 		</data>
 		<key>Modules/MapboxCommon.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<data>
-		M02znSrpetN5ICcNB5+cnudRuJk=
+		rcDjva2yv1dkV4KecD2MmBLXErg=
 		</data>
 		<key>Modules/MapboxCommon.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<data>
-		EP2rsNZ4/bBK1MtxHDuWBMLOySE=
+		r+OCT6ts+HkHq3W3QtzLLYcZXIk=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -374,7 +334,7 @@
 		</data>
 		<key>PrivacyInfo.xcprivacy</key>
 		<data>
-		9xRwzMiFIXLL1s5wxqiOYleT4yg=
+		b2f91Hy40ZrF9zJ7lu7O1lfXRlE=
 		</data>
 		<key>PrivateHeaders/MBXBatteryChargingStatusCallback_Internal.h</key>
 		<data>
@@ -382,7 +342,7 @@
 		</data>
 		<key>PrivateHeaders/MBXBatteryMonitorFactory_Internal.h</key>
 		<data>
-		WcgKgcWQYVR29o27avQiRoBnex8=
+		z6McqIKHkXXcj67MKsp14thashc=
 		</data>
 		<key>PrivateHeaders/MBXBatteryMonitorInterface_Internal.h</key>
 		<data>
@@ -390,7 +350,7 @@
 		</data>
 		<key>PrivateHeaders/MBXBatteryMonitorObserver_Internal.h</key>
 		<data>
-		0AK9okNAwxV9hGdWjSmJjgLKwDY=
+		+45eSrJUbRb4bd2tl0suqUHCyG0=
 		</data>
 		<key>PrivateHeaders/MBXBillingServiceErrorCode_Internal.h</key>
 		<data>
@@ -402,15 +362,19 @@
 		</data>
 		<key>PrivateHeaders/MBXBillingServiceFactory_Internal.h</key>
 		<data>
-		FW3aEnvc1Qc+UA71We/hbW5d6i0=
+		9L0HPWZ4kHNB8OQUExU0P4ib214=
 		</data>
-		<key>PrivateHeaders/MBXBillingServiceInterface_Internal.h</key>
+		<key>PrivateHeaders/MBXBillingService_Internal.h</key>
 		<data>
-		09aqNtJZFACGCsYr57EwFQQygcc=
+		n7FInqcd7kkr3iCyTyJ18E3vDzA=
 		</data>
 		<key>PrivateHeaders/MBXBillingSessionStatus_Internal.h</key>
 		<data>
 		EFy3Wi2pN+ldVGnFwOkLr+wYvIg=
+		</data>
+		<key>PrivateHeaders/MBXBuffer_Internal.h</key>
+		<data>
+		r5NBwikB+bzJK8GhMsQQ4wAiAh0=
 		</data>
 		<key>PrivateHeaders/MBXCleanupManager_Internal.h</key>
 		<data>
@@ -444,6 +408,10 @@
 		<data>
 		FCXr+OgBE79ozQ8XzT6sOf7ufTk=
 		</data>
+		<key>PrivateHeaders/MBXCrashEvent_Internal.h</key>
+		<data>
+		qmQf5cEqitaymsK/NLzByHQ+irU=
+		</data>
 		<key>PrivateHeaders/MBXDeferredDeliveryOverflowPolicy_Internal.h</key>
 		<data>
 		YdN+Cu/M1aiyEykdC6LsClpqUiw=
@@ -456,9 +424,21 @@
 		<data>
 		NHOYgocUc5zuyPJ0d5cwU5RET2o=
 		</data>
+		<key>PrivateHeaders/MBXDeviceLocationProviderFactory_Internal.h</key>
+		<data>
+		TgeAKvIiUYK87YYHMMNYrHL+JgE=
+		</data>
+		<key>PrivateHeaders/MBXDownloadOptions_Internal.h</key>
+		<data>
+		/vIYEcDExRL1Cgb1u9u7qBcTIgM=
+		</data>
+		<key>PrivateHeaders/MBXDownloadStatusCallback_Internal.h</key>
+		<data>
+		Z0MvVqqXuADqB6zBe7aWeqAHZ2w=
+		</data>
 		<key>PrivateHeaders/MBXDownloadStatus_Internal.h</key>
 		<data>
-		oJUbGxcOeG6RKqdJJyshwnDeyUY=
+		Ebq4Z+yRbq5j740aU51inGevw2c=
 		</data>
 		<key>PrivateHeaders/MBXEventPriority_Internal.h</key>
 		<data>
@@ -468,13 +448,9 @@
 		<data>
 		SEzoaEERD4G/6eYuHW4KI4nff7c=
 		</data>
-		<key>PrivateHeaders/MBXEventsBuilder_Internal.h</key>
-		<data>
-		dqU+iUTvQBHAJFsB1qOYbdDi5Qs=
-		</data>
 		<key>PrivateHeaders/MBXEventsServerOptions_Internal.h</key>
 		<data>
-		P/5v46Y+mQSsUTB45k7ZTz8LTpI=
+		RYXC/ipyTFMSIUpxQ/Jqwqoy2Fc=
 		</data>
 		<key>PrivateHeaders/MBXEventsServiceErrorCode_Internal.h</key>
 		<data>
@@ -490,19 +466,19 @@
 		</data>
 		<key>PrivateHeaders/MBXEventsServiceResponseCallback_Internal.h</key>
 		<data>
-		0qUgdm2mkOrt4xdiTFwns4jGmXA=
+		FlK1pOUhjSyx6ksX70Q6ThKNFZI=
 		</data>
 		<key>PrivateHeaders/MBXEventsService_Internal.h</key>
 		<data>
-		880xD3W3IoDO2Iu3qu7ckw9A50s=
+		GKR4pfcp6V/nwJo0I8hZ9IzetY8=
 		</data>
 		<key>PrivateHeaders/MBXExpected.h</key>
 		<data>
 		Qmp+crv2IjIBwLiDMDNWiKQ3jsI=
 		</data>
-		<key>PrivateHeaders/MBXFeatureTelemetryCountersV2_Internal.h</key>
+		<key>PrivateHeaders/MBXFeatureTelemetryCounter_Internal.h</key>
 		<data>
-		45sjx/Do0NTA0TDvIKZA41ScvYM=
+		/dWwjY92TmDOX6l6cAWgD9DyQfE=
 		</data>
 		<key>PrivateHeaders/MBXFlushOperationResultCallback_Internal.h</key>
 		<data>
@@ -516,17 +492,37 @@
 		<data>
 		TezjDNfkTT1tQu8CpSioXYZ8z7U=
 		</data>
-		<key>PrivateHeaders/MBXGetLocationCallback_Internal.h</key>
+		<key>PrivateHeaders/MBXHttpBackendRequestObserver_Internal.h</key>
 		<data>
-		Hgd+xhHfOsYbel4l9qxq+gc1l9o=
+		Kg5V/9j+5fv/3XutFJsHMUiW8oQ=
 		</data>
-		<key>PrivateHeaders/MBXHttpCertificatePinsProvider_Internal.h</key>
+		<key>PrivateHeaders/MBXHttpBackendRequest_Internal.h</key>
 		<data>
-		J6qC+2Ih4A5F+vcjJRWfY1DeQKw=
+		LaFTrSaABb0lfi3EThRnLDrBR3Q=
+		</data>
+		<key>PrivateHeaders/MBXHttpBackendResponseData_Internal.h</key>
+		<data>
+		tRig9UhZCR8upqwGtlpHb86xTPw=
+		</data>
+		<key>PrivateHeaders/MBXHttpBackendService_Internal.h</key>
+		<data>
+		Jx1VKV0sbQbVuj+17Fd3qGqCsCw=
+		</data>
+		<key>PrivateHeaders/MBXHttpHeaders_Internal.h</key>
+		<data>
+		IvsfGe3bwZA6N9ztpuC7Vr1D1V8=
 		</data>
 		<key>PrivateHeaders/MBXHttpResponse_Internal.h</key>
 		<data>
-		hJWlJSX8XVg9ff/ZclL+C8IvuqI=
+		5449y0oPfF97L1oIHroUxqgdVJI=
+		</data>
+		<key>PrivateHeaders/MBXHttpServiceFactory_Internal.h</key>
+		<data>
+		rMGts+Ln1wvbXbrGMzY1ZKWTbPA=
+		</data>
+		<key>PrivateHeaders/MBXHttpServiceInterface_Internal.h</key>
+		<data>
+		HFP77YAbqPV94V/xfejOjtV9p5g=
 		</data>
 		<key>PrivateHeaders/MBXLifecycleMonitorFactory_Internal.h</key>
 		<data>
@@ -548,21 +544,13 @@
 		<data>
 		0cita7vWvyPm1bS+Fo3g70yfVLs=
 		</data>
-		<key>PrivateHeaders/MBXLiveTrackingClientObserver_Internal.h</key>
-		<data>
-		y7XXiEOdBNmWVexnDxo1x9R5Vls=
-		</data>
-		<key>PrivateHeaders/MBXLiveTrackingClient_Internal.h</key>
-		<data>
-		HQI8C8LKNlW31yAu97y2pN8ZPZ8=
-		</data>
 		<key>PrivateHeaders/MBXLocationServiceFactory_Internal.h</key>
 		<data>
-		g9mK1NmJcpgAykR6DA1DlS8yu7Y=
+		wjTziHGQRueAjjxKKKv2Xx4XNTA=
 		</data>
 		<key>PrivateHeaders/MBXLocationService_Internal.h</key>
 		<data>
-		IbSOzD64VotWz6xH6ZQ/pykT6Oc=
+		x5bTmEFwQznT1zwh5oCwzAKccvM=
 		</data>
 		<key>PrivateHeaders/MBXLog_Internal.h</key>
 		<data>
@@ -571,6 +559,26 @@
 		<key>PrivateHeaders/MBXMaploadSKUIdentifier_Internal.h</key>
 		<data>
 		4hXTud0qDhwg//I7sTOWckLAiqw=
+		</data>
+		<key>PrivateHeaders/MBXMetricsServiceFactory_Internal.h</key>
+		<data>
+		gvGYYvcxqFxBamNRhrUNW2+GBLM=
+		</data>
+		<key>PrivateHeaders/MBXMetricsServiceSerializeCallback_Internal.h</key>
+		<data>
+		9qihlxnxPDzuBajFHDVYtSw0DrA=
+		</data>
+		<key>PrivateHeaders/MBXMetricsService_Internal.h</key>
+		<data>
+		vBet7ld2Q6+LxvpHcMuDEMjDkfU=
+		</data>
+		<key>PrivateHeaders/MBXMetricsSource_Internal.h</key>
+		<data>
+		2w4+KwYYbVV1CM30xPsha8ipWzU=
+		</data>
+		<key>PrivateHeaders/MBXMetrics_Internal.h</key>
+		<data>
+		cIvqvDW7xEaPm/ppsdwjB0gglO8=
 		</data>
 		<key>PrivateHeaders/MBXMovementInfoCallback_Internal.h</key>
 		<data>
@@ -582,7 +590,7 @@
 		</data>
 		<key>PrivateHeaders/MBXMovementModeObserver_Internal.h</key>
 		<data>
-		4F/JZVsWopuWku+vYlH9FZO1hjY=
+		1dauXvPC8iitecnrbNQADixOj+8=
 		</data>
 		<key>PrivateHeaders/MBXMovementModeProvider_Internal.h</key>
 		<data>
@@ -610,7 +618,7 @@
 		</data>
 		<key>PrivateHeaders/MBXOfflineSwitchObserver_Internal.h</key>
 		<data>
-		jjPVwfW5tiAgZgUYWz7SWDaZsDk=
+		Pi1N7+56QSJynmT6UQERyl/WFOE=
 		</data>
 		<key>PrivateHeaders/MBXOfflineSwitch_Internal.h</key>
 		<data>
@@ -623,6 +631,10 @@
 		<key>PrivateHeaders/MBXOnValueChanged_Internal.h</key>
 		<data>
 		gvtPY2zGNpefwmVYT+McQOcGIcA=
+		</data>
+		<key>PrivateHeaders/MBXPlatformStreamFactory_Internal.h</key>
+		<data>
+		VtoNeEDi8qrbGtXSf4IDQVMWLsM=
 		</data>
 		<key>PrivateHeaders/MBXPlatform_Internal.h</key>
 		<data>
@@ -638,15 +650,19 @@
 		</data>
 		<key>PrivateHeaders/MBXReachabilityInterface_Internal.h</key>
 		<data>
-		LMDQhyc7JFX/1svPWbKC30q3E4g=
+		O/2WiDxYbCDedl55SNAa4p9yKUo=
+		</data>
+		<key>PrivateHeaders/MBXReadStream_Internal.h</key>
+		<data>
+		zArIU1ieluGyR+mfUNVu1URKPA4=
 		</data>
 		<key>PrivateHeaders/MBXResourceData_Internal.h</key>
 		<data>
-		srpnYnS9E6XZ5BvwNtK28n5evpE=
+		pWX2zbOdvwoWcd8coM5mtbeg7U8=
 		</data>
 		<key>PrivateHeaders/MBXResourceDescription_Internal.h</key>
 		<data>
-		t7UOSAKCGAh0DhglxiqABvOLWkw=
+		hMcW2Jxhtg9Abt7nDCDrUIiPj/M=
 		</data>
 		<key>PrivateHeaders/MBXResourceLoadErrorType_Internal.h</key>
 		<data>
@@ -678,43 +694,39 @@
 		</data>
 		<key>PrivateHeaders/MBXResourceLoadResult_Internal.h</key>
 		<data>
-		LGbYsdVB33w1zyFxFhA6RObgrHE=
+		i3pNAU2j2gKk0HncMvlEGsb/5EU=
 		</data>
 		<key>PrivateHeaders/MBXResourceLoadStatus_Internal.h</key>
 		<data>
 		CPXPXpcxwLEJf9fd3US/82my2XQ=
 		</data>
+		<key>PrivateHeaders/MBXResultCallback_Internal.h</key>
+		<data>
+		8Tp2zIx4IcTxCpDRGhfVEJ69TWs=
+		</data>
 		<key>PrivateHeaders/MBXSdkInfoRegistryFactory_Internal.h</key>
 		<data>
-		+kEYkRazsMHfqrFWGyY4Q7wFEgE=
+		3IFp8maSxDZOZyAP31upjBI7FiY=
 		</data>
-		<key>PrivateHeaders/MBXSdkInfoRegistryInterface_Internal.h</key>
+		<key>PrivateHeaders/MBXSdkInfoRegistry_Internal.h</key>
 		<data>
-		3zHbF4FU35D4Oc3L1DYZ3RhNmTU=
+		lr3gjj1pPxzdS/83Cj2Wchc7rH4=
 		</data>
 		<key>PrivateHeaders/MBXSdkInformation_Internal.h</key>
 		<data>
-		XyPOjFN1sYjU+d/gf3vTFNLsh1g=
+		QowhmEjRYWTleFQPe+sgVspPPjI=
 		</data>
 		<key>PrivateHeaders/MBXSessionSKUIdentifier_Internal.h</key>
 		<data>
 		Wdm8Ij+u3kh5ys5oQqb4IqmfA64=
 		</data>
-		<key>PrivateHeaders/MBXSettingsServiceFactory_Internal.h</key>
+		<key>PrivateHeaders/MBXSettingsService_Internal.h</key>
 		<data>
-		MT3XptLSP47wZl4FNWmTyhF5E8U=
-		</data>
-		<key>PrivateHeaders/MBXSettingsServiceInterface_Internal.h</key>
-		<data>
-		jH0hpSy8ziAdroFxAmNGZFpLE4M=
-		</data>
-		<key>PrivateHeaders/MBXSystemInformationProvider_Internal.h</key>
-		<data>
-		4utdpoNNLYwRxvZQhRuYkvKQE6s=
+		QXQhMwAkBLnIjfkZNhq1hkRAVZI=
 		</data>
 		<key>PrivateHeaders/MBXSystemInformation_Internal.h</key>
 		<data>
-		WJK88Ex5XU4LwAYar1K3ghR7NsM=
+		nEMkVhQo8aVRqM4zRRdRUSnfcSk=
 		</data>
 		<key>PrivateHeaders/MBXTelemetryCollectionStateObserver_Internal.h</key>
 		<data>
@@ -726,15 +738,15 @@
 		</data>
 		<key>PrivateHeaders/MBXTelemetryService_Internal.h</key>
 		<data>
-		A75scbSC3ClLRES254d4P5Btexo=
+		2sjYK1Q7hOHdWibQi4bMJ51q304=
 		</data>
 		<key>PrivateHeaders/MBXTelemetryUtilsResponseCallback_Internal.h</key>
 		<data>
-		sHjOZYkj0CKL3RCp2hXgaIDYS8A=
+		miIx38AsIA6XGsJmwVDo6tCRm+o=
 		</data>
 		<key>PrivateHeaders/MBXTelemetryUtils_Internal.h</key>
 		<data>
-		YYFH86Pa0gHJ8ibwzm0Dy+xpTQU=
+		5eqbZzQg8lJIwTCbjCQtDP1QT4U=
 		</data>
 		<key>PrivateHeaders/MBXTileRegionBooleanCallback_Internal.h</key>
 		<data>
@@ -752,29 +764,49 @@
 		<data>
 		PDzj2gXz6zLfh7eVibhE1Y5JDSw=
 		</data>
+		<key>PrivateHeaders/MBXTileRegion_Internal.h</key>
+		<data>
+		f6DjWww9C48AZ7oQLOVrvwGpZPo=
+		</data>
 		<key>PrivateHeaders/MBXTileRegionsCallback_Internal.h</key>
 		<data>
 		l7SsgVuzlGfhhl26ZssQulUMiEk=
 		</data>
 		<key>PrivateHeaders/MBXTileStoreObserver_Internal.h</key>
 		<data>
-		fPy78PP/H3K07cq7OtbOlIPik9Y=
+		9VZzJXLxSna2ELutd71BL/biLUU=
 		</data>
 		<key>PrivateHeaders/MBXTileStore_Internal.h</key>
 		<data>
-		fw9SaMVN3ynBFQSX1fgDrd2ebyw=
+		/n+hjq2LGYzChFK+uMtXFsNQGNw=
+		</data>
+		<key>PrivateHeaders/MBXTransferErrorCode_Internal.h</key>
+		<data>
+		HqcxHDvOCvOMcBwmhwFNpuHYsbw=
+		</data>
+		<key>PrivateHeaders/MBXTransferError_Internal.h</key>
+		<data>
+		JKkfMbokySamAyovewtfpLnYYzg=
+		</data>
+		<key>PrivateHeaders/MBXTransferState_Internal.h</key>
+		<data>
+		Q3EMXWSE5tQz0BeKZtPZNoTYIRs=
 		</data>
 		<key>PrivateHeaders/MBXTurnstileEvent_Internal.h</key>
 		<data>
-		EupxUt5rclJQf1BiMJgf8AJO7Xk=
+		O1FEWSJR5vVYVOtsG1RjXdcNH4g=
 		</data>
-		<key>PrivateHeaders/MBXUploadServiceFactory_Internal.h</key>
+		<key>PrivateHeaders/MBXUploadOptions_Internal.h</key>
 		<data>
-		jYDqiz/zX+jwMtztmv6SiI+cIEA=
+		eHiAPT5clq7KTcvu8n/xkOc+Rxo=
+		</data>
+		<key>PrivateHeaders/MBXUploadStatusCallback_Internal.h</key>
+		<data>
+		KRHn4E67wOfhKgmYQ/T84Lotp84=
 		</data>
 		<key>PrivateHeaders/MBXUploadStatus_Internal.h</key>
 		<data>
-		JFwG26YVpV6XLhsuqt0n7aW08Zk=
+		tL/ZhTRX+0GVW+krBGZu5oYa/lI=
 		</data>
 		<key>PrivateHeaders/MBXUserSKUIdentifier_Internal.h</key>
 		<data>
@@ -798,7 +830,7 @@
 		</data>
 		<key>PrivateHeaders/MapboxBillingService_Internal.h</key>
 		<data>
-		jueARUJI2C+UmNOShJUvhPoeXVw=
+		EUDz8B7blCWzX7MmUiPLF44M5FA=
 		</data>
 		<key>PrivateHeaders/MapboxCleanupManager_Internal.h</key>
 		<data>
@@ -806,7 +838,7 @@
 		</data>
 		<key>PrivateHeaders/MapboxCommon_Internal.h</key>
 		<data>
-		Ph8kdOeX8PdcTMJfceEY/WOu4eU=
+		9XUFeO/VE4Y5f97CQtVNIklOjjU=
 		</data>
 		<key>PrivateHeaders/MapboxConfigurationService_Internal.h</key>
 		<data>
@@ -816,21 +848,21 @@
 		<data>
 		WCDZno2+BUZzMKNWH4b68AnLXms=
 		</data>
-		<key>PrivateHeaders/MapboxEventsBuilder_Internal.h</key>
-		<data>
-		DSjU/gpVrv1U5EPOxMfp7YH8gds=
-		</data>
 		<key>PrivateHeaders/MapboxEventsService_Internal.h</key>
 		<data>
-		Xmv7v6CCqa0zlpuWXQnNq11a1VM=
+		s6PJsBLgLIhkpDskZQxl20vdISU=
 		</data>
 		<key>PrivateHeaders/MapboxFeatureTelemetry_Internal.h</key>
 		<data>
-		mVnUj3+n+QMD3ls25FoJi3FNjQc=
+		kmpGbzBhOQ4QWnqHjFrXq9Jpf2I=
+		</data>
+		<key>PrivateHeaders/MapboxHttpBackend_Internal.h</key>
+		<data>
+		lXZzvoc8JOkyTZhTAYKYphRT9c8=
 		</data>
 		<key>PrivateHeaders/MapboxHttp_Internal.h</key>
 		<data>
-		uU6p9jAK4Ab2jJTA2yMj/vLhj2c=
+		HMz/gL+yZHe+jRfIBoLObY7a0ek=
 		</data>
 		<key>PrivateHeaders/MapboxLifecycle_Internal.h</key>
 		<data>
@@ -838,7 +870,7 @@
 		</data>
 		<key>PrivateHeaders/MapboxLocation_Internal.h</key>
 		<data>
-		POVJ+pomhLo7dHQ3LQUMATCBJCE=
+		wXo/UUzYRu1n2iOkq3Xta9oN1JE=
 		</data>
 		<key>PrivateHeaders/MapboxLogging_Internal.h</key>
 		<data>
@@ -847,6 +879,14 @@
 		<key>PrivateHeaders/MapboxMeter_Internal.h</key>
 		<data>
 		H34RqSjV0SNDzASz74RpMgCOaFQ=
+		</data>
+		<key>PrivateHeaders/MapboxMetricsService_Internal.h</key>
+		<data>
+		VyloGeIBbuqMPt2EvXE51mwCk4w=
+		</data>
+		<key>PrivateHeaders/MapboxMetrics_Internal.h</key>
+		<data>
+		A8N/ZUmNru2SowZdX86uGSAHoFQ=
 		</data>
 		<key>PrivateHeaders/MapboxMovement_Internal.h</key>
 		<data>
@@ -862,15 +902,23 @@
 		</data>
 		<key>PrivateHeaders/MapboxSdkInfoRegistry_Internal.h</key>
 		<data>
-		mmAXUrrm6yhH1heZNO+HPQQedbc=
+		emyMfDNjrmb7eEmqvHdwqvkz8M0=
+		</data>
+		<key>PrivateHeaders/MapboxSdkInformation_Internal.h</key>
+		<data>
+		QzSzRpRCyPF6ypWjNaR8O7plFxg=
 		</data>
 		<key>PrivateHeaders/MapboxSettingsService_Internal.h</key>
 		<data>
-		sb3a8ojzSoqMD7Ch33o62UA+uLM=
+		upkhnTeDF8wmDwA+jxbVINkFVNg=
+		</data>
+		<key>PrivateHeaders/MapboxStream_Internal.h</key>
+		<data>
+		BR9y6O1akK3AM9p6XRWYX8eh3rg=
 		</data>
 		<key>PrivateHeaders/MapboxSystemInformation_Internal.h</key>
 		<data>
-		kWVLP5y23oiLMmvQFEGERu9Vzck=
+		QRDOAdLeNyYLPE7ePL7iHhIQrcQ=
 		</data>
 		<key>PrivateHeaders/MapboxTelemetryUtils_Internal.h</key>
 		<data>
@@ -882,15 +930,11 @@
 		</data>
 		<key>PrivateHeaders/MapboxTileStoreUtilities_Internal.h</key>
 		<data>
-		h6fAjnRdQqKrPqJkBygva/2Kn9w=
+		B0ZUokVqTOvgNbt6be/5BW6S5H0=
 		</data>
 		<key>PrivateHeaders/MapboxTileStore_Internal.h</key>
 		<data>
 		wHnJC7lmMnJLjze6joEF4rRVLWU=
-		</data>
-		<key>PrivateHeaders/MapboxUpload_Internal.h</key>
-		<data>
-		rhONXEcbLnnGBo4xq9bzI2w51x0=
 		</data>
 		<key>PrivateHeaders/MapboxValue_Internal.h</key>
 		<data>
@@ -899,6 +943,10 @@
 		<key>PrivateHeaders/MapboxVersion_Internal.h</key>
 		<data>
 		Zz+FEElVOXzFsm8x0XjjYav0u/c=
+		</data>
+		<key>PrivateHeaders/NSStream+MBXAdditions.h</key>
+		<data>
+		GpKhM8lBxCAIj5G8Dw5x3gYGVfw=
 		</data>
 	</dict>
 	<key>files2</key>
@@ -910,60 +958,39 @@
 			6JafyXGwDjvC3/afJTpnhSwGH50oaw0GXaw936CyjLY=
 			</data>
 		</dict>
+		<key>Headers/MBXAccuracyLevel.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			/5KWbM9+eNh//vBnkFyHsBk71uXkjMsDw7NaWq1x+Xw=
+			</data>
+		</dict>
 		<key>Headers/MBXCancelable.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			mCc6z79r3kozTS0TDHasIjCqSRRmBJEyrKJBRFPw+KQ=
+			yWg77aENSbMnjxfL2qHP8B/yPWg/hzgYJJBDipPm1hc=
 			</data>
 		</dict>
-		<key>Headers/MBXDataRef.h</key>
+		<key>Headers/MBXCoordinate2D.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			a0SVR2vFbAxv70BiNO6/FoGMyVGd5m1iv+78wjZ+HdQ=
+			ra7FZLVWAN2fdR7Mu9X+w088TIdnTPyscXVYrcNAa2s=
 			</data>
 		</dict>
-		<key>Headers/MBXDownloadError.h</key>
+		<key>Headers/MBXDeviceLocationProvider.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			wYqJhClrqhOWtnDRcc8zQwDyhcQ7l7DR77u1LE3/UL8=
+			tKeKjniClRpIVr2qSYhOzJe7LMwRm3+Y/bxfrCq8oXc=
 			</data>
 		</dict>
-		<key>Headers/MBXDownloadErrorCode.h</key>
+		<key>Headers/MBXExceptionHandler.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			kzep0jF0huWAcoJ2fIJ3+80M6Baip/N2sxvDf9WLWlM=
-			</data>
-		</dict>
-		<key>Headers/MBXDownloadOptions.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			j4qVuWLAcS9mBOdgclcRYC+kuj81RPzrzUQ9lCUNBg0=
-			</data>
-		</dict>
-		<key>Headers/MBXDownloadState.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			vV8cTFVu71qPu5nzoZvYvxOGdlyeehvtNtjkhdX2ers=
-			</data>
-		</dict>
-		<key>Headers/MBXDownloadStatus.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			1cl+rTxTEQArU4i6tpAKUggwphAF+RP511bLvNYV50k=
-			</data>
-		</dict>
-		<key>Headers/MBXDownloadStatusCallback.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			xAMbU/GC71buO9t+ArfIyhwpKieF/Tag6h4ugqbprsM=
+			LNgnDzHrdsS8FmNgyo1zjev/x5DIMkZMMe9htnOQHxI=
 			</data>
 		</dict>
 		<key>Headers/MBXFeature.h</key>
@@ -980,11 +1007,11 @@
 			ZsNSaADOILnP8bqwIcz4RyJI0UE7dxcOPLF7CfGG7Yo=
 			</data>
 		</dict>
-		<key>Headers/MBXHttpHeaders.h</key>
+		<key>Headers/MBXGetLocationCallback.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			l9slc3ah2wW1ZODPwDPD3VcwpeH1J5fX8Bw4BocPeHc=
+			cJ/DG9asbQElhU1ErmkllO6XfVKx3cIW48kuPQfeLBk=
 			</data>
 		</dict>
 		<key>Headers/MBXHttpMethod.h</key>
@@ -998,7 +1025,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			3k13JTwPEUO+xZVCcmCl2ZkMIOafJt/iRozWsXeQdL0=
+			eYWk6nkJ06m2MVuqWz3PuazjwvfIuzbnw/J8DWxx56w=
 			</data>
 		</dict>
 		<key>Headers/MBXHttpRequestError.h</key>
@@ -1015,11 +1042,25 @@
 			1cGVgOHmdbIAMerf/TrwX5kc3t6OKUSmUG+o/jeo/xo=
 			</data>
 		</dict>
+		<key>Headers/MBXHttpRequestFlags.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			oBSruHf0bp1K7MeMQJCgM+ZumWFsb3d3BBL65p4Z+8E=
+			</data>
+		</dict>
+		<key>Headers/MBXHttpRequestOrResponse.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Mib/TH5pAdBAJ2o4oieL3oLyKgVJq82TR3EuH0ZaX+8=
+			</data>
+		</dict>
 		<key>Headers/MBXHttpResponse.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			t74jRhdRwxCVYlUNtPzagrB3YTITzGP4CNFoUzypfnc=
+			VAUTaewGJCp2wOHnImBFXki8HGJLlvte4RU/lFyHfyw=
 			</data>
 		</dict>
 		<key>Headers/MBXHttpResponseCallback.h</key>
@@ -1033,98 +1074,56 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			ATzrgt4yiZ6n6jLZSob8vK0XqIXaJxB07RKS6YUWQuA=
+			oSPbjOvpGoFewL5d+bekP1O5IU0LHO62cuQ2fPt/MAg=
 			</data>
 		</dict>
 		<key>Headers/MBXHttpServiceFactory.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ZXLnIV9Si6Lf3RALqkPnfmhcixZVgtKrzg4EM4VXjU4=
+			2dNqHTdKoLM6E0dmEZz96JTi0yBGm37TyphSGk5X5s4=
 			</data>
 		</dict>
 		<key>Headers/MBXHttpServiceInterceptorInterface.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			hqgrJmpjlK3/H9/lpTpw+JMN7zCPE8J8ORHd51A9w4M=
+			4llN1Ana9JPQY8TWZGbRLyF+cY2ZmVhZNno4Llzzsz0=
 			</data>
 		</dict>
-		<key>Headers/MBXHttpServiceInterface.h</key>
+		<key>Headers/MBXHttpServiceInterceptorRequestContinuation.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			DLG/ypSJPad9T4EZNfLzq+G0XbW6LrBfkVD+ZchVtEw=
+			757+rZrEPISeiD9hQx9/RM271MZ5U0P9EoBcODljCjM=
 			</data>
 		</dict>
-		<key>Headers/MBXLiveTrackingActivityType.h</key>
+		<key>Headers/MBXHttpServiceInterceptorResponseContinuation.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Y3Ok3NPDL04IU2ZMs1koWHoiV4CIMfGtTApVJsaWaKY=
+			3iPyWNPNsE/cVdfeh7Ph8IW/H0vSml8usX0Snmf5QeE=
 			</data>
 		</dict>
-		<key>Headers/MBXLiveTrackingClientAccuracyCategory.h</key>
+		<key>Headers/MBXIntervalSettings.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			1/8EuA0WsYn496+Wu2e9Kk1XYoKEEnY+kXRyLnpvCgA=
+			7dmHTZ/VCs+ac17579q60nNPFX8Lower0vn2FIBaD98=
 			</data>
 		</dict>
-		<key>Headers/MBXLiveTrackingClientCapabilities.h</key>
+		<key>Headers/MBXLocation+Additions.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			n7sEBcMSvP1ypo3jtu3VeD+Nkp2lG7kv/nQamSqvToA=
-			</data>
-		</dict>
-		<key>Headers/MBXLiveTrackingClientLifecycleMode.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			orlRAVhy0qfsdZCrTi3VQ02bm9bU7+h1xICuC4El0hU=
-			</data>
-		</dict>
-		<key>Headers/MBXLiveTrackingClientMinimumDisplacementCategory.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			64+diRIYMaNhoXVU2zhMw2aqN6NG+Y8CHkIN7Kndn0k=
-			</data>
-		</dict>
-		<key>Headers/MBXLiveTrackingClientSettings.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			eJoFObkQ/FGq1qhxDY5sRDHx0PKwqalDet9kUsaz68U=
-			</data>
-		</dict>
-		<key>Headers/MBXLiveTrackingClients.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			cKju3RchuFKewmELnN8+bKpaLSxw+bbIfTlLW06WXcA=
-			</data>
-		</dict>
-		<key>Headers/MBXLiveTrackingState.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			JN2O3fgzD4z6WlpD+u0vIZDzSX2CsA1zux+4Vf3IWMs=
+			Sl/JBXfGCPzlDGXdQbkbCMIjPvg6pf2K8mOyLz8Tdt8=
 			</data>
 		</dict>
 		<key>Headers/MBXLocation.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			1SgXuuXaWJLTg5rPo374CQQcOD7s7vBTSlHC/bZNC3c=
-			</data>
-		</dict>
-		<key>Headers/MBXLocationClientStartStopCallback.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			275anW7s/QV8Y6bl8M2Veu0KC8gZPRI6z2g3uk+BX2U=
+			JAUOl64tHC2CzTHvjQvI+YM/0lt75jdTM4gyJTGtAPo=
 			</data>
 		</dict>
 		<key>Headers/MBXLocationError.h</key>
@@ -1148,11 +1147,32 @@
 			s5lrA62K4eJJPzo1UuJ57SvFAGolg7BTXkp3jVebgXM=
 			</data>
 		</dict>
+		<key>Headers/MBXLocationObserver.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ZkIU8mhFJMs5Gwz6KifX6G/WwsgAC5lBu47ubRJJ5mA=
+			</data>
+		</dict>
+		<key>Headers/MBXLocationProvider.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			GLpTOC8r3QH9PLh7Q7AUT/p/fy/vG+/uvfL+H0CIodU=
+			</data>
+		</dict>
+		<key>Headers/MBXLocationProviderRequest.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			zETd0jXxY/J/z0xqWZz8kR+K+EEtSMfiAU+5Ad22+jA=
+			</data>
+		</dict>
 		<key>Headers/MBXLocationServiceFactory.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			FmYY7bdtQBx2Gbv9MzxhXX75bJfQHa48qiCpAYkJRPU=
+			PJ+F5A+G1jk5YkK4XHzNjPs23tp5elnenjAkELKXa4I=
 			</data>
 		</dict>
 		<key>Headers/MBXLocationServiceObserver.h</key>
@@ -1190,6 +1210,13 @@
 			NA46IqNvFXDsvrPWTABk4Dc8y32DzpGX3kTu3HWhuMI=
 			</data>
 		</dict>
+		<key>Headers/MBXMapboxOptions.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			5VrbfiVL967V7UM6CBaIkLZefrRSADQv58/HPEHqG1A=
+			</data>
+		</dict>
 		<key>Headers/MBXNetworkRestriction.h</key>
 		<dict>
 			<key>hash2</key>
@@ -1211,18 +1238,25 @@
 			F87TS2Yt1MgXKpX6VlUfKoVeveaGImIPzz5xyyBqINg=
 			</data>
 		</dict>
-		<key>Headers/MBXResultCallback.h</key>
+		<key>Headers/MBXSdkInformation.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			VxkyeOiA5ThiSf6mjl02A7h+BgiXXWgGBRqOZdIT6eU=
+			qDtcc6tJy4kHGHgoyJdtykir2e2qSRGTKmYvRmmST+A=
+			</data>
+		</dict>
+		<key>Headers/MBXSettingsService.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			vpZbGfIe+ypsdtvYWiKVGe1tZqID6X5tiA0mcm9dWxo=
 			</data>
 		</dict>
 		<key>Headers/MBXSettingsServiceFactory.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			0baggamvyjiccpqKke6dwZHPCHq8o/mFq2tFHLmNB20=
+			lb2+yjhlsPx1FxCU6OikKea5RoDvu5xRPsbl2B4U2wk=
 			</data>
 		</dict>
 		<key>Headers/MBXSettingsServiceStorageType.h</key>
@@ -1243,7 +1277,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			ca2SKzsNpr/savaO0OEp1BRfnuWCX4/Dn88aRxiW+hE=
+			tJDTwQeQ8MkQTT31AILN6CR/mYoa90y6IeAZdxbCc50=
 			</data>
 		</dict>
 		<key>Headers/MBXTileRegionError.h</key>
@@ -1264,7 +1298,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			OKwzqFECH/i30aVFigRV8rcpaWCFZ7+OSudgyW7DCuY=
+			S5TliUXTIfR9kY5d6WrLKAA99SkVa12SXD4RTLWgZSg=
 			</data>
 		</dict>
 		<key>Headers/MBXTileRegionLoadProgress.h</key>
@@ -1285,14 +1319,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			7iuIVOfUrp9B/6WxK7kQwKmVRS08Rc1OErUfHrwV2C0=
+			T+KsPptmsPnORFOc0xLTiDMaf3xV/KFumObbnbX/1vA=
 			</data>
 		</dict>
 		<key>Headers/MBXTileStoreOptions.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			M6L8kN7zk9ZaL1KDZSPERC401K8T0Gu5aztkhrj63EA=
+			YZIqOCp+edDUsugIkLfCR+x4EQKlDYfulf0hPDFjhRU=
 			</data>
 		</dict>
 		<key>Headers/MBXTilesetDescriptor.h</key>
@@ -1300,69 +1334,6 @@
 			<key>hash2</key>
 			<data>
 			mF548fnlwGapZ6A8NfmXfCTXrQ4M/At1mU40AIoHPYc=
-			</data>
-		</dict>
-		<key>Headers/MBXUAComponents.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			saS5E4jax97caC6vRupJzFEbIubZgVki9ULYLC82yLg=
-			</data>
-		</dict>
-		<key>Headers/MBXUploadError.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			2M8VUTr+SyZVRI+8KAqN7b/E4EIfRfiaewfQ+w//6uQ=
-			</data>
-		</dict>
-		<key>Headers/MBXUploadErrorCode.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			/NqhE5NZ2uWdLwukT+YYjDS1Y6okvSSXxHx9RRrkVWw=
-			</data>
-		</dict>
-		<key>Headers/MBXUploadOptions.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			bJNwoGSPaauLmR6udMEzpPDWuMmwEf85wKOlGidJaUw=
-			</data>
-		</dict>
-		<key>Headers/MBXUploadServiceFactory.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			m1+tpADNFcTUaelgWOBiSA7K2SgkgseMIpYfvAQT9Sw=
-			</data>
-		</dict>
-		<key>Headers/MBXUploadServiceInterface.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			WTkU2m+vZbd6EyPfAb2IrDIeZsovztiFT/PxNd+woC0=
-			</data>
-		</dict>
-		<key>Headers/MBXUploadState.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			uDZi6tDwmoxV48VyW2T8PW8P6scwjpV9wI8S1lnO84M=
-			</data>
-		</dict>
-		<key>Headers/MBXUploadStatus.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			PRCHagK22xWKHzuvmswuoiAB7Rob1jzk+Gtmi3SS7VQ=
-			</data>
-		</dict>
-		<key>Headers/MBXUploadStatusCallback.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			yJLpx3Ft3ZLbx0XBOWSpCutRxd8WO0ssCq1hsA7HGKA=
 			</data>
 		</dict>
 		<key>Headers/MBXValueConverter.h</key>
@@ -1383,28 +1354,28 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			ng/m5rvdK/ItKuJC7A2tO4jeyLlLdhFvkwLEg7tqJr8=
+			9echHVZ6FD5NPTZhYsqbLIHXOOjPh05CUhOJZRaboVc=
 			</data>
 		</dict>
 		<key>Headers/MapboxCommon.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			cvOb20kGNfXdx8hmNfMHYPdgXYEhotwrgn6i6rKQD+Y=
+			05ftDw57XIgkISFxb3totx5DXb7b1ATIPA8zrA4/eoM=
 			</data>
 		</dict>
 		<key>Headers/MapboxHttp.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			0+FSmSeK45EQgKjKuFvJzMfoN0EZbfk8JoTadg3oIiU=
+			YE/M9Vs3pYQrBidRyj8NETuVGBsltp/+K/yBsrPQ+f0=
 			</data>
 		</dict>
 		<key>Headers/MapboxLocation.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			1woQPRYXknxFhNdouaaimklxDkA00GKx+vFVT6/TzP0=
+			Y8pW+Fc+5z1/ZxnFYP6I4WvWLzJsOgkmMVppYsm3Un4=
 			</data>
 		</dict>
 		<key>Headers/MapboxLogging.h</key>
@@ -1414,6 +1385,13 @@
 			ughNP7nqgclfhfqJtiDz++hB5QK002k52K2zaqwWy80=
 			</data>
 		</dict>
+		<key>Headers/MapboxMapboxOptions.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			2TYy0RWeOOrvr7oyxN/7I75J4R7fLjjNpo5R3/PriR0=
+			</data>
+		</dict>
 		<key>Headers/MapboxOfflineSwitch.h</key>
 		<dict>
 			<key>hash2</key>
@@ -1421,11 +1399,18 @@
 			6rdkNQ18UlE/CnxO+YOsWYzi1IiZbdf2XcfpejCjqvQ=
 			</data>
 		</dict>
+		<key>Headers/MapboxSdkInformation.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			WEfjplyc4SQv6wp8KWGTI2eeweoJGlmD2zTdaCC9gHo=
+			</data>
+		</dict>
 		<key>Headers/MapboxSettingsService.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			DMZJ3UVLs9ib3NN3pDeswnkFQmEGIjRvNRlawOO/MaM=
+			dnFLncGvL/tI60O8Hqs52tn+d9cvpJl6uxch1ZOlA+E=
 			</data>
 		</dict>
 		<key>Headers/MapboxTileStore.h</key>
@@ -1442,13 +1427,6 @@
 			QRYAKkjF0zoa1ewnmihFEP84jo3fHvar79FHSsrZGW4=
 			</data>
 		</dict>
-		<key>Headers/MapboxUpload.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			aKeAWlLthHZAJ03MbhPhjCGcfyNlSoABhI0nv7y63jc=
-			</data>
-		</dict>
 		<key>Headers/MapboxValue.h</key>
 		<dict>
 			<key>hash2</key>
@@ -1460,70 +1438,70 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			RdsQwj6GejM7KDd+u/RjmEFciDp3bsImNHHFewtRU8w=
+			3icBZn3lDvrPnGy0ZpjAskNjxnhjJ0DWXB1GACaffZ8=
 			</data>
 		</dict>
 		<key>Modules/MapboxCommon.swiftmodule/arm64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			5tNQIsMK5jOADzkk+2RHpEq7rIJdKG8Yerak8s6SRRE=
+			y9uBtbh38cEOEVe7NRdBNKXKp+qcKFOp5t+vv8CvNQg=
 			</data>
 		</dict>
 		<key>Modules/MapboxCommon.swiftmodule/arm64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			jznfN5JTRm2UMoGhbm6+XLuoyLVPZWm6gmuUmPwCmSw=
+			ds6/eakt/mKUicZSRkMRrn9NzJtAwHarDrHV1Yk2RPs=
 			</data>
 		</dict>
 		<key>Modules/MapboxCommon.swiftmodule/arm64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			5tNQIsMK5jOADzkk+2RHpEq7rIJdKG8Yerak8s6SRRE=
+			y9uBtbh38cEOEVe7NRdBNKXKp+qcKFOp5t+vv8CvNQg=
 			</data>
 		</dict>
 		<key>Modules/MapboxCommon.swiftmodule/arm64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			e8dmogI94ng/z0MqKINECUIR+A7gxqMbfgQxFM+fLSY=
+			9Xm5JLluehu3qmiG2xbIMIODiY9ymZGukfHNzZIzM3c=
 			</data>
 		</dict>
 		<key>Modules/MapboxCommon.swiftmodule/x86_64-apple-ios-simulator.abi.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			RdsQwj6GejM7KDd+u/RjmEFciDp3bsImNHHFewtRU8w=
+			3icBZn3lDvrPnGy0ZpjAskNjxnhjJ0DWXB1GACaffZ8=
 			</data>
 		</dict>
 		<key>Modules/MapboxCommon.swiftmodule/x86_64-apple-ios-simulator.private.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ymgaTSsI8F2N6fnvuMF27KPFKQdrAO1tx82kmLDarys=
+			buR/Vydqe4O9nKGNgiYe4j8en3PNoTtR3AGr/+mN3PE=
 			</data>
 		</dict>
 		<key>Modules/MapboxCommon.swiftmodule/x86_64-apple-ios-simulator.swiftdoc</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			6xPG5YxlT3ntmUWJ7j0i0gLtQf7zTt82XtgaPTpMOUE=
+			af4Rou1+E1t5JqKuPGnruX+hBg5cL52aNoty35FbSSs=
 			</data>
 		</dict>
 		<key>Modules/MapboxCommon.swiftmodule/x86_64-apple-ios-simulator.swiftinterface</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ymgaTSsI8F2N6fnvuMF27KPFKQdrAO1tx82kmLDarys=
+			buR/Vydqe4O9nKGNgiYe4j8en3PNoTtR3AGr/+mN3PE=
 			</data>
 		</dict>
 		<key>Modules/MapboxCommon.swiftmodule/x86_64-apple-ios-simulator.swiftmodule</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			63TVc2XwNld7LZXMN6dRlqRLnCycEILavRXVB33O8js=
+			gz+XMGKPTjj0FOxlRMw6hFh6Si+c8PmEBWWg9pYUD0w=
 			</data>
 		</dict>
 		<key>Modules/module.modulemap</key>
@@ -1544,7 +1522,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			mg8lyGMbd2zbqsfO+zLOKZM34uDVfqzv3EOPnxfYLz4=
+			ZVIy53+MSHrDkFIJ5vPToufDmZDYFm8IbMbR0qJZQ7E=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXBatteryChargingStatusCallback_Internal.h</key>
@@ -1558,7 +1536,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			itkLJn3Svx7k9ihXV2+H+M8fia5hBPw4TNSHnGUoI1Y=
+			LyVymHBkgBEiKxEVoTz/ueS+oFV3YR38/Gif/wNpQs0=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXBatteryMonitorInterface_Internal.h</key>
@@ -1572,7 +1550,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			/BbHEalM4kulG6K8o+OOCpwsuBx8vPXvTRsNN9d1HwA=
+			EHgfZdlh3Brr411dlRWCBXOWlFVEpELPnbrUvZ5dHxI=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXBillingServiceErrorCode_Internal.h</key>
@@ -1593,14 +1571,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			de/jIQO073nMhVA0w1Az4oQAvLXYf0wl6+n4T4yHpAg=
+			W281E8UDpa3FFVDfHBo2A0qClQLY4TWjfLtiBtZfElo=
 			</data>
 		</dict>
-		<key>PrivateHeaders/MBXBillingServiceInterface_Internal.h</key>
+		<key>PrivateHeaders/MBXBillingService_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			8wPIzgzi8CFHVM8qfacuTPEz/wdR+z5R0fXWiyFMZUY=
+			dfogI+Usx3iFX8bjcjWEUddWY5UlZp+Q5e/2KicGH9I=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXBillingSessionStatus_Internal.h</key>
@@ -1608,6 +1586,13 @@
 			<key>hash2</key>
 			<data>
 			ASQt6RidaRw4HKjS3nfJf/TT1hgQ5i+v1caGQJ1Zn64=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBXBuffer_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			GJICymUion3BPIOg1TNXS4cSu2DdKM2bbgX95lu9Q5s=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXCleanupManager_Internal.h</key>
@@ -1666,6 +1651,13 @@
 			gBSJXzbNby+wtFamDKfBSX58eh+0nhJoqnvSSel8vJw=
 			</data>
 		</dict>
+		<key>PrivateHeaders/MBXCrashEvent_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			c/j5K0GfpQ287jxRAQZG3ghnWSBQmubjul42x2sCtmU=
+			</data>
+		</dict>
 		<key>PrivateHeaders/MBXDeferredDeliveryOverflowPolicy_Internal.h</key>
 		<dict>
 			<key>hash2</key>
@@ -1687,11 +1679,32 @@
 			3Ak8GkVGZKWb6lPLaWJ5A/FDu8APJKxO5WiDJiUkLfY=
 			</data>
 		</dict>
+		<key>PrivateHeaders/MBXDeviceLocationProviderFactory_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Igz4wS29G70WSV8U7BGk9f6LC6bLfQ73dmzcROuHOe0=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBXDownloadOptions_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			rhzuqltLfkzz+1wPrTOXOJ1k2G8jQZAw4R3xTRCHMoU=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBXDownloadStatusCallback_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			xRfw4etwwojsAMbcvnCkC4S/DTJD/Ui8C/ZfEk2hc7U=
+			</data>
+		</dict>
 		<key>PrivateHeaders/MBXDownloadStatus_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			LC14GMPeQ1ukNcH2SdmkMIH7Ahe0o1jx5LHIHA7pnkg=
+			Xtq9qJDTlAUznERUDGmyZYCh/Khf5D7Nm1fYeF6n4Qg=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXEventPriority_Internal.h</key>
@@ -1708,18 +1721,11 @@
 			144LHhftRhifq8sxjMW9LnoGjRsKz9HxAdtgDfbtbs0=
 			</data>
 		</dict>
-		<key>PrivateHeaders/MBXEventsBuilder_Internal.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			bSRsHKTNuW2KvIHlMk+nXuRjmF2Bm+yhZkrc8iOuTIQ=
-			</data>
-		</dict>
 		<key>PrivateHeaders/MBXEventsServerOptions_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			p71bpXDmwZFGvfcdJq/uJxg3rM6AtKEhOHTr7dY1BTg=
+			A8GMTM7h2CJQeZGpVUY4b+ZluGMvl/7ogxeuTzmIct4=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXEventsServiceErrorCode_Internal.h</key>
@@ -1747,14 +1753,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			xgtUpwnmOViDK8tHqrojN0Yv6XGtdSj4R0mtnLcoJ6o=
+			uDPkcmfiXvLwrrnKG/hX6oK8WN4+xkQyAO0IS+HNHhw=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXEventsService_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			HYoEZjz0DF4Y4jrLJqQL19e340vWcWSu4thMDkPeosA=
+			Lcw6El1uirsJnC+iykIT2R+9tDiu/+gpavMLMr+cMgo=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXExpected.h</key>
@@ -1764,11 +1770,11 @@
 			GX26+Tz6HDx9daw4guoGkJArHWwdalb9hdnbTeurpl0=
 			</data>
 		</dict>
-		<key>PrivateHeaders/MBXFeatureTelemetryCountersV2_Internal.h</key>
+		<key>PrivateHeaders/MBXFeatureTelemetryCounter_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			iPErRQD+eFu2HTl4B097XsMO1S6fMdPEhIn+gzjMStQ=
+			TKtYqJ5QVcpAbvgplh6t20IBu0vRP63O8xWDuRsrSao=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXFlushOperationResultCallback_Internal.h</key>
@@ -1792,25 +1798,60 @@
 			noYoMeSS60NRpjEVrK1TPAJC0EQ0nqFD6ek/1JsYrTc=
 			</data>
 		</dict>
-		<key>PrivateHeaders/MBXGetLocationCallback_Internal.h</key>
+		<key>PrivateHeaders/MBXHttpBackendRequestObserver_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			lEv+3veEXwNSySlvrWjFjRTUoeLg5Gt09x7J2QDyNAk=
+			gwPJ8lR1Mp4pHV2edqcM+KFFm9BhIrQLO7i+3PW1rnE=
 			</data>
 		</dict>
-		<key>PrivateHeaders/MBXHttpCertificatePinsProvider_Internal.h</key>
+		<key>PrivateHeaders/MBXHttpBackendRequest_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Pz8eVMvsr4ZRA98MTemfFup64CLG7HHPr5pDhon0LHo=
+			Zns9b6RAGSH4SK/MFtgI4J1cDMUnomgcLxVKp3PwkMs=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBXHttpBackendResponseData_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			O4f0v2hEAqCtkUxxHA3Urtdk4EA3EUzgJu3inFj0lD0=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBXHttpBackendService_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			zm8AW6iZYtEC9xnyL3hqHiFG2RvtYf3/sF3kmrtdGtM=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBXHttpHeaders_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			XFLxaPuyFphtyhr2OkIKpaGyQIMKgounTAhogFc4iZw=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXHttpResponse_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			pyL6TO2+DLaVPW6UuTyUEoFMirL38tyuFmEJiTqwZ3s=
+			TgcyPXMGRQqdoibyp2+Muhr40baNxS9y3LfpVLIZ4ZM=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBXHttpServiceFactory_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			fQv8stviTEqXFbCTuHxLHlILkj7YRXJGXDH9RYtnboQ=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBXHttpServiceInterface_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			4M7oXMFAJH+UqtdTxFDgwyo5WG2OvZl03se7IQ1x+J4=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXLifecycleMonitorFactory_Internal.h</key>
@@ -1848,32 +1889,18 @@
 			uHWtmQHywY6FowfcPlm2qM1OKTAKoUrK+W3GxjKiJTo=
 			</data>
 		</dict>
-		<key>PrivateHeaders/MBXLiveTrackingClientObserver_Internal.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			krExoaiz4sXs754cLG55cq46+757FRnKLZWeeeKSnR8=
-			</data>
-		</dict>
-		<key>PrivateHeaders/MBXLiveTrackingClient_Internal.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			smWErfR7d+oTykGe3oDdMHwz72Z4AdWiuQtqc6ZTYRU=
-			</data>
-		</dict>
 		<key>PrivateHeaders/MBXLocationServiceFactory_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			6uDvcVqCq+grNvMbKug9BcumlM7jeY766nXsdrBhEEI=
+			Huy1vitxfstrAxCDWL+nfMbwXV1/GGc58A61c58LDdo=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXLocationService_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			ld1MmshCowjtjAIhqHBIBkChLNmO0nkTGRXjCD5RJNE=
+			wMh3liuVr6pknYG8NBrNIFxNCifghvqgfQbImk0dKwo=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXLog_Internal.h</key>
@@ -1888,6 +1915,41 @@
 			<key>hash2</key>
 			<data>
 			M7zCD7DwWUOYjmVccq3DWOC7BhyHAFVRavxc/8qjjH0=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBXMetricsServiceFactory_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			FYtmGrICYacw+QQ7NZZoN27PzF9iOs4VFQAdJbepzQg=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBXMetricsServiceSerializeCallback_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			H18fY2azIuJeAUKArZVCXc4lu21mOdfOOWbaexLVKH8=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBXMetricsService_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			JVHVGaJW7Kpob45vVSsFejJcK9cEJ+YcNsb+x6lnXGQ=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBXMetricsSource_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			6wKVEIY2yqZoxyfHV0k1PnX6sl0ipZT4k0PP1QmtfnU=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBXMetrics_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			EkEJ+1yaKGaTe8uC2P3PRrgbAX5cJ4xl35d1aCtLYjc=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXMovementInfoCallback_Internal.h</key>
@@ -1908,7 +1970,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			63DtlLqdpsbR3RpsZ93e+D9wxtOt2crrVXbtqN4G2+Y=
+			AAkNF3pSC0UcZW3ZoTvPfkYjs0goCzcVl6+jcnf8alA=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXMovementModeProvider_Internal.h</key>
@@ -1957,7 +2019,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			x686zZnYNo9ZDKbyITnf63+L1puBEaD7ktnTKJ6sux4=
+			sbmHJ4nlJO/2Gfixu+4VoI5vvgJ2aSneoBIu81dFCKA=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXOfflineSwitch_Internal.h</key>
@@ -1979,6 +2041,13 @@
 			<key>hash2</key>
 			<data>
 			8O15zd+D+zFM5/glayfCn6zZ0EGxj4bcfAeTICoCIPk=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBXPlatformStreamFactory_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			PS+c+8JwCELuNxIM9HM6J50ajinjLlYDkAwu1NW0cvw=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXPlatform_Internal.h</key>
@@ -2006,21 +2075,28 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			YWzokWxvr4/qy41Nf+BT6bsBvvKwM7X7g33MpLXOfCs=
+			8R1EfJQ9RzMtXzEvO7lLm/MdIN/TCYUZd5HsEy5DnsI=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBXReadStream_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			YKyDB32W34pjegNZV+C0ttqrzQgP916eHoPDhx/wix0=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXResourceData_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			MWxBIKufhfdpWBaH54OCg/dZacGZVk4Wy3IoDX1kfJs=
+			f9RxHiPCB/gdOyaJI0p54WMw8YptNxwRc5974goXNUg=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXResourceDescription_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			yAtmd5tfVWXTmuVfW7yHIqh+mmXVbhmyTVt+Cj3GRVI=
+			eb2sxuAflWd8c6HB9YgaKe4XxZwV3OCxiNJUgnHqT9s=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXResourceLoadErrorType_Internal.h</key>
@@ -2076,7 +2152,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			Xpv5NK8fIurLgEil1+R7zeBE3I+BlsCtIWvd1sn9n9s=
+			rz6Wk1I2S70RAYJyAW64KFpksahEUHt2j7INJF+2OaA=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXResourceLoadStatus_Internal.h</key>
@@ -2086,25 +2162,32 @@
 			chqk53NJwxDz3kyOQCL29MNq8PrY9EvMU1UDUvnaQi4=
 			</data>
 		</dict>
+		<key>PrivateHeaders/MBXResultCallback_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			RT2OHcGDV6zhle10dUvzwDlmwcywIAbGtBkGSoPNFZY=
+			</data>
+		</dict>
 		<key>PrivateHeaders/MBXSdkInfoRegistryFactory_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Lu00ivEDnnnfPPZE1tDEExRtYf2Q70pPxiRAZ6gbBZI=
+			v5fCyVuZMWvcWN+1Qj+8LcM8tDycKRImVvk4I0tt8c4=
 			</data>
 		</dict>
-		<key>PrivateHeaders/MBXSdkInfoRegistryInterface_Internal.h</key>
+		<key>PrivateHeaders/MBXSdkInfoRegistry_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			HiOpwNVbhui1a+yb6RllEdj7dIpjNpGVuwhCubYAo7Y=
+			TeabEmbYZaxrromggitbAg30Gup2tp3SgJhgxqK38wo=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXSdkInformation_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			bBCzh416Ejmmx4j2JAG98alcvTJtnJoFKDBD/s9dS6A=
+			LV0VLsrmfXLmyMkepqGK5zfEANdfFVbEpn3klb98Q1A=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXSessionSKUIdentifier_Internal.h</key>
@@ -2114,32 +2197,18 @@
 			xUk+BskY1ufs1/12FEIkGkEUZs4BtZkqYALrLlaYl6M=
 			</data>
 		</dict>
-		<key>PrivateHeaders/MBXSettingsServiceFactory_Internal.h</key>
+		<key>PrivateHeaders/MBXSettingsService_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			aPxbfEqNUlyfFrqaHBuF6VmbhEWyGYyanhapG/PTIm0=
-			</data>
-		</dict>
-		<key>PrivateHeaders/MBXSettingsServiceInterface_Internal.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			dEg2Vj0PMEjsAHcARih+cm9iFYKsdEyraz5srTmQsmw=
-			</data>
-		</dict>
-		<key>PrivateHeaders/MBXSystemInformationProvider_Internal.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			JzczfTDBlVG/MQ+HSDKJB0FHJGTu/KvkgDte9o23QGE=
+			pGxPB05R/me+uAcU4VqtQg9yVZOxkcZHRaX4dP6DTLk=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXSystemInformation_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Wm6cAcFS4IQDA9jZWWOUSKgdRWivb+665HE5pETfwwk=
+			0Epoa0cBkXfwwNrGm7GLKaLwWmFD3kDIuYUE5gPyUzk=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXTelemetryCollectionStateObserver_Internal.h</key>
@@ -2160,21 +2229,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			FuTQgy6k7kW51XcZFPREjAN0HH875XNBhVtdHOALUY4=
+			w+2gHrp+2c+3C5CEgx1svFKOP8mrtomHvZ59PwPtPEA=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXTelemetryUtilsResponseCallback_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			LIlDG92BSoxtSCbG4kiABseLnEltykMZ8m2h86VETNs=
+			+DETlN7ynPT3YtyjTcnuNFJ573PgRWJLVDR5e/MRb/E=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXTelemetryUtils_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			fcQg2RoUfZkJmTa2Hz6lRKk/qpAZvzPJ2ZSrzt5e15I=
+			LrAiOep0WKaaa0yqPNITzJjeAzo1Pt9E10Jd9fdNemI=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXTileRegionBooleanCallback_Internal.h</key>
@@ -2205,6 +2274,13 @@
 			XIJuqQsHhD7XSmIRhD145I64qSswskSesGYSfiOBqp8=
 			</data>
 		</dict>
+		<key>PrivateHeaders/MBXTileRegion_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			GYBYWNPdXx8UpduqGCjeTAo6m3SnkSrJB3wT62yk2Pw=
+			</data>
+		</dict>
 		<key>PrivateHeaders/MBXTileRegionsCallback_Internal.h</key>
 		<dict>
 			<key>hash2</key>
@@ -2216,35 +2292,63 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			G3MkiAZJhL1ko5n6lmc7a3wT21Lq2oSSPDS+qDEQZXo=
+			91ncTli1Bh4AA7bvnE/SifUmJpRyQ/jesJuYVJo8Y3k=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXTileStore_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			bXzVRk+T6V2j2HZYGs+SbsddnqqH6YMpYC+2sx+N8wc=
+			5XhuU0BT4P/y/KQV6IIq+gXwaH/654SXDslsLpsy6xo=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBXTransferErrorCode_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			7+V65RbijKIeWM21WN47CtLbfmO5O6U3OYs/fX4O4CA=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBXTransferError_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			aILjg/NRD0HvU/fd9S5dMzSN0Vl6PZbnYTk3Zl8a7QY=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBXTransferState_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			cYCYTQY5PsQYx26s8sTnxCwohPMq5BmjRtwgoi39aXk=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXTurnstileEvent_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			rrMkHvqdklBkD4aTxNddUsQs5taYMZwWI9PqexeiEI4=
+			WmX79s1+l02XxKdOWEjMroRgzKfvX0d8K3EzrQpiXdA=
 			</data>
 		</dict>
-		<key>PrivateHeaders/MBXUploadServiceFactory_Internal.h</key>
+		<key>PrivateHeaders/MBXUploadOptions_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			T0FTaYE6tKsKnuYVc6BPUpFS0SS8fI9lc5sAdW6il8o=
+			1DoWCHgvWyejfZrAgltmN98EX7Pqkuw27I/3TSDJdT4=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBXUploadStatusCallback_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			a66f1+GVkg+VvM9XCb9A/7Jp29DDgyoJyLLtzvY4Kbo=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXUploadStatus_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			eQdMXGxPqrioWqAWl8g8ofcJq4qbq150EqojRZZNZSY=
+			iFN8smsIKT9IlwLClLO7/GYarAOa7HACrLjle5reL8E=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBXUserSKUIdentifier_Internal.h</key>
@@ -2286,7 +2390,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			hd1B4O/SPLDNUp6lFkkU+M1HYcOyQtSzAqe/qO75X7c=
+			rFEq16G7fnztpLpvNr9HpPCfDlX69oFLXfXimdWA7LE=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MapboxCleanupManager_Internal.h</key>
@@ -2300,7 +2404,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			jChCZEKgPkFCsk/gi6l2tv9kd02SuMKTatkkp84too4=
+			9IiziK0ZicsDn35S6VcYTwMmxHgCbKDC6nM98UQ4aGc=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MapboxConfigurationService_Internal.h</key>
@@ -2317,32 +2421,32 @@
 			UAFdl1wnpjoRZYnBJZ35KkCC5gluJTW2xINS17T1pMs=
 			</data>
 		</dict>
-		<key>PrivateHeaders/MapboxEventsBuilder_Internal.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			hoXfGDewUxq0kQtyGD8F/KasPVo1NtYxCXDmTFsTPeM=
-			</data>
-		</dict>
 		<key>PrivateHeaders/MapboxEventsService_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			yw5zKJWMeCtZkHXDttms7YBh2h8rdiIhyCGOtB9sU10=
+			8fiRGjieMH1X+M2BqFs+Pl/9IbPjN3CTaUJdh+s1sVU=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MapboxFeatureTelemetry_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			rxCAGcuyB2ebKRB66jCueAqc+ZduRbf8edK43E0bQPA=
+			VEpCWRX3QxRw0AYKbHXhhJbPzyjwJ6QI4MTDzjhasIE=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MapboxHttpBackend_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			0Ih6F14xgxwF3YASWGOD0oBf/KLPTyrQIGpvoSTGurI=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MapboxHttp_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			hHdd7nbIaG83MrdYDGQa7ZZDf37xeG0RngjwSog8bAA=
+			UE0SYLtniGeyAPYKFlnRVaOhTjleYIAymV83+6W0Uqk=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MapboxLifecycle_Internal.h</key>
@@ -2356,7 +2460,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			Y0XbsdoHjAFQ/jzQqlfAQKhsiJWlPXHe2ewyla7RnkE=
+			H+5hNQOfAsMUtFbfdYo9dhGE7Sd4avD1cEO5R2mrWb8=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MapboxLogging_Internal.h</key>
@@ -2371,6 +2475,20 @@
 			<key>hash2</key>
 			<data>
 			57b3SV7cRmt1ht+X9MJUV7KFO0dW9gnuFEyG76XUD2k=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MapboxMetricsService_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			9GzshCdTRlFaXP5iPl1KJm+nBoLE7UGHUjrBKnhQfJ4=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MapboxMetrics_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			oL943cvH3MzmiY5Eb1Q1hErdQbmfUdsKeVBH0R0rwcw=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MapboxMovement_Internal.h</key>
@@ -2398,21 +2516,35 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			HvVgp49Jibgl5Um8on8KByhejM5MRsktXZU74BBRgSg=
+			3g5MBc86QYpp+dQnNF4hP4H/EZSb9b+XZlNgi7Z5X5s=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MapboxSdkInformation_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			GUJ/0D2AH9LgptZhxwFlTFnlcStYoqeKKpkn+mK2YWY=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MapboxSettingsService_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			zoCxolpdPMLVbgdY0ljR2/PX2ym44dWebcEXvMRKP5s=
+			/9wIdm9aquHfQGw6XBBYwOLwvkkpn9lvLKfaj2rj3eY=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MapboxStream_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			+ej2Wxe76tnZdY5hgAHcVpnymJqQyibFTywgVNFYnbI=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MapboxSystemInformation_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			VaIFS3uJRGnTrrCC6YF8NMlW3hkJSXIsI2nvuf9pm0s=
+			uHnorp5c2yq2AtmkCKr7zt5pUvFnStRooRgmSmbqn4U=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MapboxTelemetryUtils_Internal.h</key>
@@ -2433,7 +2565,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			MoDO1Q3D3Sth2kg2Om1TQnCs2R5/TjG5WfrH7YUh2Rg=
+			vQCRfXscrVRK9iNFt83wo6aWK+dEFS1YJVzMGELKUNQ=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MapboxTileStore_Internal.h</key>
@@ -2441,13 +2573,6 @@
 			<key>hash2</key>
 			<data>
 			HNmrIhuHp/HmxjnQ8Xs1YzZPGs2+jIAA8QDAXC4nZ/c=
-			</data>
-		</dict>
-		<key>PrivateHeaders/MapboxUpload_Internal.h</key>
-		<dict>
-			<key>hash2</key>
-			<data>
-			pmMtkiK/0hRL8ZbBwZPDT+h4grO5J4XmcpEffrMmlzM=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MapboxValue_Internal.h</key>
@@ -2462,6 +2587,13 @@
 			<key>hash2</key>
 			<data>
 			EahDolIIhdfohOg5M9hQd17pYuIHeY3/ZhNhpnrTzK4=
+			</data>
+		</dict>
+		<key>PrivateHeaders/NSStream+MBXAdditions.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			/EYsg141ispD8aTg1sL6O2OfCqzgV8wtKm1H3AiBVL0=
 			</data>
 		</dict>
 	</dict>

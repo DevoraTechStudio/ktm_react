@@ -47,19 +47,6 @@
     <string gender="unknown" name="imagebutton_description">לחצן, תמונה</string>
     <string name="item_view_role_description">מקש Tab</string>
     <string gender="unknown" name="link_description">קישור</string>
-    <string name="mapbox_attributionErrorNoBrowser">לא מותקן דפדפן אינטרנט במכשיר, לא ניתן לפתוח דף אינטרנט.</string>
-    <string name="mapbox_attributionTelemetryMessage">אתה עוזר לשפר את מפות OpenStreetMap ו- Mapbox על ידי תרומה של נתוני שימוש אנונימיים.</string>
-    <string name="mapbox_attributionTelemetryNegative">תפסיק להשתתף</string>
-    <string name="mapbox_attributionTelemetryNeutral">עוד מידע</string>
-    <string name="mapbox_attributionTelemetryPositive">לְהִשְׂתַתֵף</string>
-    <string name="mapbox_attributionTelemetryTitle">הפוך את Mapbox Maps לטוב יותר</string>
-    <string name="mapbox_attributionsDialogTitle">מופעל על ידי Mapbox Maps</string>
-    <string name="mapbox_compassContentDescription">מצפן מפה. הפעל כדי לאפס את סיבוב המפה לצפון.</string>
-    <string name="mapbox_privacy_policy">מדיניות הפרטיות של Mapbox</string>
-    <string name="mapbox_telemetryImproveMap">שפר את המפה הזו</string>
-    <string name="mapbox_telemetrySettings">Mapbox Telemetry</string>
-    <string name="mapbox_warning_attribution_disabled">יש להפעיל ייחוס אם אתה משתמש בנתונים ממקורות הדורשים זאת. ראה https://docs.mapbox.com/help/getting-started/attribution/ לפרטים נוספים.</string>
-    <string name="mapbox_warning_logo_disabled">סימן המילים הלוגו של Mapbox חייב להישאר מופעל בהתאם לתנאים וההגבלות שלנו. ראה https://www.mapbox.com/legal/tos לפרטים נוספים.</string>
     <string name="material_clock_toggle_content_description">יש לבחור ב-AM או ב-PM</string>
     <string name="material_hour_selection">בחר שעה</string>
     <string name="material_hour_suffix">השעה %1$s</string>

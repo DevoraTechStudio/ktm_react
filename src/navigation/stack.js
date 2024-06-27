@@ -18,6 +18,7 @@ import Notification from '../screens/notification';
 import Profile from '../screens/profile';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import LeaveForm from '../screens/leaveForm';
+import OdometerMiles from '../screens/odometerMiles';
 
 
 const Stack = createNativeStackNavigator();
@@ -26,7 +27,7 @@ const screens = () => {
     return (
         <GestureHandlerRootView style={{ flex: 1 }}>
             <NavigationContainer >
-                <Stack.Navigator initialRouteName='DrawerScreen' screenOptions={{ headerShown: false }}>
+                <Stack.Navigator initialRouteName='' screenOptions={{ headerShown: false }}>
                     <Stack.Screen name="Splash" component={Splash} />
                     <Stack.Screen name="Started" component={Started} />
                     <Stack.Screen name="Login" component={Login} />
@@ -43,6 +44,7 @@ const screens = () => {
                  
                     <Stack.Screen name="Profile" component={Profile} />
                     <Stack.Screen name="LeaveForm" component={LeaveForm} />
+                    <Stack.Screen name="OdometerMiles" component={OdometerMiles} />
                 </Stack.Navigator>
             </NavigationContainer>
         </GestureHandlerRootView>

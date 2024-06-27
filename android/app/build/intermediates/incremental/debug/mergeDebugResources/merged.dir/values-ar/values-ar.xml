@@ -49,19 +49,6 @@
     <string gender="unknown" name="imagebutton_description">زر، صورة</string>
     <string name="item_view_role_description">علامة تبويب</string>
     <string gender="unknown" name="link_description">رابط</string>
-    <string name="mapbox_attributionErrorNoBrowser">لا يوجد متصفح ويب مثبت على الجهاز، ولا يمكن فتح صفحة الويب.</string>
-    <string name="mapbox_attributionTelemetryMessage">أنت تساعد في تحسين خرائط OpenStreetMap وMapbox من خلال المساهمة ببيانات استخدام مجهولة المصدر.</string>
-    <string name="mapbox_attributionTelemetryNegative">التوقف عن المشاركة</string>
-    <string name="mapbox_attributionTelemetryNeutral">مزيد من المعلومات</string>
-    <string name="mapbox_attributionTelemetryPositive">يشارك</string>
-    <string name="mapbox_attributionTelemetryTitle">جعل خرائط Mapbox أفضل</string>
-    <string name="mapbox_attributionsDialogTitle">مدعوم من خرائط Mapbox</string>
-    <string name="mapbox_compassContentDescription">بوصلة الخريطة. قم بالتنشيط لإعادة ضبط دوران الخريطة إلى الشمال.</string>
-    <string name="mapbox_privacy_policy">سياسة خصوصية Mapbox</string>
-    <string name="mapbox_telemetryImproveMap">تحسين هذه الخريطة</string>
-    <string name="mapbox_telemetrySettings">Mapbox القياس عن بعد</string>
-    <string name="mapbox_warning_attribution_disabled">يجب تمكين الإسناد إذا كنت تستخدم بيانات من مصادر تتطلب ذلك. راجع https://docs.mapbox.com/help/getting-started/attribution/ لمزيد من التفاصيل.</string>
-    <string name="mapbox_warning_logo_disabled">يجب أن تظل العلامة النصية لشعار Mapbox ممكنة وفقًا لشروط الخدمة الخاصة بنا. راجع https://www.mapbox.com/legal/tos لمزيد من التفاصيل.</string>
     <string name="material_clock_toggle_content_description">يُرجى اختيار صباحًا أو مساءً.</string>
     <string name="material_hour_selection">تحديد الساعة</string>
     <string name="material_hour_suffix">الساعة %1$s</string>

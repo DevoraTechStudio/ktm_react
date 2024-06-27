@@ -22,17 +22,21 @@ __attribute__((visibility ("default")))
                              expires:(nonnull NSDate *)expires
                           totalBytes:(uint64_t)totalBytes
                     transferredBytes:(uint64_t)transferredBytes
-                         contentType:(nonnull NSString *)contentType;
+                         contentType:(nonnull NSString *)contentType
+                                etag:(nonnull NSString *)etag
+                      belongsToGroup:(BOOL)belongsToGroup;
 
 @property (nonatomic, readonly, nullable) MBXResourceData *data;
 @property (nonatomic, readonly) MBXResourceLoadStatus status;
-@property (nonatomic, readonly, getter=isImmutable) BOOL immutable;
-@property (nonatomic, readonly, getter=isMustRevalidate) BOOL mustRevalidate;
+@property (nonatomic, readonly) BOOL immutable;
+@property (nonatomic, readonly) BOOL mustRevalidate;
 /** The expiration time of the file, if one exists. */
 @property (nonatomic, readonly, nonnull) NSDate *expires;
 
 @property (nonatomic, readonly) uint64_t totalBytes;
 @property (nonatomic, readonly) uint64_t transferredBytes;
 @property (nonatomic, readonly, nonnull, copy) NSString *contentType;
+@property (nonatomic, readonly, nonnull, copy) NSString *etag;
+@property (nonatomic, readonly) BOOL belongsToGroup;
 
 @end

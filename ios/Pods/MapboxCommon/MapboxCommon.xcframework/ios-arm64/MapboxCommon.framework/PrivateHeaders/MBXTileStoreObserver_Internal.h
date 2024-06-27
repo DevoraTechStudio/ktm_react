@@ -11,16 +11,16 @@
 NS_SWIFT_NAME(TileStoreObserver)
 @protocol MBXTileStoreObserver
 /** Called whenever the load progress of a TileRegion changes. */
-- (void)onRegionLoadProgressForId:(nonnull NSString *)id
+- (void)onRegionLoadProgressForId:(nonnull NSString *)id_
                          progress:(nonnull MBXTileRegionLoadProgress *)progress;
-- (void)onRegionLoadFinishedForId:(nonnull NSString *)id
+- (void)onRegionLoadFinishedForId:(nonnull NSString *)id_
                            region:(nonnull MBXExpected<MBXTileRegion *, MBXTileRegionError *> *)region;
 /** Called when a TileRegion was removed. */
-- (void)onRegionRemovedForId:(nonnull NSString *)id;
+- (void)onRegionRemovedForId:(nonnull NSString *)id_;
 /** Called when the geometry of a TileRegion was modified. */
-- (void)onRegionGeometryChangedForId:(nonnull NSString *)id
+- (void)onRegionGeometryChangedForId:(nonnull NSString *)id_
                             geometry:(nonnull MBXGeometry *)geometry;
 /** Called when the user-provided metadata associated with a TileRegion was changed. */
-- (void)onRegionMetadataChangedForId:(nonnull NSString *)id
+- (void)onRegionMetadataChangedForId:(nonnull NSString *)id_
                                value:(nonnull id)value;
 @end
