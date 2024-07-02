@@ -57,10 +57,11 @@ const Login = ({ navigation }) => {
       <KeyboardAwareScrollView
         bounces={false}
         enableOnAndroid
-        extraScrollHeight={70}
+        extraScrollHeight={35}
         keyboardShouldPersistTaps="handled"
         style={styles.subContainer}
         contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
       >
         <Image
           source={IMAGES.login}

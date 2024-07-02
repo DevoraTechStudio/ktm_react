@@ -23,6 +23,7 @@ import Details from '../screens/details';
 import Proof from '../screens/proof';
 import Expense from '../screens/expense';
 import Comment from '../screens/comment';
+import Stop from '../screens/stop';
 
 
 const Stack = createNativeStackNavigator();
@@ -40,12 +41,10 @@ const screens = () => {
                     <Stack.Screen name="Password" component={Password} />
                     {/* <Stack.Screen name="BottamScreens" component={BottamScreens} /> */}
                     <Stack.Screen name="UploadLicence" component={UploadLicence} />
-                    
                     <Stack.Screen name="EditProfile" component={EditProfile} />
                     <Stack.Screen name="DrawerScreen" component={DrawerScreen} />
                     {/* <Stack.Screen name="Home" component={Home} /> */}
                     <Stack.Screen name="Setting" component={Setting} />
-                 
                     <Stack.Screen name="Profile" component={Profile} />
                     <Stack.Screen name="LeaveForm" component={LeaveForm} />
                     <Stack.Screen name="OdometerMiles" component={OdometerMiles} />
@@ -53,6 +52,7 @@ const screens = () => {
                     <Stack.Screen name="Proof" component={Proof} />
                     <Stack.Screen name="Expense" component={Expense} />
                     <Stack.Screen name="Comment" component={Comment} />
+                    <Stack.Screen name="Stop" component={Stop} />
                 </Stack.Navigator>
             </NavigationContainer>
         </GestureHandlerRootView>

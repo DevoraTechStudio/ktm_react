@@ -105,6 +105,7 @@ import { Colors } from '../constant/colors';
 import Input from '../componets/input';
 import CustomButton from '../componets/button';
 import { widthPercentageToDP } from 'react-native-responsive-screen';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 const { width, height } = Dimensions.get('window');
 
@@ -150,12 +151,21 @@ const Password = ({ navigation,route }) => {
   return (
     <View style={{ flex: 1, backgroundColor: Colors.white }}>
       <StatusBar translucent backgroundColor="transparent" barStyle={'dark-content'} />
-      <KeyboardAvoidingView 
+      {/* <KeyboardAvoidingView 
         style={{ flex: 1 }} 
         behavior={Platform.OS === 'ios' && 'padding'} 
         // keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}
-      >
+      > */}
         {/* <ScrollView contentContainerStyle={{ flexGrow: 1 }}> */}
+        <KeyboardAwareScrollView
+        bounces={false}
+        enableOnAndroid
+        extraScrollHeight={40}
+        keyboardShouldPersistTaps="handled"
+        style={styles.subContainer}
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+      >
           <Image source={IMAGES.passwordreset} style={{ height: height <= 700 ? '60%' : '50%', width: '100%', resizeMode: 'stretch',marginTop:height <= 700 ? -80 : 0}} />
                        <View style={{ marginHorizontal: 24, paddingBottom: 10 }}>
                 <Text style={styles.title}>Enter new password</Text>
@@ -210,9 +220,10 @@ const Password = ({ navigation,route }) => {
           <View style={{ position: 'absolute', bottom: RFValue(20), alignSelf: 'center' }}>
             <CustomButton onPress={onSavePressed} title={'Log In'} width={widthPercentageToDP('85')} />
           </View>
+          </KeyboardAwareScrollView>
           {/* <Text style={bottamText}>Kathmandu Logistics LLC Copyright</Text> */}
         {/* </ScrollView> */}
-      </KeyboardAvoidingView>
+      {/* </KeyboardAvoidingView> */}
     </View>
   );
 }
@@ -230,4 +241,12 @@ const styles = StyleSheet.create({
         // marginBottom: 5,
         marginLeft:24,bottom:10
     },
+    subContainer: {
+        flex: 1,
+        // paddingHorizontal: 16,
+      },
+      scrollContent: {
+        flexGrow: 1,
+        // justifyContent: 'center',
+      },
 });

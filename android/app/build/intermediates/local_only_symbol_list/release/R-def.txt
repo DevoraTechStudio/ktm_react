@@ -23,6 +23,7 @@ drawable src_assets_images_down
 drawable src_assets_images_eye
 drawable src_assets_images_eyeoff
 drawable src_assets_images_f
+drawable src_assets_images_filter
 drawable src_assets_images_form
 drawable src_assets_images_home
 drawable src_assets_images_home1
@@ -64,6 +65,7 @@ drawable src_assets_images_trailer
 drawable src_assets_images_traking
 drawable src_assets_images_truck
 drawable src_assets_images_truck1
+drawable src_assets_images_up
 drawable src_assets_images_upload
 drawable src_assets_images_user
 drawable src_assets_images_user1

@@ -43,7 +43,7 @@ const CommentScreen = () => {
       <View style={styles.inputContainer}>
         <TextInput style={styles.textInput} placeholder="Type message..." />
         {/* <TouchableOpacity style={styles.sendButton}> */}
-        <Image source={IMAGES.send} style={{height:42,width:42}}/>
+        <Image source={IMAGES.send} style={{height:40,width:40}}/>
         {/* </TouchableOpacity> */}
       </View>
     </View>
@@ -103,11 +103,12 @@ const styles = StyleSheet.create({
   },
   textInput: {
     flex: 1,
-    padding: 8,
+    // padding: 8,
     borderRadius: 4,
     borderWidth: 1,
     borderColor: '#ddd',
     marginRight: 8,
+    height:40,paddingHorizontal:20,fontFamily:Regular,color:Colors.black
   },
   sendButton: {
     backgroundColor: '#007bff',

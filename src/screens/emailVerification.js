@@ -8,6 +8,7 @@ import { Colors } from '../constant/colors';
 import Input from '../componets/input';
 import CustomButton from '../componets/button';
 import { widthPercentageToDP } from 'react-native-responsive-screen';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 const { width, height } = Dimensions.get('window');
 
@@ -31,11 +32,20 @@ const EmailVerification = ({ navigation }) => {
     return (
         <View style={{ flex: 1, backgroundColor: Colors.white }}>
             <StatusBar translucent backgroundColor="transparent" barStyle={'dark-content'} />
-            <KeyboardAvoidingView
+            {/* <KeyboardAvoidingView
                 style={{ flex: 1 }}
                 behavior={Platform.OS === 'ios' && 'padding'} 
                 // keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}
-            >
+            > */}
+             <KeyboardAwareScrollView
+        bounces={false}
+        enableOnAndroid
+        extraScrollHeight={40}
+        keyboardShouldPersistTaps="handled"
+        style={styles.subContainer}
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
+      >
                 <TouchableOpacity
                     onPress={() => navigation.goBack()}
                     style={{
@@ -80,8 +90,9 @@ const EmailVerification = ({ navigation }) => {
                     <CustomButton onPress={handleSendOtp} title={'Continue'} width={widthPercentageToDP('85')} />
                 </View>
                 <Text style={bottamText}>Kathmandu Logistics LLC Copyright</Text>
+                </KeyboardAwareScrollView>
                 {/* </ScrollView> */}
-            </KeyboardAvoidingView>
+            {/* </KeyboardAvoidingView> */}
         </View>
     );
 }
@@ -94,5 +105,12 @@ const styles = StyleSheet.create({
     },
     dis: {
         ...dis
-    }
+    }, subContainer: {
+        flex: 1,
+        // paddingHorizontal: 16,
+      },
+      scrollContent: {
+        flexGrow: 1,
+        // justifyContent: 'center',
+      },
 })

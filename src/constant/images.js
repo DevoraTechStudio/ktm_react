@@ -62,4 +62,6 @@ export const IMAGES = {
     user3: require('../assets/images/user3.png'),
     location3: require('../assets/images/location3.png'),
     send: require('../assets/images/send.png'),
+    filter: require('../assets/images/filter.png'),
+    up: require('../assets/images/up.png'),
 }

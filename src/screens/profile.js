@@ -158,8 +158,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   icon: {
-    width: RFValue(40),
-    height: RFValue(40),
+    width: RFValue(32),
+    height: RFValue(32),
     marginRight: 10,
   },
   textContainer: {

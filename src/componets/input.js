@@ -41,7 +41,7 @@ const Input = ({
   return (
     <View style={{ marginHorizontal: marginHorizontal?marginHorizontal:24 }}>
       <Text style={styles.title}>{title}<Text style={{ color: Colors.red }}>{validation}</Text></Text>
-      <View style={[styles.container, style, isFocused && styles.focused, { width: width }]}>
+      <View style={[styles.container, style, isFocused && styles.focused, { width: width,backgroundColor:isFocused ?'#E6EFF7':'#FAFBFE'}]}>
         {iconSource && (
           <Image
             source={iconSource}
@@ -92,6 +92,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 10,
     marginTop: RFValue(5),
+    // backgroundColor:'red',
   },
   focused: {
     // backgroundColor: Colors.primaryopacity,
@@ -101,6 +102,8 @@ const styles = StyleSheet.create({
     flex: 1,
     color: Colors.black,
     fontFamily: Medium,
+    // backgroundColor:'red',
+    height: heightPercentageToDP(6),
   },
   title: {
     fontSize: RFValue(14),

@@ -20,6 +20,10 @@
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_camera.png"
     },
     {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_filter.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_filter.png"
+    },
+    {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_logout.png.flat",
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_logout.png"
     },
@@ -334,6 +338,10 @@
     {
         "merged": "com.ktm.app-merged_res-43:/mipmap-mdpi_ic_launcher_foreground.png.flat",
         "source": "com.ktm.app-main-44:/mipmap-mdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_up.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_up.png"
     },
     {
         "merged": "com.ktm.app-merged_res-43:/mipmap-xxhdpi_ic_launcher_round.png.flat",

@@ -127,7 +127,7 @@ const Mapview = ({ navigation }) => {
         style={{
           flexDirection: 'row',
           // marginTop: Platform.OS == 'android' && 20 ,
-          marginTop: Platform.OS == 'android' ? 15 : 15,
+          marginTop: Platform.OS == 'android' ? 20 : 15,
           marginHorizontal: 24,
           alignItems: 'center',
           justifyContent: 'center', marginBottom: 20
@@ -156,7 +156,7 @@ const Mapview = ({ navigation }) => {
                   coordinate={endCoordinate}
                 >
                   <View>
-                    <Image source={IMAGES.location3} style={{ height: 30, width: 30 }} />
+                    <Image source={IMAGES.location3} style={{ height: 60, width: 60 }} />
                   </View>
                 </MapboxGL.MarkerView> */}
             {traveledRoute && (

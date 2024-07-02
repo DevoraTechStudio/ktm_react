@@ -2,6 +2,7 @@ import {
   Image,
   Platform,
   SafeAreaView,
+  ScrollView,
   StatusBar,
   StyleSheet,
   Text,
@@ -11,7 +12,7 @@ import {
 import React from "react";
 import { Colors } from "../constant/colors";
 import { IMAGES } from "../constant/images";
-import { Medium, SemiBold } from "../constant/styles";
+import { Medium, Regular, SemiBold } from "../constant/styles";
 import { useNavigation } from "@react-navigation/native";
 import { Images } from "@rnmapbox/maps";
 import { widthPercentageToDP } from "react-native-responsive-screen";
@@ -24,7 +25,7 @@ const Home = () => {
       <View
         style={{
           flexDirection: "row",
-          // marginTop: Platform.OS == 'android' && 20 ,
+          marginTop: Platform.OS == 'android' && 0,
           paddingHorizontal: 24,
           alignItems: "center",
           justifyContent: "center",
@@ -64,8 +65,29 @@ const Home = () => {
           KTM Logistics
         </Text>
       </View>
+      <ScrollView bounces={false}>
+      <View style={{ marginHorizontal: 24, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
 
-      <View style={{ marginHorizontal: 24 }}>
+
+        <Text
+          style={{
+            fontSize: 15,
+            fontFamily: SemiBold,
+            color: Colors.black,
+          }}
+        >
+          Dashboard
+        </Text>
+        <View style={{ borderWidth: 1, borderColor: Colors.border, padding: 5, flexDirection: 'row', alignItems: 'center' }}>
+          <Image source={IMAGES.filter} style={{ height: 20, width: 20, marginRight: 10 }} />
+          <Text style={{
+            fontSize: 15,
+            fontFamily: SemiBold,
+            color: Colors.black,
+          }}>Filter</Text>
+        </View>
+      </View>
+      {/* <View style={{ marginHorizontal: 24 }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', }}>
           <View style={{ backgroundColor: Colors.primary, flexDirection: 'row', height: 50, justifyContent: 'space-between', alignItems: 'center', borderRadius: 5, width: '45%', paddingHorizontal: 8 }}>
             <Text style={{
@@ -106,25 +128,65 @@ const Home = () => {
             </View>
           </View>
         </View>
-        {/* <View style={{ backgroundColor: Colors.primary, flexDirection: 'row', height: 50, justifyContent: 'space-between', alignItems: 'center', borderRadius: 5,width:'45%' ,marginTop:10,paddingHorizontal:8}}>
-            <Text style={{
-              fontSize: 13,
-              fontFamily: Medium,
-              color: Colors.white,
-              paddingRight: 10
-            }}>
-              Total Trip
-            </Text>
-            <View style={{ height: 35, width: 35, borderRadius: 5, backgroundColor: Colors.white, justifyContent: 'center', alignItems: 'center' }}>
-            <Text style={{
-              fontSize: 15,
-              fontFamily: Medium,
-              color: Colors.black,
-            }}>
-                1
-              </Text>
-            </View>
-          </View> */}
+       
+       </View>
+      */}
+      <View style={{ paddingVertical: 15, paddingHorizontal: 20, borderWidth: 1, borderColor: Colors.border, borderRadius: 7, marginHorizontal: 24, marginTop: 15 }}>
+        <Text style={{
+          fontSize: 15,
+          fontFamily: Medium,
+          color: Colors.bluegray,
+        }}>Ongoing Trip</Text>
+        <Text style={{
+          fontSize: 20,
+          fontFamily: Medium,
+          color: Colors.black,
+          marginVertical:8
+        }} >1</Text>
+   <View style={{flexDirection: 'row', alignItems: 'center' }}>
+        <View style={{  padding: 5, flexDirection: 'row', alignItems: 'center',borderRadius:4,backgroundColor:'#EAF7E5' }}>
+        <Image source={IMAGES.up} style={{ height: 20, width: 20, marginRight: 10 }} />
+        <Text style={{color:'#2AB300'}}>
+        12.56%
+        </Text>
+        </View>
+        <Text style={{
+          fontSize: 13,
+          fontFamily: Regular,
+          color: Colors.bluegray,
+          left:15
+        }}>Compared to last month</Text>
+        
+        </View>
+     
+      </View>
+      <View style={{ paddingVertical: 15, paddingHorizontal: 20, borderWidth: 1, borderColor: Colors.border, borderRadius: 7, marginHorizontal: 24, marginTop: 15 }}>
+        <Text style={{
+          fontSize: 15,
+          fontFamily: Medium,
+          color: Colors.bluegray,
+        }}>Complete Trip</Text>
+        <Text style={{
+          fontSize: 20,
+          fontFamily: Medium,
+          color: Colors.black,
+          marginVertical:8
+        }}>4</Text>
+       <View style={{flexDirection: 'row', alignItems: 'center' }}>
+        <View style={{  padding: 5, flexDirection: 'row', alignItems: 'center',borderRadius:4,backgroundColor:'#EAF7E5' }}>
+        <Image source={IMAGES.up} style={{ height: 20, width: 20, marginRight: 10 }} />
+        <Text style={{color:'#2AB300'}}>
+        12.56%
+        </Text>
+        </View>
+        <Text style={{
+          fontSize: 13,
+          fontFamily: Regular,
+          color: Colors.bluegray,
+          left:15
+        }}>Compared to last month</Text>
+        
+        </View>
       </View>
       <View
         style={{
@@ -134,9 +196,10 @@ const Home = () => {
           borderRadius: 7,
           // paddingHorizontal: 20,
           paddingBottom: 15,
-          marginTop: 30, overflow: 'hidden'
+          marginTop: 30, overflow: 'hidden',marginBottom:20
         }}
       >
+
         <View style={{ borderBottomWidth: 1, paddingHorizontal: 20, borderColor: Colors.border, paddingBottom: 10, backgroundColor: '#FAFBFE', paddingTop: 15 }}>
           <Text
             style={{
@@ -172,7 +235,7 @@ const Home = () => {
             <Text
               style={{
                 fontSize: 13,
-                fontFamily: SemiBold,
+                fontFamily: Medium,
                 color: Colors.black, paddingLeft: 10, width: widthPercentageToDP(72)
               }}
             >
@@ -185,7 +248,7 @@ const Home = () => {
             <Text
               style={{
                 fontSize: 13,
-                fontFamily: SemiBold,
+                fontFamily: Medium,
                 color: Colors.black, paddingLeft: 10, width: widthPercentageToDP(72)
               }}
             >
@@ -205,7 +268,7 @@ const Home = () => {
             <Text
               style={{
                 fontSize: 14,
-                fontFamily: SemiBold,
+                fontFamily: Medium,
                 color: Colors.gray,
               }}
             >
@@ -214,11 +277,11 @@ const Home = () => {
             <Text
               style={{
                 fontSize: 14,
-                fontFamily: SemiBold,
+                fontFamily: Medium,
                 color: Colors.black,
               }}
             >
-              25 Jun, 2024 at 10:00 PM
+              25 Jun, 2024
             </Text>
           </View>
           <View
@@ -231,20 +294,20 @@ const Home = () => {
             <Text
               style={{
                 fontSize: 14,
-                fontFamily: SemiBold,
+                fontFamily: Medium,
                 color: Colors.gray,
               }}
             >
-              Pick Up Time
+             Drop Time
             </Text>
             <Text
               style={{
                 fontSize: 14,
-                fontFamily: SemiBold,
+                fontFamily: Medium,
                 color: Colors.black,
               }}
             >
-              25 Jun, 2024 at 10:00 PM
+             26, Jun 2024
             </Text>
           </View>
           <TouchableOpacity
@@ -269,6 +332,7 @@ const Home = () => {
         </View>
 
       </View>
+      </ScrollView>
     </SafeAreaView>
   );
 };
