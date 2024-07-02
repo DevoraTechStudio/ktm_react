@@ -2,6 +2,7 @@ import { Dimensions } from 'react-native';
 
 import { Colors } from './colors';
 import { RFValue } from 'react-native-responsive-fontsize';
+import { heightPercentageToDP } from 'react-native-responsive-screen';
 const { width, height } = Dimensions.get('screen');
 const Regular = 'WorkSans-Regular';
 const Medium = 'WorkSans-Medium';
@@ -17,20 +18,20 @@ const textStyle = {
 const title = {
     color: Colors.black,
     fontFamily: SemiBold,
-    fontSize: RFValue(20),
-    marginTop: RFValue(24)
+    fontSize: RFValue(18),
+    marginTop: RFValue(10)
 };
 const dis = {
     color: Colors.textGray,
     fontFamily: Medium,
-    fontSize: RFValue(14),
-    marginTop: RFValue(5)
+    fontSize: RFValue(13),
+    marginTop: RFValue(4)
 };
 const bottamText = {
     color: Colors.black,
     fontFamily: SemiBold,
-    fontSize: RFValue(15),
-    position:'absolute',bottom:10,
+    fontSize: RFValue(13),
+    position:'absolute',bottom:heightPercentageToDP(2.5),
     alignSelf:'center'
 };
 

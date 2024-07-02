@@ -16,7 +16,7 @@ const Started = ({ navigation }) => {
         <Text style={styles.text}>Safe & Faster{'\n'}Logistics Services</Text>
         <Text style={styles.dis}>Our logistics service provide end-to-end solution for all your shipping needs.</Text>
       </ImageBackground>
-      <CustomButton onPress={() => navigation.navigate("Login")} title={'Get Started'} bottom={height <= 700 ? 35 : 55} />
+      <CustomButton onPress={() => navigation.navigate("Login")} title={'Get Started'} bottom={height <= 700 ? 40 : 60} />
       <Text style={bottamText}>Kathmandu Logistics LLC Copyright</Text>
     </View>
   )

@@ -15,12 +15,8 @@ const Setting = ({ navigation }) => {
 
       onPress={() => {
         if (index === 0) {
-          navigation.navigate("TruckInfo");
-        } else if (index === 1) {
-          navigation.navigate("UploadLicence");
-        } else {
           navigation.navigate("LeaveForm");
-        }
+        } 
       }}
       style={styles.item}>
       <Image source={item.icon} style={styles.icon} />

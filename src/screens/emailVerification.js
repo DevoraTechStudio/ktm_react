@@ -1,14 +1,18 @@
 
-import { SafeAreaView, StatusBar, StyleSheet, Text, View } from 'react-native'
-import React, { useState } from 'react'
-import Header from '../componets/header';
+import { Dimensions, Image, KeyboardAvoidingView, StatusBar, StyleSheet, Text, View, Platform, ScrollView, TouchableOpacity } from 'react-native';
+import React, { useState } from 'react';
+import { IMAGES } from '../constant/images';
+import { Medium, bottamText, dis, title } from '../constant/styles';
+import { RFValue } from 'react-native-responsive-fontsize';
+import { Colors } from '../constant/colors';
 import Input from '../componets/input';
 import CustomButton from '../componets/button';
-import { bottamText, dis, title } from '../constant/styles';
-import { Colors } from '../constant/colors';
+import { widthPercentageToDP } from 'react-native-responsive-screen';
+
+const { width, height } = Dimensions.get('window');
 
 const EmailVerification = ({ navigation }) => {
-    const [email, setEmail] = useState("");
+      const [email, setEmail] = useState("");
     const [emailError, setEmailError] = useState("");
 
     const validateEmail = (email) => {
@@ -24,35 +28,65 @@ const EmailVerification = ({ navigation }) => {
             navigation.navigate("Password",{mail:email});
         }
     };
-
     return (
-        <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
-            {/* <StatusBar backgroundColor={Colors.white} barStyle={'dark-content'}/> */}
-            <Header
-                back
-                title={"Verification Code"}
-            />
-            <View style={{ marginHorizontal: 24, paddingBottom: 30 }}>
-                <Text style={styles.title}>Reset Password</Text>
-                <Text style={styles.dis}>Please enter your email address to recover your password</Text>
-            </View>
-            <Input
-                value={email}
-                onChangeText={(txt) => {
-                    setEmail(txt);
-                    setEmailError("");
-                }}
-                title={"E-mail"}
-                placeholder="Enter Email"
-                error={emailError}
-            />
-            <CustomButton onPress={handleSendOtp} title={'Send OTP'} marginTop={30} />
-            <Text style={bottamText}>Kathmandu Logistics LLC Copyright</Text>
-        </SafeAreaView>
-    )
+        <View style={{ flex: 1, backgroundColor: Colors.white }}>
+            <StatusBar translucent backgroundColor="transparent" barStyle={'dark-content'} />
+            <KeyboardAvoidingView
+                style={{ flex: 1 }}
+                behavior={Platform.OS === 'ios' && 'padding'} 
+                // keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}
+            >
+                <TouchableOpacity
+                    onPress={() => navigation.goBack()}
+                    style={{
+                        position: "absolute",
+                        left: 24,
+                        borderWidth: 1,
+                        borderRadius: 7,
+                        borderColor: Colors.primary,
+                        height: 35,
+                        width: 35,
+                        justifyContent: "center",
+                        alignItems: "center",
+                        backgroundColor:Colors.white,
+                         zIndex: 30, top: 45
+                    }}
+                >
+                    <Image
+                        source={IMAGES.back}
+                        style={{
+                            height: 24,
+                            width: 24,
+                        }}
+                    />
+                </TouchableOpacity>
+                {/* <ScrollView contentContainerStyle={{ flexGrow: 1 }}> */}
+                <Image source={IMAGES.reset} style={{ height: height <= 700 ? '65%' : '58%', width: '100%', resizeMode: 'stretch', marginTop: height <= 700 ? -50 : 0 }} />
+                <View style={{ marginHorizontal: 24, paddingBottom: 15 }}>
+                    <Text style={styles.title}>Reset Password</Text>
+                    <Text style={styles.dis}>Please enter your email address to recover your password</Text>
+                </View>
+                <Input
+                    value={email}
+                    onChangeText={(txt) => {
+                        setEmail(txt);
+                        setEmailError("");
+                    }}
+                    title={"E-mail"}
+                    placeholder="Enter Email"
+                    error={emailError}
+                />
+                <View style={{ position: 'absolute', bottom: RFValue(40), alignSelf: 'center' }}>
+                    <CustomButton onPress={handleSendOtp} title={'Continue'} width={widthPercentageToDP('85')} />
+                </View>
+                <Text style={bottamText}>Kathmandu Logistics LLC Copyright</Text>
+                {/* </ScrollView> */}
+            </KeyboardAvoidingView>
+        </View>
+    );
 }
 
-export default EmailVerification
+export default EmailVerification;
 
 const styles = StyleSheet.create({
     title: {

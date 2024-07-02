@@ -10,6 +10,7 @@ import {
 import { RFValue } from 'react-native-responsive-fontsize';
 import { Colors } from '../constant/colors';
 import { Medium, Regular } from '../constant/styles';
+import { heightPercentageToDP } from 'react-native-responsive-screen';
 
 const Input = ({
   placeholder,
@@ -24,6 +25,7 @@ const Input = ({
   validation,
   width,
   tintColor,
+  marginHorizontal,
   ...rest
 }) => {
   const [isFocused, setIsFocused] = useState(false);
@@ -37,7 +39,7 @@ const Input = ({
   };
 
   return (
-    <View style={{ marginHorizontal: 24 }}>
+    <View style={{ marginHorizontal: marginHorizontal?marginHorizontal:24 }}>
       <Text style={styles.title}>{title}<Text style={{ color: Colors.red }}>{validation}</Text></Text>
       <View style={[styles.container, style, isFocused && styles.focused, { width: width }]}>
         {iconSource && (
@@ -81,7 +83,8 @@ export default Input;
 
 const styles = StyleSheet.create({
   container: {
-    height: RFValue(45),
+    // height: RFValue(45),
+    height: heightPercentageToDP(6),
     borderWidth: 1,
     borderColor: Colors.gray1,
     borderRadius: 10,
@@ -100,10 +103,10 @@ const styles = StyleSheet.create({
     fontFamily: Medium,
   },
   title: {
-    fontSize: RFValue(15),
+    fontSize: RFValue(14),
     fontFamily: Medium,
     color: Colors.black,
-    marginTop: RFValue(5),
+    marginTop: RFValue(3),
   },
   img: {
     height: RFValue(20),
@@ -112,7 +115,7 @@ const styles = StyleSheet.create({
   },
   error: {
     color: Colors.red,
-    fontSize: RFValue(12),
+    fontSize: RFValue(10),
     fontFamily: Regular,
     marginTop: RFValue(1),
   },

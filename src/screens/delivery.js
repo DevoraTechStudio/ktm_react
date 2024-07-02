@@ -145,8 +145,8 @@ const Delivery = ({navigation}) => {
           </View>
           <View style={{flexDirection:'row',justifyContent:'space-between'}}>
           <TouchableOpacity
-            onPress={() => navigation.navigate("OdometerMiles")}
-            // onPress={() => navigation.navigate("MapViewScreen")}
+            // onPress={() => navigation.navigate("OdometerMiles")}
+            onPress={() => navigation.navigate("Comment")}
             style={{
               backgroundColor:'#E6F0F8',
               borderRadius: 5,
@@ -159,7 +159,7 @@ const Delivery = ({navigation}) => {
             }}
           >
             <Text style={{ color: Colors.primary, fontSize: 13, fontFamily: Medium }}>
-            En Route
+            Comment
             </Text>
           </TouchableOpacity>
           <TouchableOpacity

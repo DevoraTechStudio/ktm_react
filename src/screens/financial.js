@@ -16,7 +16,7 @@ const Financial = () => {
               color: Colors.white,
               paddingRight: 10
             }}>
-              Total Earings
+              Total Earing
             </Text>
             <View style={{ height: 35, borderRadius: 5, backgroundColor: Colors.white, justifyContent: 'center', alignItems: 'center',paddingHorizontal:15 }}>
             <Text style={{

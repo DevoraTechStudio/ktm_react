@@ -1,6 +1,5 @@
-
-import React from "react";
-import { View, Text, StyleSheet, Image, TouchableOpacity } from "react-native";
+import React, { useState } from "react";
+import { View, Text, StyleSheet, Image, TouchableOpacity, Modal } from "react-native";
 import {
   DrawerContentScrollView,
   DrawerItem,
@@ -8,25 +7,43 @@ import {
 } from "@react-navigation/drawer";
 import { Colors } from "../constant/colors";
 import { IMAGES } from "../constant/images";
-import { Medium, Regular } from "../constant/styles";
+import { Medium, Regular, SemiBold } from "../constant/styles";
 import Home from "../screens/home";
 import Delivery from "../screens/delivery";
 import Notification from "../screens/notification";
 import Setting from "../screens/setting";
-import Mapview from "../screens/mapview";
 import Financial from "../screens/financial";
 import TruckInfo from "../screens/truckInfo";
 import Trailer from "../screens/trailer";
 import Message from "../screens/message";
 import { heightPercentageToDP } from "react-native-responsive-screen";
 import MapViewScreen from "../screens/mapview";
+import Drivers from "../screens/drivers";
+import Mapview from "../screens/mapview";
 
 const Drawer = createDrawerNavigator();
 
 const CustomDrawerContent = (props) => {
+  const [isModalVisible, setModalVisible] = useState(false);
+  const [modalType, setModalType] = useState('');
+  
+  const toggleModal = (type = '') => {
+    setModalType(type);
+    setModalVisible(!isModalVisible);
+  };
+
+  const handleAction = () => {
+    if (modalType === 'logout') {
+      props.navigation.navigate("Login");
+      console.log('User logged out');
+    }
+    toggleModal();
+  };
+
   const { navigation } = props;
+
   return (
-    <DrawerContentScrollView bounces={false} {...props} >
+    <DrawerContentScrollView bounces={false} {...props}>
       <View style={styles.profileContainer}>
         <View style={styles.profileInfo}>
           <TouchableOpacity
@@ -57,12 +74,7 @@ const CustomDrawerContent = (props) => {
           </TouchableOpacity>
         </View>
       </View>
-      <Text
-        style={[
-          styles.text,
-          { fontSize: 16, paddingLeft: 20, paddingBottom: 20 },
-        ]}
-      >
+      <Text style={[styles.text, { fontSize: 16, paddingLeft: 20, paddingBottom: 20 }]}>
         General
       </Text>
       <DrawerItem
@@ -73,7 +85,6 @@ const CustomDrawerContent = (props) => {
         icon={() => <Image source={IMAGES.home2} style={styles.icon} />}
       />
       <DrawerItem
-     
         label="Map View"
         onPress={() => navigation.navigate("MapViewScreen")}
         labelStyle={styles.drawerItemLabel}
@@ -95,6 +106,13 @@ const CustomDrawerContent = (props) => {
         icon={() => <Image source={IMAGES.dashboard} style={styles.icon} />}
       />
       <DrawerItem
+        label="Drivers"
+        onPress={() => navigation.navigate("Drivers")}
+        labelStyle={styles.drawerItemLabel}
+        style={styles.drawerItem}
+        icon={() => <Image source={IMAGES.user3} style={styles.icon} />}
+      />
+      <DrawerItem
         label="Truck Info"
         onPress={() => navigation.navigate("TruckInfo")}
         labelStyle={styles.drawerItemLabel}
@@ -108,16 +126,12 @@ const CustomDrawerContent = (props) => {
         style={styles.drawerItem}
         icon={() => <Image source={IMAGES.trailer} style={styles.icon} />}
       />
-         <DrawerItem
+      <DrawerItem
         label="Messages"
         onPress={() => navigation.navigate("Message")}
         labelStyle={styles.drawerItemLabel}
         style={styles.drawerItem}
-        icon={() => (
-          <View>
-            <Image source={IMAGES.message} style={styles.icon} />
-          </View>
-        )}
+        icon={() => <Image source={IMAGES.message} style={styles.icon} />}
       />
       <DrawerItem
         label="Notification"
@@ -133,29 +147,43 @@ const CustomDrawerContent = (props) => {
         style={styles.drawerItem}
         icon={() => <Image source={IMAGES.setting1} style={styles.icon} />}
       />
-      {/* <DrawerItem
-                label="Setting"
-                onPress={() => navigation.navigate('Setting')}
-                labelStyle={styles.drawerItemLabel}
-                style={styles.drawerItem}
-                icon={() => <Image source={IMAGES.setting1} style={styles.icon} />}
-            /> */}
-      <View
-        style={{
-          flexDirection: "row",
-          alignItems: "center",
-          backgroundColor: "#FFE5E5",
-          marginHorizontal: 20,
-          borderRadius: 7,
-          paddingHorizontal: 15,
-          paddingVertical: 8,
-          marginTop:heightPercentageToDP(1),marginBottom:20
-        //   position:'absolute',bottom:20
-        }}
+      <TouchableOpacity
+        onPress={() => toggleModal('logout')}
+        style={styles.logoutButton}
       >
         <Image style={{ height: 25, width: 25 }} source={IMAGES.logout3} />
-        <Text style={[styles.text, { fontSize: 14,paddingLeft:10 ,fontFamily:Regular}]}>Log Out</Text>
-      </View>
+        <Text style={[styles.text, { fontSize: 14, paddingLeft: 10, fontFamily: Regular }]}>
+          Log Out
+        </Text>
+      </TouchableOpacity>
+      <Modal
+        transparent={true}
+        visible={isModalVisible}
+        animationType="slide"
+        onRequestClose={toggleModal}
+      >
+        <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+            <Image source={IMAGES.logout1} style={styles.modalImage} />
+            <Text style={styles.modalTitle}>
+              {modalType === 'logout' ? 'Are You Sure You Want to Log Out Account?' : 'Are You Sure You Want to Delete Account?'}
+            </Text>
+            <Text style={styles.modalMessage}>
+              {modalType === 'logout' ? 'You will not be able to recover them afterwards.' : 'You will not be able to recover them afterwards.'}
+            </Text>
+            <View style={styles.modalActions}>
+              <TouchableOpacity style={styles.button} onPress={toggleModal}>
+                <Text style={styles.buttonText}>Cancel</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={[styles.button, styles.confirmButton]} onPress={handleAction}>
+                <Text style={[styles.buttonText, styles.confirmButtonText]}>
+                  {modalType === 'logout' ? 'Yes, Log Out' : 'Yes, Delete'}
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </DrawerContentScrollView>
   );
 };
@@ -168,7 +196,6 @@ const styles = StyleSheet.create({
     marginBottom: 10,
     borderBottomWidth: 1,
     paddingBottom: 15,
-    // backgroundColor:'red'
   },
   profileInfo: {
     flexDirection: "row",
@@ -249,6 +276,74 @@ const styles = StyleSheet.create({
     width: 22,
     height: 22,
   },
+  logoutButton: {
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#FFE5E5",
+    marginHorizontal: 20,
+    borderRadius: 7,
+    paddingHorizontal: 15,
+    paddingVertical: 8,
+    marginTop: heightPercentageToDP(1),
+    marginBottom: 20,
+  },
+  modalOverlay: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+  },
+  modalContent: {
+    backgroundColor: Colors.white,
+    borderRadius: 10,
+    alignItems: 'center',
+    paddingVertical: 15,
+    paddingHorizontal: 24,
+    width: '80%',
+  },
+  modalImage: {
+    height: 60,
+    width: 60,
+  },
+  modalTitle: {
+    fontSize: 18,
+    fontFamily: SemiBold,
+    color: Colors.black,
+    marginBottom: 10,
+    textAlign: 'center',
+    marginTop: 10,
+  },
+  modalMessage: {
+    fontSize: 14,
+    color: Colors.textGray,
+    textAlign: 'center',
+    marginBottom: 20,
+  },
+  modalActions: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+  },
+  button: {
+    paddingVertical: 10,
+    borderRadius: 5,
+    borderWidth: 1,
+    borderColor: Colors.primary,
+    marginHorizontal: 10,
+    width: "45%",
+    alignItems: 'center',
+  },
+  buttonText: {
+    fontSize: 14,
+    color: Colors.primary,
+    fontFamily: Medium,
+  },
+  confirmButton: {
+    backgroundColor: Colors.primary,
+  },
+  confirmButtonText: {
+    color: Colors.white,
+  },
 });
 
 const DrawerScreen = () => {
@@ -257,11 +352,11 @@ const DrawerScreen = () => {
       screenOptions={{
         headerShown: false,
         drawerStyle: {
-          backgroundColor: Colors.white, // Change the background color to notice the border radius
+          backgroundColor: Colors.white,
           borderTopRightRadius: 20,
           borderBottomRightRadius: 20,
         },
-        drawerType: "front", // Ensure the drawer type is set to 'front'
+        drawerType: "front",
       }}
       drawerContent={(props) => <CustomDrawerContent {...props} />}
     >
@@ -274,6 +369,7 @@ const DrawerScreen = () => {
       <Drawer.Screen name="Message" component={Message} />
       <Drawer.Screen name="Notification" component={Notification} />
       <Drawer.Screen name="MapViewScreen" component={MapViewScreen} />
+      <Drawer.Screen name="Drivers" component={Drivers} />
     </Drawer.Navigator>
   );
 };

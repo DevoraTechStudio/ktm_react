@@ -14,6 +14,7 @@ import { IMAGES } from "../constant/images";
 import { Medium, SemiBold } from "../constant/styles";
 import { useNavigation } from "@react-navigation/native";
 import { Images } from "@rnmapbox/maps";
+import { widthPercentageToDP } from "react-native-responsive-screen";
 const Home = () => {
   const navigation = useNavigation();
   return (
@@ -23,7 +24,7 @@ const Home = () => {
       <View
         style={{
           flexDirection: "row",
-          // marginTop: Platform.OS == 'android' ? 10 : 10,
+          // marginTop: Platform.OS == 'android' && 20 ,
           paddingHorizontal: 24,
           alignItems: "center",
           justifyContent: "center",
@@ -63,29 +64,29 @@ const Home = () => {
           KTM Logistics
         </Text>
       </View>
-      
+
       <View style={{ marginHorizontal: 24 }}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between',}}>
-          <View style={{ backgroundColor: "#FEB600", flexDirection: 'row', height: 50, justifyContent: 'space-between', alignItems: 'center', borderRadius: 5,width:'45%',paddingHorizontal:8 }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', }}>
+          <View style={{ backgroundColor: Colors.primary, flexDirection: 'row', height: 50, justifyContent: 'space-between', alignItems: 'center', borderRadius: 5, width: '45%', paddingHorizontal: 8 }}>
             <Text style={{
               fontSize: 13,
               fontFamily: Medium,
               color: Colors.white,
               paddingRight: 10
             }}>
-              Pending Trip
+              Total Trip
             </Text>
             <View style={{ height: 35, width: 35, borderRadius: 5, backgroundColor: Colors.white, justifyContent: 'center', alignItems: 'center' }}>
-            <Text style={{
-              fontSize: 15,
-              fontFamily: Medium,
-              color: Colors.black,
-            }}>
+              <Text style={{
+                fontSize: 15,
+                fontFamily: Medium,
+                color: Colors.black,
+              }}>
                 2
               </Text>
             </View>
           </View>
-          <View style={{ backgroundColor: "#06C167", flexDirection: 'row', height: 50, justifyContent: 'space-between', alignItems: 'center', borderRadius: 5,width:'45%',paddingHorizontal:8  }}>
+          <View style={{ backgroundColor: "#06C167", flexDirection: 'row', height: 50, justifyContent: 'space-between', alignItems: 'center', borderRadius: 5, width: '45%', paddingHorizontal: 8 }}>
             <Text style={{
               fontSize: 13,
               fontFamily: Medium,
@@ -95,17 +96,17 @@ const Home = () => {
               Complete Trip
             </Text>
             <View style={{ height: 35, width: 35, borderRadius: 5, backgroundColor: Colors.white, justifyContent: 'center', alignItems: 'center' }}>
-            <Text style={{
-              fontSize: 15,
-              fontFamily: Medium,
-              color: Colors.black,
-            }}>
+              <Text style={{
+                fontSize: 15,
+                fontFamily: Medium,
+                color: Colors.black,
+              }}>
                 5
               </Text>
             </View>
           </View>
         </View>
-        <View style={{ backgroundColor: Colors.primary, flexDirection: 'row', height: 50, justifyContent: 'space-between', alignItems: 'center', borderRadius: 5,width:'45%' ,marginTop:10,paddingHorizontal:8}}>
+        {/* <View style={{ backgroundColor: Colors.primary, flexDirection: 'row', height: 50, justifyContent: 'space-between', alignItems: 'center', borderRadius: 5,width:'45%' ,marginTop:10,paddingHorizontal:8}}>
             <Text style={{
               fontSize: 13,
               fontFamily: Medium,
@@ -123,7 +124,7 @@ const Home = () => {
                 1
               </Text>
             </View>
-          </View>
+          </View> */}
       </View>
       <View
         style={{
@@ -133,10 +134,10 @@ const Home = () => {
           borderRadius: 7,
           // paddingHorizontal: 20,
           paddingBottom: 15,
-          marginTop:30,overflow:'hidden' 
+          marginTop: 30, overflow: 'hidden'
         }}
       >
-        <View style={{ borderBottomWidth: 1, paddingHorizontal: 20, borderColor: Colors.border, paddingBottom: 10,backgroundColor:'#FAFBFE',paddingTop:15}}>
+        <View style={{ borderBottomWidth: 1, paddingHorizontal: 20, borderColor: Colors.border, paddingBottom: 10, backgroundColor: '#FAFBFE', paddingTop: 15 }}>
           <Text
             style={{
               fontSize: 15,
@@ -155,13 +156,24 @@ const Home = () => {
           >
             Order ID: #001456SDER
           </Text>
+          <View style={{ position: 'absolute', right: 20, top: 15, backgroundColor: '#F8EEE9', padding: 8, borderRadius: 5 }}>
+            <Text
+              style={{
+                fontSize: 15,
+                fontFamily: SemiBold,
+                color: '#E7772C',
+              }}
+            >
+              Ongoing
+            </Text>
+          </View>
           <View style={{ flexDirection: 'row', marginTop: 10, alignItems: 'center' }}>
             <Image source={IMAGES.round} style={{ height: 20, width: 20 }} />
             <Text
               style={{
                 fontSize: 13,
                 fontFamily: SemiBold,
-                color: Colors.black, paddingLeft: 10
+                color: Colors.black, paddingLeft: 10, width: widthPercentageToDP(72)
               }}
             >
               Little Grouse MountCO 80860, United States
@@ -174,7 +186,7 @@ const Home = () => {
               style={{
                 fontSize: 13,
                 fontFamily: SemiBold,
-                color: Colors.black, paddingLeft: 10
+                color: Colors.black, paddingLeft: 10, width: widthPercentageToDP(72)
               }}
             >
               100 Cedar St, Victor, CO 80860, United States
@@ -187,6 +199,7 @@ const Home = () => {
               flexDirection: "row",
               marginTop: 20,
               justifyContent: "space-between",
+              borderBottomWidth: 1, borderColor: Colors.border, paddingBottom: 10
             }}
           >
             <Text
@@ -211,7 +224,7 @@ const Home = () => {
           <View
             style={{
               flexDirection: "row",
-              marginTop: 20,
+              marginTop: 10,
               justifyContent: "space-between",
             }}
           >
@@ -236,7 +249,7 @@ const Home = () => {
           </View>
           <TouchableOpacity
             onPress={() => navigation.navigate("OdometerMiles")}
-            // onPress={() => navigation.navigate("MapViewScreen")}
+            // onPress={() => navigation.navigate("Proof")}
             style={{
               backgroundColor: Colors.primary,
               borderRadius: 10,

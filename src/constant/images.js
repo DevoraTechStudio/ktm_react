@@ -57,4 +57,9 @@ export const IMAGES = {
     f: require('../assets/images/f.png'),
     user1: require('../assets/images/user1.png'),
     truck1: require('../assets/images/truck1.png'),
+    reset: require('../assets/images/reset.png'),
+    passwordreset: require('../assets/images/passwordreset.png'),
+    user3: require('../assets/images/user3.png'),
+    location3: require('../assets/images/location3.png'),
+    send: require('../assets/images/send.png'),
 }

@@ -1,11 +1,14 @@
-import { Dimensions, Image, KeyboardAvoidingView, StatusBar, StyleSheet, Text, View } from 'react-native'
-import React, { useState } from 'react'
-import { IMAGES } from '../constant/images'
+
+import { Dimensions, Image, KeyboardAvoidingView, StatusBar, StyleSheet, Text, View, Platform, ScrollView } from 'react-native';
+import React, { useState } from 'react';
+import { IMAGES } from '../constant/images';
 import { Medium, bottamText } from '../constant/styles';
 import { RFValue } from 'react-native-responsive-fontsize';
 import { Colors } from '../constant/colors';
 import Input from '../componets/input';
 import CustomButton from '../componets/button';
+import { widthPercentageToDP } from 'react-native-responsive-screen';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
 const { width, height } = Dimensions.get('window');
 
@@ -43,48 +46,88 @@ const Login = ({ navigation }) => {
     }
 
     if (valid) {
-      navigation.navigate("DrawerScreen")
-      // navigation.navigate("Home")
+      navigation.navigate("DrawerScreen");
+      // navigation.navigate("Home");
     }
   };
 
   return (
     <View style={{ flex: 1, backgroundColor: Colors.white }}>
-      <StatusBar translucent backgroundColor="transparent" barStyle={'dark-content'} />
-      <KeyboardAvoidingView style={{flex:1}}>
-      <Image source={IMAGES.login} style={{ height: height <= 700 ? '39%' : '36%', width: '100%', resizeMode: 'stretch' }} />
-      <Input
-        value={email}
-        onChangeText={(txt) => {
-          setEmail(txt);
-          setEmailError("");
-        }}
-        title={"Email"}
-        placeholder="Email"
-        error={emailError}
-      />
-      <Input
-        value={password}
-        onChangeText={(txt) => {
-          setPassword(txt);
-          setPasswordError("");
-        }}
-        title={"Password"}
-        placeholder="Enter password"
-        secureTextEntry={show}
-        rightIcon={show ? IMAGES.eyeoff : IMAGES.eye}
-        onPress={() => setShow(!show)}
-        color={Colors.black}
-        error={passwordError}
-      />
-      <CustomButton onPress={handleLogin} title={'Log In'} marginTop={30} />
-      <Text onPress={() => navigation.navigate("EmailVerification")} style={{ marginHorizontal: 24, alignSelf: 'center', marginTop: 20, fontFamily: Medium, fontSize: RFValue(15), color: Colors.black }}>Forgot Password?</Text>
-      <Text style={bottamText}>Kathmandu Logistics LLC Copyright</Text>
-      </KeyboardAvoidingView>
+        <StatusBar translucent backgroundColor="transparent" barStyle={'dark-content'} />
+      <KeyboardAwareScrollView
+        bounces={false}
+        enableOnAndroid
+        extraScrollHeight={70}
+        keyboardShouldPersistTaps="handled"
+        style={styles.subContainer}
+        contentContainerStyle={styles.scrollContent}
+      >
+        <Image
+          source={IMAGES.login}
+          style={{
+            height: height <= 700 ? '55%' : '55%',
+            width: '100%',
+            resizeMode: 'stretch',
+            // marginTop: height <= 700 ? -60 : 0
+          }}
+        />
+
+        <Input
+          value={email}
+          onChangeText={(txt) => {
+            setEmail(txt);
+            setEmailError("");
+          }}
+          title={"Email"}
+          placeholder="Email"
+          error={emailError}
+        />
+        <Input
+          value={password}
+          onChangeText={(txt) => {
+            setPassword(txt);
+            setPasswordError("");
+          }}
+          title={"Password"}
+          placeholder="Enter password"
+          secureTextEntry={show}
+          rightIcon={show ? IMAGES.eyeoff : IMAGES.eye}
+          onPress={() => setShow(!show)}
+          color={Colors.black}
+          error={passwordError}
+        />
+        <Text
+          onPress={() => navigation.navigate("EmailVerification")}
+          style={{
+            marginHorizontal: 24,
+            alignSelf: 'flex-end',
+            marginTop: 2,
+            fontFamily: Medium,
+            fontSize: RFValue(14),
+            color: Colors.black
+          }}
+        >
+          Forgot Password?
+        </Text>
+        <View style={{ position: 'absolute', bottom: RFValue(40), alignSelf: 'center' }}>
+            <CustomButton onPress={handleLogin} title={'Log In'} width={widthPercentageToDP('85')} />
+          </View>
+        <Text style={bottamText}>Kathmandu Logistics LLC Copyright</Text>
+      </KeyboardAwareScrollView>
     </View>
-  )
+  );
 }
 
-export default Login
+export default Login;
 
-const styles = StyleSheet.create({})
+
+const styles = StyleSheet.create({
+  subContainer: {
+    flex: 1,
+    // paddingHorizontal: 16,
+  },
+  scrollContent: {
+    flexGrow: 1,
+    // justifyContent: 'center',
+  },
+});

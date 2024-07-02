@@ -62,7 +62,7 @@ const Header = ({
                     // position: "absolute",
                     // alignSelf: "center",
                     color: Colors.black,
-                    fontSize: RFValue(17),
+                    fontSize: RFValue(16),
                     fontFamily: SemiBold,
                     paddingLeft: 20,
                 }}
@@ -90,7 +90,8 @@ const styles = StyleSheet.create({
         // backgroundColor:'red',
         alignItems: 'center',
         // marginTop:60
-        marginTop: Platform.OS == 'android' ? 15 : 8
-        // marginTop: Platform.OS == 'android' ? 60 : 8
+        // marginTop: Platform.OS == 'android' ? 35 : 8
+        // marginTop: Platform.OS == 'android' ? 15 : 8
+        marginTop: Platform.OS == 'android' ? 20 : 8
     },
 });
