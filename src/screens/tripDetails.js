@@ -1,0 +1,212 @@
+import React from 'react';
+import { Image, SafeAreaView, FlatList, StyleSheet, Text, View, TouchableOpacity } from 'react-native';
+import { Colors } from '../constant/colors';
+import Header from '../componets/header';
+import { Medium, Regular, SemiBold } from '../constant/styles';
+import { IMAGES } from '../constant/images';
+import { blue } from 'react-native-reanimated/lib/typescript/Colors';
+
+const deliveries = [
+  {
+    id: '1',
+    name: 'Jordan Whitt',
+    tripId: '#001456SDER',
+    locations: [
+      'Little Grouse Mountain, Victor, CO 80860, United States',
+      '100 Cedar St, Victor, CO 80860,United States',
+    ],
+    invoiceNo: '25 Jun, 2024',
+    invoiceSubmitted: '26, Jun 2024',
+    trailertype: 'Refrigerated',
+    drivername:'Josh Carle',
+    tenderconfirmation: IMAGES.eye,
+    tenderDownload:IMAGES.download,
+    tripStartDate:'12/01/2024',
+    tripEndDate:'14/01/2024',
+    route:'En Route'
+  },
+];
+
+const TripDetails = ({ navigation }) => {
+  const renderDelivery = ({ item, index }) => (
+    <View
+      style={{
+        marginHorizontal: 24,
+        borderWidth: 1,
+        borderColor: Colors.border,
+        borderRadius: 7,
+        paddingBottom: 15,
+        marginTop: 30,
+        overflow: 'hidden',
+        marginBottom: item.id === deliveries[deliveries.length - 1].id ? 20 : 0
+      }}
+    >
+      <View style={{ borderBottomWidth: 1, paddingHorizontal: 20, borderColor: Colors.border, paddingBottom: 10, backgroundColor: Colors.litegray, paddingTop: 15 }}>
+        <TouchableOpacity onPress={()=> navigation.navigate('Order')}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+          <Text
+            style={{
+              fontSize: 15,
+              fontFamily: Medium,
+              color: Colors.black,
+            }}
+          >
+            {item.name}
+          </Text>
+          <View style={{ height:34,width:87,justifyContent:'center',backgroundColor: item.route === 'En Route' ? '#FBF2E5' : '#E1EFE5', borderRadius: 5 }}>
+            <Text
+              style={{
+                fontSize: 13,
+                fontFamily: Regular,
+                color: item.route === 'En Route' ? '#FFA500' : '#008000',
+                alignSelf:'center'
+              }}
+            >
+              {item.route}
+            </Text>
+          </View>
+        </View>
+        <Text
+          style={{
+            fontSize: 15,
+            fontFamily: Medium,
+            color: Colors.primary,
+            top:-9
+          }}
+        >
+          {item.tripId}
+        </Text>
+        <View style={{ flexDirection: 'row' }}>
+  
+  <View>
+    {item.locations.map((location, index) => (
+      <View key={index} style={{ flexDirection: 'row', alignItems: 'center', width: 237, marginTop: index === 0 ? 9 : 20 }}>
+        <Image tintColor={index === 0 ? Colors.roundblue : Colors.locationgreen} source={IMAGES.round} style={{ height: 20, width: 20 }} />
+        {/* {index !== 0 && (
+          <Image style={{ width: 14, height: 20 }} source={IMAGES.arrow} />
+        )} */}
+        <Text
+          style={{
+            fontSize: 13,
+            fontFamily: Medium,
+            color: Colors.black,
+            paddingLeft: 10,
+            width:250
+          }}
+        >
+          {location}
+        </Text>
+      </View>
+    ))}
+  </View>
+</View>
+        </TouchableOpacity>
+      </View>
+      
+      <View style={{ paddingHorizontal: 20 }}>
+        <View style={styles.view}>
+          <Text style={styles.txt1}>
+          Truck Info
+          </Text>
+          <Text style={styles.txt}>
+            {item.invoiceNo}
+          </Text>
+        </View>
+        <View style={styles.view}>
+          <Text style={styles.txt1}>
+          Trailer Info
+          </Text>
+          <Text style={styles.txt}>
+            {item.invoiceSubmitted}
+          </Text>
+        </View>
+        <View style={styles.view}>
+          <Text style={styles.txt1}>
+          Trailer Type
+          </Text>
+          <Text style={styles.txt}>
+            {item.trailertype}
+          </Text>
+        </View>
+        <View style={styles.view}>
+          <Text style={styles.txt1}>
+          Driver Name
+          </Text>
+          <Text style={styles.txt}>
+            {item.drivername}
+          </Text>
+         
+        </View>
+        <View style={styles.view}>
+          <Text style={styles.txt1}>
+          Tender Confirmation
+          </Text>
+          <View style={{height:30,width:30,borderWidth:1,borderRadius:4,borderColor:Colors.border,justifyContent:'center',left:35}}>
+          <Image style={{ height: 16, width: 16,alignSelf:'center' }} tintColor={Colors.black} source={item.tenderconfirmation} />
+          </View>
+          <View style={{height:30,width:30,borderWidth:1,borderRadius:4,borderColor:Colors.border,justifyContent:'center',backgroundColor:Colors.primary}}>
+          <Image style={{ height: 16, width: 16,alignSelf:'center',}} tintColor={Colors.white} source={item.tenderDownload} />
+          </View>
+        </View>
+        <View style={styles.view}>
+          <Text style={styles.txt1}>
+          Driver Name
+          </Text>
+          <Text style={styles.txt}>
+            {item.drivername}
+          </Text>
+        </View>
+        <View style={styles.view}>
+          <Text style={styles.txt1}>
+          Trip Start Date
+          </Text>
+          <Text style={styles.txt}>
+            {item.tripStartDate}
+          </Text>
+        </View>
+        <View style={[styles.view,{borderBottomWidth:0}]}>
+          <Text style={styles.txt1}>
+          Trip End Date
+          </Text>
+          <Text style={styles.txt}>
+            {item.tripEndDate}
+          </Text>
+        </View>
+      </View>
+    </View>
+  );
+
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
+      <Header back title={"Trip Details"} />
+      <FlatList
+        data={deliveries}
+        renderItem={renderDelivery}
+        keyExtractor={item => item.id}
+      />
+    </SafeAreaView>
+  );
+}
+
+export default TripDetails;
+
+const styles = StyleSheet.create({
+  txt: {
+    fontSize: 13,
+    fontFamily: Regular,
+    color: Colors.black,
+  },
+  txt1: {
+    fontSize: 13,
+    fontFamily: Medium,
+    color: Colors.gray7,
+  },
+  view: {
+    flexDirection: "row",
+    marginTop: 20,
+    justifyContent: "space-between",
+    borderBottomWidth: 1,
+    borderColor: Colors.border,
+    paddingBottom: 10
+  }
+});

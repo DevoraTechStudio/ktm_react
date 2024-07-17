@@ -5,12 +5,12 @@ import { RFValue } from 'react-native-responsive-fontsize';
 import { SemiBold } from '../constant/styles';
 import { heightPercentageToDP } from 'react-native-responsive-screen';
 
-const CustomButton = ({ title, position, marginBottom, onPress, marginTop,bottom,width }) => {
+const CustomButton = ({ title, position, marginBottom, onPress, marginTop,bottom,width,backgroundColor,color }) => {
     return (
         <TouchableOpacity
             onPress={onPress}
             style={{
-                backgroundColor: Colors.primary,
+                backgroundColor:backgroundColor?backgroundColor: Colors.primary,
                 height: heightPercentageToDP(6),
                 justifyContent: 'center',
                 alignItems: 'center',
@@ -24,9 +24,9 @@ const CustomButton = ({ title, position, marginBottom, onPress, marginTop,bottom
             }}>
             <Text
                 style={{
-                    fontSize: RFValue(15),
+                    fontSize: RFValue(14),
                     fontFamily: SemiBold,
-                    color: Colors.white,
+                    color: color?color:Colors.white,
                 }}>
                 {title}
             </Text>

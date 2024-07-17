@@ -9,7 +9,7 @@ import CustomButton from '../componets/button'
 const { width, height } = Dimensions.get('window');
 const Started = ({ navigation }) => {
   return (
-    <View style={{ flex: 1, backgroundColor: Colors.white }}>
+    <View style={{ flex: 1, backgroundColor: Colors.white ,}}>
       <ImageBackground source={IMAGES.started} style={{ height: height <= 700 ? '92%' : '95%', width: '100%' }}>
         <StatusBar translucent backgroundColor="transparent" barStyle={'dark-content'} />
 

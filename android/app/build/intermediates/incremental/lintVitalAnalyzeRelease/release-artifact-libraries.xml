@@ -1,5 +1,18 @@
 <libraries>
   <library
+      name=":@@:react-native-pager-view::release"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/e6d0df2d2543fac03bc37b814a8d958f/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/e6d0df2d2543fac03bc37b814a8d958f/transformed/out/jars/libs/R.jar"
+      resolved="KTM:react-native-pager-view:unspecified"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/e6d0df2d2543fac03bc37b814a8d958f/transformed/out"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
       name="com.facebook.react:react-android:0.74.2:release@aar"
       jars="/Users/dreamworld/.gradle/caches/transforms-4/a98d7cbf98d00779946d0ddec1d0b47b/transformed/jetified-react-android-0.74.2-release/jars/classes.jar"
       resolved="com.facebook.react:react-android:0.74.2"
@@ -612,9 +625,9 @@
       proguardRules="proguard.txt"/>
   <library
       name=":@@:react-native-reanimated::release"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/751037cd28a9c21fc1dd6b89bf7dced9/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/751037cd28a9c21fc1dd6b89bf7dced9/transformed/out/jars/libs/R.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/1d7fdcadbc79b8a2ccd85b77b7ac2feb/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/1d7fdcadbc79b8a2ccd85b77b7ac2feb/transformed/out/jars/libs/R.jar"
       resolved="KTM:react-native-reanimated:unspecified"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/751037cd28a9c21fc1dd6b89bf7dced9/transformed/out"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/1d7fdcadbc79b8a2ccd85b77b7ac2feb/transformed/out"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -625,9 +638,9 @@
       proguardRules="proguard.txt"/>
   <library
       name=":@@:react-native-safe-area-context::release"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/b25f8c2957c7bddc9d4a6583e0bec27e/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/b25f8c2957c7bddc9d4a6583e0bec27e/transformed/out/jars/libs/R.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/c3c6bea76354ecb78b546effb3c982d3/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/c3c6bea76354ecb78b546effb3c982d3/transformed/out/jars/libs/R.jar"
       resolved="KTM:react-native-safe-area-context:unspecified"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/b25f8c2957c7bddc9d4a6583e0bec27e/transformed/out"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/c3c6bea76354ecb78b546effb3c982d3/transformed/out"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1227,10 +1240,10 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
-      name="androidx.transition:transition:1.2.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/c078ca69b43261dafbf654dc67348946/transformed/transition-1.2.0/jars/classes.jar"
-      resolved="androidx.transition:transition:1.2.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/c078ca69b43261dafbf654dc67348946/transformed/transition-1.2.0"
+      name="androidx.recyclerview:recyclerview:1.1.0@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/2ad73f24b1b282d95ab6b4b972af0e35/transformed/recyclerview-1.1.0/jars/classes.jar"
+      resolved="androidx.recyclerview:recyclerview:1.1.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/2ad73f24b1b282d95ab6b4b972af0e35/transformed/recyclerview-1.1.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1240,10 +1253,10 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
-      name="androidx.recyclerview:recyclerview:1.1.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/2ad73f24b1b282d95ab6b4b972af0e35/transformed/recyclerview-1.1.0/jars/classes.jar"
-      resolved="androidx.recyclerview:recyclerview:1.1.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/2ad73f24b1b282d95ab6b4b972af0e35/transformed/recyclerview-1.1.0"
+      name="androidx.transition:transition:1.2.0@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/c078ca69b43261dafbf654dc67348946/transformed/transition-1.2.0/jars/classes.jar"
+      resolved="androidx.transition:transition:1.2.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/c078ca69b43261dafbf654dc67348946/transformed/transition-1.2.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"

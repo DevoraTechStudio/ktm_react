@@ -1,3 +1,5 @@
+import { green } from "react-native-reanimated/lib/typescript/Colors";
+
 export const Colors={
     primary:'#0162B1',
     white:'#FFFFFF',
@@ -13,5 +15,19 @@ export const Colors={
     border:'#DFE5EA',
     border1:'#A3A3A3',
     border2:'#898989',
+    transparant:'transparant',
+    gray5:'#616C77',
+    gray7:'#68778A',
+    green:'#2AB300',
+    blue:'#16A3AD',
+    yellow:'#B45F06',
+    purple:'#9900FF',
+    darkblue:'#1155CC',
+    roundblue:'#1E90FF',
+    locationround:'#D8D8D8',
+    darkgray:'#F4F5F8',
+    litegray:'#FAFBFE',
+    locationgreen:'#32CD32',
+    pgreen:'#EAF7E5',
 
 }

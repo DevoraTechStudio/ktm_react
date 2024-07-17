@@ -159,7 +159,7 @@ const Password = ({ navigation,route }) => {
         {/* <ScrollView contentContainerStyle={{ flexGrow: 1 }}> */}
         <KeyboardAwareScrollView
         bounces={false}
-        enableOnAndroid
+        // enableOnAndroid
         extraScrollHeight={40}
         keyboardShouldPersistTaps="handled"
         style={styles.subContainer}

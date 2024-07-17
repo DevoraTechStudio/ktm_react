@@ -1,147 +1,285 @@
-import { Image, SafeAreaView, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
-import React from 'react'
+
+import { Image, SafeAreaView, StyleSheet, Text, TouchableOpacity, View, FlatList, ScrollView } from 'react-native'
+import React, { useState } from 'react'
 import { Colors } from '../constant/colors'
 import Header from '../componets/header'
-import { SemiBold } from '../constant/styles'
+import { Medium, Regular, SemiBold } from '../constant/styles'
 import { IMAGES } from '../constant/images'
-import { widthPercentageToDP } from 'react-native-responsive-screen'
+
+const locationsData = [
+  {
+    id: '1',
+    title: 'Walmart Center',
+    subtitle: '8hwt+XHW Beni Nepal',
+    contactName: 'Albert Dera',
+    tripDate: 'July 8',
+    appointmentTime:'15:45',
+    expanded: true,
+  },
+  {
+    id: '2',
+    title: 'Amazon Warehouse',
+    subtitle: '8GHR+6C Beni, Nepal',
+    contactName: 'John Doe',
+    tripDate: 'July 10',
+    appointmentTime:'16:45',
+    expanded: false,
+  },
+  {
+    id: '3',
+    title: 'PepsiCo',
+    subtitle: '7ffc+8W Beni, Nepal',
+    contactName: 'Jane Smith',
+    tripDate: 'July 12',
+    appointmentTime:'17:45',
+    expanded: false,
+  },
+];
 
 const Details = () => {
+  const [locations, setLocations] = useState(locationsData);
+
+  const toggleExpand = (id) => {
+    setLocations(locations.map(item => item.id === id ? { ...item, expanded: !item.expanded } : item));
+  };
+
+  const renderItem = ({ item }) => {
+    return (
+      <View style={styles.locationContainer}>
+        <TouchableOpacity onPress={() => toggleExpand(item.id)} style={styles.locationHeader}>
+          <View style={{ borderBottomWidth: 0, paddingBottom: 15, borderBottomColor: Colors.border }}>
+            <Text style={styles.locationTitle}>{item.title}</Text>
+            <Text style={styles.locationSubtitle}>{item.subtitle}</Text>
+            <Image 
+              source={IMAGES.down} 
+              style={[
+                styles.collapseIcon, 
+                { transform: [{ rotate: item.expanded ? '0deg' : '270deg' }] }
+              ]} 
+            />
+          </View>
+        </TouchableOpacity>
+        {item.expanded && (
+          <View>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', borderBottomWidth: 1, paddingBottom: 15, borderBottomColor: Colors.border }}>
+              <Text style={styles.contactName}>Contact Name</Text>
+              <Text style={styles.contactDetail}>{item.contactName}</Text>
+            </View>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between' , borderBottomWidth: 1, paddingBottom: 15, borderBottomColor: Colors.border }}>
+              <Text style={styles.tripDate}>Trip Date</Text>
+              <Text style={styles.tripDetail}>{item.tripDate}</Text>
+            </View>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between' ,paddingBottom:15}}>
+              <Text style={styles.Appointment}>Appointment Time</Text>
+              <Text style={styles.AppointmentTime}>{item.appointmentTime}</Text>
+            </View>
+          </View>
+        )}
+      </View>
+    );
+  };
+
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
-    <Header
-      back
-      title={"Trip Details"}
-    />
-    <View
-        style={{
-          marginHorizontal: 24,
-          borderWidth: 1,
-          borderColor: Colors.border,
-          borderRadius: 7,
-          // paddingHorizontal: 20,
-          paddingBottom: 15,
-          marginTop:30,overflow:'hidden' 
-        }}
-      >
-        <View style={{ borderBottomWidth: 1, paddingHorizontal: 20, borderColor: Colors.border, paddingBottom: 10,backgroundColor:'#FAFBFE',paddingTop:15}}>
-          <Text
-            style={{
-              fontSize: 15,
-              fontFamily: SemiBold,
-              color: Colors.black,
-            }}
-          >
-            Jordan Whitt
-          </Text>
-          <Text
-            style={{
-              fontSize: 16,
-              fontFamily: SemiBold,
-              color: Colors.primary,
-            }}
-          >
-            Order ID: #001456SDER
-          </Text>
-          <View style={{position:'absolute',right:20,top:15,backgroundColor:'#F8EEE9',padding:8,borderRadius:5}}>
-          <Text
-            style={{
-              fontSize: 15,
-              fontFamily: SemiBold,
-              color: '#E7772C',
-            }}
-          >
-            Ongoing
-          </Text>
-          </View>
-          <View style={{ flexDirection: 'row', marginTop: 10, alignItems: 'center' }}>
-            <Image source={IMAGES.round} style={{ height: 20, width: 20 }} />
-            <Text
-              style={{
-                fontSize: 13,
-                fontFamily: SemiBold,
-                color: Colors.black, paddingLeft: 10,width:widthPercentageToDP(72)
-              }}
-            >
-              Little Grouse MountCO 80860, United States
-            </Text>
-          </View>
-
-          <View style={{ flexDirection: 'row', marginTop: 10, alignItems: 'center' }}>
-            <Image source={IMAGES.roundlocation} style={{ height: 20, width: 20 }} />
-            <Text
-              style={{
-                fontSize: 13,
-                fontFamily: SemiBold,
-                color: Colors.black, paddingLeft: 10,width:widthPercentageToDP(72)
-              }}
-            >
-              100 Cedar St, Victor, CO 80860, United States
-            </Text>
-          </View>
-        </View>
-        <View style={{ paddingHorizontal: 20 }}>
-          <View
-            style={{
-              flexDirection: "row",
-              marginTop: 20,
-              justifyContent: "space-between",
-              borderBottomWidth:1,borderColor:Colors.border,paddingBottom:10
-            }}
-          >
-            <Text
-              style={{
-                fontSize: 14,
-                fontFamily: SemiBold,
-                color: Colors.gray,
-              }}
-            >
-              Pick Up Time
-            </Text>
-            <Text
-              style={{
-                fontSize: 14,
-                fontFamily: SemiBold,
-                color: Colors.black,
-              }}
-            >
-              25 Jun, 2024 at 10:00 PM
-            </Text>
-          </View>
-          <View
-            style={{
-              flexDirection: "row",
-              marginTop: 10,
-              justifyContent: "space-between",
-            }}
-          >
-            <Text
-              style={{
-                fontSize: 14,
-                fontFamily: SemiBold,
-                color: Colors.gray,
-              }}
-            >
-              Pick Up Time
-            </Text>
-            <Text
-              style={{
-                fontSize: 14,
-                fontFamily: SemiBold,
-                color: Colors.black,
-              }}
-            >
-              25 Jun, 2024 at 10:00 PM
-            </Text>
+      <Header
+        back
+        title={"Trip Details"}
+      />
+      <ScrollView>
+      <View style={styles.container}>
+        <View style={styles.header}>
+          <Text style={styles.title}>TQL</Text>
+          <Text style={styles.subtitle}>#001456SDER</Text>
+          <View style={styles.status}>
+            <Text style={styles.statusText}>En Route</Text>
           </View>
         
+        
+        <FlatList
+          data={locations}
+          renderItem={renderItem}
+          keyExtractor={(item) => item.id}
+        />
         </View>
-
+        
+        <View style={styles.managerContainer}>
+          <Text style={styles.managerTitle}>Manager Name</Text>
+          <Text style={styles.managerName}>Luke Michael</Text>
+          </View>
+          <View style={styles.buttonContainer}>
+            <TouchableOpacity style={styles.messageButton}>
+              <Text style={styles.messageText}>Message</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.callButton}>
+              <Text style={styles.callText}>Call</Text>
+            </TouchableOpacity>
+          
+        </View>
       </View>
+      </ScrollView>
     </SafeAreaView>
-  )
+  );
 }
 
 export default Details
 
-const styles = StyleSheet.create({})
+const styles = StyleSheet.create({
+  container: {
+    marginHorizontal: 24,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: 7,
+    paddingBottom: 15,
+    marginTop: 30,
+    overflow: 'hidden',
+    // borderBottomWidth:1,
+    // borderBottomColor:Colors.border
+  },
+  header: {
+    paddingHorizontal: 20,
+    // borderColor: Colors.border,
+    paddingBottom: 10,
+    backgroundColor: Colors.litegray,
+    paddingTop: 15,
+    position: 'relative',
+    borderBottomWidth:1,
+    borderBottomColor:Colors.border,
+    // borderWidth:1,
+    // borderColor:Colors.border,
+    paddingBottom:20
+  },
+  title: {
+    fontSize: 15,
+    fontFamily: Medium,
+    color: Colors.black,
+  },
+  subtitle: {
+    fontSize: 14,
+    fontFamily: Medium,
+    color: Colors.primary,
+  },
+  status: {
+    position: 'absolute',
+    right: 20,
+    top: 15,
+    backgroundColor: '#FBF2E5',
+    padding: 8,
+    borderRadius: 5
+  },
+  statusText: {
+    fontSize: 13,
+    fontFamily: Regular,
+    color: '#FFA500',
+  },
+  locationContainer: {
+    backgroundColor: Colors.darkgray,
+    // marginHorizontal:20,
+    paddingHorizontal: 20,
+    borderColor: Colors.border,
+    paddingVertical: 10,
+    marginTop: 15,
+    borderRadius: 5
+  },
+
+  locationTitle: {
+    fontSize: 15,
+    fontFamily: SemiBold,
+    color: Colors.black,
+  },
+  locationSubtitle: {
+    fontSize: 14,
+    fontFamily: Medium,
+    color: Colors.black,
+  },
+  collapseIcon: {
+    height: 24,
+    width: 24,
+    position: 'absolute',
+    right: 1,
+    top: 5,
+  },
+  contactName: {
+    fontSize: 13,
+    fontFamily: Medium,
+    color: Colors.gray7,
+    marginTop: 15,
+  },
+  contactDetail: {
+    fontSize: 14,
+    fontFamily: SemiBold,
+    color: Colors.black,
+    marginTop: 15,
+  },
+  tripDate: {
+    fontSize: 13,
+    fontFamily: Medium,
+    color: Colors.gray7,
+    marginTop: 15,
+  },
+  tripDetail: {
+    fontSize: 14,
+    fontFamily: SemiBold,
+    color: Colors.black,
+    marginTop: 15,
+  },
+  Appointment: {
+    fontSize: 13,
+    fontFamily: Medium,
+    color: Colors.gray7,
+    marginTop: 15,
+  },
+  AppointmentTime: {
+    fontSize: 14,
+    fontFamily: SemiBold,
+    color: Colors.black,
+    marginTop: 15,
+  },
+  managerContainer: {
+    paddingHorizontal: 20,
+    paddingVertical: 15,
+    flexDirection:'row',
+    justifyContent:'space-between'
+  },
+  managerTitle: {
+    fontSize: 14,
+    fontFamily: Medium,
+    color: Colors.gray7,
+  },
+  managerName: {
+    fontSize: 15,
+    fontFamily: SemiBold,
+    color: Colors.black,
+    marginBottom: 15,
+  },
+  buttonContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+     marginHorizontal:20
+  },
+  messageButton: {
+    backgroundColor: Colors.white,
+    borderRadius: 5,
+    paddingVertical: 10,
+    paddingHorizontal: 30,
+    borderWidth:1,
+    borderColor:Colors.border,
+   
+  },
+  messageText: {
+    color: Colors.primary,
+    fontSize: 15,
+    fontFamily: SemiBold,
+    
+  },
+  callButton: {
+    backgroundColor: Colors.primary,
+    borderRadius: 5,
+    paddingVertical: 10,
+    paddingHorizontal: 50,
+  },
+  callText: {
+    color: Colors.white,
+    fontSize: 15,
+    fontFamily: SemiBold,
+  },
+});

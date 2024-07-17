@@ -24,6 +24,14 @@ import Proof from '../screens/proof';
 import Expense from '../screens/expense';
 import Comment from '../screens/comment';
 import Stop from '../screens/stop';
+import Order from '../screens/order';
+import proofdelivery from '../screens/proofdelivery';
+import TripDetails from '../screens/tripDetails';
+import ProofDelivery from '../screens/proofdelivery';
+import nextStop from '../screens/nextStop';
+import NextStop from '../screens/nextStop';
+import Drivers from '../screens/drivers';
+// import ProofDelivery from '../screens/proofdelivery';
 
 
 const Stack = createNativeStackNavigator();
@@ -32,7 +40,7 @@ const screens = () => {
     return (
         <GestureHandlerRootView style={{ flex: 1 }}>
             <NavigationContainer >
-                <Stack.Navigator initialRouteName='' screenOptions={{ headerShown: false }}>
+                <Stack.Navigator initialRouteName='DrawerScreen' screenOptions={{ headerShown: false }}>
                     <Stack.Screen name="Splash" component={Splash} />
                     <Stack.Screen name="Started" component={Started} />
                     <Stack.Screen name="Login" component={Login} />
@@ -43,16 +51,23 @@ const screens = () => {
                     <Stack.Screen name="UploadLicence" component={UploadLicence} />
                     <Stack.Screen name="EditProfile" component={EditProfile} />
                     <Stack.Screen name="DrawerScreen" component={DrawerScreen} />
+                    <Stack.Screen name="NextStop" component={NextStop} />
                     {/* <Stack.Screen name="Home" component={Home} /> */}
                     <Stack.Screen name="Setting" component={Setting} />
                     <Stack.Screen name="Profile" component={Profile} />
                     <Stack.Screen name="LeaveForm" component={LeaveForm} />
                     <Stack.Screen name="OdometerMiles" component={OdometerMiles} />
                     <Stack.Screen name="Details" component={Details} />
+                    <Stack.Screen name="ProofDelivery" component={ProofDelivery} />
                     <Stack.Screen name="Proof" component={Proof} />
                     <Stack.Screen name="Expense" component={Expense} />
                     <Stack.Screen name="Comment" component={Comment} />
-                    <Stack.Screen name="Stop" component={Stop} />
+                    {/* <Stack.Screen name="Stop" component={Stop} /> */}
+                    <Stack.Screen name="Order" component={Order} />
+                    <Stack.Screen name="TripDetails" component={TripDetails} />
+                    {/* <Stack.Screen name="Drivers" component={Drivers} /> */}
+                    {/* <Stack.Screen name="ProofDelivery" component={ProofDelivery} /> */}
+
                 </Stack.Navigator>
             </NavigationContainer>
         </GestureHandlerRootView>

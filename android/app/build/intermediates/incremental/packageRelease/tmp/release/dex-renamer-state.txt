@@ -1,4 +1,4 @@
-#Thu Jun 27 19:32:53 IST 2024
+#Tue Jul 16 19:36:00 IST 2024
 base.0=/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/build/intermediates/dex/release/mergeDexRelease/classes.dex
 base.1=/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/build/intermediates/global_synthetics_dex/release/classes.dex
 base.2=/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/build/intermediates/dex/release/mergeDexRelease/classes2.dex

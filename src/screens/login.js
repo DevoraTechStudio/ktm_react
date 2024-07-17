@@ -56,7 +56,7 @@ const Login = ({ navigation }) => {
         <StatusBar translucent backgroundColor="transparent" barStyle={'dark-content'} />
       <KeyboardAwareScrollView
         bounces={false}
-        enableOnAndroid
+        // enableOnAndroid
         extraScrollHeight={35}
         keyboardShouldPersistTaps="handled"
         style={styles.subContainer}

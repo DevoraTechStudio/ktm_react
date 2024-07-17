@@ -1,98 +1,122 @@
-import { Image, SafeAreaView, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
-import React from 'react'
-import Header from '../componets/header'
-import { Colors } from '../constant/colors'
-import { IMAGES } from '../constant/images'
-import { Medium, Regular, SemiBold } from '../constant/styles'
+import React from 'react';
+import { Image, SafeAreaView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+
+import { Medium, Regular, SemiBold } from '../constant/styles';
+import Header from '../componets/header';
+import { Colors } from '../constant/colors';
 
 const Notification = () => {
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
-      <Header
-        back
-        title={"Notification"}
-      />
-         <View
-        style={{
-          marginHorizontal: 24,
-          borderWidth: 1,
-          borderColor: Colors.border,
-          borderRadius: 7,
-          // paddingHorizontal: 20,
-          paddingBottom: 15,
-          marginTop:30,overflow:'hidden' 
-        }}
-      >
-        <View style={{ borderBottomWidth: 1, paddingHorizontal: 20, borderColor: Colors.border, paddingBottom: 10,backgroundColor:'#FAFBFE',paddingTop:15}}>
-          <View style={{flexDirection:'row',justifyContent:'space-between'}}>
-          <Text
-            style={{
-              fontSize: 15,
-              fontFamily: Medium,
-              color: Colors.black,
-            }}
-          >
-            Jordan Whitt
-          </Text>
-          <Text
-            style={{
-              fontSize: 15,
-              fontFamily: Regular,
-              color: Colors.border2,
-            }}
-          >
-           10 min ago
-          </Text>
+    <SafeAreaView style={styles.container}>
+      <Header back title={"Notification"} />
+      <Text style={styles.headerText}>
+        Today
+      </Text>
+      <View style={styles.notificationContainer}>
+        <View style={styles.notificationHeader}>
+          <View style={styles.notificationHeaderRow}>
+            <Text style={styles.notificationTitle}>
+              Jordan Whitt
+            </Text>
+            <Text style={styles.notificationTime}>
+              10 min ago
+            </Text>
           </View>
-          <Text
-            style={{
-              fontSize: 16,
-              fontFamily: Medium,
-              color: Colors.border1,
-            }}
-          >
+          <Text style={styles.orderId}>
             Order ID: #001456SDER
           </Text>
-          
-
-       
         </View>
-        <View style={{ paddingHorizontal: 20 }}>
-          <View
-            style={{
-              flexDirection: "row",
-              marginTop: 20,
-              justifyContent: "space-between",
-            }}
-          >
-            <Text
-              style={{
-                fontSize: 14,
-                fontFamily: SemiBold,
-                color: Colors.gray,
-              }}
-            >
+        <View style={styles.notificationContent}>
+          <View style={styles.notificationRow}>
+            <Text style={styles.notificationLabel}>
               Pick Up Time
             </Text>
-            <Text
-              style={{
-                fontSize: 14,
-                fontFamily: SemiBold,
-                color: Colors.black,
-              }}
-            >
+            <Text style={styles.notificationValue}>
               25 Jun, 2024 at 10:00 PM
             </Text>
           </View>
-          
         </View>
-
       </View>
-      {/* <Image source={IMAGES.no} resizeMode='stretch' style={{ height: 260, width: 300, alignSelf: 'center', marginTop: 150 }} /> */}
+      {/* Uncomment and update the image if necessary */}
+      {/* <Image source={IMAGES.no} resizeMode='stretch' style={styles.noImage} /> */}
     </SafeAreaView>
-  )
-}
+  );
+};
 
-export default Notification
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: Colors.white,
+  },
+  headerText: {
+    fontSize: 15,
+    fontFamily: Medium,
+    color: Colors.black,
+    marginHorizontal: 24,
+    marginTop: 30,
+  },
+  notificationContainer: {
+    marginHorizontal: 24,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: 7,
+    paddingBottom: 15,
+    marginTop: 15,
+    overflow: 'hidden',
+  },
+  notificationHeader: {
+    borderBottomWidth: 1,
+    paddingHorizontal: 20,
+    borderColor: Colors.border,
+    paddingBottom: 10,
+    backgroundColor: '#FAFBFE',
+    paddingTop: 15,
+  },
+  notificationHeaderRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  notificationTitle: {
+    fontSize: 15,
+    fontFamily: Medium,
+    color: Colors.black,
+  },
+  notificationTime: {
+    fontSize: 15,
+    fontFamily: Regular,
+    color: Colors.border2,
+  },
+  orderId: {
+    fontSize: 16,
+    fontFamily: Medium,
+    color: Colors.border1,
+    marginTop: 10,
+  },
+  notificationContent: {
+    paddingHorizontal: 20,
+  },
+  notificationRow: {
+    flexDirection: 'row',
+    marginTop: 20,
+    justifyContent: 'space-between',
+  },
+  notificationLabel: {
+    fontSize: 14,
+    fontFamily: SemiBold,
+    color: Colors.gray,
+  },
+  notificationValue: {
+    fontSize: 14,
+    fontFamily: SemiBold,
+    color: Colors.black,
+  },
+  // Uncomment and update the image styles if necessary
+  // noImage: {
+  //   height: 260,
+  //   width: 300,
+  //   alignSelf: 'center',
+  //   marginTop: 150,
+  // },
+});
 
-const styles = StyleSheet.create({})
+export default Notification;

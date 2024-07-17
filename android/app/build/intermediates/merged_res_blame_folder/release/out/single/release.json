@@ -4,20 +4,16 @@
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_home2.png"
     },
     {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_form.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_form.png"
-    },
-    {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_delivery.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_delivery.png"
-    },
-    {
         "merged": "com.ktm.app-merged_res-43:/drawable-xxhdpi_node_modules_reactnavigation_elements_src_assets_backicon.png.flat",
         "source": "com.ktm.app-res-38:/drawable-xxhdpi/node_modules_reactnavigation_elements_src_assets_backicon.png"
     },
     {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_camera.png.flat",
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_camera.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-xxhdpi_node_modules_reactnativecheckbox_img_ic_check_box_outline_blank.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-xxhdpi/node_modules_reactnativecheckbox_img_ic_check_box_outline_blank.png"
     },
     {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_filter.png.flat",
@@ -44,10 +40,6 @@
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_menu.png"
     },
     {
-        "merged": "com.ktm.app-merged_res-43:/mipmap-xhdpi_ic_launcher_foreground.png.flat",
-        "source": "com.ktm.app-main-44:/mipmap-xhdpi/ic_launcher_foreground.png"
-    },
-    {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_notification1.png.flat",
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_notification1.png"
     },
@@ -56,16 +48,20 @@
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_login.png"
     },
     {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_email.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_email.png"
+    },
+    {
         "merged": "com.ktm.app-merged_res-43:/drawable-xxhdpi_node_modules_reactnavigation_drawer_src_views_assets_toggledrawericon.png.flat",
         "source": "com.ktm.app-res-38:/drawable-xxhdpi/node_modules_reactnavigation_drawer_src_views_assets_toggledrawericon.png"
     },
     {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_roundlocation.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_roundlocation.png"
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_download.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_download.png"
     },
     {
-        "merged": "com.ktm.app-merged_res-43:/drawable-xxhdpi_node_modules_rnmapbox_maps_src_assets_heading.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-xxhdpi/node_modules_rnmapbox_maps_src_assets_heading.png"
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_roundlocation.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_roundlocation.png"
     },
     {
         "merged": "com.ktm.app-merged_res-43:/mipmap-xhdpi_ic_launcher_round.png.flat",
@@ -84,136 +80,88 @@
         "source": "com.ktm.app-res-38:/drawable-xxxhdpi/node_modules_reactnavigation_elements_src_assets_backicon.png"
     },
     {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_call.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_call.png"
-    },
-    {
-        "merged": "com.ktm.app-merged_res-43:/mipmap-xxxhdpi_ic_launcher.png.flat",
-        "source": "com.ktm.app-main-44:/mipmap-xxxhdpi/ic_launcher.png"
-    },
-    {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_user3.png.flat",
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_user3.png"
-    },
-    {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_trailer.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_trailer.png"
     },
     {
         "merged": "com.ktm.app-merged_res-43:/drawable-xhdpi_node_modules_rnmapbox_maps_src_assets_heading.png.flat",
         "source": "com.ktm.app-res-38:/drawable-xhdpi/node_modules_rnmapbox_maps_src_assets_heading.png"
     },
     {
-        "merged": "com.ktm.app-merged_res-43:/mipmap-xxhdpi_ic_launcher.png.flat",
-        "source": "com.ktm.app-main-44:/mipmap-xxhdpi/ic_launcher.png"
-    },
-    {
-        "merged": "com.ktm.app-merged_res-43:/mipmap-xhdpi_ic_launcher.png.flat",
-        "source": "com.ktm.app-main-44:/mipmap-xhdpi/ic_launcher.png"
-    },
-    {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_mapview.png.flat",
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_mapview.png"
-    },
-    {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_name.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_name.png"
-    },
-    {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_location.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_location.png"
     },
     {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_share.png.flat",
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_share.png"
     },
     {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_document.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_document.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_graph.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_graph.png"
+    },
+    {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_eye.png.flat",
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_eye.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_hdate.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_hdate.png"
     },
     {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_eyeoff.png.flat",
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_eyeoff.png"
     },
     {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_node_modules_rnmapbox_maps_src_assets_heading.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/node_modules_rnmapbox_maps_src_assets_heading.png"
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_uploadimage.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_uploadimage.png"
     },
     {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_close.png.flat",
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_close.png"
     },
     {
-        "merged": "com.ktm.app-merged_res-43:/drawable-xxxhdpi_node_modules_reactnavigation_drawer_src_views_assets_toggledrawericon.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-xxxhdpi/node_modules_reactnavigation_drawer_src_views_assets_toggledrawericon.png"
-    },
-    {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_send.png.flat",
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_send.png"
-    },
-    {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_licence.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_licence.png"
-    },
-    {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_next.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_next.png"
     },
     {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_background.png.flat",
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_background.png"
     },
     {
-        "merged": "com.ktm.app-merged_res-43:/drawable-hdpi_node_modules_reactnavigation_drawer_src_views_assets_toggledrawericon.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-hdpi/node_modules_reactnavigation_drawer_src_views_assets_toggledrawericon.png"
-    },
-    {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_node_modules_reactnavigation_elements_src_assets_backiconmask.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/node_modules_reactnavigation_elements_src_assets_backiconmask.png"
+        "merged": "com.ktm.app-merged_res-43:/drawable-xhdpi_node_modules_reactnativecheckbox_img_ic_check_box.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-xhdpi/node_modules_reactnativecheckbox_img_ic_check_box.png"
     },
     {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_profile.png.flat",
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_profile.png"
     },
     {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_delete1.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_delete1.png"
-    },
-    {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_home1.png.flat",
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_home1.png"
     },
     {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_traking.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_traking.png"
+        "merged": "com.ktm.app-merged_res-43:/drawable-xxhdpi_node_modules_reactnativecheckbox_img_ic_check_box.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-xxhdpi/node_modules_reactnativecheckbox_img_ic_check_box.png"
     },
     {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_home.png.flat",
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_home.png"
     },
     {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_setting.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_setting.png"
-    },
-    {
         "merged": "com.ktm.app-merged_res-43:/drawable-hdpi_node_modules_reactnavigation_elements_src_assets_backicon.png.flat",
         "source": "com.ktm.app-res-38:/drawable-hdpi/node_modules_reactnavigation_elements_src_assets_backicon.png"
-    },
-    {
-        "merged": "com.ktm.app-merged_res-43:/drawable_rn_edit_text_material.xml.flat",
-        "source": "com.ktm.app-main-44:/drawable/rn_edit_text_material.xml"
-    },
-    {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_passwordreset.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_passwordreset.png"
     },
     {
         "merged": "com.ktm.app-merged_res-43:/mipmap-xxxhdpi_ic_launcher_round.png.flat",
         "source": "com.ktm.app-main-44:/mipmap-xxxhdpi/ic_launcher_round.png"
     },
     {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_splash.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_splash.png"
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_call2.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_call2.png"
     },
     {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_dashboard.png.flat",
@@ -228,24 +176,12 @@
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_logout3.png"
     },
     {
-        "merged": "com.ktm.app-merged_res-43:/mipmap-hdpi_ic_launcher_foreground.png.flat",
-        "source": "com.ktm.app-main-44:/mipmap-hdpi/ic_launcher_foreground.png"
+        "merged": "com.ktm.app-merged_res-43:/drawable-xhdpi_node_modules_reactnativecheckbox_img_ic_check_box_outline_blank.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-xhdpi/node_modules_reactnativecheckbox_img_ic_check_box_outline_blank.png"
     },
     {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_map.png.flat",
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_map.png"
-    },
-    {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_user1.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_user1.png"
-    },
-    {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_notification3.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_notification3.png"
-    },
-    {
-        "merged": "com.ktm.app-merged_res-43:/drawable-xhdpi_node_modules_reactnavigation_drawer_src_views_assets_toggledrawericon.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-xhdpi/node_modules_reactnavigation_drawer_src_views_assets_toggledrawericon.png"
     },
     {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_message.png.flat",
@@ -260,28 +196,24 @@
         "source": "com.ktm.app-main-44:/mipmap-mdpi/ic_launcher.png"
     },
     {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_camera1.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_camera1.png"
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_right.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_right.png"
     },
     {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_user.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_user.png"
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_camera1.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_camera1.png"
     },
     {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_media.png.flat",
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_media.png"
     },
     {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_truck1.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_truck1.png"
-    },
-    {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_car1.png.flat",
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_car1.png"
     },
     {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_no.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_no.png"
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_time.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_time.png"
     },
     {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_logo.png.flat",
@@ -292,12 +224,8 @@
         "source": "com.ktm.app-main-44:/mipmap-mdpi/ic_launcher_round.png"
     },
     {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_down.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_down.png"
-    },
-    {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_setting1.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_setting1.png"
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_location2.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_location2.png"
     },
     {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_node_modules_reactnavigation_drawer_src_views_assets_toggledrawericon.png.flat",
@@ -306,6 +234,238 @@
     {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_car.png.flat",
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_car.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_png.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_png.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_arrow.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_arrow.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_temp.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_temp.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_node_modules_reactnativecheckbox_img_ic_check_box.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/node_modules_reactnativecheckbox_img_ic_check_box.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_reset.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_reset.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/mipmap-xxhdpi_ic_launcher_round.png.flat",
+        "source": "com.ktm.app-main-44:/mipmap-xxhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_person.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_person.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_f.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_f.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_delete.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_delete.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_uploadimage2.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_uploadimage2.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_upload.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_upload.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_user2.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_user2.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_notification.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_notification.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/mipmap-xxxhdpi_ic_launcher_foreground.png.flat",
+        "source": "com.ktm.app-main-44:/mipmap-xxxhdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_form.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_form.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_delivery.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_delivery.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_dots.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_dots.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_empty.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_empty.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/mipmap-xhdpi_ic_launcher_foreground.png.flat",
+        "source": "com.ktm.app-main-44:/mipmap-xhdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_camera2.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_camera2.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-xxhdpi_node_modules_rnmapbox_maps_src_assets_heading.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-xxhdpi/node_modules_rnmapbox_maps_src_assets_heading.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_date.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_date.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_call.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_call.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_node_modules_reactnativecheckbox_img_ic_indeterminate_check_box.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/node_modules_reactnativecheckbox_img_ic_indeterminate_check_box.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "com.ktm.app-main-44:/mipmap-xxxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_trailer.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_trailer.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "com.ktm.app-main-44:/mipmap-xxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "com.ktm.app-main-44:/mipmap-xhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_name.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_name.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_location.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_location.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_dollar2.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_dollar2.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_node_modules_rnmapbox_maps_src_assets_heading.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/node_modules_rnmapbox_maps_src_assets_heading.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-xxxhdpi_node_modules_reactnavigation_drawer_src_views_assets_toggledrawericon.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-xxxhdpi/node_modules_reactnavigation_drawer_src_views_assets_toggledrawericon.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_licence.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_licence.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_next.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_next.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-hdpi_node_modules_reactnavigation_drawer_src_views_assets_toggledrawericon.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-hdpi/node_modules_reactnavigation_drawer_src_views_assets_toggledrawericon.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_timer.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_timer.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_node_modules_reactnavigation_elements_src_assets_backiconmask.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/node_modules_reactnavigation_elements_src_assets_backiconmask.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_delete1.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_delete1.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_traking.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_traking.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_node_modules_reactnativecheckbox_img_ic_check_box_outline_blank.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/node_modules_reactnativecheckbox_img_ic_check_box_outline_blank.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_plus.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_plus.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_setting.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_setting.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable_rn_edit_text_material.xml.flat",
+        "source": "com.ktm.app-main-44:/drawable/rn_edit_text_material.xml"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_passwordreset.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_passwordreset.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_pdf.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_pdf.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_splash.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_splash.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/mipmap-hdpi_ic_launcher_foreground.png.flat",
+        "source": "com.ktm.app-main-44:/mipmap-hdpi/ic_launcher_foreground.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_user1.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_user1.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_notification3.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_notification3.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-xhdpi_node_modules_reactnavigation_drawer_src_views_assets_toggledrawericon.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-xhdpi/node_modules_reactnavigation_drawer_src_views_assets_toggledrawericon.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_flag.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_flag.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_user.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_user.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_truck1.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_truck1.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_no.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_no.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_down.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_down.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_setting1.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_setting1.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_leftarrow.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_leftarrow.png"
     },
     {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_node_modules_reactnavigation_elements_src_assets_backicon.png.flat",
@@ -328,8 +488,8 @@
         "source": "com.ktm.app-res-38:/drawable-xhdpi/node_modules_reactnavigation_elements_src_assets_backicon.png"
     },
     {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_reset.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_reset.png"
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_dollar.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_dollar.png"
     },
     {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_calender1.png.flat",
@@ -344,14 +504,6 @@
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_up.png"
     },
     {
-        "merged": "com.ktm.app-merged_res-43:/mipmap-xxhdpi_ic_launcher_round.png.flat",
-        "source": "com.ktm.app-main-44:/mipmap-xxhdpi/ic_launcher_round.png"
-    },
-    {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_f.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_f.png"
-    },
-    {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_calander.png.flat",
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_calander.png"
     },
@@ -360,23 +512,7 @@
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_location3.png"
     },
     {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_delete.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_delete.png"
-    },
-    {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_started.png.flat",
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_started.png"
-    },
-    {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_upload.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_upload.png"
-    },
-    {
-        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_notification.png.flat",
-        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_notification.png"
-    },
-    {
-        "merged": "com.ktm.app-merged_res-43:/mipmap-xxxhdpi_ic_launcher_foreground.png.flat",
-        "source": "com.ktm.app-main-44:/mipmap-xxxhdpi/ic_launcher_foreground.png"
     }
 ]

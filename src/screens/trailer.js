@@ -1,227 +1,181 @@
-import { SafeAreaView, StyleSheet, Text, View } from 'react-native'
-import React from 'react'
-import { Colors } from '../constant/colors'
-import Header from '../componets/header'
-import { Medium, Regular, SemiBold, dis, title } from '../constant/styles';
+import React from 'react';
+import {
+    FlatList,
+    Image,
+    SafeAreaView,
+    ScrollView,
+    StyleSheet,
+    Text,
+    View,
+} from 'react-native';
+import Header from '../componets/header';
+import { Colors } from '../constant/colors';
+import { Medium, Regular } from '../constant/styles';
+import { IMAGES } from '../constant/images';
 
-const Trailer = () => {
-  return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
-    <Header
-      back
-      title={"Trailer Info"}
-    />
-          <View
-        style={{
-          marginHorizontal: 24,
-          borderWidth: 1,
-          borderColor: Colors.border,
-          borderRadius: 7,
-          // paddingHorizontal: 20,
-          paddingBottom: 15,
-          marginTop:30,overflow:'hidden' 
-        }}
-      >
-        <View style={{ borderBottomWidth: 1, paddingHorizontal: 20, borderColor: Colors.border, paddingBottom: 10,backgroundColor:'#FAFBFE',paddingTop:15}}>
-   
-          <View
-            style={{
-              flexDirection: "row",
-              justifyContent: "space-between",
-              paddingBottom:5}}
-          >
-                  <Text
-            style={{
-              fontSize: 15,
-              fontFamily: Medium,
-              color: Colors.black,
-            }}
-          >
-         Fontaine
-          </Text>
-            <Text
-              style={{
-                fontSize: 14,
-                fontFamily: Medium,
-                color: Colors.bluegray,
-              }}
-            >
-             Plate No.<Text style={{color:Colors.primary}}>AA-229-DB</Text>
-            </Text>
-          </View>
+const TrailerInfo = () => {
+    const truckData = [
+        {
+            id: '1',
+            // name: 'Joshcarle',
+            // tripmail: 'joshcarle@gmail.com',
+            // invoiceNo: '+977 1234567895',
+            // address:'Master Marg 14, Kathmandu 44600, Nepal',
+            // bdate:'15/12/1990',
+            // hiredate:'12/02/2023',
+            tenderConfirmation: IMAGES.eye,
+            tenderDownload: IMAGES.download,
+            // proofOfDelivery: IMAGES.eye,
+            // route: 'Edit',
+            // appointmentTime:'12/02/2015',
+            // checkinDate:'12/02/2015 at 14:00',
+            // checkoutDate:'12/02/2015 at 14:30',
+        }
+    ];
+
+    const documents = [
+        { id: '1', title: 'Registration', expiration: '30/12/2025' },
+        { id: '2', title: 'Insurance', expiration: '30/12/2025' },
+        { id: '3', title: 'DOT Inspection', expiration: '30/12/2025' },
        
+    ];
+
+    const renderItem = ({ item }) => (
+        <View style={styles.view}>
+            <View>
+                <Text style={styles.txt2}>{item.title}</Text>
+                <Text style={styles.txt1}>Expiration Date: {item.expiration}</Text>
+            </View>
+            <View style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center', position: 'absolute', right: 35 }}>
+                <Image style={{ height: 16, width: 16, alignSelf: 'center' }} tintColor={Colors.black} source={truckData[0].tenderConfirmation} />
+            </View>
+            <View style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center', backgroundColor: Colors.primary }}>
+                <Image style={{ height: 16, width: 16, alignSelf: 'center' }} tintColor={Colors.white} source={truckData[0].tenderDownload} />
+            </View>
         </View>
-        
-        <View style={{ paddingHorizontal: 20 }}>
-          <View
-            style={{
-              flexDirection: "row",
-              marginTop: 20,
-              justifyContent: "space-between",
-              borderBottomWidth:0.8,paddingBottom:10,borderColor:Colors.border
-            }}
-          >
-            <Text
-              style={{
-                fontSize: 13,
-                fontFamily: Regular,
-                color: Colors.bluegray,
-              }}
-            >
-              Modal Name
-            </Text>
-            <Text
-              style={{
-                fontSize: 13,
-                fontFamily: Regular,
-                color: Colors.black,
-              }}
-            >
-             Tata Ultra 2821.T
-            </Text>
-          </View>
-          <View
-            style={{
-              flexDirection: "row",
-              marginTop: 10,
-              justifyContent: "space-between",
-              borderBottomWidth:0.8,paddingBottom:10,borderColor:Colors.border
-            }}
-          >
-            <Text
-              style={{
-                fontSize: 13,
-                fontFamily: Regular,
-                color: Colors.bluegray,
-              }}
-            >
-             Truck Year
-            </Text>
-            <Text
-              style={{
-                fontSize: 13,
-                fontFamily: Regular,
-                color: Colors.black,
-              }}
-            >
-            1998
-            </Text>
-          </View>
-          <View
-            style={{
-              flexDirection: "row",
-              marginTop: 10,
-              justifyContent: "space-between",
-              borderBottomWidth:0.8,paddingBottom:10,borderColor:Colors.border
-            }}
-          >
-            <Text
-              style={{
-                fontSize: 13,
-                fontFamily: Regular,
-                color: Colors.bluegray,
-              }}
-            >
-             Odometer Miles
-            </Text>
-            <Text
-              style={{
-                fontSize: 13,
-                fontFamily: Regular,
-                color: Colors.black,
-              }}
-            >
-            78,452,15 M
-            </Text>
-          </View>
-          <View
-            style={{
-              flexDirection: "row",
-              marginTop: 10,
-              justifyContent: "space-between",
-              borderBottomWidth:0.8,paddingBottom:10,borderColor:Colors.border
-            }}
-          >
-            <Text
-              style={{
-                fontSize: 13,
-                fontFamily: Regular,
-                color: Colors.bluegray,
-              }}
-            >
-            VIN Number
-            </Text>
-            <Text
-              style={{
-                fontSize: 13,
-                fontFamily: Regular,
-                color: Colors.black,
-              }}
-            >
-           Tow Truck
-            </Text>
-          </View>
-          <View
-            style={{
-              flexDirection: "row",
-              marginTop: 10,
-              justifyContent: "space-between",  borderBottomWidth:0.8,paddingBottom:10,borderColor:Colors.border
-            }}
-          >
-            <Text
-              style={{
-                fontSize: 13,
-                fontFamily: Regular,
-                color: Colors.bluegray,
-              }}
-            >
-            Last Inspection Date
-            </Text>
-            <Text
-              style={{
-                fontSize: 13,
-                fontFamily: Regular,
-                color: Colors.black,
-              }}
-            >
-           24, June 2024
-            </Text>
-          </View>
-          <View
-            style={{
-              flexDirection: "row",
-              marginTop: 10,
-              justifyContent: "space-between",paddingBottom:10
-            }}
-          >
-            <Text
-              style={{
-                fontSize: 13,
-                fontFamily: Regular,
-                color: Colors.bluegray,
-              }}
-            >
-           Type
-            </Text>
-            <Text
-              style={{
-                fontSize: 13,
-                fontFamily: Regular,
-                color: Colors.black,
-              }}
-            >
-          Non-Refrigerated
-            </Text>
-          </View>
-         
-         
-        </View>
+    );
 
-      </View>
-  </SafeAreaView>
-  )
-}
+    return (
+        <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
+            <Header back title={'Trailer Info'} />
+            <ScrollView>
+                <View style={styles.container}>
+                    <View style={styles.headerContainer}>
+                        <View style={styles.headerRow}>
+                            <Text style={styles.title}>#ktm000001</Text>
+                            <Text style={styles.plateNumber}>
+                                Plate No.<Text style={styles.plateNumberHighlight}> AA-229-DB</Text>
+                            </Text>
+                        </View>
+                    </View>
+                    <View style={styles.headerRow2}>
+                            <Text style={styles.title2}>Modal Name</Text>
+                            <Text style={styles.plateNumber2}>
+                            Tata Signa 5530.S
+                            </Text>
+                        </View>
+                      
+                        <View style={styles.headerRow2}>
+                            <Text style={styles.title2}>Trailer Year</Text>
+                            <Text style={styles.plateNumber2}>
+                            2002
+                            </Text>
+                        </View>
+                        <View style={styles.headerRow2}>
+                            <Text style={styles.title2}>VIN Number</Text>
+                            <Text style={styles.plateNumber2}>
+                            Tow Truck
+                            </Text>
+                        </View>
+                    <FlatList
+                        data={documents}
+                        renderItem={renderItem}
+                        keyExtractor={(item) => item.id}
+                        contentContainerStyle={styles.listContentContainer}
+                    />
+                </View>
+            </ScrollView>
+        </SafeAreaView>
+    );
+};
 
-export default Trailer
+const styles = StyleSheet.create({
+    container: {
+        marginHorizontal: 24,
+        borderWidth: 1,
+        borderColor: Colors.border,
+        borderRadius: 7,
+        paddingBottom: 15,
+        marginTop: 30,
+        overflow: 'hidden',
+        marginBottom: 20
+    },
+    headerContainer: {
+        borderBottomWidth: 1,
+        paddingHorizontal: 20,
+        borderColor: Colors.border,
+        paddingBottom: 10,
+        backgroundColor: '#FAFBFE',
+        paddingTop: 15,
+    },
+    headerRow: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        paddingBottom: 5,
+    },
+    title: {
+        fontSize: 15,
+        fontFamily: Medium,
+        color: Colors.black,
+    },
+    plateNumber: {
+        fontSize: 14,
+        fontFamily: Medium,
+        color: Colors.bluegray,
+    },
+    plateNumberHighlight: {
+        color: Colors.primary,
+    },
+    listContentContainer: {
+        paddingHorizontal: 20,
+    },
+    txt1: {
+        fontSize: 13,
+        fontFamily: Medium,
+        color: Colors.gray7,
+    },
+    txt2: {
+        fontSize: 13,
+        fontFamily: Medium,
+        color: Colors.primary,
+    },
+    view: {
+        flexDirection: "row",
+        marginTop: 20,
+        justifyContent: "space-between",
+        borderBottomWidth: 1,
+        borderColor: Colors.border,
+        paddingBottom: 10,
+    },
+    headerRow2: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        paddingBottom: 10,
+        marginHorizontal:20,
+        borderBottomWidth:1,borderBottomColor:Colors.border
+    },
+    title2: {
+        fontSize: 15,
+        fontFamily: Medium,
+        color: Colors.gray7,
+        marginTop:20
+    },
+    plateNumber2: {
+        fontSize: 13,
+        fontFamily: Regular,
+        color: Colors.black,
+        marginTop:20
+    },
+});
 
-const styles = StyleSheet.create({})
+export default TrailerInfo;

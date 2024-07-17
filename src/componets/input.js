@@ -26,6 +26,9 @@ const Input = ({
   width,
   tintColor,
   marginHorizontal,
+  endIcon,
+  none,
+  height,
   ...rest
 }) => {
   const [isFocused, setIsFocused] = useState(false);
@@ -39,27 +42,36 @@ const Input = ({
   };
 
   return (
-    <View style={{ marginHorizontal: marginHorizontal?marginHorizontal:24 }}>
-      <Text style={styles.title}>{title}<Text style={{ color: Colors.red }}>{validation}</Text></Text>
-      <View style={[styles.container, style, isFocused && styles.focused, { width: width,backgroundColor:isFocused ?'#E6EFF7':'#FAFBFE'}]}>
+    <View style={{ marginHorizontal: marginHorizontal ? marginHorizontal : 24 }}>
+      <Text style={styles.title}>
+        {title}
+        <Text style={{ color: Colors.red }}>{validation}</Text>
+      </Text>
+      <View
+        style={[
+          styles.container,
+          style,
+          isFocused && styles.focused,
+          { width: width, backgroundColor: isFocused ? '#E6EFF7' : '#FAFBFE' },
+        ]}
+      >
         {iconSource && (
           <Image
             source={iconSource}
             style={[
               styles.img,
-              { tintColor: isFocused ? Colors.primary : Colors.textGray },
+              { tintColor: isFocused ? Colors.primary : Colors.gray7 },
             ]}
           />
         )}
         <TextInput
           value={value}
           onChangeText={onChangeText}
-          placeholderTextColor={Colors.textGray}
+          placeholderTextColor={Colors.gray7}
           placeholder={placeholder}
-          style={styles.input}
+          style={[styles.input, { height: height ? height : heightPercentageToDP(6) }]}
           onFocus={handleFocus}
           onBlur={handleBlur}
-
           {...rest}
         />
         {rightIcon && (
@@ -68,7 +80,13 @@ const Input = ({
               source={rightIcon}
               style={[
                 styles.img,
-                { tintColor: tintColor ? tintColor : isFocused ? Colors.primary : Colors.textGray },
+                {
+                  tintColor: tintColor
+                    ? tintColor
+                    : isFocused
+                    ? Colors.primary
+                    : Colors.textGray,
+                },
               ]}
             />
           </TouchableOpacity>
@@ -83,8 +101,7 @@ export default Input;
 
 const styles = StyleSheet.create({
   container: {
-    // height: RFValue(45),
-    height: heightPercentageToDP(6),
+    // height: height ? height : heightPercentageToDP(6),
     borderWidth: 1,
     borderColor: Colors.gray1,
     borderRadius: 10,
@@ -92,21 +109,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 10,
     marginTop: RFValue(5),
-    // backgroundColor:'red',
   },
   focused: {
-    // backgroundColor: Colors.primaryopacity,
     borderColor: Colors.primary,
   },
   input: {
     flex: 1,
     color: Colors.black,
     fontFamily: Medium,
-    // backgroundColor:'red',
     height: heightPercentageToDP(6),
   },
   title: {
-    fontSize: RFValue(14),
+    fontSize: 14,
     fontFamily: Medium,
     color: Colors.black,
     marginTop: RFValue(3),
@@ -122,4 +136,23 @@ const styles = StyleSheet.create({
     fontFamily: Regular,
     marginTop: RFValue(1),
   },
+    endIconContainer: {
+    marginLeft: RFValue(5),
+    height: heightPercentageToDP(6),
+    width: heightPercentageToDP(6),
+    borderWidth: 1,
+    borderColor: Colors.gray1,
+    borderRadius: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#FAFBFE',
+    marginTop:RFValue(5)
+  },
+  endIcon: {
+    height: RFValue(20),
+    width: RFValue(20),
+    // marginTop:RFValue(4)
+  },
 });
+
+

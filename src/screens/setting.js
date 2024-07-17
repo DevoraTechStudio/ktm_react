@@ -7,16 +7,18 @@ import { SemiBold } from '../constant/styles'
 const DATA = [
   // { title: 'Trucks and Trailer Info', icon: IMAGES.truck },
   // { title: 'Driving licence', icon: IMAGES.licence },
+  { title: 'Driver', icon: IMAGES.user2 },
   { title: 'Leave Form', icon: IMAGES.form },
 ]
 const Setting = ({ navigation }) => {
   const renderItem = ({ item, index }) => (
     <TouchableOpacity
-
       onPress={() => {
-        if (index === 0) {
+        if (index == 0) {
+          navigation.navigate("Drivers");
+        } else {
           navigation.navigate("LeaveForm");
-        } 
+        }
       }}
       style={styles.item}>
       <Image source={item.icon} style={styles.icon} />
@@ -33,7 +35,7 @@ const Setting = ({ navigation }) => {
     }}>
       <Header
         back
-        title={"Setting"}
+        title={"Drivers Info"}
       />
       <FlatList
         bounces={false}

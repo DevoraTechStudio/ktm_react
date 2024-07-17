@@ -20,6 +20,7 @@ import { heightPercentageToDP } from "react-native-responsive-screen";
 import MapViewScreen from "../screens/mapview";
 import Drivers from "../screens/drivers";
 import Mapview from "../screens/mapview";
+import DocumentList from "../screens/documentList";
 
 const Drawer = createDrawerNavigator();
 
@@ -106,11 +107,18 @@ const CustomDrawerContent = (props) => {
         icon={() => <Image source={IMAGES.dashboard} style={styles.icon} />}
       />
       <DrawerItem
-        label="Drivers"
-        onPress={() => navigation.navigate("Drivers")}
+        label="Driver Info"
+        onPress={() => navigation.navigate("Setting")}
         labelStyle={styles.drawerItemLabel}
         style={styles.drawerItem}
         icon={() => <Image source={IMAGES.user3} style={styles.icon} />}
+      />
+      <DrawerItem
+        label="Documents"
+        onPress={() => navigation.navigate("DocumentList")}
+        labelStyle={styles.drawerItemLabel}
+        style={styles.drawerItem}
+        icon={() => <Image source={IMAGES.document} style={styles.icon} />}
       />
       <DrawerItem
         label="Truck Info"
@@ -140,13 +148,13 @@ const CustomDrawerContent = (props) => {
         style={styles.drawerItem}
         icon={() => <Image source={IMAGES.notification3} style={styles.icon} />}
       />
-      <DrawerItem
+      {/* <DrawerItem
         label="Setting"
         onPress={() => navigation.navigate("Setting")}
         labelStyle={styles.drawerItemLabel}
         style={styles.drawerItem}
         icon={() => <Image source={IMAGES.setting1} style={styles.icon} />}
-      />
+      /> */}
       <TouchableOpacity
         onPress={() => toggleModal('logout')}
         style={styles.logoutButton}
@@ -359,10 +367,12 @@ const DrawerScreen = () => {
         drawerType: "front",
       }}
       drawerContent={(props) => <CustomDrawerContent {...props} />}
+      initialRouteName=""
     >
       <Drawer.Screen name="Home" component={Home} />
       <Drawer.Screen name="Delivery" component={Delivery} />
       <Drawer.Screen name="Setting" component={Setting} />
+      <Drawer.Screen name="DocumentList" component={DocumentList} />
       <Drawer.Screen name="Financial" component={Financial} />
       <Drawer.Screen name="TruckInfo" component={TruckInfo} />
       <Drawer.Screen name="Trailer" component={Trailer} />

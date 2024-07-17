@@ -1,14 +1,15 @@
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, View, ActivityIndicator, StatusBar, SafeAreaView, TouchableOpacity, Image, Text, Platform } from 'react-native';
+import { StyleSheet, View, ActivityIndicator, StatusBar, SafeAreaView, TouchableOpacity, Image, Text, Platform, TextInput } from 'react-native';
 import MapboxGL from '@rnmapbox/maps';
 import axios from 'axios';
 import { Colors } from '../constant/colors';
 import { IMAGES } from '../constant/images';
-import { Medium, SemiBold } from '../constant/styles';
+import { Medium, Regular, SemiBold } from '../constant/styles';
 import CustomButton from '../componets/button';
 import { RFValue } from 'react-native-responsive-fontsize';
 import { widthPercentageToDP } from 'react-native-responsive-screen';
 // import Header from '../components/Header';
+import Modal from 'react-native-modal';
 
 const accessToken = 'pk.eyJ1IjoiYWtpYmx1ZTEyMyIsImEiOiJjbHhiemk0NGkwMTc0MmlwdXEzOGE3d2p2In0.h73V6sBZX27GhzZKct8UJQ';
 MapboxGL.setAccessToken(accessToken);
@@ -16,7 +17,7 @@ MapboxGL.setAccessToken(accessToken);
 const Mapview = ({ navigation }) => {
   const startCoordinate = [72.831062, 21.229244];
   const endCoordinate = [72.884964, 21.243111];
-
+  const [isModalVisible, setModalVisible] = useState(false);
   const [route, setRoute] = useState(null);
   const [loading, setLoading] = useState(true);
   const [bikePosition, setBikePosition] = useState(startCoordinate);
@@ -103,10 +104,10 @@ const Mapview = ({ navigation }) => {
           },
         ],
       };
-      setRoute(remainingGeoJSON);
+      // setRoute(remainingGeoJSON);
     } else {
-      console.log('Bike has reached the end of the route');
-      clearInterval(intervalId);
+      // console.log('Bike has reached the end of the route');
+      // clearInterval(intervalId);
     }
   };
 
@@ -122,36 +123,43 @@ const Mapview = ({ navigation }) => {
     <>
       <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
         <StatusBar barStyle="dark-content" backgroundColor={Colors.white} />
+        
         {/* <Header title={'Tracking'} /> */}
-         <View
-        style={{
-          flexDirection: 'row',
-          // marginTop: Platform.OS == 'android' && 20 ,
-          marginTop: Platform.OS == 'android' ? 20 : 15,
-          marginHorizontal: 24,
-          alignItems: 'center',
-          justifyContent: 'center', marginBottom: 20
-        }}>
-        <TouchableOpacity style={{ position: 'absolute', left: 0 }} onPress={() => navigation.openDrawer()}>
-          <Image
-            source={IMAGES.menu}
-            style={{ height: 30, width: 30, alignSelf: 'center', alignItems: 'center', transform: [{ rotate: '180deg' }], }}
-          /></TouchableOpacity>
-        <Image source={IMAGES.logo} style={{ height: 45, width: 45, position: 'absolute', right: 0 }} />
-        <Text
+        <View
           style={{
-            fontSize: 16,
-            fontFamily: SemiBold,
-            color: Colors.black,
+            flexDirection: 'row',
+            // marginTop: Platform.OS == 'android' && 20 ,
+            marginTop: Platform.OS == 'android' ? 48 : 15,
+            marginHorizontal: 24,
+            alignItems: 'center',
+            justifyContent: 'center', marginBottom: 20
           }}>
-         Map View
-        </Text>
+          <TouchableOpacity style={{ position: 'absolute', left: 0 }} onPress={() => navigation.openDrawer()}>
+            <Image
+              source={IMAGES.menu}
+              style={{ height: 30, width: 30, alignSelf: 'center', alignItems: 'center', transform: [{ rotate: '180deg' }], }}
+            /></TouchableOpacity>
+          <Image source={IMAGES.logo} style={{ height: 45, width: 45, position: 'absolute', right: 0 }} />
+          <Text
+            style={{
+              fontSize: 16,
+              fontFamily: SemiBold,
+              color: Colors.black,
+            }}>
+            Map View
+          </Text>
 
-      </View>
+        </View>
+        <TouchableOpacity
+            onPress={() =>setModalVisible(true)}
+            style={[styles.closeButton,{top:150,zIndex:30,backgroundColor:Colors.primary}]}
+          >
+            <Image source={IMAGES.temp} style={{height:20,width:20}} tintColor={Colors.white} />
+          </TouchableOpacity>
         <View style={styles.container}>
           <MapboxGL.MapView style={styles.map} styleURL="mapbox://styles/mapbox/outdoors-v12" >
             <MapboxGL.Camera zoomLevel={15} centerCoordinate={startCoordinate} />
- {/* <MapboxGL.MarkerView
+            {/* <MapboxGL.MarkerView
                   id="endMarker"
                   coordinate={endCoordinate}
                 >
@@ -204,29 +212,94 @@ const Mapview = ({ navigation }) => {
               />
             </MapboxGL.Animated.ShapeSource>
           </MapboxGL.MapView>
-         <View
-        style={{
-          flexDirection: 'row',
-          backgroundColor: Colors.white,
-          position: 'absolute',
-          bottom: RFValue(60),
-          paddingHorizontal: 24,
-          paddingVertical: 10,
-          width: '85%', alignSelf: 'center', borderRadius: 10, borderWidth: 1
-        }}>
-        <Image source={IMAGES.traking} style={{ height: 119, width: 15 }} />
-        <View style={{ paddingLeft: 13 }}>
-          <Text style={{ fontSize: 14, fontFamily: SemiBold, color: Colors.black }}>Kentucky, USA</Text>
-          <Text style={{ fontSize: 14, fontFamily: Medium, color: Colors.textGray, marginTop: 4 }}>324, Eldon MO United States</Text>
-          <Text style={{ fontSize: 14, fontFamily: Medium, color: Colors.primary, marginTop: 5 }}>10 hr 54 min<Text style={{ color: Colors.textGray }}> (658) km</Text></Text>
-          <Text style={{ fontSize: 14, fontFamily: SemiBold, color: Colors.black, marginTop: 5 }}>Kentucky, USA</Text>
-          <Text style={{ fontSize: 14, fontFamily: Medium, color: Colors.textGray, marginTop: 4 }}>35 Golf Course Rd, Eldon, MO 65026,United States</Text>
-        </View>
-      </View> 
-      <View style={{ position: 'absolute', bottom: RFValue(10), alignSelf: 'center' }}>
-            <CustomButton onPress={()=>navigation.navigate("Details")} title={'Trip Details'} width={widthPercentageToDP('85')} />
+          <View
+            style={{
+              // flexDirection: 'row',
+              backgroundColor: Colors.white,
+              position: 'absolute',
+              bottom: RFValue(60),
+              paddingHorizontal: 24,
+              paddingVertical: 10,
+              width: '85%', alignSelf: 'center', borderRadius: 10, borderWidth: 1
+            }}>
+            <Text
+              style={{
+                fontSize: 15,
+                fontFamily: SemiBold,
+                color: Colors.primary,
+                paddingBottom: 12
+              }}
+            >
+             #001456SDER
+            </Text>
+            <View style={{ position: 'absolute', right: 20, top: 15, backgroundColor: '#FFF6E5', paddingVertical: 5, borderRadius: 5, paddingHorizontal: 10 }}>
+              <Text
+                style={{
+                  fontSize: 12,
+                  fontFamily: SemiBold,
+                  color: '#FFA500',
+                }}
+              >
+                En Route
+              </Text>
+            </View>
+            <View style={{ flexDirection: 'row' }}>
+              <Image source={IMAGES.traking} style={{ height: 119, width: 15 }} />
+              <View style={{ paddingLeft: 13 }}>
+                <Text style={{ fontSize: 14, fontFamily: SemiBold, color: Colors.black }}>Kentucky, USA</Text>
+                <Text style={{ fontSize: 14, fontFamily: Medium, color: Colors.textGray }}>324, Eldon MO United States</Text>
+                <Text style={{ fontSize: 14, fontFamily: Medium, color: Colors.primary, marginVertical: 10 }}>10 hr 54 min<Text style={{ color: Colors.textGray }}> (658) km</Text></Text>
+                <Text style={{ fontSize: 14, fontFamily: SemiBold, color: Colors.black, }}>Kentucky, USA</Text>
+                <Text style={{ fontSize: 14, fontFamily: Medium, color: Colors.textGray, }}>35 Golf Course Rd, Eldon, MO 65026,United States</Text>
+              </View>
+            </View>
+          </View>
+          <View style={{ position: 'absolute', bottom: RFValue(10), alignSelf: 'center', flexDirection: 'row', marginHorizontal: 24 }}>
+            <CustomButton onPress={() => navigation.navigate("NextStop")} title={'Next Stop'} width={widthPercentageToDP('35')} backgroundColor={Colors.white} color={Colors.red} />
+            <CustomButton onPress={() => navigation.navigate("Details")} title={'Trip Details'} width={widthPercentageToDP('35')} />
           </View>
         </View>
+        <Modal isVisible={isModalVisible} onBackdropPress={() => setModalVisible(false)}>
+          <View style={styles.modalContent}>
+
+            <Text style={styles.modalTitle}>Update Temperature</Text>
+
+
+            <Text
+              style={{
+                fontSize: 14,
+                color: Colors.black,
+                fontFamily: Medium,
+                marginTop: 20
+              }}
+            >
+              Shipment Temperature
+            </Text>
+            <TouchableOpacity
+            onPress={() =>setModalVisible(false)}
+            style={styles.closeButton}
+          >
+            <Image source={IMAGES.close} style={{height:20,width:20}} />
+          </TouchableOpacity>
+            <View style={{ backgroundColor: Colors.bluegray, backgroundColor: '#E6EFF7', borderRadius: 7, marginTop: RFValue(5) }}>
+              <View style={{  paddingVertical:Platform.OS=='ios'&& RFValue(10), borderWidth: 1, borderColor: Colors.gray1, borderRadius: 7, backgroundColor: '#FAFBFE', paddingHorizontal: 20, flexDirection: 'row', alignItems: 'center' }}>
+
+                <Image
+                  source={IMAGES.temp}
+                  style={{ height: 20, width: 20 }}
+                />
+                <TextInput placeholderTextColor={'#68778A'} style={{ fontFamily: Medium, color: Colors.bluegray, fontSize: 14, left: 5, paddingRight: 20 ,width:'85%'}} placeholder='Enter Temperature' />
+              </View>
+              <View style={{ paddingVertical: RFValue(12), backgroundColor: '#E6EFF7', borderRadius: 7, paddingHorizontal: 20 }}>
+                <Text style={{ fontFamily: Regular, color: Colors.primary, fontSize: 13, }}>Note: Every 3 Hours Update Temperature</Text>
+              </View>
+            </View>
+            <View style={{ marginTop: 30, alignSelf: 'center' }}>
+              <CustomButton onPress={() =>{ navigation.goBack(),setModalVisible(false)}} title={'Update'} width={widthPercentageToDP('68')} />
+            </View>
+          </View>
+
+        </Modal>
       </SafeAreaView>
     </>
   );
@@ -260,6 +333,46 @@ const styles = StyleSheet.create({
     borderRadius: 7.5,
     backgroundColor: Colors.primary,
     // transform: [{ scale: 0.6 }],
+  },
+  modalContent: {
+    backgroundColor: Colors.white,
+    // padding: 20,
+    borderRadius: 10,
+    // alignItems: 'center',
+    marginHorizontal: 5, paddingVertical: 15, paddingHorizontal: 15,
+  },
+  modalTitle: {
+    fontSize: 15,
+    fontFamily: SemiBold,
+    color: Colors.black,
+    marginBottom: 10,
+    // textAlign: 'center',
+    // marginTop: 5
+  },
+  modalMessage: {
+    fontSize: 14,
+    color: Colors.textGray,
+    textAlign: 'center',
+    marginBottom: 20,
+  },
+  modalActions: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+  },
+  
+  
+  closeButton: {
+    position: "absolute",
+    right: 20,
+    borderWidth: 1,
+    borderRadius: 7,
+    borderColor: Colors.primary,
+    height: 40,
+    width: 40,
+    justifyContent: "center",
+    alignItems: "center",
+    top:20
   },
 });
 

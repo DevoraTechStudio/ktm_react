@@ -1,4 +1,5 @@
 import {
+  FlatList,
   Image,
   Platform,
   SafeAreaView,
@@ -7,17 +8,51 @@ import {
   StyleSheet,
   Text,
   TouchableOpacity,
+  Dimensions,
   View,
 } from "react-native";
-import React from "react";
+import React, { useState } from "react";
 import { Colors } from "../constant/colors";
 import { IMAGES } from "../constant/images";
 import { Medium, Regular, SemiBold } from "../constant/styles";
 import { useNavigation } from "@react-navigation/native";
 import { Images } from "@rnmapbox/maps";
 import { widthPercentageToDP } from "react-native-responsive-screen";
+import Modal from "react-native-modal";
+import CheckBox from "react-native-check-box";
+import Carousel, {
+  ICarouselInstance,
+  Pagination,
+} from "react-native-reanimated-carousel";
+import { useSharedValue } from "react-native-reanimated";
+
+const { width } = Dimensions.get("window");
+
 const Home = () => {
+  const plannedTrips = [
+    { id: 1, clientName: "Client Name" },
+    { id: 2, TripDate: "Client Two" },
+    { id: 3, clientName: "Client Three" }
+  ];
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const handleSnapToItem = (index) => {
+    setActiveIndex(index);
+  };
+
+  const progress = useSharedValue(0);
+  const onPressPagination = (index) => {
+    ref.current?.scrollTo({
+      /**
+       * Calculate the difference between the current index and the target index
+       * to ensure that the carousel scrolls to the nearest index
+       */
+      count: index - progress.valueOf,
+      animated: true,
+    });
+  };
   const navigation = useNavigation();
+  const [modalVisible, setModalVisible] = useState(false);
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
       <StatusBar barStyle="dark-content" backgroundColor={Colors.white} />
@@ -25,7 +60,7 @@ const Home = () => {
       <View
         style={{
           flexDirection: "row",
-          marginTop: Platform.OS == 'android' && 0,
+          marginTop: Platform.OS == "android" && 30,
           paddingHorizontal: 24,
           alignItems: "center",
           justifyContent: "center",
@@ -66,272 +101,522 @@ const Home = () => {
         </Text>
       </View>
       <ScrollView bounces={false}>
-      <View style={{ marginHorizontal: 24, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-
-
         <Text
           style={{
             fontSize: 15,
             fontFamily: SemiBold,
             color: Colors.black,
+            paddingHorizontal: 24,
           }}
         >
-          Dashboard
+          Welcome, <Text style={{ color: Colors.primary }}>Josh</Text>
         </Text>
-        <View style={{ borderWidth: 1, borderColor: Colors.border, padding: 5, flexDirection: 'row', alignItems: 'center' }}>
-          <Image source={IMAGES.filter} style={{ height: 20, width: 20, marginRight: 10 }} />
-          <Text style={{
+        <View
+          style={{
+            flexDirection: "row",
+            marginHorizontal: 24,
+            justifyContent: "space-between",
+            marginTop: 10,
+          }}
+        >
+          <View
+            style={{
+              backgroundColor: Colors.primary,
+              padding: 10,
+              borderRadius: 7,
+              width: "45%",
+            }}
+          >
+            <Text
+              style={{ color: Colors.white, fontSize: 13, fontFamily: Medium }}
+            >
+              Completed Trips
+            </Text>
+            <View
+              style={{ flexDirection: "row", justifyContent: "space-between" }}
+            >
+              <Text
+                style={{
+                  color: Colors.white,
+                  fontSize: 20,
+                  fontFamily: SemiBold,
+                  top: 10,
+                }}
+              >
+                8
+              </Text>
+              <Image source={IMAGES.right} style={{ height: 40, width: 40 }} />
+            </View>
+          </View>
+          <View
+            style={{
+              backgroundColor: "#2AB300",
+              padding: 10,
+              borderRadius: 7,
+              width: "45%",
+            }}
+          >
+            <Text
+              style={{ color: Colors.white, fontSize: 13, fontFamily: Medium }}
+            >
+              Earnings
+            </Text>
+            <View
+              style={{ flexDirection: "row", justifyContent: "space-between" }}
+            >
+              <Text
+                style={{
+                  color: Colors.white,
+                  fontSize: 20,
+                  fontFamily: SemiBold,
+                  top: 10,
+                }}
+              >
+                $7,426.23
+              </Text>
+              <Image source={IMAGES.dollar} style={{ height: 38, width: 38 }} />
+            </View>
+          </View>
+        </View>
+        <View
+          style={{
+            paddingVertical: 15,
+            paddingHorizontal: 20,
+            borderWidth: 1,
+            borderColor: Colors.border,
+            borderRadius: 7,
+            marginHorizontal: 24,
+            marginTop: 15,
+          }}
+        >
+          <View
+            style={{ flexDirection: "row", justifyContent: "space-between" }}
+          >
+            <Text
+              style={{
+                fontSize: 15,
+                fontFamily: Medium,
+                color: Colors.gray7,
+              }}
+            >
+              Next Stop
+            </Text>
+            <Text
+              style={{
+                fontSize: 13,
+                fontFamily: Medium,
+                color: Colors.black,
+              }}
+            >
+              July 9, 2024
+            </Text>
+          </View>
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              width: 237,
+              marginTop: 10,
+            }}
+          >
+            <Image source={IMAGES.flag} style={{ height: 20, width: 20 }} />
+            <Text
+              style={{
+                fontSize: 13,
+                fontFamily: Medium,
+                color: Colors.black,
+                paddingLeft: 10,
+              }}
+            >
+              8H92+XHW, Beni 33200, Nepal
+            </Text>
+          </View>
+        </View>
+        <Text
+          style={{
             fontSize: 15,
             fontFamily: SemiBold,
             color: Colors.black,
-          }}>Filter</Text>
-        </View>
-      </View>
-      {/* <View style={{ marginHorizontal: 24 }}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', }}>
-          <View style={{ backgroundColor: Colors.primary, flexDirection: 'row', height: 50, justifyContent: 'space-between', alignItems: 'center', borderRadius: 5, width: '45%', paddingHorizontal: 8 }}>
-            <Text style={{
-              fontSize: 13,
-              fontFamily: Medium,
-              color: Colors.white,
-              paddingRight: 10
-            }}>
-              Total Trip
-            </Text>
-            <View style={{ height: 35, width: 35, borderRadius: 5, backgroundColor: Colors.white, justifyContent: 'center', alignItems: 'center' }}>
-              <Text style={{
+            paddingHorizontal: 24,
+            marginTop: 20,
+          }}
+        >
+          Current Trip
+        </Text>
+        <View
+          style={{
+            marginHorizontal: 24,
+            borderWidth: 1,
+            borderColor: Colors.border,
+            borderRadius: 7,
+            // paddingHorizontal: 20,
+            paddingBottom: 15,
+            marginTop: 20,
+            overflow: "hidden",
+            marginBottom: 20,
+          }}
+        >
+          <View
+            style={{
+              borderBottomWidth: 1,
+              paddingHorizontal: 20,
+              borderColor: Colors.border,
+              paddingBottom: 10,
+              backgroundColor: "#FAFBFE",
+              paddingTop: 15,
+            }}
+          >
+            <Text
+              style={{
                 fontSize: 15,
                 fontFamily: Medium,
                 color: Colors.black,
-              }}>
-                2
+              }}
+            >
+              Jordan Whitt
+            </Text>
+            <Text
+              style={{
+                fontSize: 14,
+                fontFamily: Medium,
+                color: Colors.primary,
+                marginTop: 5,
+              }}
+            >
+              #001456SDER
+            </Text>
+            <View
+              style={{
+                position: "absolute",
+                right: 20,
+                top: 15,
+                backgroundColor: "#F8EEE9",
+                padding: 8,
+                borderRadius: 5,
+              }}
+            >
+              <Text
+                style={{
+                  fontSize: 13,
+                  fontFamily: Regular,
+                  color: "#E7772C",
+                }}
+              >
+                En Route
+              </Text>
+            </View>
+            <View
+              style={{
+                flexDirection: "row",
+                marginTop: 10,
+                alignItems: "center",
+              }}
+            >
+              <Image source={IMAGES.round} style={{ height: 20, width: 20 }} />
+              <Text
+                style={{
+                  fontSize: 13,
+                  fontFamily: Medium,
+                  color: Colors.black,
+                  paddingLeft: 10,
+                  width: widthPercentageToDP(72),
+                }}
+              >
+                Little Grouse MountCO 80860, United States
+              </Text>
+            </View>
+
+            <View
+              style={{
+                flexDirection: "row",
+                marginTop: 10,
+                alignItems: "center",
+              }}
+            >
+              <Image
+                source={IMAGES.roundlocation}
+                style={{ height: 20, width: 20 }}
+              />
+              <Text
+                style={{
+                  fontSize: 13,
+                  fontFamily: Medium,
+                  color: Colors.black,
+                  paddingLeft: 10,
+                  width: widthPercentageToDP(72),
+                }}
+              >
+                100 Cedar St, Victor, CO 80860, United States
               </Text>
             </View>
           </View>
-          <View style={{ backgroundColor: "#06C167", flexDirection: 'row', height: 50, justifyContent: 'space-between', alignItems: 'center', borderRadius: 5, width: '45%', paddingHorizontal: 8 }}>
-            <Text style={{
-              fontSize: 13,
-              fontFamily: Medium,
-              color: Colors.white,
-              paddingRight: 10
-            }}>
-              Complete Trip
-            </Text>
-            <View style={{ height: 35, width: 35, borderRadius: 5, backgroundColor: Colors.white, justifyContent: 'center', alignItems: 'center' }}>
-              <Text style={{
-                fontSize: 15,
-                fontFamily: Medium,
-                color: Colors.black,
-              }}>
-                5
+          <View style={{ paddingHorizontal: 20 }}>
+            <View
+              style={{
+                flexDirection: "row",
+                marginTop: 20,
+                justifyContent: "space-between",
+                borderBottomWidth: 1,
+                borderColor: Colors.border,
+                paddingBottom: 10,
+              }}
+            >
+              <Text
+                style={{
+                  fontSize: 14,
+                  fontFamily: Medium,
+                  color: Colors.gray7,
+                }}
+              >
+                Pick Up Date
+              </Text>
+              <Text
+                style={{
+                  fontSize: 14,
+                  fontFamily: Medium,
+                  color: Colors.black,
+                }}
+              >
+                25 Jun, 2024
               </Text>
             </View>
+            <View
+              style={{
+                flexDirection: "row",
+                marginTop: 10,
+                justifyContent: "space-between",
+              }}
+            >
+              <Text
+                style={{
+                  fontSize: 14,
+                  fontFamily: Medium,
+                  color: Colors.gray7,
+                }}
+              >
+                Drop Date
+              </Text>
+              <Text
+                style={{
+                  fontSize: 14,
+                  fontFamily: Medium,
+                  color: Colors.black,
+                }}
+              >
+                26, Jun 2024
+              </Text>
+            </View>
+            {/* <View style={{justifyContent:'space-between',flexDirection:'row'}}>
+            <TouchableOpacity style={{backgroundColor:Colors.white,borderRadius:3}}>
+                    <Text style={{alignSelf:'center',fontSize:12,fontFamily:Medium}}>Trip Details</Text>
+                  </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => navigation.navigate("OdometerMiles")}
+              // onPress={() => navigation.navigate("Proof")}
+              style={{
+                backgroundColor: Colors.primary,
+                borderRadius: 7,
+                alignSelf: "center",
+                marginHorizontal: 24,
+                justifyContent: "center",
+                alignItems: "center",
+                marginTop: 20,
+                // height: 45,
+                // width: "100%",
+              }}
+            >
+              <Text
+                style={{ color: "white", fontSize: 15, fontFamily: SemiBold }}
+              >
+                Start Trip
+              </Text>
+            </TouchableOpacity>
+            </View> */}
+              <View style={styles.buttonContainer}>
+            <TouchableOpacity style={styles.messageButton} onPress={() => navigation.navigate("TripDetails")}>
+              <Text style={styles.messageText}>Trip Details</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.callButton} onPress={() => navigation.navigate("OdometerMiles")}>
+              <Text style={styles.callText}>Start Trip</Text>
+            </TouchableOpacity>
+          
+        </View>
           </View>
         </View>
-       
-       </View>
-      */}
-      <View style={{ paddingVertical: 15, paddingHorizontal: 20, borderWidth: 1, borderColor: Colors.border, borderRadius: 7, marginHorizontal: 24, marginTop: 15 }}>
-        <Text style={{
-          fontSize: 15,
-          fontFamily: Medium,
-          color: Colors.bluegray,
-        }}>Ongoing Trip</Text>
-        <Text style={{
-          fontSize: 20,
-          fontFamily: Medium,
-          color: Colors.black,
-          marginVertical:8
-        }} >1</Text>
-   <View style={{flexDirection: 'row', alignItems: 'center' }}>
-        <View style={{  padding: 5, flexDirection: 'row', alignItems: 'center',borderRadius:4,backgroundColor:'#EAF7E5' }}>
-        <Image source={IMAGES.up} style={{ height: 20, width: 20, marginRight: 10 }} />
-        <Text style={{color:'#2AB300'}}>
-        12.56%
+
+        <Text
+          style={{
+            fontSize: 15,
+            fontFamily: Medium,
+            color: Colors.black,
+            paddingHorizontal: 24,
+          }}
+        >
+          Planned Trip
         </Text>
-        </View>
-        <Text style={{
-          fontSize: 13,
-          fontFamily: Regular,
-          color: Colors.bluegray,
-          left:15
-        }}>Compared to last month</Text>
-        
-        </View>
-     
-      </View>
-      <View style={{ paddingVertical: 15, paddingHorizontal: 20, borderWidth: 1, borderColor: Colors.border, borderRadius: 7, marginHorizontal: 24, marginTop: 15 }}>
-        <Text style={{
-          fontSize: 15,
-          fontFamily: Medium,
-          color: Colors.bluegray,
-        }}>Complete Trip</Text>
-        <Text style={{
-          fontSize: 20,
-          fontFamily: Medium,
-          color: Colors.black,
-          marginVertical:8
-        }}>4</Text>
-       <View style={{flexDirection: 'row', alignItems: 'center' }}>
-        <View style={{  padding: 5, flexDirection: 'row', alignItems: 'center',borderRadius:4,backgroundColor:'#EAF7E5' }}>
-        <Image source={IMAGES.up} style={{ height: 20, width: 20, marginRight: 10 }} />
-        <Text style={{color:'#2AB300'}}>
-        12.56%
-        </Text>
-        </View>
-        <Text style={{
-          fontSize: 13,
-          fontFamily: Regular,
-          color: Colors.bluegray,
-          left:15
-        }}>Compared to last month</Text>
-        
-        </View>
-      </View>
-      <View
-        style={{
-          marginHorizontal: 24,
-          borderWidth: 1,
-          borderColor: Colors.border,
-          borderRadius: 7,
-          // paddingHorizontal: 20,
-          paddingBottom: 15,
-          marginTop: 30, overflow: 'hidden',marginBottom:20
-        }}
-      >
 
-        <View style={{ borderBottomWidth: 1, paddingHorizontal: 20, borderColor: Colors.border, paddingBottom: 10, backgroundColor: '#FAFBFE', paddingTop: 15 }}>
-          <Text
-            style={{
-              fontSize: 15,
-              fontFamily: SemiBold,
-              color: Colors.black,
+        <View>
+          <Carousel
+            loop
+            width={width}
+            height={width / 2}
+            autoPlay={true}
+            data={plannedTrips}
+            scrollAnimationDuration={1000}
+            autoPlayInterval={1500}
+            onSnapToItem={handleSnapToItem}
+            mode="parallax"
+            modeConfig={{
+              parallaxScrollingScale: 0.9,
+              parallaxScrollingOffset: 65,
             }}
-          >
-            Jordan Whitt
-          </Text>
-          <Text
-            style={{
-              fontSize: 16,
-              fontFamily: SemiBold,
-              color: Colors.primary,
-            }}
-          >
-            Order ID: #001456SDER
-          </Text>
-          <View style={{ position: 'absolute', right: 20, top: 15, backgroundColor: '#F8EEE9', padding: 8, borderRadius: 5 }}>
-            <Text
-              style={{
-                fontSize: 15,
-                fontFamily: SemiBold,
-                color: '#E7772C',
-              }}
-            >
-              Ongoing
-            </Text>
-          </View>
-          <View style={{ flexDirection: 'row', marginTop: 10, alignItems: 'center' }}>
-            <Image source={IMAGES.round} style={{ height: 20, width: 20 }} />
-            <Text
-              style={{
-                fontSize: 13,
-                fontFamily: Medium,
-                color: Colors.black, paddingLeft: 10, width: widthPercentageToDP(72)
-              }}
-            >
-              Little Grouse MountCO 80860, United States
-            </Text>
-          </View>
+          
+            // onSnapToItem={(index) => console.log('current index:', index)}
+            renderItem={({ item, index }) => (
+              <View style={[styles.carouselItem,{backgroundColor: index == 1 ? Colors.yellow : index == 2 ? Colors.darkblue : Colors.purple}]}>
+                <View
+                  style={{
+                    flexDirection: "row",
+                    // justifyContent: "space-between",
+                  }}
+                >
+                  <Text
+                    style={{
+                      fontSize: 13,
+                      fontFamily: Medium,
+                      color: Colors.white,
+                    }}
+                  >
+                    Client Name
+                  </Text>
+                  <Text
+                    style={{
+                      fontSize: 13,
+                      fontFamily: Medium,
+                      color: Colors.white,
+                      marginLeft:53
+                    }}
+                  >
+                    Trip Date
+                  </Text>
+                </View>
 
-          <View style={{ flexDirection: 'row', marginTop: 10, alignItems: 'center' }}>
-            <Image source={IMAGES.roundlocation} style={{ height: 20, width: 20 }} />
-            <Text
-              style={{
-                fontSize: 13,
-                fontFamily: Medium,
-                color: Colors.black, paddingLeft: 10, width: widthPercentageToDP(72)
-              }}
-            >
-              100 Cedar St, Victor, CO 80860, United States
-            </Text>
+                <View
+                  style={{
+                    flexDirection: "row",
+                    justifyContent: "space-between",
+                    marginTop: 5,
+                  }}
+                >
+                  <Text
+                    style={{
+                      fontSize: 14,
+                      fontFamily: SemiBold,
+                      color: Colors.white,
+                    }}
+                  >
+                    Ruan-R5948382
+                  </Text>
+                  <Text
+                    style={{
+                      fontSize: 14,
+                      fontFamily: SemiBold,
+                      color: Colors.white,
+                    }}
+                  >
+                    22/7/22023 to 4/7/2023
+                  </Text>
+                </View>
+                <Text
+                  style={{
+                    fontSize: 13,
+                    fontFamily: Medium,
+                    color: Colors.white,
+                    marginTop: 15,
+                  }}
+                >
+                  Location
+                </Text>
+                <View
+                  style={{
+                    marginTop: 10,
+                    flexDirection: "row",
+                    alignItems: "center",
+                  }}
+                >
+                  <Image
+                    style={{ tintColor: Colors.white, height: 20, width: 20 }}
+                    source={IMAGES.round}
+                  ></Image>
+                  <Text
+                    style={{
+                      fontSize: 13,
+                      fontFamily: Medium,
+                      color: Colors.white,
+                      paddingLeft: 10,
+                    }}
+                  >
+                    8HF8+78C, Jyamrukkot 33200, Nepal
+                  </Text>
+                </View>
+                <View
+                  style={{
+                    marginTop: 10,
+                    flexDirection: "row",
+                    alignItems: "center",
+                  }}
+                >
+                  <Image
+                    style={{ tintColor: Colors.white, height: 20, width: 20 }}
+                    source={IMAGES.location}
+                  ></Image>
+                  <Text
+                    style={{
+                      fontSize: 13,
+                      fontFamily: Medium,
+                      color: Colors.white,
+                      paddingLeft: 10,
+                      // width:190
+                    }}
+                  >
+                    8GFV+6C, Beni 33200, Nepal
+                  </Text>
+                  {/* <TouchableOpacity style={{width:90,height:29,backgroundColor:Colors.white,borderRadius:3,justifyContent:'center',marginLeft:"5%"}}>
+                    <Text style={{alignSelf:'center',fontSize:12,fontFamily:Medium}}>Trip Details</Text>
+                  </TouchableOpacity> */}
+                </View>
+              </View>
+            )}
+          />
+
+          <View style={styles.pagination}>
+            {plannedTrips.map((_, index) => (
+              <View
+                style={{
+                  width: 17,
+                  height: 17,
+                  borderRadius: 15,
+                  marginHorizontal: 5,
+                  borderWidth:  index === activeIndex ? 2 : 0,
+                  borderColor:  index === activeIndex ? Colors.primary : Colors.gray,
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
+              >
+                <View
+                  key={index}
+                  style={[
+                    styles.dot,
+                    {
+                      backgroundColor:
+                        index === activeIndex ? Colors.primary : Colors.gray,
+                    },
+                  ]}
+                />
+              </View>
+            ))}
           </View>
         </View>
-        <View style={{ paddingHorizontal: 20 }}>
-          <View
-            style={{
-              flexDirection: "row",
-              marginTop: 20,
-              justifyContent: "space-between",
-              borderBottomWidth: 1, borderColor: Colors.border, paddingBottom: 10
-            }}
-          >
-            <Text
-              style={{
-                fontSize: 14,
-                fontFamily: Medium,
-                color: Colors.gray,
-              }}
-            >
-              Pick Up Time
-            </Text>
-            <Text
-              style={{
-                fontSize: 14,
-                fontFamily: Medium,
-                color: Colors.black,
-              }}
-            >
-              25 Jun, 2024
-            </Text>
-          </View>
-          <View
-            style={{
-              flexDirection: "row",
-              marginTop: 10,
-              justifyContent: "space-between",
-            }}
-          >
-            <Text
-              style={{
-                fontSize: 14,
-                fontFamily: Medium,
-                color: Colors.gray,
-              }}
-            >
-             Drop Time
-            </Text>
-            <Text
-              style={{
-                fontSize: 14,
-                fontFamily: Medium,
-                color: Colors.black,
-              }}
-            >
-             26, Jun 2024
-            </Text>
-          </View>
-          <TouchableOpacity
-            onPress={() => navigation.navigate("OdometerMiles")}
-            // onPress={() => navigation.navigate("Proof")}
-            style={{
-              backgroundColor: Colors.primary,
-              borderRadius: 10,
-              alignSelf: "center",
-              marginHorizontal: 24,
-              justifyContent: "center",
-              alignItems: "center",
-              marginTop: 50,
-              height: 45,
-              width: "100%",
-            }}
-          >
-            <Text style={{ color: "white", fontSize: 15, fontFamily: SemiBold }}>
-              Start Trip
-            </Text>
-          </TouchableOpacity>
-        </View>
-
-      </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -342,5 +627,65 @@ export default Home;
 const styles = StyleSheet.create({
   map: {
     flex: 1,
+  },
+
+  carouselItem: {
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: 7,
+    padding: 15,
+    backgroundColor: Colors.primary,
+    marginHorizontal: 20,
+    marginTop: 10,
+    // height:30,
+    // width:50
+  },
+
+  pagination: {
+    flexDirection: "row",
+    justifyContent: "center",
+    // alignItems: 'center',
+
+    // marginTop: 1,
+    // backgroundColor: Colors.primary,
+    paddingBottom: 20,
+  },
+  dot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    marginHorizontal: 5,
+  },
+  buttonContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    //  marginHorizontal:20
+    marginTop:20
+  },
+  messageButton: {
+    backgroundColor: Colors.white,
+    borderRadius: 5,
+    paddingVertical: 16,
+    paddingHorizontal: 22,
+    borderWidth:1,
+    borderColor:Colors.border,
+   
+  },
+  messageText: {
+    color: Colors.primary,
+    fontSize: 15,
+    fontFamily: SemiBold,
+    
+  },
+  callButton: {
+    backgroundColor: Colors.primary,
+    borderRadius: 5,
+    paddingVertical: 16,
+    paddingHorizontal: 33,
+  },
+  callText: {
+    color: Colors.white,
+    fontSize: 15,
+    fontFamily: SemiBold,
   },
 });

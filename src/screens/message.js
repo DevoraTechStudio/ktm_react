@@ -24,41 +24,60 @@ import { Colors } from '../constant/colors'
 
 const Message=()=> {
   const [messages, setMessages] = useState([])
-
   useEffect(() => {
     setMessages([
       {
         _id: 1,
-        text: 'Hello Driver',
-        createdAt: new Date(),
-        // user: {
-        //   _id: 2,
-        //   name: 'React Native',
-        //   avatar: IMAGES.user1,
-        // },
+        text: 'How many more times will it take?',
+        createdAt: new Date('2023-06-18T01:48:00'),
         user: {
-          _id: 1,
-          name: 'React Native',
-          avatar: IMAGES.user1,
+          _id: 2,
+          name: 'Zoe',
+          // avatar: IMAGES.user2,
         },
       },
       {
         _id: 2,
-        text: 'Hello developer',
-        createdAt: new Date(),
-        // user: {
-        //   _id: 1,
-        //   name: 'React Native',
-        //   avatar: IMAGES.user1,
-        // },
+        text: 'Reached 87 Wern Ddu Lane',
+        createdAt: new Date('2023-06-18T01:50:00'),
         user: {
           _id: 2,
-          name: 'React Native',
-          avatar: IMAGES.user1,
+          name: 'Zoe',
+          // avatar: IMAGES.user2,
         },
       },
-    ])
-  }, [])
+      {
+        _id: 3,
+        text: 'It will take about 2 hours',
+        createdAt: new Date('2023-06-18T01:50:00'),
+        user: {
+          _id: 1,
+          name: 'React Native',
+          // avatar: IMAGES.user1,
+        },
+      },
+      {
+        _id: 4,
+        text: 'How Are You Zoe!!!',
+        createdAt: new Date('2023-06-19T22:54:00'),
+        user: {
+          _id: 1,
+          name: 'React Native',
+          // avatar: IMAGES.user1,
+        },
+      },
+      {
+        _id: 5,
+        text: 'I Am Fine',
+        createdAt: new Date('2023-06-19T22:54:00'),
+        user: {
+          _id: 2,
+          name: 'Zoe',
+          // avatar: IMAGES.user2,
+        },
+      },
+    ]);
+  }, []);
 
   const onSend = useCallback((messages = []) => {
     setMessages(previousMessages =>

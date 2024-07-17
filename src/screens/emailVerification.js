@@ -39,7 +39,7 @@ const EmailVerification = ({ navigation }) => {
             > */}
              <KeyboardAwareScrollView
         bounces={false}
-        enableOnAndroid
+        // enableOnAndroid
         extraScrollHeight={40}
         keyboardShouldPersistTaps="handled"
         style={styles.subContainer}

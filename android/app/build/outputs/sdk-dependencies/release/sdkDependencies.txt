@@ -1408,6 +1408,32 @@ library {
 }
 library {
   maven_library {
+    groupId: "androidx.viewpager2"
+    artifactId: "viewpager2"
+    version: "1.0.0"
+  }
+  digests {
+    sha256: "\351\\\0001\324\314$|\324\201\226\306(~X\322\316\345M\234y\270Z\376\247\311\t 3\002u\257"
+  }
+  repo_index {
+    value: 2
+  }
+}
+library {
+  maven_library {
+    groupId: "androidx.recyclerview"
+    artifactId: "recyclerview"
+    version: "1.1.0"
+  }
+  digests {
+    sha256: "\360\322\265\246}\n\221\356\033\034s\357+cj\201\363V9%\335\321Z\035N\034A\354(\336zO"
+  }
+  repo_index {
+    value: 2
+  }
+}
+library {
+  maven_library {
     groupId: "androidx.coordinatorlayout"
     artifactId: "coordinatorlayout"
     version: "1.2.0"
@@ -1531,32 +1557,6 @@ library {
   }
   digests {
     sha256: "\035\\\17715\241\273\246a\3747?\327.\021\353\nJ\333\2639g\207\202m\330\344\031\r]\236\335"
-  }
-  repo_index {
-    value: 2
-  }
-}
-library {
-  maven_library {
-    groupId: "androidx.recyclerview"
-    artifactId: "recyclerview"
-    version: "1.1.0"
-  }
-  digests {
-    sha256: "\360\322\265\246}\n\221\356\033\034s\357+cj\201\363V9%\335\321Z\035N\034A\354(\336zO"
-  }
-  repo_index {
-    value: 2
-  }
-}
-library {
-  maven_library {
-    groupId: "androidx.viewpager2"
-    artifactId: "viewpager2"
-    version: "1.0.0"
-  }
-  digests {
-    sha256: "\351\\\0001\324\314$|\324\201\226\306(~X\322\316\345M\234y\270Z\376\247\311\t 3\002u\257"
   }
   repo_index {
     value: 2
@@ -2266,61 +2266,68 @@ library_dependencies {
 }
 library_dependencies {
   library_index: 109
+  library_dep_index: 3
+  library_dep_index: 41
+  library_dep_index: 110
+  library_dep_index: 11
+  library_dep_index: 10
+}
+library_dependencies {
+  library_index: 110
+  library_dep_index: 3
+  library_dep_index: 11
+  library_dep_index: 36
+  library_dep_index: 10
+}
+library_dependencies {
+  library_index: 111
   library_dep_index: 10
   library_dep_index: 3
   library_dep_index: 11
   library_dep_index: 36
 }
 library_dependencies {
-  library_index: 110
+  library_index: 112
   library_dep_index: 3
   library_dep_index: 1
+  library_dep_index: 113
   library_dep_index: 111
-  library_dep_index: 109
-  library_dep_index: 112
+  library_dep_index: 114
   library_dep_index: 11
   library_dep_index: 35
-  library_dep_index: 114
+  library_dep_index: 116
   library_dep_index: 12
   library_dep_index: 41
   library_dep_index: 15
-  library_dep_index: 119
+  library_dep_index: 110
   library_dep_index: 107
   library_dep_index: 31
-  library_dep_index: 120
+  library_dep_index: 109
 }
 library_dependencies {
-  library_index: 111
+  library_index: 113
   library_dep_index: 3
-}
-library_dependencies {
-  library_index: 112
-  library_dep_index: 1
-  library_dep_index: 11
-  library_dep_index: 113
 }
 library_dependencies {
   library_index: 114
+  library_dep_index: 1
   library_dep_index: 11
-  library_dep_index: 10
   library_dep_index: 115
 }
 library_dependencies {
-  library_index: 115
-  library_dep_index: 3
-  library_dep_index: 11
-  library_dep_index: 116
-  library_dep_index: 43
-  library_dep_index: 117
-  library_dep_index: 118
-}
-library_dependencies {
   library_index: 116
-  library_dep_index: 3
+  library_dep_index: 11
+  library_dep_index: 10
+  library_dep_index: 117
 }
 library_dependencies {
   library_index: 117
   library_dep_index: 3
+  library_dep_index: 11
+  library_dep_index: 118
+  library_dep_index: 43
+  library_dep_index: 119
+  library_dep_index: 120
 }
 library_dependencies {
   library_index: 118
@@ -2329,17 +2336,10 @@ library_dependencies {
 library_dependencies {
   library_index: 119
   library_dep_index: 3
-  library_dep_index: 11
-  library_dep_index: 36
-  library_dep_index: 10
 }
 library_dependencies {
   library_index: 120
   library_dep_index: 3
-  library_dep_index: 41
-  library_dep_index: 119
-  library_dep_index: 11
-  library_dep_index: 10
 }
 module_dependencies {
   module_name: "base"
@@ -2364,10 +2364,11 @@ module_dependencies {
   dependency_index: 107
   dependency_index: 11
   dependency_index: 108
-  dependency_index: 41
   dependency_index: 109
+  dependency_index: 41
+  dependency_index: 111
   dependency_index: 47
-  dependency_index: 110
+  dependency_index: 112
 }
 repositories {
   maven_repo {

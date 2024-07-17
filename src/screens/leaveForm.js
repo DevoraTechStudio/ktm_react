@@ -7,6 +7,8 @@ import Input from '../componets/input';
 import Header from '../componets/header';
 import { Colors } from '../constant/colors';
 import { IMAGES } from '../constant/images';
+import { heightPercentageToDP, widthPercentageToDP as wp } from 'react-native-responsive-screen';
+
 
 const LeaveForm = () => {
     const navigation = useNavigation();
@@ -35,7 +37,60 @@ const LeaveForm = () => {
         <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
             <Header back title="Leave Form" />
             <View style={styles.container}>
-                <TouchableOpacity  onPress={() => setStartDatePickerVisible(true)}>
+                <View style={styles.dateTimeRow}>
+                    <View style={styles.dateTimeRow}>
+                        <TouchableOpacity onPress={() => setStartDatePickerVisible(true)}>
+                            <Input
+                                iconSource={IMAGES.date}
+                                onPress={() => setStartDatePickerVisible(true)}
+                                title={'Start Date'}
+                                placeholder="DD/MM/YYYY"
+                                value={startDate.toLocaleDateString()}
+                                editable={false}
+                                validation={'*'}
+                                width={wp('40%')}
+                                marginHorizontal={24} // Adjusted marginHorizontal
+                            />
+                        </TouchableOpacity>
+                        <Input
+                            iconSource={IMAGES.time}
+                            title={'Start Time'}
+                            placeholder="Enter Time"
+                            validation={'*'}
+                            width={wp('40%')}
+                            marginHorizontal={5} 
+                        />
+                    </View>
+
+                </View>
+                <View style={styles.dateTimeRow}>
+                    <View style={styles.dateTimeRow}>
+                        <TouchableOpacity onPress={() => setEndDatePickerVisible(true)}>
+                            <Input
+                                iconSource={IMAGES.date}
+                                title={'End Date'}
+                                placeholder="DD/MM/YYYY"
+                                value={endDate.toLocaleDateString()}
+                                editable={false}
+                                onPress={() => setEndDatePickerVisible(true)}
+                                validation={'*'}
+                                width={wp('40%')}
+                                marginHorizontal={24}
+                            />
+                        </TouchableOpacity>
+                        <Input
+                            iconSource={IMAGES.time}
+                            title={'End Time'}
+                            placeholder="Enter Time"
+                            // value={formData.checkInTime}
+                            // onChangeText={(text) => handleChange('checkInTime', text)}
+                            validation={'*'}
+                            width={wp('40%')}
+                            marginHorizontal={5}
+                        />
+                    </View>
+                </View>
+                {/* <TouchableOpacity  onPress={() => setStartDatePickerVisible(true)}>
                     <Input
                     rightIcon={IMAGES.calender1}
                     onPress={() => setStartDatePickerVisible(true)}
@@ -46,7 +101,7 @@ const LeaveForm = () => {
                         editable={false}
                         tintColor={Colors.primary}
                     />
-                </TouchableOpacity>
+                </TouchableOpacity> */}
                 <DatePicker
                     modal
                     mode="date"
@@ -55,7 +110,7 @@ const LeaveForm = () => {
                     onConfirm={handleConfirmStartDate}
                     onCancel={() => setStartDatePickerVisible(false)}
                 />
-                <TouchableOpacity onPress={() => setEndDatePickerVisible(true)}>
+                {/* <TouchableOpacity onPress={() => setEndDatePickerVisible(true)}>
                     <Input
                      rightIcon={IMAGES.calender1}
                     onPress={() => setEndDatePickerVisible(true)}
@@ -66,7 +121,7 @@ const LeaveForm = () => {
                         editable={false}
                         tintColor={Colors.primary}
                     />
-                </TouchableOpacity>
+                </TouchableOpacity> */}
                 <DatePicker
                     modal
                     mode="date"
@@ -77,17 +132,11 @@ const LeaveForm = () => {
                 />
                 <Input
                     validation="*"
-                    title="Leave Reason*"
-                    placeholder="Enter Reason"
+                    title="Leave Reason"
+                    placeholder="Type here...."
                     value={reason}
                     onChangeText={setReason}
                 />
-
-
-
-                
-
-               
             </View>
             <TouchableOpacity style={styles.submitButton} onPress={handleSubmit}>
                 <Text style={styles.submitButtonText}>Submit</Text>
@@ -106,12 +155,30 @@ const styles = StyleSheet.create({
         backgroundColor: Colors.primary,
         padding: 15,
         borderRadius: 10,
-        alignItems: 'center', position: 'absolute', bottom: 20, width: '90%',alignSelf:'center'
+        alignItems: 'center', position: 'absolute', bottom: 20, width: '90%', alignSelf: 'center'
     },
     submitButtonText: {
         color: Colors.white,
         fontSize: 16,
         fontWeight: 'bold',
+    },
+    formContainer: {
+        paddingHorizontal: 0, // Adjusted padding to 0 for full screen marginHorizontal effect
+        width: wp('100%'),
+    },
+    dateTimeRow: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        // marginVertical: 10,
+        // paddingHorizontal: 24, // Added paddingHorizontal to maintain spacing
+    },
+    priceImageRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        // marginVertical: 10,
+        // paddingHorizontal: 24, // Added paddingHorizontal to maintain spacing
     },
 });
 

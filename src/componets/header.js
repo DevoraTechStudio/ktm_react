@@ -18,32 +18,32 @@ import { Colors } from "../constant/colors";
 const Header = ({
     back,
     title,
-    edit
+    edit,
+    plus,
+    endimage
 }) => {
     const navigation = useNavigation();
     const { width } = Dimensions.get("screen");
     return (
+        <>
+        <StatusBar backgroundColor={Colors.white} barStyle={'dark-content'}/>
         <View
             style={[
                 styles.container,
                 {
                     paddingBottom: 15,
-                    // justifyContent: "center",
                 },
             ]}
         >
-
             {back && (
                 <TouchableOpacity
                     onPress={() => navigation.goBack()}
                     style={{
-                        // position: "absolute",
-                        // left: 24,
                         borderWidth: 1,
                         borderRadius: 7,
                         borderColor: Colors.primary,
-                        height: 35,
-                        width: 35,
+                        height: 30,
+                        width: 30,
                         justifyContent: "center",
                         alignItems: "center",
                     }}
@@ -59,12 +59,11 @@ const Header = ({
             )}
             <Text
                 style={{
-                    // position: "absolute",
-                    // alignSelf: "center",
                     color: Colors.black,
                     fontSize: RFValue(16),
                     fontFamily: SemiBold,
                     paddingLeft: 20,
+                    flex: 1,
                 }}
             >
                 {title}
@@ -74,7 +73,28 @@ const Header = ({
                     <Text style={{ fontSize: 15, color: Colors.white, fontFamily: SemiBold }}>Edit Profile</Text>
                 </TouchableOpacity>
             }
+            {plus && (
+                <TouchableOpacity
+                    style={{
+                        top:2,
+                        // position: 'absolute',
+                        right: -2,
+                        // alignItems: "center",
+                        // justifyContent: "center",
+                    }}
+                    onPress={plus}
+                >
+                    <Image
+                        source={endimage}
+                        style={{
+                            height: 40,
+                            width: 40,
+                        }}
+                    />
+                </TouchableOpacity>
+            )}
         </View>
+        </>
     );
 };
 
@@ -87,11 +107,7 @@ const styles = StyleSheet.create({
         borderBottomColor: Colors.gray1,
         flexDirection: "row",
         height: RFValue(45),
-        // backgroundColor:'red',
         alignItems: 'center',
-        // marginTop:60
-        // marginTop: Platform.OS == 'android' ? 35 : 8
-        // marginTop: Platform.OS == 'android' ? 15 : 8
-        marginTop: Platform.OS == 'android' ? 20 : 8
+        marginTop: Platform.OS == 'android' ? 40 : 8
     },
 });
