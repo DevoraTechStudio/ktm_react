@@ -307,7 +307,7 @@ const NextStop = ({ navigation }) => {
       }}
     >
       <View style={{ borderBottomWidth: 1, paddingHorizontal: 20, borderColor: Colors.border, paddingBottom: 10, backgroundColor: Colors.litegray, paddingTop: 15 }}>
-        {/* <TouchableOpacity> */}
+
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <Text
             style={{
@@ -335,9 +335,7 @@ const NextStop = ({ navigation }) => {
     {item.locations.map((location, index) => (
       <View key={index} style={{ flexDirection: 'row', alignItems: 'center', width: 237, marginTop: index === 0 ? 9 : 20 }}>
         <Image tintColor={index === 0 ? Colors.roundblue : Colors.locationgreen} source={IMAGES.round} style={{ height: 20, width: 20 }} />
-        {/* {index !== 0 && (
-          <Image style={{ width: 14, height: 20 }} source={IMAGES.arrow} />
-        )} */}
+      
         <Text
           style={{
             fontSize: 13,

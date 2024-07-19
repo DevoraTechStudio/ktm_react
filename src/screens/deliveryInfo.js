@@ -229,7 +229,10 @@ const DeliveryInfo = ({ navigation }) => {
                 8HF8+78C, Jyamrukkot 33200, Nepal
               </Text>
             </View>
-            <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 9 }}>
+            <View>
+              <Image style={{height:22,width:15,left:2.5,top:5}} tintColor={Colors.black} source={IMAGES.arrow}/>
+            </View>
+            <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 10 }}>
               <Image tintColor={Colors.locationgreen} source={IMAGES.round} style={{ height: 20, width: 20 }} />
               <Text style={{ fontSize: 13, fontFamily: Medium, color: Colors.black, paddingLeft: 10 }}>
                 8GFV+6C, Beni 33200, Nepal

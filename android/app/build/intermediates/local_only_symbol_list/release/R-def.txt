@@ -25,6 +25,7 @@ drawable src_assets_images_dashboard
 drawable src_assets_images_date
 drawable src_assets_images_delete
 drawable src_assets_images_delete1
+drawable src_assets_images_deleted
 drawable src_assets_images_delivery
 drawable src_assets_images_document
 drawable src_assets_images_dollar
@@ -32,6 +33,7 @@ drawable src_assets_images_dollar2
 drawable src_assets_images_dots
 drawable src_assets_images_down
 drawable src_assets_images_download
+drawable src_assets_images_download2
 drawable src_assets_images_email
 drawable src_assets_images_empty
 drawable src_assets_images_eye
@@ -48,6 +50,7 @@ drawable src_assets_images_home2
 drawable src_assets_images_info
 drawable src_assets_images_leftarrow
 drawable src_assets_images_licence
+drawable src_assets_images_light
 drawable src_assets_images_location
 drawable src_assets_images_location2
 drawable src_assets_images_location3
@@ -78,6 +81,7 @@ drawable src_assets_images_reset
 drawable src_assets_images_right
 drawable src_assets_images_round
 drawable src_assets_images_roundlocation
+drawable src_assets_images_search
 drawable src_assets_images_send
 drawable src_assets_images_setting
 drawable src_assets_images_setting1

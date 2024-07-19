@@ -100,7 +100,7 @@ const Home = () => {
           KTM Logistics
         </Text>
       </View>
-      <ScrollView bounces={false}>
+      <ScrollView showsVerticalScrollIndicator={false} bounces={false}>
         <Text
           style={{
             fontSize: 15,
@@ -325,11 +325,13 @@ const Home = () => {
                 Little Grouse MountCO 80860, United States
               </Text>
             </View>
+            <View>
+              <Image style={{height:22,width:15,left:2.5}} tintColor={Colors.black} source={IMAGES.arrow}/>
+            </View>
 
             <View
               style={{
                 flexDirection: "row",
-                marginTop: 10,
                 alignItems: "center",
               }}
             >
@@ -665,10 +667,10 @@ const styles = StyleSheet.create({
   messageButton: {
     backgroundColor: Colors.white,
     borderRadius: 5,
-    paddingVertical: 16,
+    // paddingVertical: 16,
     paddingHorizontal: 22,
     borderWidth:1,
-    borderColor:Colors.border,
+    borderColor:Colors.border,height:40,justifyContent:'center'
    
   },
   messageText: {
@@ -680,8 +682,8 @@ const styles = StyleSheet.create({
   callButton: {
     backgroundColor: Colors.primary,
     borderRadius: 5,
-    paddingVertical: 16,
     paddingHorizontal: 33,
+    height:40,justifyContent:'center'
   },
   callText: {
     color: Colors.white,

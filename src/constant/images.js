@@ -1,3 +1,5 @@
+import { Light } from '@rnmapbox/maps';
+
 export const IMAGES = {
     splash: require('../assets/images/splash.png'),
     login: require('../assets/images/login.png'),
@@ -90,5 +92,9 @@ export const IMAGES = {
     dots:require('../assets/images/dots.png'),
     image2:require('../assets/images/uploadimage2.png'),
     document:require('../assets/images/document.png'),
-    graph:require('../assets/images/graph.png')
+    graph:require('../assets/images/graph.png'),
+    search:require('../assets/images/Search.png'),
+    light:require('../assets/images/light.png'),
+    download2:require('../assets/images/download2.png'),
+    deleted:require('../assets/images/deleted.png')
 }

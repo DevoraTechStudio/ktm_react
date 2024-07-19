@@ -45,11 +45,12 @@ const TruckInfo = () => {
         { id: '9', title: 'Connecticut Hub Sticker', expiration: '30/12/2025' },
         { id: '10', title: 'New Mexico Hub Sticker', expiration: '30/12/2025' },
         { id: '11', title: 'SCAC', expiration: '30/12/2025' },
-        { id: '11', title: 'BOC-3', expiration: '30/12/2025' },
-        { id: '11', title: 'ELD Manual', expiration: '30/12/2025' },
-        { id: '11', title: '2290', expiration: '30/12/2025' },
-        { id: '11', title: 'SCAC', expiration: '30/12/2025' },
+        { id: '12', title: 'BOC-3', expiration: '30/12/2025' },
+        { id: '13', title: 'ELD Manual', expiration: '30/12/2025' },
+        { id: '14', title: '2290', expiration: '30/12/2025' },
+        { id: '15', title: 'SCAC', expiration: '30/12/2025' },
     ];
+
 
     const renderItem = ({ item }) => (
         <View style={styles.view}>
@@ -69,7 +70,7 @@ const TruckInfo = () => {
     return (
         <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
             <Header back title={'Trucks Info'} />
-            <ScrollView>
+            <ScrollView showsVerticalScrollIndicator={false}>
                 <View style={styles.container}>
                     <View style={styles.headerContainer}>
                         <View style={styles.headerRow}>
@@ -78,37 +79,50 @@ const TruckInfo = () => {
                                 Plate No.<Text style={styles.plateNumberHighlight}> P946 HME</Text>
                             </Text>
                         </View>
-                        
+
                     </View>
-                    <View style={styles.headerRow2}>
-                            <Text style={styles.title2}>Modal Name</Text>
-                            <Text style={styles.plateNumber2}>
-                            Tata Ultra 2821.T
-                            </Text>
-                        </View>
-                        <View style={styles.headerRow2}>
-                            <Text style={styles.title2}>Truck Year</Text>
-                            <Text style={styles.plateNumber2}>
-                            1998
-                            </Text>
-                        </View>
-                        <View style={styles.headerRow2}>
-                            <Text style={styles.title2}>Odometer Miles</Text>
-                            <Text style={styles.plateNumber2}>
-                            78,452,15 M
-                            </Text>
-                        </View>
-                        <View style={styles.headerRow2}>
-                            <Text style={styles.title2}>VIN Number</Text>
-                            <Text style={styles.plateNumber2}>
-                            5YJSA1DG9DFP14705
-                            </Text>
-                        </View>
+
                     <FlatList
+                        ListHeaderComponent={() => {
+                            return (
+                                <>
+                                    <View style={styles.headerRow2}>
+                                        <Text style={styles.title2}>Modal Name</Text>
+                                        <Text style={styles.plateNumber2}>
+                                            Tata Ultra 2821.T
+                                        </Text>
+                                    </View>
+                                    <View style={styles.headerRow2}>
+                                        <Text style={styles.title2}>Truck Year</Text>
+                                        <Text style={styles.plateNumber2}>
+                                            1998
+                                        </Text>
+                                    </View>
+                                    <View style={styles.headerRow2}>
+                                        <Text style={styles.title2}>Odometer Miles</Text>
+                                        <Text style={styles.plateNumber2}>
+                                            78,452,15 M
+                                        </Text>
+                                    </View>
+                                    <View style={styles.headerRow2}>
+                                        <Text style={styles.title2}>VIN Number</Text>
+                                        <Text style={styles.plateNumber2}>
+                                            5YJSA1DG9DFP14705
+                                        </Text>
+                                    </View>
+                                </>
+                            )
+                        }}
                         data={documents}
                         renderItem={renderItem}
                         keyExtractor={(item) => item.id}
                         contentContainerStyle={styles.listContentContainer}
+                        ItemSeparatorComponent={() => {
+                            return (
+                                <View style={{height:1,backgroundColor: Colors.border}} />
+                            )
+                        }
+                        }
                     />
                 </View>
             </ScrollView>
@@ -144,8 +158,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         paddingBottom: 10,
-        marginHorizontal:20,
-        borderBottomWidth:1,borderBottomColor:Colors.border
+        borderBottomWidth: 1, borderBottomColor: Colors.border
     },
     title: {
         fontSize: 15,
@@ -156,7 +169,7 @@ const styles = StyleSheet.create({
         fontSize: 15,
         fontFamily: Medium,
         color: Colors.gray7,
-        marginTop:20
+        marginTop: 20
     },
     plateNumber: {
         fontSize: 14,
@@ -167,7 +180,7 @@ const styles = StyleSheet.create({
         fontSize: 13,
         fontFamily: Regular,
         color: Colors.black,
-        marginTop:20
+        marginTop: 20
     },
     plateNumberHighlight: {
         color: Colors.primary,
@@ -187,9 +200,8 @@ const styles = StyleSheet.create({
     },
     view: {
         flexDirection: "row",
-        marginTop: 20,
+        marginTop: 15,
         justifyContent: "space-between",
-        borderBottomWidth: 1,
         borderColor: Colors.border,
         paddingBottom: 10,
     },

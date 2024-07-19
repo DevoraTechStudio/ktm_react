@@ -31,6 +31,7 @@ import ProofDelivery from '../screens/proofdelivery';
 import nextStop from '../screens/nextStop';
 import NextStop from '../screens/nextStop';
 import Drivers from '../screens/drivers';
+import Chat from '../screens/chat';
 // import ProofDelivery from '../screens/proofdelivery';
 
 
@@ -65,6 +66,7 @@ const screens = () => {
                     {/* <Stack.Screen name="Stop" component={Stop} /> */}
                     <Stack.Screen name="Order" component={Order} />
                     <Stack.Screen name="TripDetails" component={TripDetails} />
+                    <Stack.Screen name="Chat" component={Chat} />
                     {/* <Stack.Screen name="Drivers" component={Drivers} /> */}
                     {/* <Stack.Screen name="ProofDelivery" component={ProofDelivery} /> */}
 

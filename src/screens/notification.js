@@ -1,44 +1,87 @@
-import React from 'react';
-import { Image, SafeAreaView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-import { Medium, Regular, SemiBold } from '../constant/styles';
-import Header from '../componets/header';
-import { Colors } from '../constant/colors';
+import React from "react";
+import {
+  View,
+  Text,
+  FlatList,
+  TextInput,
+  Image,
+  StyleSheet,
+  SafeAreaView,
+} from "react-native";
+import Header from "../componets/header";
+import { IMAGES } from "../constant/images";
+import { Colors } from "../constant/colors";
+import Input from "../componets/input";
+import { Medium, Regular } from "../constant/styles";
+
+const chatData = [
+  {
+    id: "1",
+    name: "Renew You Driver’s License",
+    message: "Josh Carle driver’s license in expiring 1 month please renew and upload before July 19",
+    time: "10 m",
+    image: IMAGES.light, // replace with actual image URL
+    status: "online", // or 'offline'
+    read: false,
+  },
+  {
+    id: "2",
+    name: "New Trip",
+    message: "You have been assigned a trip",
+    time: "1 h",
+    image: IMAGES.truck, // replace with actual image URL
+    status: "offline", // or 'online'
+    read: true,
+  },
+  {
+    id: "3",
+    name: "Temperature Update",
+    message: "Please update temperature",
+    time: "10 h",
+    image: IMAGES.temp, // replace with actual image URL
+    status: "away", // or 'online' or 'offline'
+    read: true,
+  },
+];
 
 const Notification = () => {
+  const renderItem = ({ item,index }) => (
+    <View style={styles.chatItem}>
+      <View style={[styles.noti,{backgroundColor:index === 0 ? "#E7F4FA" : index === 1 ? "#F2F2FE" : "#E6F9F0"}]}>
+      <Image source={item.image} style={[styles.avatar,{tintColor:index === 0 ? "#1495CF" : index === 1 ? "#797EF6" : "#06C167"}]} />
+      </View>
+      <View>
+        <View style={styles.chatDetails}>
+          <Text style={styles.name}>{item.name}</Text>
+          <Text style={styles.time}>{item.time}</Text>
+        </View>
+        <View style={styles.chatMeta}>
+          <Text style={styles.message}>{item.message}</Text>
+
+        </View>
+      </View>
+    </View>
+  );
+
   return (
     <SafeAreaView style={styles.container}>
       <Header back title={"Notification"} />
-      <Text style={styles.headerText}>
-        Today
-      </Text>
-      <View style={styles.notificationContainer}>
-        <View style={styles.notificationHeader}>
-          <View style={styles.notificationHeaderRow}>
-            <Text style={styles.notificationTitle}>
-              Jordan Whitt
-            </Text>
-            <Text style={styles.notificationTime}>
-              10 min ago
-            </Text>
-          </View>
-          <Text style={styles.orderId}>
-            Order ID: #001456SDER
-          </Text>
-        </View>
-        <View style={styles.notificationContent}>
-          <View style={styles.notificationRow}>
-            <Text style={styles.notificationLabel}>
-              Pick Up Time
-            </Text>
-            <Text style={styles.notificationValue}>
-              25 Jun, 2024 at 10:00 PM
-            </Text>
-          </View>
-        </View>
+
+      {/* <Input
+        style={styles.searchBar}
+        placeholder="Search"
+        iconSource={IMAGES.search}
+      /> */}
+     
+      <View style={{ marginHorizontal: 24 }}>
+      <Text style={{marginTop:24,fontFamily:Medium,fontSize:15}}>Today</Text>
+        <FlatList
+          data={chatData}
+          renderItem={renderItem}
+          keyExtractor={(item) => item.id}
+        />
       </View>
-      {/* Uncomment and update the image if necessary */}
-      {/* <Image source={IMAGES.no} resizeMode='stretch' style={styles.noImage} /> */}
     </SafeAreaView>
   );
 };
@@ -47,76 +90,58 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.white,
+    // padding: 16,
   },
-  headerText: {
-    fontSize: 15,
-    fontFamily: Medium,
-    color: Colors.black,
-    marginHorizontal: 24,
-    marginTop: 30,
-  },
-  notificationContainer: {
-    marginHorizontal: 24,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    borderRadius: 7,
-    paddingBottom: 15,
-    marginTop: 15,
-    overflow: 'hidden',
-  },
-  notificationHeader: {
+  chatItem: {
+    flexDirection: "row",
+    // alignItems: "center",
+    paddingVertical: 10,
     borderBottomWidth: 1,
-    paddingHorizontal: 20,
-    borderColor: Colors.border,
-    paddingBottom: 10,
-    backgroundColor: '#FAFBFE',
-    paddingTop: 15,
+    borderBottomColor: "#f0f0f0",
   },
-  notificationHeaderRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+  avatar: {
+    width: 22,
+    height: 22,
+    borderRadius: 25,
+    alignSelf:'center'
   },
-  notificationTitle: {
+  chatDetails: {
+    // flex: 1,
+    marginLeft: 12,
+    flexDirection: "row",
+    justifyContent: "space-between",
+    // backgroundColor: "pink",
+    width: "90%",
+  },
+  name: {
+    // fontWeight: 'bold',
     fontSize: 15,
     fontFamily: Medium,
-    color: Colors.black,
+    // marginTop:5
+    // backgroundColor: "pink",
   },
-  notificationTime: {
-    fontSize: 15,
+  message: {
+    fontSize: 13,
     fontFamily: Regular,
-    color: Colors.border2,
+    marginTop: 8,
+    color:Colors.gray7,
+    width: "88%",
+    // backgroundColor: "red",
   },
-  orderId: {
-    fontSize: 16,
-    fontFamily: Medium,
-    color: Colors.border1,
-    marginTop: 10,
+  chatMeta: {
+    // alignItems: "",
+    flexDirection: "row",
+    marginLeft: 12,
+    // backgroundColor: "red",
+    width: "100%",
+    justifyContent: "space-between",
   },
-  notificationContent: {
-    paddingHorizontal: 20,
+  time: {
+    fontSize: 12,
+    color: Colors.gray7,
   },
-  notificationRow: {
-    flexDirection: 'row',
-    marginTop: 20,
-    justifyContent: 'space-between',
-  },
-  notificationLabel: {
-    fontSize: 14,
-    fontFamily: SemiBold,
-    color: Colors.gray,
-  },
-  notificationValue: {
-    fontSize: 14,
-    fontFamily: SemiBold,
-    color: Colors.black,
-  },
-  // Uncomment and update the image styles if necessary
-  // noImage: {
-  //   height: 260,
-  //   width: 300,
-  //   alignSelf: 'center',
-  //   marginTop: 150,
-  // },
+ 
+  noti:{height:34,width:34,borderRadius:5,justifyContent:'center'}
 });
 
 export default Notification;

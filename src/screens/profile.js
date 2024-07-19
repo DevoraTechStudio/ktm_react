@@ -67,7 +67,7 @@ const Profile = ({ navigation }) => {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
       <StatusBar backgroundColor={Colors.white} barStyle={'dark-content'} />
-      <Header title={"Profile"} edit back />
+      <Header title={"Profile"}  edit name={"Edit Profile"} onPress={()=>navigation.navigate('EditProfile')} back />
       <ScrollView showsVerticalScrollIndicator={false}>
         <View style={styles.profileContainer}>
           <View style={styles.profileImageContainer}>

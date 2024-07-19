@@ -28,6 +28,9 @@ const Order = () => {
               fontFamily: Medium,
               textTransform: 'none',
             },
+            tabBarLabelStyle:{
+fontSize:9
+            },
             tabBarIndicatorStyle: {
               backgroundColor: Colors.primary,
               height: 3,

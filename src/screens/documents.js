@@ -12,7 +12,7 @@ import { launchImageLibrary } from 'react-native-image-picker';
 
 const Documents = () => {
   const options = ['Trip Documents', 'Expenses'];
-  const [selectedOption, setSelectedOption] = useState(null);
+  const [selectedOption, setSelectedOption] = useState('Trip Documents');
   const [isModalVisible, setModalVisible] = useState(false);
   const [newExpense, setNewExpense] = useState({ document: '', selectedImage: null });
   const [expenses, setExpenses] = useState([]);
@@ -165,19 +165,30 @@ const Documents = () => {
         style={styles.modal2}
       >
         <View style={styles.modalContent2}>
-          <Text style={styles.modalTitle2}>Actions</Text>
+          <View style={{flexDirection:'row',alignItems:'center'}}>
+            <Image style={{height:20,width:20}} tintColor={Colors.primary} source={IMAGES.eye}/>
           <TouchableOpacity onPress={() => console.log('View document')}>
             <Text style={styles.modalAction2}>View</Text>
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => console.log('Upload document')}>
+          </View>
+          <View style={{flexDirection:'row',alignItems:'center',marginTop:20}}>
+            <Image style={{height:20,width:20}} tintColor={Colors.primary} source={IMAGES.image2}/>
+          <TouchableOpacity onPress={() => console.log('View document')}>
             <Text style={styles.modalAction2}>Upload</Text>
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => console.log('Download document')}>
+          </View>
+          <View style={{flexDirection:'row',alignItems:'center',marginTop:20}}>
+            <Image style={{height:20,width:20}} tintColor={Colors.primary} source={IMAGES.download2}/>
+          <TouchableOpacity onPress={() => console.log('View document')}>
             <Text style={styles.modalAction2}>Download</Text>
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => console.log('Delete document')}>
+          </View>
+          <View style={{flexDirection:'row',alignItems:'center',marginTop:20}}>
+            <Image style={{height:20,width:20}}  source={IMAGES.deleted}/>
+          <TouchableOpacity onPress={() => console.log('View document')}>
             <Text style={styles.modalAction2}>Delete</Text>
           </TouchableOpacity>
+          </View>
         </View>
       </Modal>
     </>
@@ -333,11 +344,11 @@ const styles = StyleSheet.create({
     bottom: 70,
     position: 'absolute',
     backgroundColor: Colors.white,
-    width: '100%',
+    // width: '100%',
     borderRadius: 10,
-    paddingVertical: 35,
-    height:186,
-    width:147
+    // paddingVertical: 35,
+    height:160,
+    // width:147
   },
   modalContent2: {
     marginHorizontal: 24,
@@ -347,8 +358,10 @@ const styles = StyleSheet.create({
     fontFamily: SemiBold,
   },
   modalAction2: {
-    padding: 10,
-    fontSize: 16,
-    color: Colors.primary,
+    // padding: 10,
+    fontSize: 13,
+    color: Colors.black,
+    fontFamily:Regular,
+    paddingLeft:10
   },
 });

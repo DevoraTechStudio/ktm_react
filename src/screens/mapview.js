@@ -10,6 +10,7 @@ import { RFValue } from 'react-native-responsive-fontsize';
 import { widthPercentageToDP } from 'react-native-responsive-screen';
 // import Header from '../components/Header';
 import Modal from 'react-native-modal';
+import Header from '../componets/header';
 
 const accessToken = 'pk.eyJ1IjoiYWtpYmx1ZTEyMyIsImEiOiJjbHhiemk0NGkwMTc0MmlwdXEzOGE3d2p2In0.h73V6sBZX27GhzZKct8UJQ';
 MapboxGL.setAccessToken(accessToken);
@@ -124,8 +125,8 @@ const Mapview = ({ navigation }) => {
       <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
         <StatusBar barStyle="dark-content" backgroundColor={Colors.white} />
         
-        {/* <Header title={'Tracking'} /> */}
-        <View
+        <Header title={'Map View'} name={"Arrive at Stop"} edit onPress={()=>setModalVisible(true)} back/>
+        {/* <View
           style={{
             flexDirection: 'row',
             // marginTop: Platform.OS == 'android' && 20 ,
@@ -139,8 +140,9 @@ const Mapview = ({ navigation }) => {
               source={IMAGES.menu}
               style={{ height: 30, width: 30, alignSelf: 'center', alignItems: 'center', transform: [{ rotate: '180deg' }], }}
             /></TouchableOpacity>
-          <Image source={IMAGES.logo} style={{ height: 45, width: 45, position: 'absolute', right: 0 }} />
-          <Text
+           
+          {/* <Image source={IMAGES.logo} style={{ height: 45, width: 45, position: 'absolute', right: 0 }} /> */}
+          {/* <Text
             style={{
               fontSize: 16,
               fontFamily: SemiBold,
@@ -149,13 +151,13 @@ const Mapview = ({ navigation }) => {
             Map View
           </Text>
 
-        </View>
-        <TouchableOpacity
+        </View> */} 
+        {/* <TouchableOpacity
             onPress={() =>setModalVisible(true)}
             style={[styles.closeButton,{top:150,zIndex:30,backgroundColor:Colors.primary}]}
           >
             <Image source={IMAGES.temp} style={{height:20,width:20}} tintColor={Colors.white} />
-          </TouchableOpacity>
+          </TouchableOpacity> */}
         <View style={styles.container}>
           <MapboxGL.MapView style={styles.map} styleURL="mapbox://styles/mapbox/outdoors-v12" >
             <MapboxGL.Camera zoomLevel={15} centerCoordinate={startCoordinate} />
@@ -220,19 +222,31 @@ const Mapview = ({ navigation }) => {
               bottom: RFValue(60),
               paddingHorizontal: 24,
               paddingVertical: 10,
-              width: '85%', alignSelf: 'center', borderRadius: 10, borderWidth: 1
+              width: '85%', alignSelf: 'center', borderRadius: 10
             }}>
             <Text
               style={{
                 fontSize: 15,
                 fontFamily: SemiBold,
                 color: Colors.primary,
-                paddingBottom: 12
+                paddingBottom: 12,
+                marginTop:10
               }}
             >
              #001456SDER
             </Text>
-            <View style={{ position: 'absolute', right: 20, top: 15, backgroundColor: '#FFF6E5', paddingVertical: 5, borderRadius: 5, paddingHorizontal: 10 }}>
+            <View style={{ position: 'absolute',right:110, top: 15, backgroundColor: '#E5E5FF', paddingVertical: 10, borderRadius: 5, paddingHorizontal: 15}}>
+              <Text
+                style={{
+                  fontSize: 12,
+                  fontFamily: SemiBold,
+                  color: '#0000FF',
+                }}
+              >
+                50°C
+              </Text>
+            </View>
+            <View style={{ position: 'absolute', right: 20, top: 15, backgroundColor: '#FFF6E5', paddingVertical: 10, borderRadius: 5, paddingHorizontal: 15}}>
               <Text
                 style={{
                   fontSize: 12,
@@ -243,19 +257,29 @@ const Mapview = ({ navigation }) => {
                 En Route
               </Text>
             </View>
+            <View style={{marginTop:15}}>
             <View style={{ flexDirection: 'row' }}>
-              <Image source={IMAGES.traking} style={{ height: 119, width: 15 }} />
-              <View style={{ paddingLeft: 13 }}>
-                <Text style={{ fontSize: 14, fontFamily: SemiBold, color: Colors.black }}>Kentucky, USA</Text>
-                <Text style={{ fontSize: 14, fontFamily: Medium, color: Colors.textGray }}>324, Eldon MO United States</Text>
-                <Text style={{ fontSize: 14, fontFamily: Medium, color: Colors.primary, marginVertical: 10 }}>10 hr 54 min<Text style={{ color: Colors.textGray }}> (658) km</Text></Text>
-                <Text style={{ fontSize: 14, fontFamily: SemiBold, color: Colors.black, }}>Kentucky, USA</Text>
-                <Text style={{ fontSize: 14, fontFamily: Medium, color: Colors.textGray, }}>35 Golf Course Rd, Eldon, MO 65026,United States</Text>
-              </View>
+            <Image source={IMAGES.round} tintColor={Colors.roundblue} style={{ height: 20, width: 20 }} />
+            <Text style={{ fontSize: 14, fontFamily: Regular, color: Colors.black,paddingLeft: 13 ,alignSelf:'center'}}>8H92+XHW, Beni 33200, Nepal</Text>
+            </View>
+            <View>
+              <Image style={{height:22,width:15,left:2.5,top:5}} tintColor={Colors.black} source={IMAGES.arrow}/>
+            </View>
+            <View style={{ flexDirection: 'row',marginTop:10 }}>
+            <Image source={IMAGES.round} style={{ height: 20, width: 20 }} />
+            <Text style={{ fontSize: 14, fontFamily: Regular, color: Colors.black,paddingLeft: 13 }}>8GFV+6C, Beni 33200, Nepal</Text>
+            </View>
+            <View>
+              <Image style={{height:22,width:15,left:2.5,top:5}} tintColor={Colors.black} source={IMAGES.arrow}/>
+            </View>
+            <View style={{ flexDirection: 'row',marginTop:10 }}>
+            <Image source={IMAGES.round} style={{ height: 20, width: 20 }} />
+            <Text style={{ fontSize: 14, fontFamily: Regular, color: Colors.black,paddingLeft: 13 }}>8GFV+6C, Beni 33200, Nepal</Text>
+            </View>
             </View>
           </View>
           <View style={{ position: 'absolute', bottom: RFValue(10), alignSelf: 'center', flexDirection: 'row', marginHorizontal: 24 }}>
-            <CustomButton onPress={() => navigation.navigate("NextStop")} title={'Next Stop'} width={widthPercentageToDP('35')} backgroundColor={Colors.white} color={Colors.red} />
+            <CustomButton onPress={() => navigation.navigate("NextStop")} title={'Next Stop'} width={widthPercentageToDP('35')} backgroundColor={Colors.white} color={Colors.primary} />
             <CustomButton onPress={() => navigation.navigate("Details")} title={'Trip Details'} width={widthPercentageToDP('35')} />
           </View>
         </View>

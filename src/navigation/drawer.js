@@ -44,7 +44,7 @@ const CustomDrawerContent = (props) => {
   const { navigation } = props;
 
   return (
-    <DrawerContentScrollView bounces={false} {...props}>
+    <DrawerContentScrollView  showsVerticalScrollIndicator={false} bounces={false} {...props}>
       <View style={styles.profileContainer}>
         <View style={styles.profileInfo}>
           <TouchableOpacity
@@ -75,9 +75,9 @@ const CustomDrawerContent = (props) => {
           </TouchableOpacity>
         </View>
       </View>
-      <Text style={[styles.text, { fontSize: 16, paddingLeft: 20, paddingBottom: 20 }]}>
+      {/* <Text style={[styles.text, { fontSize: 16, paddingLeft: 20, paddingBottom: 20 }]}>
         General
-      </Text>
+      </Text> */}
       <DrawerItem
         label="Dashboard"
         onPress={() => navigation.navigate("Home")}

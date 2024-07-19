@@ -4,6 +4,7 @@ import { Colors } from '../constant/colors';
 import Header from '../componets/header';
 import { IMAGES } from '../constant/images';
 import { Medium, Regular } from '../constant/styles';
+import { PieChart } from 'react-native-gifted-charts';
 
 const Financial = () => {
   const options = [
@@ -12,7 +13,7 @@ const Financial = () => {
     { id: 3, name: "TQL", color: "#004561" },
     { id: 4, name: "Other", color: "#1C7685" }
   ];
-
+  const data=[ {value:50}, {value:80}, {value:90}, {value:70} ]
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
       <ScrollView>
@@ -53,6 +54,7 @@ const Financial = () => {
 
         <View style={styles.clientContainer}>
           <Text style={styles.clientTitle}>Client</Text>
+          {/* <PieChart data = {data} donut /> */}
           <Image style={styles.graphImage} source={IMAGES.graph} />
           
           <View style={styles.optionsContainer}>

@@ -104,6 +104,10 @@
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_graph.png"
     },
     {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_search.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_search.png"
+    },
+    {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_eye.png.flat",
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_eye.png"
     },
@@ -122,6 +126,10 @@
     {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_close.png.flat",
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_close.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_light.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_light.png"
     },
     {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_send.png.flat",
@@ -308,12 +316,12 @@
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_empty.png"
     },
     {
-        "merged": "com.ktm.app-merged_res-43:/mipmap-xhdpi_ic_launcher_foreground.png.flat",
-        "source": "com.ktm.app-main-44:/mipmap-xhdpi/ic_launcher_foreground.png"
-    },
-    {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_camera2.png.flat",
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_camera2.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/mipmap-xhdpi_ic_launcher_foreground.png.flat",
+        "source": "com.ktm.app-main-44:/mipmap-xhdpi/ic_launcher_foreground.png"
     },
     {
         "merged": "com.ktm.app-merged_res-43:/drawable-xxhdpi_node_modules_rnmapbox_maps_src_assets_heading.png.flat",
@@ -376,12 +384,20 @@
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_next.png"
     },
     {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_download2.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_download2.png"
+    },
+    {
         "merged": "com.ktm.app-merged_res-43:/drawable-hdpi_node_modules_reactnavigation_drawer_src_views_assets_toggledrawericon.png.flat",
         "source": "com.ktm.app-res-38:/drawable-hdpi/node_modules_reactnavigation_drawer_src_views_assets_toggledrawericon.png"
     },
     {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_timer.png.flat",
         "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_timer.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_src_assets_images_deleted.png.flat",
+        "source": "com.ktm.app-res-38:/drawable-mdpi/src_assets_images_deleted.png"
     },
     {
         "merged": "com.ktm.app-merged_res-43:/drawable-mdpi_node_modules_reactnavigation_elements_src_assets_backiconmask.png.flat",

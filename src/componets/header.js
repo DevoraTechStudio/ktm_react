@@ -20,7 +20,9 @@ const Header = ({
     title,
     edit,
     plus,
-    endimage
+    endimage,
+    onPress,
+    name
 }) => {
     const navigation = useNavigation();
     const { width } = Dimensions.get("screen");
@@ -69,8 +71,8 @@ const Header = ({
                 {title}
             </Text>
             {edit &&
-                <TouchableOpacity onPress={() => navigation.navigate("EditProfile")} style={{ backgroundColor: Colors.primary, paddingHorizontal: 15, borderRadius: 7, height: 35, alignItems: 'center', justifyContent: 'center', position: 'absolute', right: 24, top: -2 }}>
-                    <Text style={{ fontSize: 15, color: Colors.white, fontFamily: SemiBold }}>Edit Profile</Text>
+                <TouchableOpacity onPress={onPress} style={{ backgroundColor: Colors.primary, paddingHorizontal: 15, borderRadius: 7, height: 35, alignItems: 'center', justifyContent: 'center', position: 'absolute', right: 24, top: -2 }}>
+                    <Text style={{ fontSize: 15, color: Colors.white, fontFamily: SemiBold }}>{name}</Text>
                 </TouchableOpacity>
             }
             {plus && (
