@@ -167,6 +167,7 @@ import {
   Image,
   StyleSheet,
   SafeAreaView,
+  TouchableOpacity,
 } from "react-native";
 import Header from "../componets/header";
 import { IMAGES } from "../constant/images";
@@ -204,9 +205,9 @@ const chatData = [
   },
 ];
 
-const Chat = () => {
+const Chat = ({navigation}) => {
   const renderItem = ({ item }) => (
-    <View style={styles.chatItem}>
+    <TouchableOpacity onPress={()=>navigation.navigate('Message')} style={styles.chatItem}>
       <Image source={item.image} style={styles.avatar} />
       <View>
         <View style={styles.chatDetails}>
@@ -225,7 +226,7 @@ const Chat = () => {
           )}
         </View>
       </View>
-    </View>
+    </TouchableOpacity>
   );
 
   return (

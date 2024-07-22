@@ -15,10 +15,12 @@ export const IMAGES = {
     profile: require('../assets/images/profile.png'),
     background: require('../assets/images/background.png'),
     user: require('../assets/images/user.png'),
+    user4: require('../assets/images/user4.png'),
     name: require('../assets/images/name.png'),
     call: require('../assets/images/call.png'),
     location: require('../assets/images/location.png'),
     calander: require('../assets/images/calander.png'),
+    calander2: require('../assets/images/calander2.png'),
     next: require('../assets/images/next.png'),
     truck: require('../assets/images/truck.png'),
     licence: require('../assets/images/licence.png'),
@@ -96,5 +98,7 @@ export const IMAGES = {
     search:require('../assets/images/Search.png'),
     light:require('../assets/images/light.png'),
     download2:require('../assets/images/download2.png'),
-    deleted:require('../assets/images/deleted.png')
+    deleted:require('../assets/images/deleted.png'),
+    backtruck:require('../assets/images/backtruck.png'),
+    mail:require('../assets/images/mail.png'),
 }

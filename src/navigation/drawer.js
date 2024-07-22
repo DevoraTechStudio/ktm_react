@@ -21,6 +21,7 @@ import MapViewScreen from "../screens/mapview";
 import Drivers from "../screens/drivers";
 import Mapview from "../screens/mapview";
 import DocumentList from "../screens/documentList";
+import Chat from "../screens/chat";
 
 const Drawer = createDrawerNavigator();
 
@@ -61,7 +62,7 @@ const CustomDrawerContent = (props) => {
               </View>
             </View>
             <View style={styles.profileTextContainer}>
-              <Text style={styles.text}>JOSH@GMAIL.COM</Text>
+              <Text style={styles.text}>joshcarle@gmail.com</Text>
               <View style={styles.unverifiedBadge}>
                 <Text style={styles.unverifiedText}>Unverified</Text>
               </View>
@@ -136,7 +137,8 @@ const CustomDrawerContent = (props) => {
       />
       <DrawerItem
         label="Messages"
-        onPress={() => navigation.navigate("Message")}
+        onPress={() => navigation.navigate("Chat")}
+        // onPress={() => navigation.navigate("Message")}
         labelStyle={styles.drawerItemLabel}
         style={styles.drawerItem}
         icon={() => <Image source={IMAGES.message} style={styles.icon} />}
@@ -169,6 +171,7 @@ const CustomDrawerContent = (props) => {
         visible={isModalVisible}
         animationType="slide"
         onRequestClose={toggleModal}
+        
       >
         <View style={styles.modalOverlay}>
           <View style={styles.modalContent}>
@@ -235,7 +238,7 @@ const styles = StyleSheet.create({
     paddingLeft: 10,
   },
   text: {
-    fontSize: 13,
+    fontSize: 12,
     fontFamily: Medium,
     color: Colors.black,
   },
@@ -250,7 +253,7 @@ const styles = StyleSheet.create({
     paddingVertical: 5,
     alignSelf: "center",
     fontSize: 12,
-    color: Colors.bluegray,
+    color: Colors.black,
   },
   closeButton: {
     position: "absolute",
@@ -380,6 +383,7 @@ const DrawerScreen = () => {
       <Drawer.Screen name="Notification" component={Notification} />
       <Drawer.Screen name="MapViewScreen" component={MapViewScreen} />
       <Drawer.Screen name="Drivers" component={Drivers} />
+      <Drawer.Screen name="Chat" component={Chat} />
     </Drawer.Navigator>
   );
 };

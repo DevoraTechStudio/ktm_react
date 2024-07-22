@@ -12,6 +12,7 @@ MERGED from [:react-native-pager-view] /Users/dreamworld/Documents/Rajvi_Project
 MERGED from [:react-native-reanimated] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-reanimated/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:2:1-7:12
 MERGED from [:react-native-safe-area-context] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-safe-area-context/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:2:1-7:12
 MERGED from [:react-native-screens] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-screens/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:2:1-7:12
+MERGED from [:react-native-svg] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-svg/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:2:1-7:12
 MERGED from [com.facebook.react:react-android:0.74.2] /Users/dreamworld/.gradle/caches/transforms-4/a98d7cbf98d00779946d0ddec1d0b47b/transformed/jetified-react-android-0.74.2-release/AndroidManifest.xml:2:1-12:12
 MERGED from [com.mapbox.maps:android:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/cb9bb183d4aedbb21cf3bcf0809fc082/transformed/jetified-android-10.18.0/AndroidManifest.xml:2:1-9:12
 MERGED from [androidx.appcompat:appcompat-resources:1.6.1] /Users/dreamworld/.gradle/caches/transforms-4/de216f574e8275119713472f30f01c48/transformed/jetified-appcompat-resources-1.6.1/AndroidManifest.xml:17:1-22:12
@@ -216,6 +217,8 @@ MERGED from [:react-native-safe-area-context] /Users/dreamworld/Documents/Rajvi_
 MERGED from [:react-native-safe-area-context] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-safe-area-context/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:5:5-44
 MERGED from [:react-native-screens] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-screens/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:5:5-44
 MERGED from [:react-native-screens] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-screens/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:5:5-44
+MERGED from [:react-native-svg] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-svg/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:5:5-44
+MERGED from [:react-native-svg] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-svg/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:5:5-44
 MERGED from [com.facebook.react:react-android:0.74.2] /Users/dreamworld/.gradle/caches/transforms-4/a98d7cbf98d00779946d0ddec1d0b47b/transformed/jetified-react-android-0.74.2-release/AndroidManifest.xml:10:5-44
 MERGED from [com.facebook.react:react-android:0.74.2] /Users/dreamworld/.gradle/caches/transforms-4/a98d7cbf98d00779946d0ddec1d0b47b/transformed/jetified-react-android-0.74.2-release/AndroidManifest.xml:10:5-44
 MERGED from [com.mapbox.maps:android:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/cb9bb183d4aedbb21cf3bcf0809fc082/transformed/jetified-android-10.18.0/AndroidManifest.xml:5:5-7:41

@@ -13,7 +13,12 @@ const Financial = () => {
     { id: 3, name: "TQL", color: "#004561" },
     { id: 4, name: "Other", color: "#1C7685" }
   ];
-  const data=[ {value:50}, {value:80}, {value:90}, {value:70} ]
+  const pieData = [
+    {value: 54, color: '#5891AD', text: '20%'},
+    {value: 80, color: '#FF6F31', text: '25%'},
+    {value: 60, color: '#004561', text: '5%'},
+    {value: 50, color: '#1C7685', text: '2%'},
+];
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
       <ScrollView>
@@ -54,8 +59,19 @@ const Financial = () => {
 
         <View style={styles.clientContainer}>
           <Text style={styles.clientTitle}>Client</Text>
-          {/* <PieChart data = {data} donut /> */}
-          <Image style={styles.graphImage} source={IMAGES.graph} />
+          <View style={{alignSelf:'center'}}>
+          <PieChart
+            showText
+            textColor={Colors.white}
+            
+            radius={100}
+            textSize={14}
+            // showTextBackground
+            textBackgroundRadius={20}
+            data={pieData}
+            />
+          </View>
+          {/* <Image style={styles.graphImage} source={IMAGES.graph} /> */}
           
           <View style={styles.optionsContainer}>
             {options.map((option) => (

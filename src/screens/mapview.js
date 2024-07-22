@@ -125,7 +125,12 @@ const Mapview = ({ navigation }) => {
       <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
         <StatusBar barStyle="dark-content" backgroundColor={Colors.white} />
         
-        <Header title={'Map View'} name={"Arrive at Stop"} edit onPress={()=>setModalVisible(true)} back/>
+        <Header title={'Map View'} name={"Arrive at Stop"} 
+        edit 
+        onPress={()=>navigation.navigate('ProofDelivery')}
+        // onPress={()=>setModalVisible(true)}
+        
+        back/>
         {/* <View
           style={{
             flexDirection: 'row',

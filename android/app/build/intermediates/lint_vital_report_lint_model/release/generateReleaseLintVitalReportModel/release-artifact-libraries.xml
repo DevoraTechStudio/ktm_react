@@ -570,6 +570,9 @@
       name=":@@:react-native-safe-area-context::release"
       project=":react-native-safe-area-context"/>
   <library
+      name=":@@:react-native-svg::release"
+      project=":react-native-svg"/>
+  <library
       name="org.jetbrains:annotations:23.0.0@jar"
       jars="/Users/dreamworld/.gradle/caches/modules-2/files-2.1/org.jetbrains/annotations/23.0.0/8cc20c07506ec18e0834947b84a864bfc094484e/annotations-23.0.0.jar"
       resolved="org.jetbrains:annotations:23.0.0"/>

@@ -81,18 +81,18 @@ const Delivery = ({ navigation }) => {
   const [date, setDate] = useState(new Date());
   const [newExpense, setNewExpense] = useState({ date1: "", date2: "" });
   const [expenses, setExpenses] = useState([]);
-  const [eventDate,setEventDate] = useState([]);
+  const [eventDate, setEventDate] = useState([]);
   // const [selectedDateField, setSelectedDateField] = useState("");
   const [formData, setFormData] = useState({
     checkInDate: '',
     checkOutDate: '',
-   
 
-});
 
-const handleChange = (name, value) => {
-  setFormData({ ...formData, [name]: value });
-};
+  });
+
+  const handleChange = (name, value) => {
+    setFormData({ ...formData, [name]: value });
+  };
 
   const addExpense = () => {
     if (newExpense.selectedImage && newExpense.date1 && newExpense.date2) {
@@ -414,7 +414,24 @@ const handleChange = (name, value) => {
       )}
     </View>
   );
-
+  const renderOption = ({ item }) => (
+    <TouchableOpacity
+      style={[
+        styles.option,
+        selectedOptions.includes(item) && styles.selectedOption,{marginRight:10,marginBottom:10}
+      ]}
+      onPress={() => handleOption(item)}
+    >
+      <Text
+        style={[
+          styles.optionText,
+          selectedOptions.includes(item) && styles.selectedOptionText,
+        ]}
+      >
+        {item}
+      </Text>
+    </TouchableOpacity>
+  );
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
       <Header
@@ -431,7 +448,7 @@ const handleChange = (name, value) => {
         onConfirm={(selectedDate) => handleConfirmDate(selectedDate)}
         onCancel={() => setDatePickerVisible(false)}
       />
-      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+      {/* <ScrollView horizontal showsHorizontalScrollIndicator={false}>
         <View style={styles.optionsContainer}>
           {options.map((option, index) => (
             <TouchableOpacity
@@ -453,7 +470,7 @@ const handleChange = (name, value) => {
             </TouchableOpacity>
           ))}
         </View>
-      </ScrollView>
+      </ScrollView> */}
 
       <FlatList
         data={deliveries}
@@ -521,37 +538,46 @@ const handleChange = (name, value) => {
               </TouchableOpacity>
             </View>
           </View> */}
-            <View style={styles.dateTimeRow}>
-                        <View style={styles.dateTimeRow}>
-                          <TouchableOpacity >
-                            <Input
-                                // iconSource={IMAGES.date}
-                                title={'Appointment Date'}
-                                placeholder="DD/MM/YYYY"
-                                value={formData.checkInDate}
-                                onChangeText={(text) => handleChange('checkInDate', text)}
-                                validation={'*'}
-                                width={widthPercentageToDP('40%')}
-                                marginHorizontal={24} 
-                                onFocus={() => {
-                                  setDatePickerVisible(true);
-                                }}
-                            />
-                            </TouchableOpacity>
-                              <Input
-                                // iconSource={IMAGES.date}
-                                title={'Check In Date'}
-                                placeholder="DD/MM/YYYY"
-                                value={formData.checkInDate}
-                                onChangeText={(text) => handleChange('checkInDate', text)}
-                                validation={'*'}
-                                width={widthPercentageToDP('40%')}
-                                marginHorizontal={24}
-                            />
-                             </View>
-                             </View>
+          <View style={styles.dateTimeRow}>
+            <TouchableOpacity >
+              <Input
+                // iconSource={IMAGES.date}
+                title={'Select Date'}
+                placeholder="DD/MM/YYYY"
+                value={formData.checkInDate}
+                onChangeText={(text) => handleChange('checkInDate', text)}
+                validation={'*'}
+                width={widthPercentageToDP('32%')}
+                marginHorizontal={24}
+                onFocus={() => {
+                  setDatePickerVisible(true);
+                }}
+              />
+            </TouchableOpacity>
+            <Text style={styles.modalTitle2}>To</Text>
+            <TouchableOpacity >
+              <Input
+                // iconSource={IMAGES.date}
+                title={'Select Date'}
+                placeholder="DD/MM/YYYY"
+                value={formData.checkInDate}
+                onChangeText={(text) => handleChange('checkInDate', text)}
+                validation={'*'}
+                width={widthPercentageToDP('32%')}
+                marginHorizontal={24}
+              />
+            </TouchableOpacity>
+          </View>
+          <FlatList
+          bounces={false}
+            data={options}
+            renderItem={renderOption}
+            keyExtractor={(item, index) => index.toString()}
+            numColumns={3}
+            contentContainerStyle={{marginHorizontal:24}}
+          />
         </View>
-        <CustomButton onPress={addExpense} title={"Submit"} />
+        <CustomButton onPress={toggleModal} title={"Submit"} marginTop={20} />
       </Modal>
     </SafeAreaView>
   );
@@ -632,8 +658,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderRadius: 7,
     borderColor: Colors.primary,
-    height: 40,
-    width: 40,
+    height: 30,
+    width: 30,
     justifyContent: "center",
     alignItems: "center",
   },
@@ -669,6 +695,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
+    marginTop: 20
     // marginVertical: 10,
     // paddingHorizontal: 24, // Added paddingHorizontal to maintain spacing
   },

@@ -650,6 +650,19 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
+      name=":@@:react-native-svg::release"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/a09071660ae21469b7b4c31e5ce98043/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/a09071660ae21469b7b4c31e5ce98043/transformed/out/jars/libs/R.jar"
+      resolved="KTM:react-native-svg:unspecified"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/a09071660ae21469b7b4c31e5ce98043/transformed/out"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
       name="org.jetbrains:annotations:23.0.0@jar"
       jars="/Users/dreamworld/.gradle/caches/modules-2/files-2.1/org.jetbrains/annotations/23.0.0/8cc20c07506ec18e0834947b84a864bfc094484e/annotations-23.0.0.jar"
       resolved="org.jetbrains:annotations:23.0.0"/>
