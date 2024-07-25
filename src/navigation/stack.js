@@ -41,6 +41,7 @@ const screens = () => {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <NavigationContainer>
         <Stack.Navigator
+          // initialRouteName="Order"
           initialRouteName="DrawerScreen"
           screenOptions={{ headerShown: false }}
         >

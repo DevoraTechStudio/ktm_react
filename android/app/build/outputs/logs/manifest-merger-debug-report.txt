@@ -7,6 +7,7 @@ INJECTED from /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/andr
 INJECTED from /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/debug/AndroidManifest.xml:2:1-9:12
 MERGED from [:rnmapbox_maps] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/@rnmapbox/maps/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:2:1-11:12
 MERGED from [:react-native-date-picker] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-date-picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:2:1-7:12
+MERGED from [:react-native-document-picker] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-document-picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:2:1-7:12
 MERGED from [:react-native-gesture-handler] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-gesture-handler/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:2:1-7:12
 MERGED from [:react-native-image-picker] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-image-picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:2:1-19:12
 MERGED from [:react-native-pager-view] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-pager-view/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:2:1-7:12
@@ -224,6 +225,8 @@ MERGED from [:rnmapbox_maps] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp
 MERGED from [:rnmapbox_maps] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/@rnmapbox/maps/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:5:5-44
 MERGED from [:react-native-date-picker] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-date-picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:5:5-44
 MERGED from [:react-native-date-picker] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-date-picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:5:5-44
+MERGED from [:react-native-document-picker] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-document-picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:5:5-44
+MERGED from [:react-native-document-picker] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-document-picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:5:5-44
 MERGED from [:react-native-gesture-handler] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-gesture-handler/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:5:5-44
 MERGED from [:react-native-gesture-handler] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-gesture-handler/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:5:5-44
 MERGED from [:react-native-image-picker] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-image-picker/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:5:5-44

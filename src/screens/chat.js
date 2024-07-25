@@ -205,9 +205,12 @@ const chatData = [
   },
 ];
 
-const Chat = ({navigation}) => {
+const Chat = ({ navigation }) => {
   const renderItem = ({ item }) => (
-    <TouchableOpacity onPress={()=>navigation.navigate('Message')} style={styles.chatItem}>
+    <TouchableOpacity
+      onPress={() => navigation.navigate("Message", { item: item })}
+      style={styles.chatItem}
+    >
       <Image source={item.image} style={styles.avatar} />
       <View>
         <View style={styles.chatDetails}>
@@ -262,7 +265,7 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     // paddingHorizontal: 16,
     // marginBottom: 16,
-    marginTop: 20,
+    marginTop: 10,
     backgroundColor: "#FAFBFE",
   },
   chatItem: {
@@ -291,11 +294,13 @@ const styles = StyleSheet.create({
     fontFamily: Medium,
     // marginTop:5
     // backgroundColor: "pink",
+    color: Colors.black,
   },
   message: {
     fontSize: 13,
     fontFamily: Regular,
     marginTop: 8,
+    color: Colors.black,
     // width: "88%",
     // backgroundColor: "red",
   },
@@ -316,7 +321,7 @@ const styles = StyleSheet.create({
     height: 10,
     borderRadius: 5,
     backgroundColor: Colors.primary,
-    marginTop:10
+    marginTop: 10,
   },
 });
 

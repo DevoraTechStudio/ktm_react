@@ -649,10 +649,12 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 15,
     fontFamily: SemiBold,
+    color: Colors.black,
   },
   modalTitle2: {
     fontSize: 14,
     fontFamily: Medium,
+    color: Colors.black,
   },
   closeButton: {
     borderWidth: 1,

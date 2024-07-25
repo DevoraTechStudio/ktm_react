@@ -7,7 +7,7 @@ import {
   View,
   ScrollView,
 } from "react-native";
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 import { Colors } from "../constant/colors";
 import { Medium, Regular, SemiBold, title } from "../constant/styles";
 import { IMAGES } from "../constant/images";
@@ -20,22 +20,33 @@ import {
 import CustomButton from "../componets/button";
 import { RFValue } from "react-native-responsive-fontsize";
 import { launchImageLibrary } from "react-native-image-picker";
+import DocumentPicker from "react-native-document-picker";
 
 const Documents = () => {
   const options = ["Trip Documents", "Expenses"];
   const [selectedOption, setSelectedOption] = useState("Trip Documents");
+  const [isModalVisible11, setModalVisible1] = useState(false);
   const [isModalVisible, setModalVisible] = useState(false);
   const [selectedImage, setSelectedImage] = useState([]);
   const [selectedImage1, setSelectedImage1] = useState([]);
   const [selectedImage2, setSelectedImage2] = useState([]);
   const [selectedImage3, setSelectedImage3] = useState([]);
   const [selectedImage4, setSelectedImage4] = useState([]);
-  const [newExpense, setNewExpense] = useState({
-    document: "",
-    selectedImage: null,
-  });
-  const [expenses, setExpenses] = useState([]);
-  const [activeDocument, setActiveDocument] = useState(null);
+  const [imageshow, setImageShow] = useState("");
+  const [imageshow1, setImageShow1] = useState("");
+  const [items, setItems] = useState([]);
+  const [indexToDelete, setIndexToDelete] = useState(null);
+
+  const handleDelete = () => {
+    if (indexToDelete !== null) {
+      // console.log("??????????",itemIndex);
+      setItems((prevItems) =>
+        prevItems.filter((_, itemIndex) => itemIndex !== indexToDelete)
+      );
+      setIndexToDelete();
+      toggleModal();
+    }
+  };
 
   const handleOption = (option) => {
     setSelectedOption(option);
@@ -101,25 +112,15 @@ const Documents = () => {
       title: "Image Picker",
       mediaType: "photo",
       quality: 0.5,
-      // selectionLimit: 0,
     };
     launchImageLibrary(options, (response) => {
       if (!response.didCancel && response.assets) {
-        const uris = response.assets.map((asset) => asset.uri);
-        setSelectedImage4([...selectedImage4, ...uris]);
+        const abc = response.assets[0].uri;
+        setSelectedImage4([abc, ...selectedImage4]);
       }
     });
   };
 
-  const addExpense = () => {
-    if (newExpense.selectedImage && newExpense.document) {
-      setExpenses([...expenses, newExpense]);
-      setNewExpense({ document: "", selectedImage: null });
-      toggleModal();
-    } else {
-      alert("Please fill in all required fields.");
-    }
-  };
   const Imagesview = (index, item) => (
     <View
       key={index}
@@ -135,8 +136,14 @@ const Documents = () => {
           backgroundColor: Colors.primary,
           borderRadius: 3,
           padding: 3,
-          right: 10,
+          right: 5,
           top: 15,
+        }}
+        onPress={() => {
+          setImageShow1(item);
+          console.log("Index to delete:", index);
+          setIndexToDelete(index);
+          toggleModal();
         }}
       >
         <Image
@@ -150,114 +157,178 @@ const Documents = () => {
   const TripDetalis = () => {
     return (
       <>
-         <ScrollView showsVerticalScrollIndicator={false}>
-        <View style={{ marginHorizontal: 24 }}>
-       
-          <Text style={styles.titleText}>Tender Confirmation</Text>
-          <ScrollView
-            showsHorizontalScrollIndicator={false}
-            horizontal
-            style={{ flexDirection: "row" }}
-          >
-            <TouchableOpacity
-              onPress={openGallery}
-              style={styles.documentContainer}
+        <ScrollView showsVerticalScrollIndicator={false}>
+          <View style={{ marginHorizontal: 24 }}>
+            <Text style={styles.titleText}>Tender Confirmation</Text>
+            <ScrollView
+              showsHorizontalScrollIndicator={false}
+              horizontal
+              style={{ flexDirection: "row" }}
             >
-              <Image style={{ height: 24, width: 24 }} source={IMAGES.image2} />
-            </TouchableOpacity>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-              {selectedImage.slice(0, 2).map((item, index) => (
-                <>{Imagesview(index, item)}</>
-              ))}
+              <TouchableOpacity
+                // onPress={openGallery}
+                onPress={handleDocumentSelection}
+                style={styles.documentContainer}
+              >
+                <Image
+                  style={{ height: 24, width: 24 }}
+                  source={IMAGES.image2}
+                />
+              </TouchableOpacity>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                {selectedImage.slice(0, 2).map((item, index) => (
+                  <>{Imagesview(index, item)}</>
+                ))}
+              </ScrollView>
             </ScrollView>
-          </ScrollView>
-        </View>
-        <View style={{ marginHorizontal: 24 }}>
-          <Text style={styles.titleText}>Proof of Delivery</Text>
-          <ScrollView
-            showsHorizontalScrollIndicator={false}
-            horizontal
-            style={{ flexDirection: "row" }}
-          >
-            <TouchableOpacity
-              onPress={openGallery1}
-              style={styles.documentContainer}
+          </View>
+          <View style={{ marginHorizontal: 24 }}>
+            <Text style={styles.titleText}>Proof of Delivery</Text>
+            <ScrollView
+              showsHorizontalScrollIndicator={false}
+              horizontal
+              style={{ flexDirection: "row" }}
             >
-              <Image style={{ height: 24, width: 24 }} source={IMAGES.image2} />
-            </TouchableOpacity>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-              {selectedImage1.slice(0, 2).map((item, index) => (
-                <>{Imagesview(index, item)}</>
-              ))}
+              <TouchableOpacity
+                onPress={openGallery1}
+                style={styles.documentContainer}
+              >
+                <Image
+                  style={{ height: 24, width: 24 }}
+                  source={IMAGES.image2}
+                />
+              </TouchableOpacity>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                {selectedImage1.slice(0, 2).map((item, index) => (
+                  <>{Imagesview(index, item)}</>
+                ))}
+              </ScrollView>
             </ScrollView>
-          </ScrollView>
-        </View>
-        <View style={{ marginHorizontal: 24 }}>
-          <Text style={styles.titleText}>Lumper Fee</Text>
-          <ScrollView
-            showsHorizontalScrollIndicator={false}
-            horizontal
-            style={{ flexDirection: "row" }}
-          >
-            <TouchableOpacity
-              onPress={openGallery2}
-              style={styles.documentContainer}
+          </View>
+          <View style={{ marginHorizontal: 24 }}>
+            <Text style={styles.titleText}>Lumper Fee</Text>
+            <ScrollView
+              showsHorizontalScrollIndicator={false}
+              horizontal
+              style={{ flexDirection: "row" }}
             >
-              <Image style={{ height: 24, width: 24 }} source={IMAGES.image2} />
-            </TouchableOpacity>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-              {selectedImage2.slice(0, 2).map((item, index) => (
-                <>{Imagesview(index, item)}</>
-              ))}
+              <TouchableOpacity
+                onPress={openGallery2}
+                style={styles.documentContainer}
+              >
+                <Image
+                  style={{ height: 24, width: 24 }}
+                  source={IMAGES.image2}
+                />
+              </TouchableOpacity>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                {selectedImage2.slice(0, 2).map((item, index) => (
+                  <>{Imagesview(index, item)}</>
+                ))}
+              </ScrollView>
             </ScrollView>
-          </ScrollView>
-        </View>
-        <View style={{ marginHorizontal: 24 }}>
-          <Text style={styles.titleText}>Proof of Delivery</Text>
-          <ScrollView
-            showsHorizontalScrollIndicator={false}
-            horizontal
-            style={{ flexDirection: "row" }}
-          >
-            <TouchableOpacity
-              onPress={openGallery4}
-              style={styles.documentContainer}
+          </View>
+          <View style={{ marginHorizontal: 24 }}>
+            <Text style={styles.titleText}>Proof of Delivery</Text>
+            <ScrollView
+              showsHorizontalScrollIndicator={false}
+              horizontal
+              style={{ flexDirection: "row" }}
             >
-              <Image style={{ height: 24, width: 24 }} source={IMAGES.image2} />
-            </TouchableOpacity>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-              {selectedImage4.slice(0, 2).map((item, index) => (
-                <>{Imagesview(index, item)}</>
-              ))}
+              <TouchableOpacity
+                onPress={openGallery4}
+                style={styles.documentContainer}
+              >
+                <Image
+                  style={{ height: 24, width: 24 }}
+                  source={IMAGES.image2}
+                />
+              </TouchableOpacity>
+              <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+                {selectedImage4.slice(0, 2).map((item, index) => (
+                  <>{Imagesview(index, item)}</>
+                ))}
+              </ScrollView>
             </ScrollView>
-          </ScrollView>
-          
-        </View>
+          </View>
         </ScrollView>
-
       </>
     );
   };
-  const Expenseee = () => (
-    <View style={{ marginHorizontal: 24 }}>
-      <TouchableOpacity onPress={openGallery3} style={styles.documentContainer}>
-        <Image style={{ height: 24, width: 24 }} source={IMAGES.image2} />
-      </TouchableOpacity>
 
-      <FlatList
-        bounces={false}
-        data={selectedImage3}
-        keyExtractor={(item, index) => index.toString()}
-        renderItem={({ item }) => (
+  const Expenseee = () => {
+    // Create a new array with the TouchableOpacity as the first item
+    const dataWithButton = [{ isButton: true }, ...selectedImage3];
+
+    const renderItem = ({ item, index }) => {
+      if (item.isButton) {
+        return (
+          <TouchableOpacity
+            onPress={openGallery3}
+            style={[styles.documentContainer, { marginRight: 15 }]}
+          >
+            <Image style={{ height: 24, width: 24 }} source={IMAGES.image2} />
+          </TouchableOpacity>
+        );
+      } else {
+        return (
           <View style={styles.itemContainer}>
             <Image style={styles.image} source={{ uri: item }} />
+            <TouchableOpacity
+              style={{
+                position: "absolute",
+                backgroundColor: Colors.primary,
+                borderRadius: 3,
+                padding: 3,
+                right: 5,
+                top: 5,
+              }}
+              onPress={() => {
+                console.log("Index to delete:", index);
+                setIndexToDelete(index);
+                toggleModal();
+              }}
+            >
+              <Image
+                source={IMAGES.dots}
+                style={{ height: 16, width: 16 }}
+                tintColor={Colors.white}
+              />
+            </TouchableOpacity>
           </View>
-        )}
-        numColumns={3}
-        showsHorizontalScrollIndicator={false}
-      />
-    </View>
-  );
+        );
+      }
+    };
+
+    return (
+      <View style={{ marginHorizontal: 24 }}>
+        <FlatList
+          bounces={false}
+          data={dataWithButton}
+          keyExtractor={(item, index) => index.toString()}
+          renderItem={renderItem}
+          numColumns={3}
+          showsHorizontalScrollIndicator={false}
+        />
+      </View>
+    );
+  };
+  const [fileResponse, setFileResponse] = useState([]);
+
+  const handleDocumentSelection = useCallback(async () => {
+    try {
+      const response = await DocumentPicker.pick({
+        presentationStyle: "fullScreen",
+      });
+      setFileResponse(response);
+    } catch (err) {
+      if (DocumentPicker.isCancel(err)) {
+        console.warn("Canceled");
+      } else {
+        console.warn(err);
+      }
+    }
+  }, []);
   return (
     <>
       <View style={{ flex: 1, backgroundColor: Colors.white }}>
@@ -306,6 +377,41 @@ const Documents = () => {
         ) : (
           []
         )}
+        {imageshow && (
+          <>
+            <View
+              style={{
+                position: "absolute",
+                alignSelf: "center",
+                height: "95%",
+                width: "96%",
+                backgroundColor: "blue",
+                borderRadius: 20,
+                marginTop: 20,
+              }}
+            >
+              <Image
+                style={{ height: "100%", width: "100%" }}
+                source={{ uri: imageshow1 }}
+              />
+              <TouchableOpacity
+                onPress={() => setImageShow("")}
+                style={[
+                  {
+                    backgroundColor: Colors.white,
+                    position: "absolute",
+                    right: 20,
+                    top: 20,
+                    padding: 4,
+                    borderRadius: 5,
+                  },
+                ]}
+              >
+                <Image source={IMAGES.close} style={styles.closeIcon} />
+              </TouchableOpacity>
+            </View>
+          </>
+        )}
       </View>
       <Modal
         isVisible={isModalVisible}
@@ -316,100 +422,116 @@ const Documents = () => {
           <View
             style={{ flexDirection: "row", justifyContent: "space-between" }}
           >
-            <Text style={styles.modalTitle}>Upload New Document</Text>
+            <Text style={styles.modalTitle}>More Option</Text>
             <TouchableOpacity style={styles.closeButton} onPress={toggleModal}>
               <Image source={IMAGES.close} style={styles.closeIcon} />
             </TouchableOpacity>
           </View>
-          <View style={styles.priceImageRow}>
-            <Input
-              iconSource={IMAGES.document}
-              height={heightPercentageToDP("7")}
-              width={wp("70%")}
-              value={newExpense.document}
-              onChangeText={(txt) =>
-                setNewExpense({ ...newExpense, document: txt })
-              }
-              validation={"*"}
-              title={"Document"}
-              placeholder="Enter Document Name"
-              marginHorizontal={1}
-            />
-            <TouchableOpacity onPress={openGallery}>
-              <Image
-                source={
-                  newExpense.selectedImage
-                    ? { uri: newExpense.selectedImage }
-                    : IMAGES.image
-                }
-                style={styles.cameraImage}
-              />
-            </TouchableOpacity>
-          </View>
-        </View>
-        <CustomButton onPress={addExpense} title={"Submit"} />
-      </Modal>
-      <Modal
-        isVisible={!!activeDocument}
-        onBackdropPress={() => setActiveDocument(null)}
-        style={styles.modal2}
-      >
-        <View style={styles.modalContent2}>
-          <View style={{ flexDirection: "row", alignItems: "center" }}>
-            <Image
-              style={{ height: 20, width: 20 }}
-              tintColor={Colors.primary}
-              source={IMAGES.eye}
-            />
-            <TouchableOpacity onPress={() => console.log("View document")}>
-              <Text style={styles.modalAction2}>View</Text>
-            </TouchableOpacity>
-          </View>
+
           <View
-            style={{
-              flexDirection: "row",
-              alignItems: "center",
-              marginTop: 20,
-            }}
+            style={{ borderBottomWidth: 1, borderBottomColor: Colors.border }}
           >
-            <Image
-              style={{ height: 20, width: 20 }}
-              tintColor={Colors.primary}
-              source={IMAGES.image2}
-            />
-            <TouchableOpacity onPress={() => console.log("View document")}>
-              <Text style={styles.modalAction2}>Upload</Text>
-            </TouchableOpacity>
+            <View style={styles.modalContent2}>
+              <TouchableOpacity
+                onPress={() => {
+                  setModalVisible(false), setImageShow(IMAGES.licence);
+                }}
+                style={styles.row}
+              >
+                <Image
+                  style={styles.icon}
+                  tintColor={Colors.primary}
+                  source={IMAGES.eye}
+                />
+                <Text style={styles.modalAction2}>View</Text>
+              </TouchableOpacity>
+            </View>
           </View>
+
           <View
-            style={{
-              flexDirection: "row",
-              alignItems: "center",
-              marginTop: 20,
-            }}
+            style={{ borderBottomWidth: 1, borderBottomColor: Colors.border }}
           >
-            <Image
-              style={{ height: 20, width: 20 }}
-              tintColor={Colors.primary}
-              source={IMAGES.download2}
-            />
-            <TouchableOpacity onPress={() => console.log("View document")}>
-              <Text style={styles.modalAction2}>Download</Text>
-            </TouchableOpacity>
+            <View style={styles.modalContent2}>
+              <TouchableOpacity style={styles.row}>
+                <Image
+                  style={styles.icon}
+                  tintColor={Colors.primary}
+                  source={IMAGES.download2}
+                />
+
+                <Text style={styles.modalAction2}>Download</Text>
+              </TouchableOpacity>
+            </View>
           </View>
-          <View
-            style={{
-              flexDirection: "row",
-              alignItems: "center",
-              marginTop: 20,
-            }}
-          >
-            <Image style={{ height: 20, width: 20 }} source={IMAGES.deleted} />
-            <TouchableOpacity onPress={() => console.log("View document")}>
+          <View style={styles.modalContent2}>
+            <TouchableOpacity style={styles.row} onPress={handleDelete}>
+              <Image style={styles.icon} source={IMAGES.deleted} />
               <Text style={styles.modalAction2}>Delete</Text>
             </TouchableOpacity>
           </View>
         </View>
+
+        {/* <CustomButton onPress={addExpense} title={"Submit"} /> */}
+      </Modal>
+      <Modal
+        isVisible={isModalVisible}
+        onBackdropPress={toggleModal}
+        style={styles.modal}
+      >
+        <View style={styles.modalContent}>
+          <View
+            style={{ flexDirection: "row", justifyContent: "space-between" }}
+          >
+            <Text style={styles.modalTitle}>More Option</Text>
+            <TouchableOpacity style={styles.closeButton} onPress={toggleModal}>
+              <Image source={IMAGES.close} style={styles.closeIcon} />
+            </TouchableOpacity>
+          </View>
+
+          <View
+            style={{ borderBottomWidth: 1, borderBottomColor: Colors.border }}
+          >
+            <View style={styles.modalContent2}>
+              <TouchableOpacity
+                onPress={() => {
+                  setModalVisible(false), setImageShow(IMAGES.licence);
+                }}
+                style={styles.row}
+              >
+                <Image
+                  style={styles.icon}
+                  tintColor={Colors.primary}
+                  source={IMAGES.eye}
+                />
+                <Text style={styles.modalAction2}>View</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+
+          <View
+            style={{ borderBottomWidth: 1, borderBottomColor: Colors.border }}
+          >
+            <View style={styles.modalContent2}>
+              <TouchableOpacity style={styles.row}>
+                <Image
+                  style={styles.icon}
+                  tintColor={Colors.primary}
+                  source={IMAGES.download2}
+                />
+
+                <Text style={styles.modalAction2}>Download</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+          <View style={styles.modalContent2}>
+            <TouchableOpacity style={styles.row} onPress={handleDelete}>
+              <Image style={styles.icon} source={IMAGES.deleted} />
+              <Text style={styles.modalAction2}>Delete</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+
+        {/* <CustomButton onPress={addExpense} title={"Submit"} /> */}
       </Modal>
     </>
   );
@@ -517,9 +639,11 @@ const styles = StyleSheet.create({
     width: "100%",
     borderRadius: 10,
     paddingVertical: 35,
+    // marginTop:30
   },
   modalContent: {
     marginHorizontal: 24,
+    // marginTop:-7
   },
   modalTitle: {
     fontSize: 15,
@@ -533,6 +657,7 @@ const styles = StyleSheet.create({
     width: 40,
     justifyContent: "center",
     alignItems: "center",
+    marginTop: -8,
   },
   closeIcon: {
     height: 24,
@@ -571,10 +696,13 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     // paddingVertical: 35,
     height: 160,
-    // width:147
+    // width:147,
+    alignItems: "center",
   },
   modalContent2: {
-    marginHorizontal: 24,
+    // marginHorizontal: 24,
+    // alignItems:'center'
+    marginLeft: "35%",
   },
   modalTitle2: {
     fontSize: 15,
@@ -586,6 +714,7 @@ const styles = StyleSheet.create({
     color: Colors.black,
     fontFamily: Regular,
     paddingLeft: 10,
+    marginTop: 10,
   },
   itemContainer: {
     marginRight: 15,
@@ -594,9 +723,21 @@ const styles = StyleSheet.create({
     borderRadius: 7,
     overflow: "hidden",
     marginTop: 10,
+    borderWidth: 1,
+    borderColor: Colors.border,
   },
   image: {
     height: "100%",
     width: "100%",
+  },
+  row: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: 10,
+  },
+  icon: {
+    height: 20,
+    width: 20,
+    marginTop: 10,
   },
 });

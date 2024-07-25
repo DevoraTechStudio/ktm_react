@@ -60,7 +60,7 @@ const Home = () => {
       <View
         style={{
           flexDirection: "row",
-          marginTop: Platform.OS == "android" && 30,
+          marginTop: Platform.OS == "android" && 15,
           paddingHorizontal: 24,
           alignItems: "center",
           justifyContent: "center",

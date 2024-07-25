@@ -295,6 +295,10 @@ const styles = StyleSheet.create({
   textContainer: {
     flex: 1,
   },
+  modalImage: {
+    height: 60,
+    width: 60,
+  },
   title: {
     fontSize: 15,
     fontFamily: Medium,

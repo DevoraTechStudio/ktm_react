@@ -75,7 +75,7 @@ const Notification = () => {
       /> */}
      
       <View style={{ marginHorizontal: 24 }}>
-      <Text style={{marginTop:24,fontFamily:Medium,fontSize:15}}>Today</Text>
+      <Text style={{marginTop:15,fontFamily:Medium,fontSize:15,color:Colors.black}}>Today</Text>
         <FlatList
           data={chatData}
           renderItem={renderItem}

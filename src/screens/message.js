@@ -22,7 +22,8 @@ import Header from '../componets/header'
 import { Regular } from '../constant/styles'
 import { Colors } from '../constant/colors'
 
-const Message=()=> {
+const Message=({route,navigation})=> {
+  const {item}= route.params;
   const [messages, setMessages] = useState([])
   useEffect(() => {
     setMessages([
@@ -181,7 +182,7 @@ const Message=()=> {
   };
   return (
     <SafeAreaView style={{flex:1}}>
-   <Header back title={'KTM Logistics Admin'} />
+   <Header back onback={()=>navigation.navigate('Chat')} title={item.name} />
     <GiftedChat
       messages={messages}
       onSend={messages => onSend(messages)}

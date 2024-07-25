@@ -15,6 +15,8 @@ import java.util.ArrayList;
 import com.rnmapbox.rnmbx.RNMBXPackage;
 // react-native-date-picker
 import com.henninghall.date_picker.DatePickerPackage;
+// react-native-document-picker
+import com.reactnativedocumentpicker.RNDocumentPickerPackage;
 // react-native-gesture-handler
 import com.swmansion.gesturehandler.RNGestureHandlerPackage;
 // react-native-image-picker
@@ -76,6 +78,7 @@ public class PackageList {
       new MainReactPackage(mConfig),
       new RNMBXPackage(),
       new DatePickerPackage(),
+      new RNDocumentPickerPackage(),
       new RNGestureHandlerPackage(),
       new ImagePickerPackage(),
       new PagerViewPackage(),
