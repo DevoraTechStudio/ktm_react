@@ -115,6 +115,7 @@ const Proof = ({ navigation }) => {
                         validation={'*'}
                         title={'Upload Trailer Open Photo'}
                         placeholder="Description"
+                        error={'hygyhghgh'}
                     />
                     <TouchableOpacity onPress={() => OpenGallery(setSelectedImage)}>
                         <Image source={selectedImage ? { uri: selectedImage } : IMAGES.camera1} style={styles.image} />

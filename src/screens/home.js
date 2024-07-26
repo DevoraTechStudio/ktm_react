@@ -60,7 +60,7 @@ const Home = () => {
       <View
         style={{
           flexDirection: "row",
-          marginTop: Platform.OS == "android" && 15,
+          marginTop: Platform.OS == "android" && 40,
           paddingHorizontal: 24,
           alignItems: "center",
           justifyContent: "center",
@@ -83,6 +83,7 @@ const Home = () => {
               alignSelf: "center",
               alignItems: "center",
               transform: [{ rotate: "180deg" }],
+              resizeMode:'stretch'
             }}
           />
         </TouchableOpacity>
@@ -326,7 +327,7 @@ const Home = () => {
               </Text>
             </View>
             <View>
-              <Image style={{height:22,width:15,left:2.5}} tintColor={Colors.black} source={IMAGES.arrow}/>
+              <Image style={{height:22,width:15,left:2.5,marginVertical:5}} tintColor={Colors.black} source={IMAGES.arrow}/>
             </View>
 
             <View

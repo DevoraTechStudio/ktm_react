@@ -85,7 +85,7 @@ const Financial = () => {
           </View>
 
         </View>
-        <View style={{marginHorizontal:24,marginTop:24}}>
+        <View style={{marginHorizontal:24,marginTop:24,marginBottom:50}}>
           <Text style={{fontSize:15,fontFamily:Medium,color:Colors.black}}>By Trip</Text>
           <View style={{height:299,borderWidth:1,borderRadius:10,borderColor:Colors.border,marginTop:10,paddingHorizontal:20}}>
             <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}>
@@ -93,42 +93,42 @@ const Financial = () => {
             <Text style={{fontFamily:Medium,fontSize:15,color:Colors.black,marginTop:15}}>65489513</Text>
             <Text style={{fontFamily:Medium,fontSize:13,color:Colors.gray7,marginTop:5}}>Allen Lund</Text>
             </View>
-            <Text style={{fontFamily:Medium,fontSize:15}}>$1,304.00</Text>
+            <Text style={{fontFamily:Medium,fontSize:15,color:Colors.black}}>$1,304.00</Text>
             </View>
             <View style={{flexDirection:'row',marginTop:8,borderBottomWidth:1,paddingBottom:15,borderBlockColor:Colors.border}}>
             <Image  style={{height:20,width:20}} tintColor={Colors.roundblue} source={IMAGES.round}/>
-            <Text style={{fontFamily:Medium,fontSize:13,paddingLeft:10}}>Chicago, IL</Text>
+            <Text style={{fontFamily:Medium,fontSize:13,paddingLeft:10,color:Colors.black}}>Chicago, IL</Text>
             <Image style={[styles.arrow, { transform: [{ rotate:'270deg' }] }]} source={IMAGES.arrow} tintColor={Colors.black}/>
             <Image style={{height:20,width:20,marginLeft:10}} source={IMAGES.round}/>
-            <Text style={{fontFamily:Medium,fontSize:13,paddingLeft:10}}>Austin, TX</Text>
+            <Text style={{fontFamily:Medium,fontSize:13,paddingLeft:10,color:Colors.black}}>Austin, TX</Text>
             </View>
             <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}>
            <View>
             <Text style={{fontFamily:Medium,fontSize:15,color:Colors.black,marginTop:15}}>R383392</Text>
             <Text style={{fontFamily:Medium,fontSize:13,color:Colors.gray7,marginTop:5}}>Ruan</Text>
             </View>
-            <Text style={{fontFamily:Medium,fontSize:15}}>$850.00</Text>
+            <Text style={{fontFamily:Medium,fontSize:15,color:Colors.black}}>$850.00</Text>
             </View>
             <View style={{flexDirection:'row',marginTop:8,borderBottomWidth:1,paddingBottom:15,borderBlockColor:Colors.border}}>
             <Image  style={{height:20,width:20}} tintColor={Colors.roundblue} source={IMAGES.round}/>
-            <Text style={{fontFamily:Medium,fontSize:13,paddingLeft:10}}>Miami, FL</Text>
+            <Text style={{fontFamily:Medium,fontSize:13,paddingLeft:10,color:Colors.black}}>Miami, FL</Text>
             <Image style={[styles.arrow, { transform: [{ rotate:'270deg' }] }]} source={IMAGES.arrow} tintColor={Colors.black}/>
             <Image style={{height:20,width:20,marginLeft:10}} source={IMAGES.round}/>
-            <Text style={{fontFamily:Medium,fontSize:13,paddingLeft:10}}>Des Moines, IA</Text>
+            <Text style={{fontFamily:Medium,fontSize:13,paddingLeft:10,color:Colors.black}}>Des Moines, IA</Text>
             </View>
             <View style={{flexDirection:'row',justifyContent:'space-between',alignItems:'center'}}>
            <View>
             <Text style={{fontFamily:Medium,fontSize:15,color:Colors.black,marginTop:15}}>0038483</Text>
             <Text style={{fontFamily:Medium,fontSize:13,color:Colors.gray7,marginTop:5}}>TQL</Text>
             </View>
-            <Text style={{fontFamily:Medium,fontSize:15}}>$850.00</Text>
+            <Text style={{fontFamily:Medium,fontSize:15,color:Colors.black}}>$850.00</Text>
             </View>
             <View style={{flexDirection:'row',marginTop:8}}>
             <Image  style={{height:20,width:20}} tintColor={Colors.roundblue} source={IMAGES.round}/>
-            <Text style={{fontFamily:Medium,fontSize:13,paddingLeft:10}}>Dubuque, IA</Text>
+            <Text style={{fontFamily:Medium,fontSize:13,paddingLeft:10,color:Colors.black}}>Dubuque, IA</Text>
             <Image style={[styles.arrow, { transform: [{ rotate:'270deg' }] }]} source={IMAGES.arrow} tintColor={Colors.black}/>
             <Image style={{height:20,width:20,marginLeft:10}} source={IMAGES.round}/>
-            <Text style={{fontFamily:Medium,fontSize:13,paddingLeft:10}}>Cambridge, Ma</Text>
+            <Text style={{fontFamily:Medium,fontSize:13,paddingLeft:10,color:Colors.black}}>Cambridge, Ma</Text>
             </View>
           </View>
           

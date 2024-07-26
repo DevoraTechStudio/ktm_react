@@ -37,11 +37,11 @@ const TrailerInfo = () => {
         { id: '1', title: 'Registration', expiration: '30/12/2025' },
         { id: '2', title: 'Insurance', expiration: '30/12/2025' },
         { id: '3', title: 'DOT Inspection', expiration: '30/12/2025' },
-       
+
     ];
 
-    const renderItem = ({ item }) => (
-        <View style={styles.view}>
+    const renderItem = ({ item ,index}) => (
+        <View style={[styles.view,{ borderBottomWidth:index==documents.length-1?0:1,}]}>
             <View>
                 <Text style={styles.txt2}>{item.title}</Text>
                 <Text style={styles.txt1}>Expiration Date: {item.expiration}</Text>
@@ -69,24 +69,24 @@ const TrailerInfo = () => {
                         </View>
                     </View>
                     <View style={styles.headerRow2}>
-                            <Text style={styles.title2}>Modal Name</Text>
-                            <Text style={styles.plateNumber2}>
+                        <Text style={styles.title2}>Modal Name</Text>
+                        <Text style={styles.plateNumber2}>
                             Tata Signa 5530.S
-                            </Text>
-                        </View>
-                      
-                        <View style={styles.headerRow2}>
-                            <Text style={styles.title2}>Trailer Year</Text>
-                            <Text style={styles.plateNumber2}>
+                        </Text>
+                    </View>
+
+                    <View style={styles.headerRow2}>
+                        <Text style={styles.title2}>Trailer Year</Text>
+                        <Text style={styles.plateNumber2}>
                             2002
-                            </Text>
-                        </View>
-                        <View style={styles.headerRow2}>
-                            <Text style={styles.title2}>VIN Number</Text>
-                            <Text style={styles.plateNumber2}>
+                        </Text>
+                    </View>
+                    <View style={styles.headerRow2}>
+                        <Text style={styles.title2}>VIN Number</Text>
+                        <Text style={styles.plateNumber2}>
                             Tow Truck
-                            </Text>
-                        </View>
+                        </Text>
+                    </View>
                     <FlatList
                         data={documents}
                         renderItem={renderItem}
@@ -161,20 +161,20 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         paddingBottom: 10,
-        marginHorizontal:20,
-        borderBottomWidth:1,borderBottomColor:Colors.border
+        marginHorizontal: 20,
+        borderBottomWidth: 1, borderBottomColor: Colors.border
     },
     title2: {
         fontSize: 15,
         fontFamily: Medium,
         color: Colors.gray7,
-        marginTop:20
+        marginTop: 20
     },
     plateNumber2: {
         fontSize: 13,
         fontFamily: Regular,
         color: Colors.black,
-        marginTop:20
+        marginTop: 20
     },
 });
 

@@ -1240,18 +1240,18 @@ PODS:
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
     - Yoga
-  - rnmapbox-maps (10.1.27):
+  - rnmapbox-maps (10.1.28):
     - MapboxMaps (= 11.0.0)
     - React
     - React-Core
-    - rnmapbox-maps/DynamicLibrary (= 10.1.27)
+    - rnmapbox-maps/DynamicLibrary (= 10.1.28)
     - Turf
-  - rnmapbox-maps/DynamicLibrary (10.1.27):
+  - rnmapbox-maps/DynamicLibrary (10.1.28):
     - MapboxMaps (= 11.0.0)
     - React
     - React-Core
     - Turf
-  - RNReanimated (3.13.0):
+  - RNReanimated (3.14.0):
     - DoubleConversion
     - glog
     - hermes-engine
@@ -1570,13 +1570,13 @@ SPEC CHECKSUMS:
   React-utils: 4476b7fcbbd95cfd002f3e778616155241d86e31
   ReactCommon: ecad995f26e0d1e24061f60f4e5d74782f003f12
   RNGestureHandler: 8dbcccada4a7e702e7dec9338c251b1cf393c960
-  rnmapbox-maps: 2f6b7ddacd1a454cb9d831bcf5d5cba746952b68
-  RNReanimated: 9c213184c27dc4a2ed7e9ff41a4b0b9258bb54f0
+  rnmapbox-maps: c0ad75e055581ae4713fb630d107aea6181c9fd5
+  RNReanimated: f4ff116e33e0afc3d127f70efe928847c7c66355
   RNScreens: 5aeecbb09aa7285379b6e9f3c8a3c859bb16401c
   RNSVG: cb24fb322de8c1ebf59904e7aca0447bb8dbed5a
   SocketRocket: abac6f5de4d4d62d24e11868d7a2f427e0ef940d
   Turf: 13d1a92d969ca0311bbc26e8356cca178ce95da2
-  Yoga: ae3c32c514802d30f687a04a6a35b348506d411f
+  Yoga: 2f71ecf38d934aecb366e686278102a51679c308
 
 PODFILE CHECKSUM: af0dfa9a1206fc25bd1ec991a3863b8f2c24ff6f
 

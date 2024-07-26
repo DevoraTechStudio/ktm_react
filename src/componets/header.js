@@ -114,6 +114,7 @@ const Header = ({
               style={{
                 height: 30,
                 width: 30,
+                resizeMode:'stretch'
               }}
             />
           </TouchableOpacity>
@@ -133,6 +134,6 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     height: RFValue(45),
     alignItems: "center",
-    marginTop: Platform.OS == "android" ? 40 : 8,
+    marginTop: Platform.OS == "android" ? 46 : 8,
   },
 });

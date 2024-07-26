@@ -243,6 +243,7 @@ const Chat = ({ navigation }) => {
       />
       <View style={{ marginHorizontal: 24 }}>
         <FlatList
+        bounces={false}
           data={chatData}
           renderItem={renderItem}
           keyExtractor={(item) => item.id}

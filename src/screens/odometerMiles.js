@@ -114,8 +114,10 @@ const OdometerMiles = ({ navigation }) => {
               }}
               placeholder="Enter Temperature"
             />
-            {/* <Text style={{ fontFamily: Medium, color: Colors.bluegray, fontSize: 14, left: 5 }}>Enter Temperature</Text> */}
+          <View style={{backgroundColor:'#E8EAEF',paddingVertical:6,borderRadius:5,paddingHorizontal:8}}>
+            <Text style={{color:Colors.black}}>°F</Text>
           </View>
+            </View>
           <View
             style={{
               paddingVertical: RFValue(12),

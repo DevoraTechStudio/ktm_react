@@ -72,10 +72,10 @@ const CommentScreen = () => {
 
         </View>
         <View style={styles.inputContainer}>
-          <TextInput style={styles.textInput} placeholder="Type message..." />
-          {/* <TouchableOpacity style={styles.sendButton}> */}
+          <TextInput style={styles.textInput} placeholderTextColor={Colors.gray1} placeholder="Type message..." />
+          <TouchableOpacity >
           <Image source={IMAGES.send} style={{ height: 40, width: 40 }} />
-          {/* </TouchableOpacity> */}
+          </TouchableOpacity>
         </View>
       </View>
     </SafeAreaView>

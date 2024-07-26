@@ -418,7 +418,7 @@ const Expense = ({ navigation }) => {
             </TouchableOpacity>
           </View>
           <Text
-            style={{ fontFamily: Medium, fontSize: 14, color: Colors.black }}
+            style={{ fontFamily: Medium, fontSize: 14, color: Colors.black,marginTop:15 }}
           >
             Category
             <Text style={{ color: Colors.red, fontFamily: Medium }}>*</Text>
@@ -528,6 +528,7 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 15,
     fontFamily: SemiBold,
+    color:Colors.black
   },
   closeButton: {
     borderWidth: 1,

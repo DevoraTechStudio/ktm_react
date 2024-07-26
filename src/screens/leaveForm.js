@@ -17,6 +17,9 @@ const LeaveForm = () => {
     const [isStartDatePickerVisible, setStartDatePickerVisible] = useState(false);
     const [isEndDatePickerVisible, setEndDatePickerVisible] = useState(false);
     const [reason, setReason] = useState('');
+    const [errors, setErrors] = useState({});
+    const [startTime, setStartTime] = useState('');
+    const [endTime, setEndTime] = useState('');
 
     const handleConfirmStartDate = (date) => {
         setStartDate(date);
@@ -28,7 +31,34 @@ const LeaveForm = () => {
         setEndDatePickerVisible(false);
     };
 
+    // const handleSubmit = () => {
+    //     // Add your form submission logic here
+    //     navigation.navigate('Home');
+    // };
+
+    const validate = () => {
+        const newErrors = {};
+        if (!reason) {
+            newErrors.reason = 'Leave Reason is required';
+        } else if (!startDate) {
+            newErrors.startDate = 'Start Date is required';
+        } else if (!startTime) {
+            newErrors.startTime = 'Start Time is required';
+        } else if (!endDate) {
+            newErrors.endDate = 'End Date is required';
+        } else if (!endTime) {
+            newErrors.endTime = 'End Time is required';
+        }
+        return newErrors;
+    };
+    
+
     const handleSubmit = () => {
+        const validationErrors = validate();
+        if (Object.keys(validationErrors).length > 0) {
+            setErrors(validationErrors);
+            return;
+        }
         // Add your form submission logic here
         navigation.navigate('Home');
     };
@@ -50,18 +80,22 @@ const LeaveForm = () => {
                                 validation={'*'}
                                 width={wp('40%')}
                                 marginHorizontal={24} // Adjusted marginHorizontal
+                                error={errors.startDate}
                             />
                         </TouchableOpacity>
                         <Input
+                        style={{ borderColor: errors.startTime ? Colors.red : Colors.gray1 }}
                             iconSource={IMAGES.time}
                             title={'Start Time'}
                             placeholder="Enter Time"
                             validation={'*'}
                             width={wp('40%')}
                             marginHorizontal={5} 
+                            value={startTime}
+                            onChangeText={setStartTime}
+                            // error={errors.startTime}
                         />
                     </View>
-
                 </View>
                 <View style={styles.dateTimeRow}>
                     <View style={styles.dateTimeRow}>
@@ -79,14 +113,18 @@ const LeaveForm = () => {
                             />
                         </TouchableOpacity>
                         <Input
+                         style={{ borderColor: errors.endTime ? Colors.red : Colors.gray1 }}
                             iconSource={IMAGES.time}
                             title={'End Time'}
                             placeholder="Enter Time"
+                            value={endTime}
+                        onChangeText={setEndTime}
                             // value={formData.checkInTime}
                             // onChangeText={(text) => handleChange('checkInTime', text)}
                             validation={'*'}
                             width={wp('40%')}
                             marginHorizontal={5}
+                            // error={errors.endTime}
                         />
                     </View>
                 </View>
@@ -136,6 +174,7 @@ const LeaveForm = () => {
                     placeholder="Type here...."
                     value={reason}
                     onChangeText={setReason}
+                    error={errors.reason}
                 />
             </View>
             <TouchableOpacity style={styles.submitButton} onPress={handleSubmit}>

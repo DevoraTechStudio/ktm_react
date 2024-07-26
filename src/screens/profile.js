@@ -9,6 +9,7 @@ import {
   Dimensions,
   FlatList,
   Image,
+  Platform,
   SafeAreaView,
   ScrollView,
   StatusBar,
@@ -98,19 +99,17 @@ const Profile = ({ navigation }) => {
 
   return (
     <>
-      <Image
-        source={IMAGES.backtruck}
-        style={{ height: "12%", width: "100%" }}
-        resizeMode="stretch"
-      />
+
+
+      <StatusBar barStyle="light-content" backgroundColor={Colors.primary} />
       {/* <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}> */}
       <View
         style={{
           position: "absolute",
           marginHorizontal: 24,
-          top: height >= 700 ? 50 : 25,
+          top: Platform.OS == 'ios' ? height >= 700 ? 50 : 40:48,
           flexDirection: "row",
-          alignItems: "center",
+          alignItems: "center", zIndex: 30
         }}
       >
         <TouchableOpacity
@@ -143,9 +142,13 @@ const Profile = ({ navigation }) => {
           Profile
         </Text>
       </View>
-      <StatusBar backgroundColor={Colors.white} barStyle={"dark-content"} />
+      <Image
+        source={IMAGES.backtruck}
+        style={{ height: Platform.OS == 'ios' ? "12%" : '12%', width: "100%" }}
+        resizeMode="stretch"
+      />
       {/* <Header title={"Profile"}  edit name={"Edit Profile"} onPress={()=>navigation.navigate('EditProfile')} back /> */}
-      <ScrollView showsVerticalScrollIndicator={false}  bounces={false}>
+      <ScrollView showsVerticalScrollIndicator={false} bounces={false}>
         {/* <View style={styles.profileContainer}>
           <View style={styles.profileImageContainer}>
             <View style={styles.profileInnerImageContainer}>
@@ -189,9 +192,9 @@ const Profile = ({ navigation }) => {
               { marginBottom: 100 },
             ]}
             keyExtractor={(item, index) => index.toString()}
-            // ListHeaderComponent={() => (
-            //   <Text style={[styles.title, styles.headerText]}>General</Text>
-            // )}
+          // ListHeaderComponent={() => (
+          //   <Text style={[styles.title, styles.headerText]}>General</Text>
+          // )}
           />
 
           {/* <FlatList
@@ -219,7 +222,7 @@ const Profile = ({ navigation }) => {
           bottom: 20,
           // justifyContent: "center",
           width: "85%",
-          height: 40,
+          height: 45,
           alignSelf: "center",
         }}
       >
@@ -236,7 +239,7 @@ const Profile = ({ navigation }) => {
           Log Out
         </Text>
       </TouchableOpacity>
-      <Modal
+      {/* <Modal
       onBackdropPress={toggleModal}
         // transparent={true}
         visible={isModalVisible}
@@ -247,6 +250,44 @@ const Profile = ({ navigation }) => {
         
       >
         <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+            <Image source={IMAGES.logout1} style={styles.modalImage} />
+            <Text style={styles.modalTitle}>
+              {modalType === 'logout' ? 'Are You Sure You Want to Log Out Account?' : 'Are You Sure You Want to Delete Account?'}
+            </Text>
+            <Text style={styles.modalMessage}>
+              {modalType === 'logout' ? 'You will not be able to recover them afterwards.' : 'You will not be able to recover them afterwards.'}
+            </Text>
+            <View style={styles.modalActions}>
+              <TouchableOpacity style={styles.button} onPress={toggleModal}>
+                <Text style={styles.buttonText}>Cancel</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={[styles.button, styles.confirmButton]} onPress={handleAction}>
+                <Text style={[styles.buttonText, styles.confirmButtonText]}>
+                  {modalType === 'logout' ? 'Yes, Log Out' : 'Yes, Delete'}
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal> */}
+      <Modal
+        onBackdropPress={toggleModal}
+        onBackButtonPress={toggleModal}
+        animationIn={'zoomIn'}
+        animationOut={'zoomOut'}
+        isVisible={isModalVisible}
+        backdropOpacity={0.6}
+        style={{}}>
+        <View style={{
+          backgroundColor: Colors.white,
+          borderRadius: 10,
+          // marginHorizontal: 24,
+          position: 'absolute',
+          alignSelf: 'center',
+          flex: 1,
+          width: '90%',
+        }}>
           <View style={styles.modalContent}>
             <Image source={IMAGES.logout1} style={styles.modalImage} />
             <Text style={styles.modalTitle}>
@@ -290,7 +331,7 @@ const styles = StyleSheet.create({
   icon: {
     width: RFValue(32),
     height: RFValue(32),
-    marginRight: 10,
+    marginRight: 10, borderRadius: 2
   },
   textContainer: {
     flex: 1,

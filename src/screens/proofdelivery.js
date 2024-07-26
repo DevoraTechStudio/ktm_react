@@ -22,13 +22,15 @@ const ProofDelivery = ({ navigation }) => {
         checkOutDate: '',
         checkOutTime: '',
         price: '',
+        price1: '',
+        price2: '',
         notes: '',
         selectedImage: null,
         selectedImage2: null,
         selectedImage3: null,
 
     });
-
+    const [errors, setErrors] = useState({});
     const handleChange = (name, value) => {
         setFormData({ ...formData, [name]: value });
     };
@@ -72,13 +74,49 @@ const ProofDelivery = ({ navigation }) => {
             }
         });
     };
+    const validate = () => {
+        const newErrors = {};
+        if (!formData.address) {
+            newErrors.address = 'Delivery Address is required';
+      
+        } else if (!formData.price) {
+            newErrors.price = 'Description is required';
+        } else if (!formData.price1) {
+            newErrors.price1 = 'Description is required';
+        } else if (!formData.price2) {
+            newErrors.price2 = 'Description is required';
+        } else if (!formData.selectedImage) {
+            newErrors.selectedImage = 'Trailer Open Photo is required';
+        } else if (!formData.selectedImage2) {
+            newErrors.selectedImage2 = 'Bill of Lading or Photo is required';
+        } else if (!formData.selectedImage3) {
+            newErrors.selectedImage3 = 'Lumper Fee Photo is required';
+        } else if (!formData.appointmentDate) {
+            newErrors.appointmentDate = 'Appointment Date is required';
+        } else if (!formData.appointmentTime) {
+            newErrors.appointmentTime = 'Appointment Time is required';
+        } else if (!formData.checkInDate) {
+            newErrors.checkInDate = 'Check In Date is required';
+        } else if (!formData.checkInTime) {
+            newErrors.checkInTime = 'Check In Time is required';
+        }
+        return newErrors;
+    };
+    const handleSubmit = () => {
+        const validationErrors = validate();
+        if (Object.keys(validationErrors).length > 0) {
+            setErrors(validationErrors);
+            return;
+        }
+        navigation.navigate("Expense");
+    };
 
     return (
         <SafeAreaView style={styles.container}>
             <Header back title={"Proof Of Delivery (Point 1)"} />
             <ScrollView contentContainerStyle={styles.scrollView}>
                 <View style={styles.formContainer}>
-               
+
                     <Input
                         // iconSource={IMAGES.location2}
                         title={'Delivery Address'}
@@ -87,8 +125,9 @@ const ProofDelivery = ({ navigation }) => {
                         onChangeText={(text) => handleChange('address', text)}
                         validation={'*'}
                         marginHorizontal={24}
+                        error={errors.address}
                     />
-                  
+
                     <View style={styles.priceImageRow}>
                         <Input
                             // iconSource={IMAGES.dollar2}
@@ -99,44 +138,48 @@ const ProofDelivery = ({ navigation }) => {
                             title={'Upload Trailer Open Photo'}
                             placeholder="Description"
                             marginHorizontal={24}
+                            error={errors.price}
                         />
                         <TouchableOpacity onPress={openGallery}>
-                            <Image source={formData.selectedImage ? { uri: formData.selectedImage } : IMAGES.image} style={styles.cameraImage} />
+                            <Image source={formData.selectedImage ? { uri: formData.selectedImage } : IMAGES.image} style={[styles.cameraImage,{borderColor: errors.selectedImage ? Colors.red : Colors.gray1,borderWidth:1}]} />
                         </TouchableOpacity>
                     </View>
                     <View style={styles.priceImageRow}>
                         <Input
                             // iconSource={IMAGES.dollar2}
                             width={wp('70%')}
-                            value={formData.price}
-                            onChangeText={(txt) => handleChange('price', txt)}
+                            value={formData.price1}
+                            onChangeText={(txt) => handleChange('price1', txt)}
                             validation={'*'}
                             title={'Bill of Lading or Photo Upload'}
                             placeholder="Description"
                             marginHorizontal={24}
+                            error={errors.price1}
                         />
                         <TouchableOpacity onPress={openGallery2}>
-                            <Image source={formData.selectedImage2 ? { uri: formData.selectedImage2 } : IMAGES.image} style={styles.cameraImage} />
+                            <Image source={formData.selectedImage2 ? { uri: formData.selectedImage2 } : IMAGES.image} style={[styles.cameraImage,{borderColor: errors.selectedImage2 ? Colors.red : Colors.gray1,borderWidth:1}]} />
                         </TouchableOpacity>
                     </View>
                     <View style={styles.priceImageRow}>
                         <Input
                             iconSource={IMAGES.person}
                             width={wp('70%')}
-                            value={formData.price}
-                            onChangeText={(txt) => handleChange('price', txt)}
+                            value={formData.price2}
+                            onChangeText={(txt) => handleChange('price2', txt)}
                             validation={'*'}
                             title={'Lumper Fee'}
                             placeholder="Enter Lumper Fee"
                             marginHorizontal={24}
+                            error={errors.price2}
                         />
                         <TouchableOpacity onPress={openGallery3}>
-                            <Image source={formData.selectedImage3 ? { uri: formData.selectedImage3 } : IMAGES.image} style={styles.cameraImage} />
+                            <Image source={formData.selectedImage3 ? { uri: formData.selectedImage3 } : IMAGES.image} style={[styles.cameraImage,{borderColor: errors.selectedImage3 ? Colors.red : Colors.gray1,borderWidth:1}]} />
                         </TouchableOpacity>
                     </View>
                     <View style={styles.dateTimeRow}>
                         <View style={styles.dateTimeRow}>
                             <Input
+                                style={{ borderColor: errors.appointmentDate ? Colors.red : Colors.gray1 }}
                                 iconSource={IMAGES.date}
                                 title={'Appointment Date'}
                                 placeholder="DD/MM/YYYY"
@@ -147,6 +190,7 @@ const ProofDelivery = ({ navigation }) => {
                                 marginHorizontal={24} // Adjusted marginHorizontal
                             />
                             <Input
+                                style={{ borderColor: errors.appointmentTime ? Colors.red : Colors.gray1 }}
                                 iconSource={IMAGES.time}
                                 title={'Appointment Time'}
                                 placeholder="Enter Time"
@@ -162,6 +206,7 @@ const ProofDelivery = ({ navigation }) => {
                     <View style={styles.dateTimeRow}>
                         <View style={styles.dateTimeRow}>
                             <Input
+                                style={{ borderColor: errors.checkInDate ? Colors.red : Colors.gray1 }}
                                 iconSource={IMAGES.date}
                                 title={'Check In Date'}
                                 placeholder="DD/MM/YYYY"
@@ -172,6 +217,7 @@ const ProofDelivery = ({ navigation }) => {
                                 marginHorizontal={24}
                             />
                             <Input
+                                style={{ borderColor: errors.checkInTime ? Colors.red : Colors.gray1 }}
                                 iconSource={IMAGES.time}
                                 title={'Check In Time'}
                                 placeholder="Enter Time"
@@ -183,8 +229,8 @@ const ProofDelivery = ({ navigation }) => {
                             />
                         </View>
                     </View>
-                    <View style={{marginTop:30}}>
-                    <CustomButton onPress={() => navigation.navigate("Expense")} title={'Submit'} marginHorizontal={24} />
+                    <View style={{ marginTop: 30 }}>
+                        <CustomButton onPress={handleSubmit} title={'Submit'} marginHorizontal={24} />
                     </View>
                 </View>
             </ScrollView>

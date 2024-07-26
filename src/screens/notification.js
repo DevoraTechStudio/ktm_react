@@ -75,8 +75,9 @@ const Notification = () => {
       /> */}
      
       <View style={{ marginHorizontal: 24 }}>
-      <Text style={{marginTop:15,fontFamily:Medium,fontSize:15,color:Colors.black}}>Today</Text>
+      <Text style={{marginTop:15,fontFamily:Medium,fontSize:15,color:Colors.black,marginBottom:15}}>Today</Text>
         <FlatList
+        bounces={false}
           data={chatData}
           renderItem={renderItem}
           keyExtractor={(item) => item.id}
@@ -117,13 +118,14 @@ const styles = StyleSheet.create({
     // fontWeight: 'bold',
     fontSize: 15,
     fontFamily: Medium,
+    color: Colors.black,
     // marginTop:5
     // backgroundColor: "pink",
   },
   message: {
     fontSize: 13,
     fontFamily: Regular,
-    marginTop: 8,
+    marginTop: 4,
     color:Colors.gray7,
     width: "88%",
     // backgroundColor: "red",

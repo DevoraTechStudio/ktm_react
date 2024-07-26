@@ -558,6 +558,9 @@
       name=":@@:react-native-date-picker::release"
       project=":react-native-date-picker"/>
   <library
+      name=":@@:react-native-document-picker::release"
+      project=":react-native-document-picker"/>
+  <library
       name=":@@:react-native-gesture-handler::release"
       project=":react-native-gesture-handler"/>
   <library

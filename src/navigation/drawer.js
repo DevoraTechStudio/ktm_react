@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, Text, StyleSheet, Image, TouchableOpacity, Modal } from "react-native";
+import { View, Text, StyleSheet, Image, TouchableOpacity } from "react-native";
 import {
   DrawerContentScrollView,
   DrawerItem,
@@ -22,13 +22,14 @@ import Drivers from "../screens/drivers";
 import Mapview from "../screens/mapview";
 import DocumentList from "../screens/documentList";
 import Chat from "../screens/chat";
+import Modal from 'react-native-modal';
 
 const Drawer = createDrawerNavigator();
 
 const CustomDrawerContent = (props) => {
   const [isModalVisible, setModalVisible] = useState(false);
   const [modalType, setModalType] = useState('');
-  
+
   const toggleModal = (type = '') => {
     setModalType(type);
     setModalVisible(!isModalVisible);
@@ -45,7 +46,7 @@ const CustomDrawerContent = (props) => {
   const { navigation } = props;
 
   return (
-    <DrawerContentScrollView  showsVerticalScrollIndicator={false} bounces={false} {...props}>
+    <DrawerContentScrollView showsVerticalScrollIndicator={false} bounces={false} {...props}>
       <View style={styles.profileContainer}>
         <View style={styles.profileInfo}>
           <TouchableOpacity
@@ -166,14 +167,52 @@ const CustomDrawerContent = (props) => {
           Log Out
         </Text>
       </TouchableOpacity>
-      <Modal
+      {/* <Modal
         transparent={true}
         visible={isModalVisible}
-        animationType="slide"
+        // animationType="slide"
         onRequestClose={toggleModal}
         
       >
         <View style={styles.modalOverlay}>
+          <View style={styles.modalContent}>
+            <Image source={IMAGES.logout1} style={styles.modalImage} />
+            <Text style={styles.modalTitle}>
+              {modalType === 'logout' ? 'Are You Sure You Want to Log Out Account?' : 'Are You Sure You Want to Delete Account?'}
+            </Text>
+            <Text style={styles.modalMessage}>
+              {modalType === 'logout' ? 'You will not be able to recover them afterwards.' : 'You will not be able to recover them afterwards.'}
+            </Text>
+            <View style={styles.modalActions}>
+              <TouchableOpacity style={styles.button} onPress={toggleModal}>
+                <Text style={styles.buttonText}>Cancel</Text>
+              </TouchableOpacity>
+              <TouchableOpacity style={[styles.button, styles.confirmButton]} onPress={handleAction}>
+                <Text style={[styles.buttonText, styles.confirmButtonText]}>
+                  {modalType === 'logout' ? 'Yes, Log Out' : 'Yes, Delete'}
+                </Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal> */}
+      <Modal
+        onBackdropPress={toggleModal}
+        onBackButtonPress={toggleModal}
+        animationIn={'zoomIn'}
+        animationOut={'zoomOut'}
+        isVisible={isModalVisible}
+        backdropOpacity={0.6}
+        style={{}}>
+        <View style={{
+          backgroundColor: Colors.white,
+          borderRadius: 10,
+          // marginHorizontal: 24,
+          position: 'absolute',
+          alignSelf: 'center',
+          flex: 1,
+          width: '90%',
+        }}>
           <View style={styles.modalContent}>
             <Image source={IMAGES.logout1} style={styles.modalImage} />
             <Text style={styles.modalTitle}>
@@ -305,12 +344,14 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
   },
   modalContent: {
-    backgroundColor: Colors.white,
-    borderRadius: 10,
+    justifyContent: 'center',
     alignItems: 'center',
+    // backgroundColor: Colors.white,
+    // borderRadius: 10,
+    // alignItems: 'center',
     paddingVertical: 15,
     paddingHorizontal: 24,
-    width: '80%',
+    // width: '80%',
   },
   modalImage: {
     height: 60,

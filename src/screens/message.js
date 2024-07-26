@@ -91,11 +91,17 @@ const Message=({route,navigation})=> {
         {...props}
         wrapperStyle={{
           right: {
+            // backgroundColor: 'transparent',
+            backgroundColor: Colors.white,
+          },
+          left: {
             backgroundColor: 'transparent',
+            // backgroundColor: '#F0F4FF',
           },
         }}
         bottomContainerStyle={{
           right: {
+            backgroundColor: Colors.white,
             // backgroundColor:'pink',
             // color:'pink'
           },
@@ -118,6 +124,7 @@ const Message=({route,navigation})=> {
             paddingHorizontal: 20,
             fontFamily:Regular,
             borderRadius: 15,
+            
           },
         }}
       />
@@ -181,7 +188,7 @@ const Message=({route,navigation})=> {
     );
   };
   return (
-    <SafeAreaView style={{flex:1}}>
+    <SafeAreaView style={{flex:1,backgroundColor:Colors.white}}>
    <Header back onback={()=>navigation.navigate('Chat')} title={item.name} />
     <GiftedChat
       messages={messages}

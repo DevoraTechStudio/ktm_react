@@ -42,7 +42,7 @@ const screens = () => {
       <NavigationContainer>
         <Stack.Navigator
           // initialRouteName="Order"
-          initialRouteName="DrawerScreen"
+          // initialRouteName="DrawerScreen"
           screenOptions={{ headerShown: false }}
         >
           <Stack.Screen name="Splash" component={Splash} />
