@@ -4,10 +4,14 @@ import { Colors } from './colors';
 import { RFValue } from 'react-native-responsive-fontsize';
 import { heightPercentageToDP } from 'react-native-responsive-screen';
 const { width, height } = Dimensions.get('screen');
-const Regular = 'WorkSans-Regular';
-const Medium = 'WorkSans-Medium';
-const Bold = 'WorkSans-Bold';
-const SemiBold = 'WorkSans-SemiBold';
+const Regular = 'Lexend-Regular';
+const Medium = 'Lexend-Medium';
+const Bold = 'Lexend-Bold';
+const SemiBold = 'Lexend-SemiBold';
+// const Regular = 'WorkSans-Regular';
+// const Medium = 'WorkSans-Medium';
+// const Bold = 'WorkSans-Bold';
+// const SemiBold = 'WorkSans-SemiBold';
 
 
 const textStyle = {

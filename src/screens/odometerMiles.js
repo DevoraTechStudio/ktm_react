@@ -24,63 +24,130 @@ import {
 } from "react-native-responsive-screen";
 
 const OdometerMiles = ({ navigation }) => {
-  const [frontImage, setFrontImage] = React.useState(null);
+  const [frontImage, setFrontImage] = useState(null);
   const [isSealed, setIsSealed] = useState(false);
   const [isPadlocked, setIsPadlocked] = useState(false);
+  const [odometerMiles, setOdometerMiles] = useState("");
+  const [temperature, setTemperature] = useState("");
+  const [errors, setErrors] = useState({
+    odometerMiles: "",
+    temperature: "",
+    frontImage: "",
+    checkboxes: "",
+  });
+
   const selectImage = () => {
     launchImageLibrary({ mediaType: "photo" }, (response) => {
       if (response.assets && response.assets.length > 0) {
         setFrontImage(response.assets[0].uri);
+        setErrors({ ...errors, frontImage: "" });
       }
     });
+  };
+
+  const validate = () => {
+    let valid = true;
+    let errors = {};
+
+    if (!odometerMiles) {
+      errors.odometerMiles = "Odometer Miles is required";
+      valid = false;
+    } else if (!temperature) {
+      errors.temperature = "Shipment Temperature is required";
+      valid = false;
+    } else if (!frontImage) {
+      errors.frontImage = "Image is required";
+      valid = false;
+    } else if (!isSealed && !isPadlocked) {
+      errors.checkboxes = "At least one checkbox must be selected";
+      valid = false;
+    }
+
+    setErrors(errors);
+    return valid;
+  };
+
+  const handleSubmit = () => {
+    if (validate()) {
+      navigation.navigate("MapViewScreen");
+    }
+  };
+
+  const handleOdometerChange = (text) => {
+    setOdometerMiles(text);
+    if (text) {
+      setErrors({ ...errors, odometerMiles: "" });
+    }
+  };
+
+  const handleTemperatureChange = (text) => {
+    setTemperature(text);
+    if (text) {
+      setErrors({ ...errors, temperature: "" });
+    }
+  };
+
+  const handleSealedChange = () => {
+    setIsSealed(!isSealed);
+    if (!isSealed || isPadlocked) {
+      setErrors({ ...errors, checkboxes: "" });
+    }
+  };
+
+  const handlePadlockedChange = () => {
+    setIsPadlocked(!isPadlocked);
+    if (isSealed || !isPadlocked) {
+      setErrors({ ...errors, checkboxes: "" });
+    }
   };
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
       <Header back title={"Pre-Trip Checklist"} />
-    
-        <View
-          style={{
-            flexDirection: "row",
-            alignItems: "center",
-            justifyContent: "space-between",
-            marginTop: 30,
-          }}
-        >
-          <Input
-            iconSource={IMAGES.timer}
-            width={widthPercentageToDP("70%")}
-            // value={formData.price}
-            // onChangeText={(txt) => handleChange('price', txt)}
-            validation={"*"}
-            title={"Odometer Miles"}
-               placeholder="Enter Odometer Miles"
-            // marginHorizontal={24}
+      <View
+        style={{
+          flexDirection: "row",
+          alignItems: "center",
+          justifyContent: "space-between",
+          marginTop: 30,
+        }}
+      >
+        <Input
+          iconSource={IMAGES.timer}
+          width={widthPercentageToDP("70%")}
+          value={odometerMiles}
+          onChangeText={handleOdometerChange}
+          validation={"*"}
+          title={"Odometer Miles"}
+          placeholder="Enter Odometer Miles"
+          error={errors.odometerMiles}
+        />
+        <TouchableOpacity onPress={selectImage}>
+          <Image
+            source={frontImage ? { uri: frontImage } : IMAGES.image}
+            style={{
+              height: heightPercentageToDP(6),
+              width: heightPercentageToDP(6),
+              borderRadius: 7,
+              right: 24,
+              top: 5,
+              borderWidth: 1,
+              borderColor: errors.frontImage ? Colors.red : Colors.border,
+            }}
           />
-          <TouchableOpacity>
-            <Image
-              source={IMAGES.image}
-              style={{
-                height: heightPercentageToDP(6),
-                width: heightPercentageToDP(6),
-                borderRadius: 7,
-                right: 24,
-                top: 5,
-              }}
-            />
-          </TouchableOpacity>
-        </View>
-        <View style={{  marginHorizontal: 24 }}>
+        </TouchableOpacity>
+      </View>
+      <View style={{ marginHorizontal: 24 }}>
         <Text
           style={{
             fontSize: 14,
             color: Colors.black,
             fontFamily: Medium,
+            marginTop: 5,
           }}
         >
           Shipment Temperature<Text style={{ color: Colors.red }}>*</Text>
         </Text>
-
         <View
           style={{
             backgroundColor: Colors.bluegray,
@@ -113,11 +180,21 @@ const OdometerMiles = ({ navigation }) => {
                 width: "85%",
               }}
               placeholder="Enter Temperature"
+              value={temperature}
+              onChangeText={handleTemperatureChange}
             />
-          <View style={{backgroundColor:'#E8EAEF',paddingVertical:6,borderRadius:5,paddingHorizontal:8}}>
-            <Text style={{color:Colors.black}}>°F</Text>
-          </View>
+            <View
+              style={{
+                backgroundColor: "#E8EAEF",
+                paddingVertical: 6,
+                borderRadius: 5,
+                paddingHorizontal: 8,
+              }}
+            >
+              <Text style={{ color: Colors.black }}>°F</Text>
             </View>
+          </View>
+
           <View
             style={{
               paddingVertical: RFValue(12),
@@ -137,11 +214,14 @@ const OdometerMiles = ({ navigation }) => {
             </Text>
           </View>
         </View>
+        {errors.temperature ? (
+          <Text style={styles.errorText}>{errors.temperature}</Text>
+        ) : null}
         <View style={{ marginTop: 20 }}>
           <View style={styles.checkboxContainer}>
             <CheckBox
               style={styles.checkbox}
-              onClick={() => setIsSealed(!isSealed)}
+              onClick={handleSealedChange}
               isChecked={isSealed}
               rightText={"Sealed"}
               rightTextStyle={styles.checkboxText}
@@ -152,7 +232,7 @@ const OdometerMiles = ({ navigation }) => {
           <View style={styles.checkboxContainer}>
             <CheckBox
               style={styles.checkbox}
-              onClick={() => setIsPadlocked(!isPadlocked)}
+              onClick={handlePadlockedChange}
               isChecked={isPadlocked}
               rightText={"Padlocked"}
               rightTextStyle={styles.checkboxText}
@@ -160,26 +240,13 @@ const OdometerMiles = ({ navigation }) => {
               uncheckedCheckBoxColor={Colors.primary}
             />
           </View>
+          {errors.checkboxes ? (
+            <Text style={styles.errorText}>{errors.checkboxes}</Text>
+          ) : null}
         </View>
-        {/* <View>
-                    <Image
-                        style={{ height: 171, width: 343, alignSelf: 'center', marginTop: 15, borderRadius: 7 }}
-                        resizeMode='stretch'
-                        source={frontImage ? { uri: frontImage } : IMAGES.miles}
-                    />
-                    {!frontImage && <TouchableOpacity
-                        style={{ position: 'absolute', top: RFValue(75), backgroundColor: Colors.primary, borderRadius: 7, alignSelf: 'center' }}
-                        onPress={() => selectImage('front')}
-                    >
-                        <Text style={{ color: Colors.white, paddingVertical: 10, paddingHorizontal: 30, fontFamily: Medium }}>Upload</Text>
-                    </TouchableOpacity>}
-                </View> */}
       </View>
       <View style={{ position: "absolute", bottom: 20, width: "100%" }}>
-        <CustomButton
-          title={"Submit"}
-          onPress={() => navigation.navigate("MapViewScreen")}
-        />
+        <CustomButton title={"Submit"} onPress={handleSubmit} />
       </View>
     </SafeAreaView>
   );
@@ -190,9 +257,6 @@ export default OdometerMiles;
 const styles = StyleSheet.create({
   checkboxContainer: {
     flexDirection: "row",
-    // alignItems: 'center',
-    // marginVertical: 10,
-    // backgroundColor:'red'
   },
   checkbox: {
     flex: 1,
@@ -201,6 +265,12 @@ const styles = StyleSheet.create({
   checkboxText: {
     fontSize: 14,
     color: Colors.black,
+    fontFamily: Regular,
+  },
+  errorText: {
+    color: Colors.red,
+    fontSize: 12,
+    marginTop: 5,
     fontFamily: Regular,
   },
 });

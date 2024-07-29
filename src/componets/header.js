@@ -34,13 +34,40 @@ const Header = ({
         style={[
           styles.container,
           {
-            paddingBottom: 15,
+            // paddingBottom: 15,
+            // backgroundColor:'red'
           },
         ]}
       >
+        {edit && (
+          <TouchableOpacity
+            onPress={onPress}
+            style={{
+              backgroundColor: Colors.primary,
+              paddingHorizontal: 15,
+              borderRadius: 7,
+              height: 35,
+              alignItems: "center",
+              justifyContent: "center",
+              position: "absolute",
+              right: 24,
+              // top: -2,
+            }}
+          >
+            <Text
+              style={{
+                fontSize: 15,
+                color: Colors.white,
+                fontFamily: SemiBold,
+              }}
+            >
+              {name}
+            </Text>
+          </TouchableOpacity>
+        )}
         {back && (
           <TouchableOpacity
-          onPress={onback || (() => navigation.goBack())}
+            onPress={onback || (() => navigation.goBack())}
 
             style={{
               borderWidth: 1,
@@ -72,32 +99,7 @@ const Header = ({
         >
           {title}
         </Text>
-        {edit && (
-          <TouchableOpacity
-            onPress={onPress}
-            style={{
-              backgroundColor: Colors.primary,
-              paddingHorizontal: 15,
-              borderRadius: 7,
-              height: 35,
-              alignItems: "center",
-              justifyContent: "center",
-              position: "absolute",
-              right: 24,
-              top: -2,
-            }}
-          >
-            <Text
-              style={{
-                fontSize: 15,
-                color: Colors.white,
-                fontFamily: SemiBold,
-              }}
-            >
-              {name}
-            </Text>
-          </TouchableOpacity>
-        )}
+
         {plus && (
           <TouchableOpacity
             style={{
@@ -114,7 +116,7 @@ const Header = ({
               style={{
                 height: 30,
                 width: 30,
-                resizeMode:'stretch'
+                resizeMode: 'stretch'
               }}
             />
           </TouchableOpacity>

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, SafeAreaView, ScrollView, StyleSheet, Image, TouchableOpacity } from 'react-native';
+import { View, SafeAreaView, ScrollView, StyleSheet, Image, TouchableOpacity, Text } from 'react-native';
 import { heightPercentageToDP, widthPercentageToDP as wp } from 'react-native-responsive-screen';
 import Header from '../componets/header';
 import CustomButton from '../componets/button';
@@ -28,14 +28,17 @@ const ProofDelivery = ({ navigation }) => {
         selectedImage: null,
         selectedImage2: null,
         selectedImage3: null,
-
     });
     const [errors, setErrors] = useState({});
+
     const handleChange = (name, value) => {
         setFormData({ ...formData, [name]: value });
+        if (errors[name]) {
+            setErrors({ ...errors, [name]: '' }); // Clear error if value changes
+        }
     };
 
-    const openGallery = () => {
+    const openGallery = (imageKey) => {
         const options = {
             title: 'Image Picker',
             mediaType: 'photo',
@@ -44,41 +47,17 @@ const ProofDelivery = ({ navigation }) => {
 
         launchImageLibrary(options, (response) => {
             if (!response.didCancel && response.assets) {
-                setFormData({ ...formData, selectedImage: response.assets[0].uri });
+                setFormData({ ...formData, [imageKey]: response.assets[0].uri });
+                setErrors({ ...errors, [imageKey]: '' }); // Clear error if image is selected
             }
         });
     };
-    const openGallery2 = () => {
-        const options = {
-            title: 'Image Picker',
-            mediaType: 'photo',
-            quality: 0.5,
-        };
 
-        launchImageLibrary(options, (response) => {
-            if (!response.didCancel && response.assets) {
-                setFormData({ ...formData, selectedImage2: response.assets[0].uri });
-            }
-        });
-    };
-    const openGallery3 = () => {
-        const options = {
-            title: 'Image Picker',
-            mediaType: 'photo',
-            quality: 0.5,
-        };
-
-        launchImageLibrary(options, (response) => {
-            if (!response.didCancel && response.assets) {
-                setFormData({ ...formData, selectedImage3: response.assets[0].uri });
-            }
-        });
-    };
     const validate = () => {
         const newErrors = {};
+    
         if (!formData.address) {
             newErrors.address = 'Delivery Address is required';
-      
         } else if (!formData.price) {
             newErrors.price = 'Description is required';
         } else if (!formData.price1) {
@@ -100,8 +79,11 @@ const ProofDelivery = ({ navigation }) => {
         } else if (!formData.checkInTime) {
             newErrors.checkInTime = 'Check In Time is required';
         }
+    
         return newErrors;
     };
+    
+
     const handleSubmit = () => {
         const validationErrors = validate();
         if (Object.keys(validationErrors).length > 0) {
@@ -116,9 +98,7 @@ const ProofDelivery = ({ navigation }) => {
             <Header back title={"Proof Of Delivery (Point 1)"} />
             <ScrollView contentContainerStyle={styles.scrollView}>
                 <View style={styles.formContainer}>
-
                     <Input
-                        // iconSource={IMAGES.location2}
                         title={'Delivery Address'}
                         placeholder="Enter Delivery Address"
                         value={formData.address}
@@ -127,10 +107,8 @@ const ProofDelivery = ({ navigation }) => {
                         marginHorizontal={24}
                         error={errors.address}
                     />
-
                     <View style={styles.priceImageRow}>
                         <Input
-                            // iconSource={IMAGES.dollar2}
                             width={wp('70%')}
                             value={formData.price}
                             onChangeText={(txt) => handleChange('price', txt)}
@@ -140,13 +118,12 @@ const ProofDelivery = ({ navigation }) => {
                             marginHorizontal={24}
                             error={errors.price}
                         />
-                        <TouchableOpacity onPress={openGallery}>
-                            <Image source={formData.selectedImage ? { uri: formData.selectedImage } : IMAGES.image} style={[styles.cameraImage,{borderColor: errors.selectedImage ? Colors.red : Colors.gray1,borderWidth:1}]} />
+                        <TouchableOpacity onPress={() => openGallery('selectedImage')}>
+                            <Image source={formData.selectedImage ? { uri: formData.selectedImage } : IMAGES.image} style={[styles.cameraImage, { borderColor: errors.selectedImage ? Colors.red : Colors.gray1, borderWidth: 1 }]} />
                         </TouchableOpacity>
                     </View>
                     <View style={styles.priceImageRow}>
                         <Input
-                            // iconSource={IMAGES.dollar2}
                             width={wp('70%')}
                             value={formData.price1}
                             onChangeText={(txt) => handleChange('price1', txt)}
@@ -156,13 +133,12 @@ const ProofDelivery = ({ navigation }) => {
                             marginHorizontal={24}
                             error={errors.price1}
                         />
-                        <TouchableOpacity onPress={openGallery2}>
-                            <Image source={formData.selectedImage2 ? { uri: formData.selectedImage2 } : IMAGES.image} style={[styles.cameraImage,{borderColor: errors.selectedImage2 ? Colors.red : Colors.gray1,borderWidth:1}]} />
+                        <TouchableOpacity onPress={() => openGallery('selectedImage2')}>
+                            <Image source={formData.selectedImage2 ? { uri: formData.selectedImage2 } : IMAGES.image} style={[styles.cameraImage, { borderColor: errors.selectedImage2 ? Colors.red : Colors.gray1, borderWidth: 1 }]} />
                         </TouchableOpacity>
                     </View>
                     <View style={styles.priceImageRow}>
                         <Input
-                            iconSource={IMAGES.person}
                             width={wp('70%')}
                             value={formData.price2}
                             onChangeText={(txt) => handleChange('price2', txt)}
@@ -172,8 +148,8 @@ const ProofDelivery = ({ navigation }) => {
                             marginHorizontal={24}
                             error={errors.price2}
                         />
-                        <TouchableOpacity onPress={openGallery3}>
-                            <Image source={formData.selectedImage3 ? { uri: formData.selectedImage3 } : IMAGES.image} style={[styles.cameraImage,{borderColor: errors.selectedImage3 ? Colors.red : Colors.gray1,borderWidth:1}]} />
+                        <TouchableOpacity onPress={() => openGallery('selectedImage3')}>
+                            <Image source={formData.selectedImage3 ? { uri: formData.selectedImage3 } : IMAGES.image} style={[styles.cameraImage, { borderColor: errors.selectedImage3 ? Colors.red : Colors.gray1, borderWidth: 1 }]} />
                         </TouchableOpacity>
                     </View>
                     <View style={styles.dateTimeRow}>
@@ -187,7 +163,7 @@ const ProofDelivery = ({ navigation }) => {
                                 onChangeText={(text) => handleChange('appointmentDate', text)}
                                 validation={'*'}
                                 width={wp('40%')}
-                                marginHorizontal={24} // Adjusted marginHorizontal
+                                marginHorizontal={24}
                             />
                             <Input
                                 style={{ borderColor: errors.appointmentTime ? Colors.red : Colors.gray1 }}
@@ -198,10 +174,9 @@ const ProofDelivery = ({ navigation }) => {
                                 onChangeText={(text) => handleChange('appointmentTime', text)}
                                 validation={'*'}
                                 width={wp('40%')}
-                                marginHorizontal={5} // Adjusted marginHorizontal
+                                marginHorizontal={5}
                             />
                         </View>
-
                     </View>
                     <View style={styles.dateTimeRow}>
                         <View style={styles.dateTimeRow}>
@@ -256,25 +231,19 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        // marginVertical: 10,
-        // paddingHorizontal: 24, // Added paddingHorizontal to maintain spacing
     },
     priceImageRow: {
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        // marginVertical: 10,
-        // paddingHorizontal: 24, // Added paddingHorizontal to maintain spacing
     },
     cameraImage: {
         height: heightPercentageToDP(6),
         width: heightPercentageToDP(6),
         borderRadius: 7,
         right: 24,
-        top: 5
-        // marginHorizontal:24
+        top: 5,
     },
 });
 
 export default ProofDelivery;
-

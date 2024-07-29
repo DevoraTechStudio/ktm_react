@@ -107,7 +107,7 @@ const Profile = ({ navigation }) => {
         style={{
           position: "absolute",
           marginHorizontal: 24,
-          top: Platform.OS == 'ios' ? height >= 700 ? 50 : 40:48,
+          top: Platform.OS == 'ios' ? height >= 700 ? 50 : 40 : 48,
           flexDirection: "row",
           alignItems: "center", zIndex: 30
         }}

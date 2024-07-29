@@ -92,7 +92,11 @@ const LeaveForm = () => {
                             width={wp('40%')}
                             marginHorizontal={5} 
                             value={startTime}
-                            onChangeText={setStartTime}
+                            onChangeText={(text) => {
+                                setStartTime(text);
+                                setErrors((prevErrors) => ({ ...prevErrors, startTime: null }));
+                            }}
+                            // onChangeText={setStartTime}
                             // error={errors.startTime}
                         />
                     </View>
@@ -118,7 +122,11 @@ const LeaveForm = () => {
                             title={'End Time'}
                             placeholder="Enter Time"
                             value={endTime}
-                        onChangeText={setEndTime}
+                            onChangeText={(text) => {
+                                setEndTime(text);
+                                setErrors((prevErrors) => ({ ...prevErrors, endTime: null }));
+                            }}
+                        // onChangeText={setEndTime}
                             // value={formData.checkInTime}
                             // onChangeText={(text) => handleChange('checkInTime', text)}
                             validation={'*'}
@@ -173,8 +181,12 @@ const LeaveForm = () => {
                     title="Leave Reason"
                     placeholder="Type here...."
                     value={reason}
-                    onChangeText={setReason}
+                    // onChangeText={setReason}
                     error={errors.reason}
+                    onChangeText={(text) => {
+                        setReason(text);
+                        setErrors((prevErrors) => ({ ...prevErrors, reason: null }));
+                    }}
                 />
             </View>
             <TouchableOpacity style={styles.submitButton} onPress={handleSubmit}>

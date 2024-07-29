@@ -13,9 +13,13 @@
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		1739457047F44C378A4BF6F4 /* WorkSans-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 59195040A7584C49AD97AE79 /* WorkSans-SemiBold.ttf */; };
+		24ED7BC594914164981A15CC /* Lexend-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2C49FC00A47C4913BF55FEC3 /* Lexend-Medium.ttf */; };
+		3C67BCC6FD6244E2B6AFB48B /* Lexend-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = D65E4D0D48D544D6AD68056F /* Lexend-SemiBold.ttf */; };
+		43AA3ADE7F5D426E9352089C /* Lexend-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 2C66104E293D480CA74A6D46 /* Lexend-Regular.ttf */; };
 		5BDC887193E04E66BAA96E08 /* WorkSans-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0DA97FCAE581473883D92443 /* WorkSans-Regular.ttf */; };
 		7699B88040F8A987B510C191 /* libPods-KTM-KTMTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 19F6CBCC0A4E27FBF8BF4A61 /* libPods-KTM-KTMTests.a */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		8E1EE4806786410A808ADAC3 /* Lexend-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 36E66F4839DD473296DA1887 /* Lexend-Bold.ttf */; };
 		B1B1443438764895BD7A85C6 /* WorkSans-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7FCA66AD106E40B191672CBA /* WorkSans-Bold.ttf */; };
 		BCA5DEBCC59A4E8B32E89B58 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 681F254E6BF5C35B737AC95B /* PrivacyInfo.xcprivacy */; };
 		F45CB1B73AD4428195E0FE7C /* WorkSans-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4133D5CDB2AF49BF88969574 /* WorkSans-Medium.ttf */; };
@@ -44,6 +48,9 @@
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = KTM/main.m; sourceTree = "<group>"; };
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = KTM/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		19F6CBCC0A4E27FBF8BF4A61 /* libPods-KTM-KTMTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-KTM-KTMTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		2C49FC00A47C4913BF55FEC3 /* Lexend-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Lexend-Medium.ttf"; path = "../src/assets/fonts/Lexend-Medium.ttf"; sourceTree = "<group>"; };
+		2C66104E293D480CA74A6D46 /* Lexend-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Lexend-Regular.ttf"; path = "../src/assets/fonts/Lexend-Regular.ttf"; sourceTree = "<group>"; };
+		36E66F4839DD473296DA1887 /* Lexend-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Lexend-Bold.ttf"; path = "../src/assets/fonts/Lexend-Bold.ttf"; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-KTM.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-KTM.debug.xcconfig"; path = "Target Support Files/Pods-KTM/Pods-KTM.debug.xcconfig"; sourceTree = "<group>"; };
 		4133D5CDB2AF49BF88969574 /* WorkSans-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "WorkSans-Medium.ttf"; path = "../src/assets/fonts/WorkSans-Medium.ttf"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-KTM.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-KTM.release.xcconfig"; path = "Target Support Files/Pods-KTM/Pods-KTM.release.xcconfig"; sourceTree = "<group>"; };
@@ -54,6 +61,7 @@
 		7FCA66AD106E40B191672CBA /* WorkSans-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "WorkSans-Bold.ttf"; path = "../src/assets/fonts/WorkSans-Bold.ttf"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = KTM/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		89C6BE57DB24E9ADA2F236DE /* Pods-KTM-KTMTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-KTM-KTMTests.release.xcconfig"; path = "Target Support Files/Pods-KTM-KTMTests/Pods-KTM-KTMTests.release.xcconfig"; sourceTree = "<group>"; };
+		D65E4D0D48D544D6AD68056F /* Lexend-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Lexend-SemiBold.ttf"; path = "../src/assets/fonts/Lexend-SemiBold.ttf"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
@@ -101,6 +109,10 @@
 				4133D5CDB2AF49BF88969574 /* WorkSans-Medium.ttf */,
 				0DA97FCAE581473883D92443 /* WorkSans-Regular.ttf */,
 				59195040A7584C49AD97AE79 /* WorkSans-SemiBold.ttf */,
+				36E66F4839DD473296DA1887 /* Lexend-Bold.ttf */,
+				2C49FC00A47C4913BF55FEC3 /* Lexend-Medium.ttf */,
+				2C66104E293D480CA74A6D46 /* Lexend-Regular.ttf */,
+				D65E4D0D48D544D6AD68056F /* Lexend-SemiBold.ttf */,
 			);
 			name = Resources;
 			sourceTree = "<group>";
@@ -273,6 +285,10 @@
 				F45CB1B73AD4428195E0FE7C /* WorkSans-Medium.ttf in Resources */,
 				5BDC887193E04E66BAA96E08 /* WorkSans-Regular.ttf in Resources */,
 				1739457047F44C378A4BF6F4 /* WorkSans-SemiBold.ttf in Resources */,
+				8E1EE4806786410A808ADAC3 /* Lexend-Bold.ttf in Resources */,
+				24ED7BC594914164981A15CC /* Lexend-Medium.ttf in Resources */,
+				43AA3ADE7F5D426E9352089C /* Lexend-Regular.ttf in Resources */,
+				3C67BCC6FD6244E2B6AFB48B /* Lexend-SemiBold.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -624,7 +640,10 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = "$(inherited)  ";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;
@@ -696,7 +715,10 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = "$(inherited)  ";
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					" ",
+				);
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;

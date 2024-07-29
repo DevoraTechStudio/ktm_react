@@ -579,6 +579,14 @@ const Delivery = ({ navigation }) => {
         </View>
         <CustomButton onPress={toggleModal} title={"Submit"} marginTop={20} />
       </Modal>
+      <DatePicker
+        modal
+        open={isDatePickerVisible}
+        date={date}
+        mode="date"
+        onConfirm={(selectedDate) => handleConfirmDate(selectedDate)}
+        onCancel={() => setDatePickerVisible(false)}
+      />
     </SafeAreaView>
   );
 };

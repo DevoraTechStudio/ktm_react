@@ -101,4 +101,5 @@ export const IMAGES = {
     deleted:require('../assets/images/deleted.png'),
     backtruck:require('../assets/images/backtruck.png'),
     mail:require('../assets/images/mail.png'),
+    gallary:require('../assets/images/gallary.png'),
 }

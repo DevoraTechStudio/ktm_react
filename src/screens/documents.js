@@ -27,6 +27,7 @@ const Documents = () => {
   const [selectedOption, setSelectedOption] = useState("Trip Documents");
   const [isModalVisible11, setModalVisible1] = useState(false);
   const [isModalVisible, setModalVisible] = useState(false);
+  const [isModalVisible2, setModalVisible2] = useState(false);
   const [selectedImage, setSelectedImage] = useState([]);
   const [selectedImage1, setSelectedImage1] = useState([]);
   const [selectedImage2, setSelectedImage2] = useState([]);
@@ -53,6 +54,9 @@ const Documents = () => {
   };
   const toggleModal = () => {
     setModalVisible(!isModalVisible);
+  };
+  const toggleModal2 = () => {
+    setModalVisible2(!isModalVisible2);
   };
   const openGallery = () => {
     const options = {
@@ -124,7 +128,7 @@ const Documents = () => {
   const Imagesview = (index, item) => (
     <View
       key={index}
-      // style={[styles.documentContainer, { marginLeft: 15 }]}
+    // style={[styles.documentContainer, { marginLeft: 15 }]}
     >
       <Image
         style={[styles.documentContainer, { marginLeft: 15 }]}
@@ -167,7 +171,8 @@ const Documents = () => {
             >
               <TouchableOpacity
                 // onPress={openGallery}
-                onPress={handleDocumentSelection}
+                // onPress={handleDocumentSelection}
+                onPress={toggleModal2}
                 style={styles.documentContainer}
               >
                 <Image
@@ -202,6 +207,10 @@ const Documents = () => {
                 {selectedImage1.slice(0, 2).map((item, index) => (
                   <>{Imagesview(index, item)}</>
                 ))}
+              {/* {fileResponse&&  <Image
+        style={[styles.documentContainer, { marginLeft: 15 }]}
+        source={{ uri: fileResponse[0].uri }}
+      />} */}
               </ScrollView>
             </ScrollView>
           </View>
@@ -321,11 +330,12 @@ const Documents = () => {
         presentationStyle: "fullScreen",
       });
       setFileResponse(response);
+      console.log('response',response);
     } catch (err) {
       if (DocumentPicker.isCancel(err)) {
-        console.warn("Canceled");
+        // console.warn("Canceled");
       } else {
-        console.warn(err);
+        // console.warn(err);
       }
     }
   }, []);
@@ -337,7 +347,7 @@ const Documents = () => {
             style={[
               styles.optionButton,
               selectedOption === "Trip Documents" &&
-                styles.selectedOptionButton,
+              styles.selectedOptionButton,
             ]}
             onPress={() => handleOption("Trip Documents")}
           >
@@ -345,7 +355,7 @@ const Documents = () => {
               style={[
                 styles.optionButtonText,
                 selectedOption === "Trip Documents" &&
-                  styles.selectedOptionButtonText,
+                styles.selectedOptionButtonText,
               ]}
             >
               Trip Documents
@@ -362,7 +372,7 @@ const Documents = () => {
               style={[
                 styles.optionButtonText,
                 selectedOption === "Expenses" &&
-                  styles.selectedOptionButtonText,
+                styles.selectedOptionButtonText,
               ]}
             >
               Expenses
@@ -413,6 +423,48 @@ const Documents = () => {
           </>
         )}
       </View>
+      <Modal
+        isVisible={isModalVisible2}
+        onBackdropPress={toggleModal2}
+        style={styles.modal}
+      >
+        <View style={styles.modalContent}>
+          <View
+            style={{ flexDirection: "row", justifyContent: "space-between" }}
+          >
+            <Text style={styles.modalTitle}>More Option</Text>
+            <TouchableOpacity style={styles.closeButton} onPress={toggleModal2}>
+              <Image source={IMAGES.close} style={styles.closeIcon} />
+            </TouchableOpacity>
+          </View>
+
+          <View
+            style={{ borderBottomWidth: 1, borderBottomColor: Colors.border }}
+          >
+            <View style={styles.modalContent2}>
+              <TouchableOpacity
+                onPress={handleDocumentSelection}
+                style={styles.row}
+              >
+                <Image
+                  style={styles.icon}
+                  tintColor={Colors.primary}
+                  source={IMAGES.document}
+                />
+                <Text style={styles.modalAction2}>Document</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+
+          <View style={styles.modalContent2}>
+            <TouchableOpacity style={styles.row} onPress={openGallery}>
+              <Image style={styles.icon} source={IMAGES.gallary} />
+              <Text style={styles.modalAction2}>Gallery</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+        {/* <CustomButton onPress={addExpense} title={"Submit"} /> */}
+      </Modal>
       <Modal
         isVisible={isModalVisible}
         onBackdropPress={toggleModal}
@@ -470,7 +522,6 @@ const Documents = () => {
             </TouchableOpacity>
           </View>
         </View>
-
         {/* <CustomButton onPress={addExpense} title={"Submit"} /> */}
       </Modal>
       <Modal
@@ -648,7 +699,7 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 15,
     fontFamily: SemiBold,
-    color:Colors.black
+    color: Colors.black
   },
   closeButton: {
     borderWidth: 1,
@@ -737,8 +788,8 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   icon: {
-    height: 20,
-    width: 20,
+    height: 22,
+    width: 22,
     marginTop: 10,
   },
 });
