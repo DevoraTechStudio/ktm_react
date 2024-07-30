@@ -555,6 +555,12 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
+      name=":@@:react-native-async-storage_async-storage::release"
+      project=":react-native-async-storage_async-storage"/>
+  <library
+      name=":@@:react-native-community_geolocation::release"
+      project=":react-native-community_geolocation"/>
+  <library
       name=":@@:react-native-date-picker::release"
       project=":react-native-date-picker"/>
   <library
@@ -566,6 +572,9 @@
   <library
       name=":@@:react-native-image-picker::release"
       project=":react-native-image-picker"/>
+  <library
+      name=":@@:react-native-permissions::release"
+      project=":react-native-permissions"/>
   <library
       name=":@@:react-native-reanimated::release"
       project=":react-native-reanimated"/>
@@ -984,6 +993,58 @@
       jars="/Users/dreamworld/.gradle/caches/transforms-4/d37e0c7a429b4c7e9cbac0785694fddb/transformed/jetified-viewpager2-1.0.0/jars/classes.jar"
       resolved="androidx.viewpager2:viewpager2:1.0.0"
       folder="/Users/dreamworld/.gradle/caches/transforms-4/d37e0c7a429b4c7e9cbac0785694fddb/transformed/jetified-viewpager2-1.0.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.android.gms:play-services-location:21.0.1@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/26a59c2e1de2073c67f43ee5037ba912/transformed/jetified-play-services-location-21.0.1/jars/classes.jar"
+      resolved="com.google.android.gms:play-services-location:21.0.1"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/26a59c2e1de2073c67f43ee5037ba912/transformed/jetified-play-services-location-21.0.1"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.android.gms:play-services-base:18.1.0@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/7ad13f17ac8553c715ee80bbbbc3bea4/transformed/jetified-play-services-base-18.1.0/jars/classes.jar"
+      resolved="com.google.android.gms:play-services-base:18.1.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/7ad13f17ac8553c715ee80bbbbc3bea4/transformed/jetified-play-services-base-18.1.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.android.gms:play-services-tasks:18.0.2@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/22757c2251628ac93418362e6e204073/transformed/jetified-play-services-tasks-18.0.2/jars/classes.jar"
+      resolved="com.google.android.gms:play-services-tasks:18.0.2"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/22757c2251628ac93418362e6e204073/transformed/jetified-play-services-tasks-18.0.2"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.android.gms:play-services-basement:18.1.0@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/00150cd70720bdb693c4f4108748c0eb/transformed/jetified-play-services-basement-18.1.0/jars/classes.jar"
+      resolved="com.google.android.gms:play-services-basement:18.1.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/00150cd70720bdb693c4f4108748c0eb/transformed/jetified-play-services-basement-18.1.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"

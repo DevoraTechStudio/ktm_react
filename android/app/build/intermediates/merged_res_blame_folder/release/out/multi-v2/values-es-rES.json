@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.ktm.app-mergeReleaseResources-41:/values-es-rES/values-es-rES.xml",
+            "outputFile": "com.ktm.app-mergeReleaseResources-43:/values-es-rES/values-es-rES.xml",
             "map": [
                 {
                     "source": "/Users/dreamworld/.gradle/caches/transforms-4/a98d7cbf98d00779946d0ddec1d0b47b/transformed/jetified-react-android-0.74.2-release/res/values-es-rES/values-es-rES.xml",

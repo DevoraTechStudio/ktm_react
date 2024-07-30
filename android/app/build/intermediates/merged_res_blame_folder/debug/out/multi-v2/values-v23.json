@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.ktm.app-mergeDebugResources-40:/values-v23/values-v23.xml",
+            "outputFile": "com.ktm.app-mergeDebugResources-42:/values-v23/values-v23.xml",
             "map": [
                 {
                     "source": "/Users/dreamworld/.gradle/caches/transforms-4/304830fd2e85e3cc4cde45757153e0af/transformed/cardview-1.0.0/res/values-v23/values-v23.xml",

@@ -1,5 +1,5 @@
 
-import { Dimensions, Image, KeyboardAvoidingView, StatusBar, StyleSheet, Text, View, Platform, ScrollView } from 'react-native';
+import { Dimensions, Image, KeyboardAvoidingView, StatusBar, StyleSheet, Text, View, Platform, ScrollView, Alert } from 'react-native';
 import React, { useState } from 'react';
 import { IMAGES } from '../constant/images';
 import { Medium, bottamText } from '../constant/styles';
@@ -9,6 +9,10 @@ import Input from '../componets/input';
 import CustomButton from '../componets/button';
 import { widthPercentageToDP } from 'react-native-responsive-screen';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import api from '../api/apiCall';
+import { storeData } from '../utils/storeData';
+
 
 const { width, height } = Dimensions.get('window');
 
@@ -46,8 +50,28 @@ const Login = ({ navigation }) => {
     }
 
     if (valid) {
-      navigation.navigate("DrawerScreen");
+       handleLoginApi();
+      // navigation.navigate("DrawerScreen");
       // navigation.navigate("Home");
+    }
+
+  };
+
+  const handleLoginApi = async () => {
+    const requestData = { email: email, password: password };
+
+    try {
+      const res = await api.login(requestData);
+      console.log(res.data, "@@@@@@@@@@@@", requestData);
+      if (res.data.success) {
+        
+        navigation.replace("DrawerScreen");
+      await  storeData('DriverData',res.data.driver)
+      } else {
+        Alert.alert(res.data.message)
+      }
+    } catch (err) {
+      console.log('error', err);
     }
   };
 

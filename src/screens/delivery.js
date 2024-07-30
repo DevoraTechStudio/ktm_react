@@ -441,14 +441,14 @@ const Delivery = ({ navigation }) => {
         endimage={IMAGES.hdate}
         plus={toggleModal}
       />
-      <DatePicker
+      {/* <DatePicker
         modal
         open={isDatePickerVisible}
         date={date}
         mode="date"
         onConfirm={(selectedDate) => handleConfirmDate(selectedDate)}
         onCancel={() => setDatePickerVisible(false)}
-      />
+      /> */}
       {/* <ScrollView horizontal showsHorizontalScrollIndicator={false}>
         <View style={styles.optionsContainer}>
           {options.map((option, index) => (
@@ -497,48 +497,6 @@ const Delivery = ({ navigation }) => {
               <Image source={IMAGES.close} style={styles.closeIcon} />
             </TouchableOpacity>
           </View>
-          {/* <View style={styles.priceImageRow}>
-          </View> */}
-          {/* <View style={styles.dateTimeRow}>
-            <View style={styles.dateTimeRow}>
-              <TouchableOpacity onPress={() => setDatePickerVisible(true)}>
-                <Input
-                  title={"Select Date"}
-                  placeholder="DD/MM/YYYY"
-                  value={newExpense.date1}
-                  onChangeText={(txt) =>
-                    setNewExpense({ ...newExpense, date1: txt })
-                  }
-                  height={widthPercentageToDP("11%")}
-                  width={widthPercentageToDP("35%")}
-                  marginHorizontal={24}
-                  onFocus={() => {
-                    setDatePickerVisible(true);
-                  }}
-                />
-              </TouchableOpacity>
-              <Text style={[styles.modalTitle2, {}]}>To</Text>
-              <TouchableOpacity onPress={() => setDatePickerVisible(true)}>
-                <Input
-                  // iconSource={IMAGES.time}
-                  title={"Select Date"}
-                  placeholder="DD/MM/YYYY"
-                  // value={newExpense.date2}
-                  value={newExpense.selectedDateField}
-                  onChangeText={(txt) =>
-                    setNewExpense({ ...newExpense, document: txt })
-                  }
-                  height={widthPercentageToDP("11%")}
-                  width={widthPercentageToDP("35%")}
-                  marginHorizontal={30}
-                  onFocus={() => {
-                    setDatePickerVisible(true);
-                    setNewExpense("date2");
-                  }}
-                />
-              </TouchableOpacity>
-            </View>
-          </View> */}
           <View style={styles.dateTimeRow}>
             <TouchableOpacity >
               {/* <Input
@@ -557,11 +515,14 @@ const Delivery = ({ navigation }) => {
                 <DateInput 
                             title="Select Date" 
                             value={formData.checkInDate}
-                            onChange={(date) => handleChange('checkInDate', date)}
-                            width={133}
+                            // onChange={(date) => handleChange('checkInDate', date)}
+                            width={'100%'}
                             marginHorizontal={15}
                             // marginBottom={5}
                             // error={errors.checkInDate}
+                            style={{
+                              borderColor: formData.checkInDate ? 'defaultBorderColor' : 'red',
+                          }}
                         />
             </TouchableOpacity>
             <Text style={styles.modalTitle2}>To</Text>
@@ -573,7 +534,7 @@ const Delivery = ({ navigation }) => {
                 placeholder="DD/MM/YYYY"
                 value={formData.checkInDate}
                 onChangeText={(text) => handleChange('checkInDate', text)}
-                width={133}
+                width={'100%'}
                 marginHorizontal={15}
               />
             </TouchableOpacity>

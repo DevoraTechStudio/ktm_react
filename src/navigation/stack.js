@@ -32,6 +32,7 @@ import nextStop from "../screens/nextStop";
 import NextStop from "../screens/nextStop";
 import Drivers from "../screens/drivers";
 import Chat from "../screens/chat";
+import Auth from "../screens/auth";
 // import ProofDelivery from '../screens/proofdelivery';
 
 const Stack = createNativeStackNavigator();
@@ -41,11 +42,12 @@ const screens = () => {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <NavigationContainer>
         <Stack.Navigator
-          initialRouteName="DrawerScreen"
+          initialRouteName="Auth"
           // initialRouteName="DrawerScreen"
           screenOptions={{ headerShown: false }}
         >
           <Stack.Screen name="Splash" component={Splash} />
+          <Stack.Screen name="Auth" component={Auth} />
           <Stack.Screen name="Started" component={Started} />
           <Stack.Screen name="Login" component={Login} />
           <Stack.Screen

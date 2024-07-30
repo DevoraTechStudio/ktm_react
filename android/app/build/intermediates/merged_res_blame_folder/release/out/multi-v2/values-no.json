@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.ktm.app-mergeReleaseResources-41:/values-no/values-no.xml",
+            "outputFile": "com.ktm.app-mergeReleaseResources-43:/values-no/values-no.xml",
             "map": [
                 {
-                    "source": "/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/release/values-no/values-no.xml",
+                    "source": "/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/release/values-no/values-no.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4",

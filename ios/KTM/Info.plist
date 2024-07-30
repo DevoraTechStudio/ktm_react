@@ -60,5 +60,10 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Your message to the user explaining why you need their location</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>Your message to the user explaining why you need their location</string>
+
 </dict>
 </plist>

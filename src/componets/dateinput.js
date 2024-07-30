@@ -14,7 +14,7 @@ import { Medium, Regular } from "../constant/styles";
 import { IMAGES } from "../constant/images";
 import { heightPercentageToDP, widthPercentageToDP } from "react-native-responsive-screen";
 
-const DateInput = ({ title, validation,error, value, onChange,width ,iconSource,marginHorizontal,marginBotto}) => {
+const DateInput = ({ title, validation, value, onChange,width ,iconSource,marginHorizontal,borderColor}) => {
   const [open, setOpen] = useState(false);
   const [date, setDate] = useState(null);
   const [isFocused, setIsFocused] = useState(false);
@@ -36,7 +36,7 @@ const DateInput = ({ title, validation,error, value, onChange,width ,iconSource,
           </Text>
         </View>
         <TouchableOpacity
-          style={[styles.dateInput,{width: width ? width : 159}]}
+          style={[styles.dateInput,{width: width ? width : 159,borderColor:borderColor ? borderColor : Colors.border}]}
           onPress={() => setOpen(true)}
         >
           {iconSource && (
@@ -44,7 +44,6 @@ const DateInput = ({ title, validation,error, value, onChange,width ,iconSource,
             source={iconSource}
             style={[
               styles.dateIcon,
-              { tintColor: isFocused ? Colors.primary : Colors.gray7 },
             ]}
           />
         )}
@@ -93,7 +92,7 @@ const styles = StyleSheet.create({
     height: heightPercentageToDP(6),
     borderWidth: 1,
     borderRadius: 10,
-    borderColor: Colors.border,
+    // borderColor: Colors.border,
     marginTop: 5,
     alignItems: "center",
     flexDirection: "row",

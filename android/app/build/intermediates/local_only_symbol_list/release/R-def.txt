@@ -44,6 +44,7 @@ drawable src_assets_images_f
 drawable src_assets_images_filter
 drawable src_assets_images_flag
 drawable src_assets_images_form
+drawable src_assets_images_gallary
 drawable src_assets_images_graph
 drawable src_assets_images_hdate
 drawable src_assets_images_home

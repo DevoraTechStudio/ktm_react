@@ -20,6 +20,8 @@ import {
 } from "react-native";
 import { heightPercentageToDP } from "react-native-responsive-screen";
 import { launchImageLibrary } from "react-native-image-picker";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { clearAllData } from "../utils/storeData";
 
 const DATA = [
   { title: "First Name", dis: "Josh", icon: IMAGES.user4 },
@@ -67,7 +69,8 @@ const Profile = ({ navigation }) => {
 
   const handleAction = () => {
     if (modalType === "logout") {
-      navigation.navigate("Login");
+      RemoveAllKeys();
+      // navigation.navigate("Login");
       // Handle logout logic here
       console.log("User logged out");
     } else if (modalType === "deleteAccount") {
@@ -96,6 +99,12 @@ const Profile = ({ navigation }) => {
       </View>
     </TouchableOpacity>
   );
+
+  const RemoveAllKeys = async () => {
+    clearAllData();
+    toggleModal();
+    navigation.navigate("Login");
+  };
 
   return (
     <>

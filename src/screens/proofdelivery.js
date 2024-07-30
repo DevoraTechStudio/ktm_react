@@ -207,6 +207,9 @@ const ProofDelivery = ({ navigation }) => {
                             onChangeText={(date) => handleChange('checkOutDate', date)}
                             value={formData.checkOutDate}
                             error={errors.checkOutDate}
+                           borderColor={ Colors.red }
+                                
+                           
                         />
                         <Input
                             style={{ borderColor: errors.checkOutTime ? Colors.red : Colors.gray1 }}

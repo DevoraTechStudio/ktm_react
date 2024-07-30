@@ -1,6 +1,6 @@
 <lint-module
     format="1"
-    dir="/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app"
+    dir="/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app"
     name=":app"
     type="APP"
     maven="KTM:app:"

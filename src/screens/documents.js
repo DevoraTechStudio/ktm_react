@@ -238,7 +238,7 @@ const Documents = () => {
             </ScrollView>
           </View>
           <View style={{ marginHorizontal: 24 }}>
-            <Text style={styles.titleText}>Proof of Delivery</Text>
+            <Text style={styles.titleText}>Extra Documents</Text>
             <ScrollView
               showsHorizontalScrollIndicator={false}
               horizontal
@@ -339,6 +339,27 @@ const Documents = () => {
       }
     }
   }, []);
+  // const handleDocumentSelection = useCallback(async () => {
+  //   try {
+  //     const response = await DocumentPicker.pick({
+  //       presentationStyle: "fullScreen",
+  //     });
+  //     console.log('Document Picker Response:', response);
+  //     if (response && response.length > 0) {
+  //       // Assuming response[0] is the selected document
+  //       // Update the state with document URI or relevant data
+  //       setFileResponse(response);
+  //       // Example of adding the document URI to state
+  //       setSelectedImage4((prev) => [...prev, response[0].uri]);
+  //     }
+  //   } catch (err) {
+  //     if (DocumentPicker.isCancel(err)) {
+  //       console.log('Document selection canceled');
+  //     } else {
+  //       console.error('Document selection error:', err);
+  //     }
+  //   }
+  // }, []);
   return (
     <>
       <View style={{ flex: 1, backgroundColor: Colors.white }}>
