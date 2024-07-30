@@ -18,6 +18,7 @@ import CustomButton from "../componets/button";
 import Modal from "react-native-modal";
 import Input from "../componets/input";
 import { widthPercentageToDP } from "react-native-responsive-screen";
+import DateInput from "../componets/dateinput";
 
 const deliveries = [
   {
@@ -540,7 +541,7 @@ const Delivery = ({ navigation }) => {
           </View> */}
           <View style={styles.dateTimeRow}>
             <TouchableOpacity >
-              <Input
+              {/* <Input
                 // iconSource={IMAGES.date}
                 title={'Select Date'}
                 placeholder="DD/MM/YYYY"
@@ -552,21 +553,33 @@ const Delivery = ({ navigation }) => {
                 onFocus={() => {
                   setDatePickerVisible(true);
                 }}
-              />
+              /> */}
+                <DateInput 
+                            title="Select Date" 
+                            value={formData.checkInDate}
+                            onChange={(date) => handleChange('checkInDate', date)}
+                            width={133}
+                            marginHorizontal={15}
+                            // marginBottom={5}
+                            // error={errors.checkInDate}
+                        />
             </TouchableOpacity>
             <Text style={styles.modalTitle2}>To</Text>
             <TouchableOpacity >
-              <Input
+                     <DateInput 
+
                 // iconSource={IMAGES.date}
                 title={'Select Date'}
                 placeholder="DD/MM/YYYY"
                 value={formData.checkInDate}
                 onChangeText={(text) => handleChange('checkInDate', text)}
-                validation={'*'}
-                width={widthPercentageToDP('32%')}
-                marginHorizontal={24}
+                width={133}
+                marginHorizontal={15}
               />
             </TouchableOpacity>
+          </View>
+          <View style={{marginHorizontal:24,marginTop:24,marginBottom:10}}>
+          <Text style={styles.modalTitle}>Filter</Text>
           </View>
           <FlatList
           bounces={false}
@@ -577,7 +590,7 @@ const Delivery = ({ navigation }) => {
             contentContainerStyle={{marginHorizontal:24}}
           />
         </View>
-        <CustomButton onPress={toggleModal} title={"Submit"} marginTop={20} />
+        <CustomButton onPress={toggleModal} title={"Apply"} marginTop={20} />
       </Modal>
       <DatePicker
         modal
@@ -617,8 +630,8 @@ const styles = StyleSheet.create({
     marginTop: 24,
     marginHorizontal: 24,
     justifyContent: "space-between",
-    width: "100%",
-    height: 80,
+    // width: "100%",
+    // height: 80,
   },
   option: {
     width: 100,
@@ -663,6 +676,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontFamily: Medium,
     color: Colors.black,
+    marginTop:20
   },
   closeButton: {
     borderWidth: 1,

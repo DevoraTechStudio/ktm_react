@@ -88,6 +88,9 @@ const OdometerMiles = ({ navigation }) => {
   };
 
   const handleSealedChange = () => {
+    if (!isSealed) {
+      setIsPadlocked(false); // Uncheck Padlocked
+    }
     setIsSealed(!isSealed);
     if (!isSealed || isPadlocked) {
       setErrors({ ...errors, checkboxes: "" });
@@ -95,6 +98,9 @@ const OdometerMiles = ({ navigation }) => {
   };
 
   const handlePadlockedChange = () => {
+    if (!isPadlocked) {
+      setIsSealed(false); // Uncheck Sealed
+    }
     setIsPadlocked(!isPadlocked);
     if (isSealed || !isPadlocked) {
       setErrors({ ...errors, checkboxes: "" });

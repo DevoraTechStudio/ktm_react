@@ -7,6 +7,8 @@ import Input from '../componets/input';
 import { Colors } from '../constant/colors';
 import { IMAGES } from '../constant/images';
 import { launchImageLibrary } from 'react-native-image-picker';
+import DatePicker from "react-native-date-picker";
+import DateInput from '../componets/dateinput';
 
 const ProofDelivery = ({ navigation }) => {
     const [formData, setFormData] = useState({
@@ -15,7 +17,6 @@ const ProofDelivery = ({ navigation }) => {
         contactName: '',
         contactPhone: '',
         contactEmail: '',
-        appointmentDate: '',
         appointmentTime: '',
         checkInDate: '',
         checkInTime: '',
@@ -58,26 +59,39 @@ const ProofDelivery = ({ navigation }) => {
     
         if (!formData.address) {
             newErrors.address = 'Delivery Address is required';
-        } else if (!formData.price) {
+        }
+        else if (!formData.price) {
             newErrors.price = 'Description is required';
-        } else if (!formData.price1) {
+        }
+        else if (!formData.price1) {
             newErrors.price1 = 'Description is required';
-        } else if (!formData.price2) {
+        }
+        else if (!formData.price2) {
             newErrors.price2 = 'Description is required';
-        } else if (!formData.selectedImage) {
+        }
+        else if (!formData.selectedImage) {
             newErrors.selectedImage = 'Trailer Open Photo is required';
-        } else if (!formData.selectedImage2) {
+        }
+        else if (!formData.selectedImage2) {
             newErrors.selectedImage2 = 'Bill of Lading or Photo is required';
-        } else if (!formData.selectedImage3) {
+        }
+        else if (!formData.selectedImage3) {
             newErrors.selectedImage3 = 'Lumper Fee Photo is required';
-        } else if (!formData.appointmentDate) {
-            newErrors.appointmentDate = 'Appointment Date is required';
-        } else if (!formData.appointmentTime) {
+        }
+        else if (!formData.appointmentTime) {
             newErrors.appointmentTime = 'Appointment Time is required';
-        } else if (!formData.checkInDate) {
+        }
+        else if (!formData.checkInDate) {
             newErrors.checkInDate = 'Check In Date is required';
-        } else if (!formData.checkInTime) {
+        }
+        else if (!formData.checkInTime) {
             newErrors.checkInTime = 'Check In Time is required';
+        }
+        else if (!formData.checkOutDate) {
+            newErrors.checkOutDate = 'Check Out Date is required';
+        }
+        else if (!formData.checkOutTime) {
+            newErrors.checkOutTime = 'Check Out Time is required';
         }
     
         return newErrors;
@@ -106,6 +120,7 @@ const ProofDelivery = ({ navigation }) => {
                         validation={'*'}
                         marginHorizontal={24}
                         error={errors.address}
+                        iconSource={IMAGES.location2}
                     />
                     <View style={styles.priceImageRow}>
                         <Input
@@ -147,62 +162,63 @@ const ProofDelivery = ({ navigation }) => {
                             placeholder="Enter Lumper Fee"
                             marginHorizontal={24}
                             error={errors.price2}
+                            iconSource={IMAGES.person}
                         />
                         <TouchableOpacity onPress={() => openGallery('selectedImage3')}>
                             <Image source={formData.selectedImage3 ? { uri: formData.selectedImage3 } : IMAGES.image} style={[styles.cameraImage, { borderColor: errors.selectedImage3 ? Colors.red : Colors.gray1, borderWidth: 1 }]} />
                         </TouchableOpacity>
                     </View>
+                    <Input
+                        title={'Appointment Time'}
+                        placeholder="Enter Appointment Time"
+                        value={formData.appointmentTime}
+                        onChangeText={(text) => handleChange('appointmentTime', text)}
+                        validation={'*'}
+                        marginHorizontal={24}
+                        error={errors.appointmentTime}
+                        iconSource={IMAGES.time}
+                    />
                     <View style={styles.dateTimeRow}>
-                        <View style={styles.dateTimeRow}>
-                            <Input
-                                style={{ borderColor: errors.appointmentDate ? Colors.red : Colors.gray1 }}
-                                iconSource={IMAGES.date}
-                                title={'Appointment Date'}
-                                placeholder="DD/MM/YYYY"
-                                value={formData.appointmentDate}
-                                onChangeText={(text) => handleChange('appointmentDate', text)}
-                                validation={'*'}
-                                width={wp('40%')}
-                                marginHorizontal={24}
-                            />
-                            <Input
-                                style={{ borderColor: errors.appointmentTime ? Colors.red : Colors.gray1 }}
-                                iconSource={IMAGES.time}
-                                title={'Appointment Time'}
-                                placeholder="Enter Time"
-                                value={formData.appointmentTime}
-                                onChangeText={(text) => handleChange('appointmentTime', text)}
-                                validation={'*'}
-                                width={wp('40%')}
-                                marginHorizontal={5}
-                            />
-                        </View>
+                    <DateInput 
+                            title="Check In Date" 
+                            validation={'*'} 
+                            iconSource={IMAGES.date}
+                            value={formData.checkInDate}
+                            onChange={(date) => handleChange('checkInDate', date)}
+                            error={errors.checkInDate}
+                        />
+                        <Input
+                            style={{ borderColor: errors.checkInTime ? Colors.red : Colors.gray1 }}
+                            iconSource={IMAGES.time}
+                            title={'Check In Time'}
+                            placeholder="Enter Time"
+                            value={formData.checkInTime}
+                            onChangeText={(text) => handleChange('checkInTime', text)}
+                            validation={'*'}
+                            width={wp('40%')}
+                            error={errors.checkInTime}
+                        />
                     </View>
                     <View style={styles.dateTimeRow}>
-                        <View style={styles.dateTimeRow}>
-                            <Input
-                                style={{ borderColor: errors.checkInDate ? Colors.red : Colors.gray1 }}
-                                iconSource={IMAGES.date}
-                                title={'Check In Date'}
-                                placeholder="DD/MM/YYYY"
-                                value={formData.checkInDate}
-                                onChangeText={(text) => handleChange('checkInDate', text)}
-                                validation={'*'}
-                                width={wp('40%')}
-                                marginHorizontal={24}
-                            />
-                            <Input
-                                style={{ borderColor: errors.checkInTime ? Colors.red : Colors.gray1 }}
-                                iconSource={IMAGES.time}
-                                title={'Check In Time'}
-                                placeholder="Enter Time"
-                                value={formData.checkInTime}
-                                onChangeText={(text) => handleChange('checkInTime', text)}
-                                validation={'*'}
-                                width={wp('40%')}
-                                marginHorizontal={5}
-                            />
-                        </View>
+                        <DateInput 
+                            title="Check Out Date" 
+                            validation={'*'}
+                            iconSource={IMAGES.date}
+                            onChangeText={(date) => handleChange('checkOutDate', date)}
+                            value={formData.checkOutDate}
+                            error={errors.checkOutDate}
+                        />
+                        <Input
+                            style={{ borderColor: errors.checkOutTime ? Colors.red : Colors.gray1 }}
+                            iconSource={IMAGES.time}
+                            title={'Check Out Time'}
+                            placeholder="Enter Time"
+                            value={formData.checkOutTime}
+                            onChangeText={(text) => handleChange('checkOutTime', text)}
+                            validation={'*'}
+                            width={wp('40%')}
+                            error={errors.checkOutTime}
+                        />
                     </View>
                     <View style={{ marginTop: 30 }}>
                         <CustomButton onPress={handleSubmit} title={'Submit'} marginHorizontal={24} />
@@ -229,8 +245,6 @@ const styles = StyleSheet.create({
     },
     dateTimeRow: {
         flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'center',
     },
     priceImageRow: {
         flexDirection: 'row',

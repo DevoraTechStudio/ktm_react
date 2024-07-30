@@ -8,6 +8,7 @@ import Header from '../componets/header';
 import { Colors } from '../constant/colors';
 import { IMAGES } from '../constant/images';
 import { heightPercentageToDP, widthPercentageToDP as wp } from 'react-native-responsive-screen';
+import DateInput from '../componets/dateinput';
 
 
 const LeaveForm = () => {
@@ -68,9 +69,9 @@ const LeaveForm = () => {
             <Header back title="Leave Form" />
             <View style={styles.container}>
                 <View style={styles.dateTimeRow}>
-                    <View style={styles.dateTimeRow}>
-                        <TouchableOpacity onPress={() => setStartDatePickerVisible(true)}>
-                            <Input
+                    {/* <View style={styles.dateTimeRow}> */}
+                        {/* <TouchableOpacity onPress={() => setStartDatePickerVisible(true)}> */}
+                            {/* <Input
                                 iconSource={IMAGES.date}
                                 onPress={() => setStartDatePickerVisible(true)}
                                 title={'Start Date'}
@@ -81,8 +82,18 @@ const LeaveForm = () => {
                                 width={wp('40%')}
                                 marginHorizontal={24} // Adjusted marginHorizontal
                                 error={errors.startDate}
-                            />
-                        </TouchableOpacity>
+                            /> */}
+                              <DateInput 
+                               style={{ borderColor: errors.startDate ? Colors.red : Colors.gray1 }}
+                            title="Start Date" 
+                            iconSource={IMAGES.date}
+                            value={startDate.toLocaleDateString()}
+                            // onChange={(date) => handleChange('startDate', date)}
+                            width={149}
+                            validation={'*'}
+                            error={errors.startDate}
+                        />
+                        {/* </TouchableOpacity> */}
                         <Input
                         style={{ borderColor: errors.startTime ? Colors.red : Colors.gray1 }}
                             iconSource={IMAGES.time}
@@ -90,7 +101,7 @@ const LeaveForm = () => {
                             placeholder="Enter Time"
                             validation={'*'}
                             width={wp('40%')}
-                            marginHorizontal={5} 
+                            // marginHorizontal={5} 
                             value={startTime}
                             onChangeText={(text) => {
                                 setStartTime(text);
@@ -99,12 +110,12 @@ const LeaveForm = () => {
                             // onChangeText={setStartTime}
                             // error={errors.startTime}
                         />
-                    </View>
+                    {/* </View> */}
                 </View>
                 <View style={styles.dateTimeRow}>
-                    <View style={styles.dateTimeRow}>
-                        <TouchableOpacity onPress={() => setEndDatePickerVisible(true)}>
-                            <Input
+                    {/* <View style={styles.dateTimeRow}> */}
+                        {/* <TouchableOpacity onPress={() => setEndDatePickerVisible(true)}> */}
+                            {/* <Input
                                 iconSource={IMAGES.date}
                                 title={'End Date'}
                                 placeholder="DD/MM/YYYY"
@@ -114,8 +125,17 @@ const LeaveForm = () => {
                                 validation={'*'}
                                 width={wp('40%')}
                                 marginHorizontal={24}
-                            />
-                        </TouchableOpacity>
+                            /> */}
+                             <DateInput 
+                            title="End Date" 
+                            iconSource={IMAGES.date}
+                            value={endDate.toLocaleDateString()}
+                            // onChange={(date) => handleChange('endDate', date)}
+                            width={149}
+                            validation={'*'}
+                            error={errors.endDate}
+                        />
+                        {/* </TouchableOpacity> */}
                         <Input
                          style={{ borderColor: errors.endTime ? Colors.red : Colors.gray1 }}
                             iconSource={IMAGES.time}
@@ -131,10 +151,10 @@ const LeaveForm = () => {
                             // onChangeText={(text) => handleChange('checkInTime', text)}
                             validation={'*'}
                             width={wp('40%')}
-                            marginHorizontal={5}
+                            // marginHorizontal={5}
                             // error={errors.endTime}
                         />
-                    </View>
+                    {/* </View> */}
                 </View>
                 {/* <TouchableOpacity  onPress={() => setStartDatePickerVisible(true)}>
                     <Input
@@ -148,14 +168,14 @@ const LeaveForm = () => {
                         tintColor={Colors.primary}
                     />
                 </TouchableOpacity> */}
-                <DatePicker
+                {/* <DatePicker
                     modal
                     mode="date"
                     open={isStartDatePickerVisible}
                     date={startDate}
                     onConfirm={handleConfirmStartDate}
                     onCancel={() => setStartDatePickerVisible(false)}
-                />
+                /> */}
                 {/* <TouchableOpacity onPress={() => setEndDatePickerVisible(true)}>
                     <Input
                      rightIcon={IMAGES.calender1}
@@ -168,14 +188,14 @@ const LeaveForm = () => {
                         tintColor={Colors.primary}
                     />
                 </TouchableOpacity> */}
-                <DatePicker
+                {/* <DatePicker
                     modal
                     mode="date"
                     open={isEndDatePickerVisible}
                     date={endDate}
                     onConfirm={handleConfirmEndDate}
                     onCancel={() => setEndDatePickerVisible(false)}
-                />
+                /> */}
                 <Input
                     validation="*"
                     title="Leave Reason"
@@ -221,6 +241,7 @@ const styles = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
+        
         // marginVertical: 10,
         // paddingHorizontal: 24, // Added paddingHorizontal to maintain spacing
     },
