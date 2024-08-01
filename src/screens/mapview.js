@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { StyleSheet, View, ActivityIndicator, StatusBar, SafeAreaView, TouchableOpacity, Image, Text, Platform, TextInput, PermissionsAndroid } from 'react-native';
+import { StyleSheet, View, ActivityIndicator, StatusBar, SafeAreaView, TouchableOpacity, Image, Text, Platform, TextInput, PermissionsAndroid, Alert } from 'react-native';
 import MapboxGL from '@rnmapbox/maps';
 import axios from 'axios';
 import { Colors } from '../constant/colors';
@@ -10,7 +10,9 @@ import { RFValue } from 'react-native-responsive-fontsize';
 import { widthPercentageToDP } from 'react-native-responsive-screen';
 import Modal from 'react-native-modal';
 import Header from '../componets/header';
-// import Geolocation from 'react-native-geolocation-service';
+import Geolocation from '@react-native-community/geolocation';
+import { request, PERMISSIONS, RESULTS } from 'react-native-permissions';
+
 
 const accessToken = 'pk.eyJ1IjoiYWtpYmx1ZTEyMyIsImEiOiJjbHhiemk0NGkwMTc0MmlwdXEzOGE3d2p2In0.h73V6sBZX27GhzZKct8UJQ';
 MapboxGL.setAccessToken(accessToken);
@@ -64,6 +66,45 @@ const Mapview = ({ navigation }) => {
   //     }
   //   );
   // };
+
+  const RequestLocationPermission = async () => {
+    if (Platform.OS === 'ios') {
+      const result = await request(PERMISSIONS.IOS.LOCATION_WHEN_IN_USE);
+      return result === RESULTS.GRANTED;
+    } else if (Platform.OS === 'android') {
+      const granted = await PermissionsAndroid.request(
+        PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
+        {
+          title: 'Location Permission',
+          message: 'We need your location to provide better services.',
+          buttonNeutral: 'Ask Me Later',
+          buttonNegative: 'Cancel',
+          buttonPositive: 'OK',
+        }
+      );
+      return granted === PermissionsAndroid.RESULTS.GRANTED;
+    }
+    return false;
+  };
+  useEffect(() => {
+    (async () => {
+      const hasLocationPermission = await RequestLocationPermission();
+      if (hasLocationPermission) {
+        Geolocation.getCurrentPosition(
+          (position) => {
+            console.log("Current Position:", position);
+          },
+          // (error) => {
+          //   Alert.alert('Error', JSON.stringify(error));
+          //   console.log("?????",error);
+          // },
+          { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 }
+        );
+      } else {
+        Alert.alert('Permission Denied', 'Location permission is not granted');
+      }
+    })();
+  }, []);
 
   useEffect(() => {
     const fetchRoute = async () => {

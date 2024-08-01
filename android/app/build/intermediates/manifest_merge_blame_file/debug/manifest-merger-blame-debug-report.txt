@@ -12,11 +12,11 @@
 11-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:3:5-67
 11-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:3:22-64
 12    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-12-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:4:1-75
-12-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:4:18-72
+12-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:4:5-79
+12-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:4:22-76
 13    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-13-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:5:1-77
-13-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:5:18-74
+13-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:5:5-81
+13-->/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:5:22-78
 14    <!--
 15    This manifest file is used only by Gradle to configure debug-only capabilities
 16    for React Native Apps.

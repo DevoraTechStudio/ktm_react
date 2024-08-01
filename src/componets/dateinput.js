@@ -1,6 +1,5 @@
 import {
   Image,
-  SafeAreaView,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -8,52 +7,63 @@ import {
 } from "react-native";
 import React, { useState } from "react";
 import DatePicker from "react-native-date-picker";
-import { RFValue } from "react-native-responsive-fontsize";
 import { Colors } from "../constant/colors";
-import { Medium, Regular } from "../constant/styles";
-import { IMAGES } from "../constant/images";
-import { heightPercentageToDP, widthPercentageToDP } from "react-native-responsive-screen";
+import { Medium } from "../constant/styles";
+import { heightPercentageToDP } from "react-native-responsive-screen";
 
-const DateInput = ({ title, validation, value, onChange,width ,iconSource,marginHorizontal,borderColor}) => {
+const DateInput = ({
+  title,
+  validation,
+  value,
+  onChange,
+  width,
+  iconSource,
+  marginHorizontal,
+  borderColor,
+}) => {
   const [open, setOpen] = useState(false);
   const [date, setDate] = useState(null);
-  const [isFocused, setIsFocused] = useState(false);
 
-  const handleFocus = () => {
-    setIsFocused(true);
+  const formatDate = (date) => {
+    if (!date) return "MM/DD/YYYY";
+    return new Intl.DateTimeFormat("en-US", {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(date);
   };
 
-  const handleBlur = () => {
-    setIsFocused(false);
-  };
   return (
- <View style={{flex:1}}>
-      <View style={[styles.container,{}]}>
-        <View style={{ flexDirection: "row"}}>
-          <Text style={[styles.title,{}]}>{title}</Text>
-          <Text style={{ color: Colors.red, fontFamily: Medium ,marginTop:3}}>
+    <View style={{ flex: 1 }}>
+      <View style={[styles.container]}>
+        <View style={{ flexDirection: "row" }}>
+          <Text style={[styles.title]}>{title}</Text>
+          <Text style={{ color: Colors.red, fontFamily: Medium, marginTop: 3 }}>
             {validation}
           </Text>
         </View>
         <TouchableOpacity
-          style={[styles.dateInput,{width: width ? width : 159,borderColor:borderColor ? borderColor : Colors.border}]}
+          style={[
+            styles.dateInput,
+            {
+              width: width ? width : 159,
+              borderColor: borderColor ? borderColor : Colors.border,
+            },
+          ]}
           onPress={() => setOpen(true)}
         >
           {iconSource && (
-          <Image
-            source={iconSource}
-            style={[
-              styles.dateIcon,
-            ]}
-          />
-        )}
-        <View style={{marginHorizontal:marginHorizontal ? marginHorizontal : 0 }}>
-          <Text style={[styles.dateText, date && { color: Colors.black,}]}>
-            {date ? date.toLocaleDateString() : "DD/MM/YYYY"}
-          </Text>
+            <Image
+              source={iconSource}
+              style={[styles.dateIcon]}
+            />
+          )}
+          <View style={{ marginHorizontal: marginHorizontal ? marginHorizontal : 0 }}>
+            <Text style={[styles.dateText, date && { color: Colors.black }]}>
+              {formatDate(date)}
+            </Text>
           </View>
         </TouchableOpacity>
-        {/* {error && <Text style={styles.errorText}>{error}</Text>} */}
         <DatePicker
           modal
           open={open}
@@ -68,7 +78,7 @@ const DateInput = ({ title, validation, value, onChange,width ,iconSource,margin
           }}
         />
       </View>
-      </View>
+    </View>
   );
 };
 
@@ -78,40 +88,35 @@ const styles = StyleSheet.create({
   container: {
     marginHorizontal: 24,
     flex: 1,
-
-
   },
   title: {
-    fontSize: 14,
+    fontSize: 13,
     fontFamily: Medium,
     color: Colors.black,
-    marginTop:3,
-   
+    marginTop: 3,
   },
   dateInput: {
     height: heightPercentageToDP(6),
     borderWidth: 1,
     borderRadius: 10,
-    // borderColor: Colors.border,
     marginTop: 5,
     alignItems: "center",
     flexDirection: "row",
-    backgroundColor:'#FAFBFE',
-    marginTop:5,
-  
+    backgroundColor: '#FAFBFE',
+    marginTop: 5,
+    fontSize:13
   },
   dateIcon: {
     height: 20,
     width: 20,
-    marginHorizontal: 10,
+    marginHorizontal: 7,
   },
   dateText: {
     color: Colors.gray7,
     fontFamily: Medium,
-    
   },
   errorText: {
     color: Colors.red,
     marginTop: 5,
-},
+  },
 });

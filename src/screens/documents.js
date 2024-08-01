@@ -25,10 +25,17 @@ import DocumentPicker from "react-native-document-picker";
 const Documents = () => {
   const options = ["Trip Documents", "Expenses"];
   const [selectedOption, setSelectedOption] = useState("Trip Documents");
-  const [isModalVisible11, setModalVisible1] = useState(false);
+  const [isModalVisible1, setModalVisible1] = useState(false);
   const [isModalVisible, setModalVisible] = useState(false);
   const [isModalVisible2, setModalVisible2] = useState(false);
   const [selectedImage, setSelectedImage] = useState([]);
+  const [selectedImages, setSelectedImages] = useState({
+    trip: [],
+    proof: [],
+    lumper: [],
+    extra: [],
+    expenses: [],
+  });
   const [selectedImage1, setSelectedImage1] = useState([]);
   const [selectedImage2, setSelectedImage2] = useState([]);
   const [selectedImage3, setSelectedImage3] = useState([]);
@@ -71,59 +78,59 @@ const Documents = () => {
       }
     });
   };
-  const openGallery1 = () => {
-    const options = {
-      title: "Image Picker",
-      mediaType: "photo",
-      quality: 0.5,
-    };
-    launchImageLibrary(options, (response) => {
-      if (!response.didCancel && response.assets) {
-        const abc = response.assets[0].uri;
-        setSelectedImage1([abc, ...selectedImage1]);
-      }
-    });
-  };
-  const openGallery2 = () => {
-    const options = {
-      title: "Image Picker",
-      mediaType: "photo",
-      quality: 0.5,
-    };
-    launchImageLibrary(options, (response) => {
-      if (!response.didCancel && response.assets) {
-        const abc = response.assets[0].uri;
-        setSelectedImage2([abc, ...selectedImage2]);
-      }
-    });
-  };
-  const openGallery3 = () => {
-    const options = {
-      title: "Image Picker",
-      mediaType: "photo",
-      quality: 0.5,
-      selectionLimit: 0,
-    };
-    launchImageLibrary(options, (response) => {
-      if (!response.didCancel && response.assets) {
-        const uris = response.assets.map((asset) => asset.uri);
-        setSelectedImage3([...selectedImage3, ...uris]);
-      }
-    });
-  };
-  const openGallery4 = () => {
-    const options = {
-      title: "Image Picker",
-      mediaType: "photo",
-      quality: 0.5,
-    };
-    launchImageLibrary(options, (response) => {
-      if (!response.didCancel && response.assets) {
-        const abc = response.assets[0].uri;
-        setSelectedImage4([abc, ...selectedImage4]);
-      }
-    });
-  };
+  // const openGallery1 = () => {
+  //   const options = {
+  //     title: "Image Picker",
+  //     mediaType: "photo",
+  //     quality: 0.5,
+  //   };
+  //   launchImageLibrary(options, (response) => {
+  //     if (!response.didCancel && response.assets) {
+  //       const abc = response.assets[0].uri;
+  //       setSelectedImage1([abc, ...selectedImage1]);
+  //     }
+  //   });
+  // };
+  // const openGallery2 = () => {
+  //   const options = {
+  //     title: "Image Picker",
+  //     mediaType: "photo",
+  //     quality: 0.5,
+  //   };
+  //   launchImageLibrary(options, (response) => {
+  //     if (!response.didCancel && response.assets) {
+  //       const abc = response.assets[0].uri;
+  //       setSelectedImage2([abc, ...selectedImage2]);
+  //     }
+  //   });
+  // };
+  // const openGallery3 = () => {
+  //   const options = {
+  //     title: "Image Picker",
+  //     mediaType: "photo",
+  //     quality: 0.5,
+  //     selectionLimit: 0,
+  //   };
+  //   launchImageLibrary(options, (response) => {
+  //     if (!response.didCancel && response.assets) {
+  //       const uris = response.assets.map((asset) => asset.uri);
+  //       setSelectedImage3([...selectedImage3, ...uris]);
+  //     }
+  //   });
+  // };
+  // const openGallery4 = () => {
+  //   const options = {
+  //     title: "Image Picker",
+  //     mediaType: "photo",
+  //     quality: 0.5,
+  //   };
+  //   launchImageLibrary(options, (response) => {
+  //     if (!response.didCancel && response.assets) {
+  //       const abc = response.assets[0].uri;
+  //       setSelectedImage4([abc, ...selectedImage4]);
+  //     }
+  //   });
+  // };
 
   const Imagesview = (index, item) => (
     <View
@@ -195,7 +202,8 @@ const Documents = () => {
               style={{ flexDirection: "row" }}
             >
               <TouchableOpacity
-                onPress={openGallery1}
+                // onPress={openGallery1}
+                onPress={toggleModal2}
                 style={styles.documentContainer}
               >
                 <Image
@@ -222,7 +230,8 @@ const Documents = () => {
               style={{ flexDirection: "row" }}
             >
               <TouchableOpacity
-                onPress={openGallery2}
+                // onPress={openGallery2}
+                onPress={toggleModal2}
                 style={styles.documentContainer}
               >
                 <Image
@@ -245,7 +254,8 @@ const Documents = () => {
               style={{ flexDirection: "row" }}
             >
               <TouchableOpacity
-                onPress={openGallery4}
+                // onPress={openGallery4}
+                onPress={toggleModal2}
                 style={styles.documentContainer}
               >
                 <Image
@@ -273,7 +283,8 @@ const Documents = () => {
       if (item.isButton) {
         return (
           <TouchableOpacity
-            onPress={openGallery3}
+            // onPress={openGallery3}
+            onPress={toggleModal2}
             style={[styles.documentContainer, { marginRight: 15 }]}
           >
             <Image style={{ height: 24, width: 24 }} source={IMAGES.image2} />
@@ -324,42 +335,39 @@ const Documents = () => {
   };
   const [fileResponse, setFileResponse] = useState([]);
 
-  const handleDocumentSelection = useCallback(async () => {
-    try {
-      const response = await DocumentPicker.pick({
-        presentationStyle: "fullScreen",
-      });
-      setFileResponse(response);
-      console.log('response',response);
-    } catch (err) {
-      if (DocumentPicker.isCancel(err)) {
-        // console.warn("Canceled");
-      } else {
-        // console.warn(err);
-      }
-    }
-  }, []);
   // const handleDocumentSelection = useCallback(async () => {
   //   try {
   //     const response = await DocumentPicker.pick({
   //       presentationStyle: "fullScreen",
   //     });
-  //     console.log('Document Picker Response:', response);
-  //     if (response && response.length > 0) {
-  //       // Assuming response[0] is the selected document
-  //       // Update the state with document URI or relevant data
-  //       setFileResponse(response);
-  //       // Example of adding the document URI to state
-  //       setSelectedImage4((prev) => [...prev, response[0].uri]);
-  //     }
+  //     setFileResponse(response);
+  //     console.log('response',response);
   //   } catch (err) {
   //     if (DocumentPicker.isCancel(err)) {
-  //       console.log('Document selection canceled');
+  //       // console.warn("Canceled");
   //     } else {
-  //       console.error('Document selection error:', err);
+  //       // console.warn(err);
   //     }
   //   }
   // }, []);
+  const handleDocumentSelection = useCallback(async () => {
+    try {
+      const response = await DocumentPicker.pick({
+        presentationStyle: "fullScreen",
+      });
+      console.log('Document Picker Response:', response);
+      if (response && response.length > 0) {
+        setFileResponse(response);
+        setSelectedImage4((prev) => [...prev, response[0].uri]);
+      }
+    } catch (err) {
+      if (DocumentPicker.isCancel(err)) {
+        console.log('Document selection canceled');
+      } else {
+        console.error('Document selection error:', err);
+      }
+    }
+  }, []);
   return (
     <>
       <View style={{ flex: 1, backgroundColor: Colors.white }}>

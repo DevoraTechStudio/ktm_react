@@ -72,6 +72,12 @@ const Login = ({ navigation }) => {
       }
     } catch (err) {
       console.log('error', err);
+      // if (err instanceof AxiosError) {
+      //   Alert.alert("Please check your internet connection.");
+      // } else {
+      //   Alert.alert("An unexpected error occurred.");
+      // }
+     
     }
   };
 

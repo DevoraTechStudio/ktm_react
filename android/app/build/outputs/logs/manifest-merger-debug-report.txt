@@ -130,17 +130,17 @@ MERGED from [com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/
 	android:name
 		ADDED from /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:3:22-64
 uses-permission#android.permission.ACCESS_FINE_LOCATION
-ADDED from /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:4:1-75
+ADDED from /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:4:5-79
 MERGED from [:rnmapbox_maps] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/@rnmapbox/maps/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:9:5-79
 MERGED from [:rnmapbox_maps] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/@rnmapbox/maps/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:9:5-79
 	android:name
-		ADDED from /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:4:18-72
+		ADDED from /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:4:22-76
 uses-permission#android.permission.ACCESS_COARSE_LOCATION
-ADDED from /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:5:1-77
+ADDED from /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:5:5-81
 MERGED from [:rnmapbox_maps] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/@rnmapbox/maps/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:8:5-81
 MERGED from [:rnmapbox_maps] /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/@rnmapbox/maps/android/build/intermediates/merged_manifest/debug/AndroidManifest.xml:8:5-81
 	android:name
-		ADDED from /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:5:18-74
+		ADDED from /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:5:22-78
 application
 ADDED from /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:8:5-27:19
 MERGED from /Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/AndroidManifest.xml:8:5-27:19

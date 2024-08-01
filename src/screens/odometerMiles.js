@@ -57,10 +57,10 @@ const OdometerMiles = ({ navigation }) => {
           const base64String = response.assets[0].base64; // Get the Base64 string
           setFrontImage(response.assets[0].uri);
           setErrors({ ...errors, frontImage: "" });
-          console.log('response', response);
+          // console.log('response', response);
           // Now you can use the base64String
           setBase(base64String)
-          console.log("Base64 String:", base64String);
+          // console.log("Base64 String:", base64String);
         }
       }
     );
@@ -139,7 +139,7 @@ const OdometerMiles = ({ navigation }) => {
     };
     try {
       const res = await api.pretrip(requestData);
-      console.log(res.data, "@@@@@@@@@@@@");
+      // console.log(res.data, "@@@@@@@@@@@@");
       if (res.data.success) {
         navigation.navigate("MapViewScreen");
       } else {

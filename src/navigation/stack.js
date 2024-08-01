@@ -42,8 +42,8 @@ const screens = () => {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <NavigationContainer>
         <Stack.Navigator
-          initialRouteName="Auth"
-          // initialRouteName="DrawerScreen"
+          // initialRouteName="Auth"
+          initialRouteName="DrawerScreen"
           screenOptions={{ headerShown: false }}
         >
           <Stack.Screen name="Splash" component={Splash} />
