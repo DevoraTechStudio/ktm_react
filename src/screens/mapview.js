@@ -30,81 +30,85 @@ const Mapview = ({ navigation }) => {
   const [intervalId, setIntervalId] = useState(null);
   const [location, setLocation] = useState(null);
 
-  // useEffect(() => {
-  //   const requestPermissions = async () => {
-  //     if (Platform.OS === 'android') {
-  //       try {
-  //         const result = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION);
-  //         if (result === PermissionsAndroid.RESULTS.GRANTED) {
-  //           getLocation();
-  //         } else {
-  //           console.log('Location permission denied');
-  //         }
-  //       } catch (error) {
-  //         console.error('Permission error:', error);
-  //       }
-  //     } else {
-  //       getLocation();
-  //     }
-  //   };
-  //   requestPermissions();
-  // }, []);
-
-  // const getLocation = () => {
-  //   Geolocation.getCurrentPosition(
-  //     (position) => {
-  //       console.log('Position:', position);
-  //       setLocation(position.coords);
-  //     },
-  //     (error) => {
-  //       console.log('Error:', error.code, error.message);
-  //     },
-  //     {
-  //       enableHighAccuracy: true,
-  //       timeout: 15000,
-  //       maximumAge: 10000,
-  //     }
-  //   );
-  // };
-
-  const RequestLocationPermission = async () => {
-    if (Platform.OS === 'ios') {
-      const result = await request(PERMISSIONS.IOS.LOCATION_WHEN_IN_USE);
-      return result === RESULTS.GRANTED;
-    } else if (Platform.OS === 'android') {
-      const granted = await PermissionsAndroid.request(
-        PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
-        {
-          title: 'Location Permission',
-          message: 'We need your location to provide better services.',
-          buttonNeutral: 'Ask Me Later',
-          buttonNegative: 'Cancel',
-          buttonPositive: 'OK',
-        }
-      );
-      return granted === PermissionsAndroid.RESULTS.GRANTED;
-    }
-    return false;
-  };
   useEffect(() => {
-    (async () => {
-      const hasLocationPermission = await RequestLocationPermission();
-      if (hasLocationPermission) {
-        Geolocation.getCurrentPosition(
-          (position) => {
-            console.log("Current Position:", position);
-          },
-          // (error) => {
-          //   Alert.alert('Error', JSON.stringify(error));
-          //   console.log("?????",error);
-          // },
-          { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 }
-        );
+    const requestPermissions = async () => {
+      if (Platform.OS === 'android') {
+        try {
+          const result = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION);
+          if (result === PermissionsAndroid.RESULTS.GRANTED) {
+            getLocation();
+          } else {
+            console.log('Location permission denied');
+          }
+        } catch (error) {
+          console.error('Permission error:', error);
+        }
       } else {
-        Alert.alert('Permission Denied', 'Location permission is not granted');
+        getLocation();
       }
-    })();
+    };
+    requestPermissions();
   }, []);
+
+  const getLocation = () => {
+    Geolocation.getCurrentPosition(
+      (position) => {
+        console.log('Position:', position);
+        console.log("Current Position:", position.coords.latitude);
+        console.log("Current Position:", position.coords.longitude);
+        setLocation(position.coords);
+      },
+      (error) => {
+        console.log('Error:', error.code, error.message);
+      },
+      // {
+      //   enableHighAccuracy: true,
+      //   timeout: 15000,
+      //   maximumAge: 10000,
+      // }
+    );
+  };
+
+  // const RequestLocationPermission = async () => {
+  //   if (Platform.OS === 'ios') {
+  //     const result = await request(PERMISSIONS.IOS.LOCATION_WHEN_IN_USE);
+  //     return result === RESULTS.GRANTED;
+  //   } else if (Platform.OS === 'android') {
+  //     const granted = await PermissionsAndroid.request(
+  //       PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
+  //       {
+  //         title: 'Location Permission',
+  //         message: 'We need your location to provide better services.',
+  //         buttonNeutral: 'Ask Me Later',
+  //         buttonNegative: 'Cancel',
+  //         buttonPositive: 'OK',
+  //       }
+  //     );
+  //     return granted === PermissionsAndroid.RESULTS.GRANTED;
+  //   }
+  //   return false;
+  // };
+  // useEffect(() => {
+  //   (async () => {
+  //     console.log("Current Position:wegerg");
+  //     const hasLocationPermission = await RequestLocationPermission();
+  //     if (hasLocationPermission) {
+  //       Geolocation.getCurrentPosition(
+  //         (position) => {
+  //           console.log("Current Position:", position.coords.latitude);
+  //           console.log("Current Position:", position.longitude);
+  //         },
+  //         // (error) => {
+  //         //   Alert.alert('Error', JSON.stringify(error));
+  //         //   console.log("?????",error);
+  //         // },
+  //         { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 }
+  //       );
+  //     } else {
+  //       Alert.alert('Permission Denied', 'Location permission is not granted');
+  //     }
+  //   })();
+  // }, []);
 
   useEffect(() => {
     const fetchRoute = async () => {

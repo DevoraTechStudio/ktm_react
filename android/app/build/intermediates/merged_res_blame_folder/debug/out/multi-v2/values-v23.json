@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.ktm.app-mergeDebugResources-42:/values-v23/values-v23.xml",
+            "outputFile": "com.ktm.app-mergeDebugResources-43:/values-v23/values-v23.xml",
             "map": [
                 {
                     "source": "/Users/dreamworld/.gradle/caches/transforms-4/304830fd2e85e3cc4cde45757153e0af/transformed/cardview-1.0.0/res/values-v23/values-v23.xml",
@@ -34,7 +34,7 @@
                     }
                 },
                 {
-                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/c1b08a1643435cabc6cb19612a94dedf/transformed/material-1.6.1/res/values-v23/values-v23.xml",
+                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/51e26a260cf9e4582fddbb267fd2f72a/transformed/material-1.9.0/res/values-v23/values-v23.xml",
                     "from": {
                         "startLines": "2,5,8,13,17,20,23,26,31,34,38",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4",

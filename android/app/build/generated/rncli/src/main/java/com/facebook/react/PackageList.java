@@ -25,6 +25,8 @@ import com.reactnativedocumentpicker.RNDocumentPickerPackage;
 import com.swmansion.gesturehandler.RNGestureHandlerPackage;
 // react-native-image-picker
 import com.imagepicker.ImagePickerPackage;
+// react-native-loader-kit
+import com.reactnativeloaderkit.LoaderKitPackage;
 // react-native-pager-view
 import com.reactnativepagerview.PagerViewPackage;
 // react-native-permissions
@@ -89,6 +91,7 @@ public class PackageList {
       new RNDocumentPickerPackage(),
       new RNGestureHandlerPackage(),
       new ImagePickerPackage(),
+      new LoaderKitPackage(),
       new PagerViewPackage(),
       new RNPermissionsPackage(),
       new ReanimatedPackage(),

@@ -10,8 +10,9 @@ import {
   TouchableOpacity,
   Dimensions,
   View,
+  Alert,
 } from "react-native";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Colors } from "../constant/colors";
 import { IMAGES } from "../constant/images";
 import { Medium, Regular, SemiBold } from "../constant/styles";
@@ -25,10 +26,18 @@ import Carousel, {
   Pagination,
 } from "react-native-reanimated-carousel";
 import { useSharedValue } from "react-native-reanimated";
+import api from "../api/apiCall";
+import apiConstant from "../api/apiConstant";
+import { getData } from "../utils/storeData";
+import Loader from "../componets/loder";
 
 const { width } = Dimensions.get("window");
 
-const Home = () => {
+const Home = ({}) => {
+  const navigation = useNavigation();
+  const [modalVisible, setModalVisible] = useState(false);
+  const [trips, setTrips] = useState([]);
+  const [loading, setLoding] = useState(true);
   const plannedTrips = [
     { id: 1, clientName: "Client Name" },
     { id: 2, TripDate: "Client Two" },
@@ -39,7 +48,37 @@ const Home = () => {
   const handleSnapToItem = (index) => {
     setActiveIndex(index);
   };
-
+  const drivertrip = async () => {
+    const DriverData= await getData('DriverData')
+    console.log('DriverData',DriverData);
+    
+    const requestData = {
+      driverid:DriverData._id,
+      token:DriverData.verifytoken,
+    };
+    // const requestData = {
+    //   token: "ktmtest",
+    //   driverid:"66a4c113cae5f40302656eae",
+    // };
+    try {
+      const res = await api.drivertrip(requestData);
+      console.log(res.data.drivertrips, "@@@@@@@@@@@@",requestData,apiConstant.drivertrip);
+      setLoding(false)
+      if (res.data.success) {
+       
+        setTrips(res.data.drivertrips)
+        // navigation.navigate("MapViewScreen");
+      } else {
+        Alert.alert(res.data.message);
+      }
+    } catch (err) {
+      console.log("errorweger", err,apiConstant.drivertrip,requestData);
+    }
+  };
+  useEffect(() => {
+    drivertrip()
+  }, [])
+  
   const progress = useSharedValue(0);
   const onPressPagination = (index) => {
     ref.current?.scrollTo({
@@ -51,12 +90,11 @@ const Home = () => {
       animated: true,
     });
   };
-  const navigation = useNavigation();
-  const [modalVisible, setModalVisible] = useState(false);
+
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
       <StatusBar barStyle="dark-content" backgroundColor={Colors.white} />
-
+      {loading&&<Loader/>}
       <View
         style={{
           flexDirection: "row",
@@ -436,17 +474,18 @@ const Home = () => {
             </TouchableOpacity>
             </View> */}
               <View style={styles.buttonContainer}>
-            <TouchableOpacity style={styles.messageButton} onPress={() => navigation.navigate("TripDetails")}>
+            <TouchableOpacity style={styles.messageButton}
+            
+            // onPress={() => navigation.navigate("TripDetails")}
+            >
               <Text style={styles.messageText}>Trip Details</Text>
             </TouchableOpacity>
             <TouchableOpacity style={styles.callButton} onPress={() => navigation.navigate("OdometerMiles")}>
               <Text style={styles.callText}>Start Trip</Text>
             </TouchableOpacity>
-          
         </View>
           </View>
         </View>
-
         <Text
           style={{
             fontSize: 15,
@@ -457,14 +496,13 @@ const Home = () => {
         >
           Planned Trip
         </Text>
-
         <View>
           <Carousel
             loop
             width={width}
-            height={width / 2}
+            height={width / 1.5}
             autoPlay={true}
-            data={plannedTrips}
+            data={trips}
             scrollAnimationDuration={1000}
             autoPlayInterval={1500}
             onSnapToItem={handleSnapToItem}
@@ -476,7 +514,7 @@ const Home = () => {
           
             // onSnapToItem={(index) => console.log('current index:', index)}
             renderItem={({ item, index }) => (
-              <View style={[styles.carouselItem,{backgroundColor: index == 1 ? Colors.yellow : index == 2 ? Colors.darkblue : Colors.purple}]}>
+              <TouchableOpacity onPress={() => navigation.navigate("TripDetails",{item:item})}  style={[styles.carouselItem,{backgroundColor: index == 1 ? Colors.yellow : index == 2 ? Colors.darkblue : Colors.purple}]}>
                 <View
                   style={{
                     flexDirection: "row",
@@ -518,7 +556,7 @@ const Home = () => {
                       color: Colors.white,
                     }}
                   >
-                    Ruan-R5948382
+                    {item.clientname}
                   </Text>
                   <Text
                     style={{
@@ -527,7 +565,7 @@ const Home = () => {
                       color: Colors.white,
                     }}
                   >
-                    22/7/22023 to 4/7/2023
+                   {item.tripstartdate} to {item.tripenddate}
                   </Text>
                 </View>
                 <Text
@@ -539,8 +577,14 @@ const Home = () => {
                   }}
                 >
                   Location
+                  
                 </Text>
-                <View
+                <FlatList  
+                data={item.stops}
+                renderItem={({item,index})=>{
+                  return(
+                  <>
+                   <View
                   style={{
                     marginTop: 10,
                     flexDirection: "row",
@@ -549,7 +593,7 @@ const Home = () => {
                 >
                   <Image
                     style={{ tintColor: Colors.white, height: 20, width: 20 }}
-                    source={IMAGES.round}
+                    source={index==0?IMAGES.round:IMAGES.location}
                   ></Image>
                   <Text
                     style={{
@@ -559,10 +603,10 @@ const Home = () => {
                       paddingLeft: 10,
                     }}
                   >
-                    8HF8+78C, Jyamrukkot 33200, Nepal
+                   {item.stopadress}
                   </Text>
                 </View>
-                <View
+                {/* <View
                   style={{
                     marginTop: 10,
                     flexDirection: "row",
@@ -584,16 +628,19 @@ const Home = () => {
                   >
                     8GFV+6C, Beni 33200, Nepal
                   </Text>
+                </View> */}
                   {/* <TouchableOpacity style={{width:90,height:29,backgroundColor:Colors.white,borderRadius:3,justifyContent:'center',marginLeft:"5%"}}>
                     <Text style={{alignSelf:'center',fontSize:12,fontFamily:Medium}}>Trip Details</Text>
                   </TouchableOpacity> */}
-                </View>
-              </View>
+                  </>
+                    )
+                }}
+                />
+              </TouchableOpacity>
             )}
           />
-
           <View style={styles.pagination}>
-            {plannedTrips.map((_, index) => (
+            {trips.map((_, index) => (
               <View
                 style={{
                   width: 17,

@@ -21,6 +21,7 @@ apiClient.interceptors.response.use(
 const api = {
     login: (requestData) => apiClient.post(apiConstant.login, requestData),
     pretrip: (requestData) => apiClient.post(apiConstant.pretrip, requestData),
+    drivertrip: (requestData) => apiClient.post(apiConstant.drivertrip, requestData),
 
 };
 
