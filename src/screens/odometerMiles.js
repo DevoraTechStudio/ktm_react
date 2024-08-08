@@ -54,7 +54,7 @@ const OdometerMiles = ({ navigation }) => {
       (response) => {
         
         if (response.assets && response.assets.length > 0) {
-          const base64String = response.assets[0].base64; // Get the Base64 string
+          const base64String = response.assets[0].base64; 
           setFrontImage(response.assets[0].uri);
           setErrors({ ...errors, frontImage: "" });
           // console.log('response', response);
@@ -128,10 +128,12 @@ const OdometerMiles = ({ navigation }) => {
     }
   };
   const PreTripApiCall = async () => {
+    console.log('cghbjjhnjkhjghkujy');
+    
     const requestData = {
       token: "ktmtest",
-      driverid: 1,
-      tripid: "66a76d665732d9794a3904e1",
+      driverid:"66a4c113cae5f40302656eae",
+      tripid: "66a76dcc5732d9794a390509",
       odometer: 34,
       tripstarttemperature: 63,
       type: "sealed",
@@ -139,7 +141,7 @@ const OdometerMiles = ({ navigation }) => {
     };
     try {
       const res = await api.pretrip(requestData);
-      // console.log(res.data, "@@@@@@@@@@@@");
+      console.log(res.data, "@@@@@@@@@@@@",requestData);
       if (res.data.success) {
         navigation.navigate("MapViewScreen");
       } else {

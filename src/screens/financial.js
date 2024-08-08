@@ -39,7 +39,7 @@ const Financial = () => {
 
         <View style={styles.statContainer}>
           <Text style={styles.statTitle}>Miles Driven</Text>
-          <Text style={styles.statValue}>6,434/mi</Text>
+          <Text style={styles.statValue}>6,434mi</Text>
         </View>
 
         <View style={styles.statContainer}>
@@ -49,12 +49,12 @@ const Financial = () => {
 
         <View style={styles.statContainer}>
           <Text style={styles.statTitle}>Full</Text>
-          <Text style={styles.statValue}>$4,938</Text>
+          <Text style={styles.statValue}>4,938mi</Text>
         </View>
 
         <View style={[styles.statContainer,{borderBottomWidth:0}]}>
           <Text style={styles.statTitle}>Empty</Text>
-          <Text style={styles.statValue}>1,498/mi</Text>
+          <Text style={styles.statValue}>1,498mi</Text>
         </View>
 
         <View style={styles.clientContainer}>

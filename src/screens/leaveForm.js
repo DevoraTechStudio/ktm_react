@@ -9,6 +9,7 @@ import { Colors } from '../constant/colors';
 import { IMAGES } from '../constant/images';
 import { heightPercentageToDP, widthPercentageToDP as wp } from 'react-native-responsive-screen';
 import DateInput from '../componets/dateinput';
+import Time from '../componets/time';
 
 
 const LeaveForm = () => {
@@ -22,20 +23,6 @@ const LeaveForm = () => {
     const [startTime, setStartTime] = useState('');
     const [endTime, setEndTime] = useState('');
 
-    const handleConfirmStartDate = (date) => {
-        setStartDate(date);
-        setStartDatePickerVisible(false);
-    };
-
-    const handleConfirmEndDate = (date) => {
-        setEndDate(date);
-        setEndDatePickerVisible(false);
-    };
-
-    // const handleSubmit = () => {
-    //     // Add your form submission logic here
-    //     navigation.navigate('Home');
-    // };
 
     const validate = () => {
         const newErrors = {};
@@ -69,8 +56,6 @@ const LeaveForm = () => {
             <Header back title="Leave Form" />
             <View style={styles.container}>
                 <View style={styles.dateTimeRow}>
-                    {/* <View style={styles.dateTimeRow}> */}
-                        {/* <TouchableOpacity onPress={() => setStartDatePickerVisible(true)}> */}
                             {/* <Input
                                 iconSource={IMAGES.date}
                                 onPress={() => setStartDatePickerVisible(true)}
@@ -94,7 +79,7 @@ const LeaveForm = () => {
                             error={errors.startDate}
                         />
                         {/* </TouchableOpacity> */}
-                        <Input
+                        {/* <Input
                         style={{ borderColor: errors.startTime ? Colors.red : Colors.gray1 }}
                             iconSource={IMAGES.time}
                             title={'Start Time'}
@@ -109,7 +94,8 @@ const LeaveForm = () => {
                             }}
                             // onChangeText={setStartTime}
                             // error={errors.startTime}
-                        />
+                        /> */}
+                        <Time title={'Start Time'} validation={'*'} iconSource={IMAGES.time} width={150}/>
                     {/* </View> */}
                 </View>
                 <View style={styles.dateTimeRow}>
@@ -136,7 +122,7 @@ const LeaveForm = () => {
                             error={errors.endDate}
                         />
                         {/* </TouchableOpacity> */}
-                        <Input
+                        {/* <Input
                          style={{ borderColor: errors.endTime ? Colors.red : Colors.gray1 }}
                             iconSource={IMAGES.time}
                             title={'End Time'}
@@ -153,7 +139,9 @@ const LeaveForm = () => {
                             width={wp('40%')}
                             // marginHorizontal={5}
                             // error={errors.endTime}
-                        />
+                        /> */}
+                    <Time title={'End Time'} validation={'*'} iconSource={IMAGES.time} width={150}/>
+
                     {/* </View> */}
                 </View>
                 {/* <TouchableOpacity  onPress={() => setStartDatePickerVisible(true)}>
@@ -234,23 +222,18 @@ const styles = StyleSheet.create({
         fontWeight: 'bold',
     },
     formContainer: {
-        paddingHorizontal: 0, // Adjusted padding to 0 for full screen marginHorizontal effect
+        paddingHorizontal: 0,
         width: wp('100%'),
     },
     dateTimeRow: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        
-        // marginVertical: 10,
-        // paddingHorizontal: 24, // Added paddingHorizontal to maintain spacing
     },
     priceImageRow: {
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        // marginVertical: 10,
-        // paddingHorizontal: 24, // Added paddingHorizontal to maintain spacing
     },
 });
 

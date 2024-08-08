@@ -20,6 +20,7 @@ const DateInput = ({
   iconSource,
   marginHorizontal,
   borderColor,
+  error
 }) => {
   const [open, setOpen] = useState(false);
   const [date, setDate] = useState(null);
@@ -47,7 +48,7 @@ const DateInput = ({
             styles.dateInput,
             {
               width: width ? width : 159,
-              borderColor: borderColor ? borderColor : Colors.border,
+              borderColor: error ? Colors.red : Colors.border,
             },
           ]}
           onPress={() => setOpen(true)}
@@ -71,7 +72,7 @@ const DateInput = ({
           mode="date"
           onConfirm={(selectedDate) => {
             setOpen(false);
-            setDate(selectedDate);
+            onChange(selectedDate); // Pass the selected date back to the parent component
           }}
           onCancel={() => {
             setOpen(false);
