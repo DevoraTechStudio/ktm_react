@@ -1,47 +1,132 @@
-import React, { useEffect, useState } from 'react';
-import { StyleSheet, View, ActivityIndicator, StatusBar, SafeAreaView, TouchableOpacity, Image, Text, Platform, TextInput, PermissionsAndroid, Alert } from 'react-native';
-import MapboxGL from '@rnmapbox/maps';
-import axios from 'axios';
-import { Colors } from '../constant/colors';
-import { IMAGES } from '../constant/images';
-import { Medium, Regular, SemiBold } from '../constant/styles';
-import CustomButton from '../componets/button';
-import { RFValue } from 'react-native-responsive-fontsize';
-import { widthPercentageToDP } from 'react-native-responsive-screen';
-import Modal from 'react-native-modal';
-import Header from '../componets/header';
-import Geolocation from '@react-native-community/geolocation';
-import { request, PERMISSIONS, RESULTS } from 'react-native-permissions';
+import React, { useEffect, useState } from "react";
+import {
+  StyleSheet,
+  View,
+  ActivityIndicator,
+  StatusBar,
+  SafeAreaView,
+  TouchableOpacity,
+  Image,
+  Text,
+  Platform,
+  TextInput,
+  PermissionsAndroid,
+  Alert,
+} from "react-native";
+import MapboxGL from "@rnmapbox/maps";
+import axios from "axios";
+import { Colors } from "../constant/colors";
+import { IMAGES } from "../constant/images";
+import { Medium, Regular, SemiBold } from "../constant/styles";
+import CustomButton from "../componets/button";
+import { RFValue } from "react-native-responsive-fontsize";
+import { widthPercentageToDP } from "react-native-responsive-screen";
+import Modal from "react-native-modal";
+import Header from "../componets/header";
+import Geolocation from "@react-native-community/geolocation";
+import { request, PERMISSIONS, RESULTS } from "react-native-permissions";
+import api from "../api/apiCall";
+import apiConstant from "../api/apiConstant";
+import { getData } from "../utils/storeData";
 
-
-const accessToken = 'pk.eyJ1IjoiYWtpYmx1ZTEyMyIsImEiOiJjbHhiemk0NGkwMTc0MmlwdXEzOGE3d2p2In0.h73V6sBZX27GhzZKct8UJQ';
+const accessToken =
+  "pk.eyJ1IjoiYWtpYmx1ZTEyMyIsImEiOiJjbHhiemk0NGkwMTc0MmlwdXEzOGE3d2p2In0.h73V6sBZX27GhzZKct8UJQ";
 MapboxGL.setAccessToken(accessToken);
 
-const Mapview = ({ navigation }) => {
-  const startCoordinate = [72.831062, 21.229244];
-  const endCoordinate = [72.884964, 21.243111];
+const Mapview = ({ navigation, route }) => {
+  const { item } = route.params || {};
+
   const [isModalVisible, setModalVisible] = useState(false);
-  const [route, setRoute] = useState(null);
+  const [routee, setRoutee] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [bikePosition, setBikePosition] = useState(startCoordinate);
-  const [steps, setSteps] = useState([]);
   const [currentStep, setCurrentStep] = useState(0);
   const [traveledRoute, setTraveledRoute] = useState(null);
   const [intervalId, setIntervalId] = useState(null);
   const [location, setLocation] = useState(null);
+  const [steps, setSteps] = useState([]);
+  const [startCoordinate, setStartCoordinate] = useState([0, 0]);
+  const [endCoordinate, setEndCoordinate] = useState([0, 0]);
+  const [bikePosition, setBikePosition] = useState([0, 0]);
+  const [watchId, setWatchId] = useState(null);
+  const [deliveryTime, setDeliveryTime] = useState(null);
+  const [checkpoints, setCheckpoints] = useState([]);
+  const [currentCheckpointIndex, setCurrentCheckpointIndex] = useState(0);
+  useEffect(() => {
+    if (item) {
+      const startCoord = [
+        parseFloat(item.stops[0].longitude),
+        parseFloat(item.stops[0].latitude),
+      ];
+
+      const endCoord = [
+        parseFloat(item.stops[1].longitude),
+        parseFloat(item.stops[1].latitude),
+      ];
+      const waypoints = item.stops
+        .slice(1, -1)
+        .map((stop) => [parseFloat(stop.longitude), parseFloat(stop.latitude)]);
+
+      setStartCoordinate(startCoord);
+      setEndCoordinate(endCoord);
+      console.log(endCoord, "-----------> endCoord");
+      setBikePosition(startCoord);
+      // Calculate estimated delivery time
+      calculateDeliveryTime(startCoord, endCoord);
+      // fetchRoute(startCoord, endCoord);
+      // // setCheckpoints(item.stops.map(stop => [parseFloat(stop.longitude), parseFloat(stop.latitude)]));
+      fetchRoute(startCoord, endCoord, waypoints);
+      setCheckpoints(
+        item.stops.map((stop) => [
+          parseFloat(stop.longitude),
+          parseFloat(stop.latitude),
+        ])
+      );
+    }
+  }, [item]);
+  const calculateDeliveryTime = async (startCoord, endCoord) => {
+    try {
+      // Calculate distance using Mapbox Directions API
+      const response = await axios.get(
+        `https://api.mapbox.com/directions/v5/mapbox/driving/${startCoord.join(
+          ","
+        )};${endCoord.join(",")}?access_token=${accessToken}`
+      );
+      // if (response.data.routes.length === 0) {
+      //   console.error('No route found.');
+      //   return;
+      // }
+      const distance = response.data.routes[0].distance; // Distance in meters
+      const averageSpeed = 30; // Assume average speed in km/hour (adjust as necessary)
+      const travelTimeInSeconds = distance / ((averageSpeed * 1000) / 3600); // Convert distance to travel time in seconds
+
+      // Format travel time for display
+      const formattedTravelTime = formatTravelTime(travelTimeInSeconds);
+      setDeliveryTime(formattedTravelTime);
+    } catch (error) {
+      console.error("Error calculating delivery time:", error);
+    }
+  };
+
+  const formatTravelTime = (seconds) => {
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
+    return `${hours} hr ${minutes} min`;
+  };
 
   useEffect(() => {
     const requestPermissions = async () => {
-      if (Platform.OS === 'android') {
+      if (Platform.OS === "android") {
         try {
-          const result = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION);
+          const result = await PermissionsAndroid.request(
+            PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION
+          );
           if (result === PermissionsAndroid.RESULTS.GRANTED) {
             getLocation();
           } else {
-            console.log('Location permission denied');
+            console.log("Location permission denied");
           }
         } catch (error) {
-          console.error('Permission error:', error);
+          console.error("Permission error:", error);
         }
       } else {
         getLocation();
@@ -53,133 +138,223 @@ const Mapview = ({ navigation }) => {
   const getLocation = () => {
     Geolocation.getCurrentPosition(
       (position) => {
-        console.log('Position:', position);
         console.log("Current Position:", position.coords.latitude);
         console.log("Current Position:", position.coords.longitude);
         setLocation(position.coords);
+        // updateDriverLocation(position.coords.longitude,position.coords.latitude);
       },
       (error) => {
-        console.log('Error:', error.code, error.message);
-      },
-      // {
-      //   enableHighAccuracy: true,
-      //   timeout: 15000,
-      //   maximumAge: 10000,
-      // }
+        console.log("Error:", error.code, error.message);
+      }
     );
   };
 
-  // const RequestLocationPermission = async () => {
-  //   if (Platform.OS === 'ios') {
-  //     const result = await request(PERMISSIONS.IOS.LOCATION_WHEN_IN_USE);
-  //     return result === RESULTS.GRANTED;
-  //   } else if (Platform.OS === 'android') {
-  //     const granted = await PermissionsAndroid.request(
-  //       PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
-  //       {
-  //         title: 'Location Permission',
-  //         message: 'We need your location to provide better services.',
-  //         buttonNeutral: 'Ask Me Later',
-  //         buttonNegative: 'Cancel',
-  //         buttonPositive: 'OK',
-  //       }
-  //     );
-  //     return granted === PermissionsAndroid.RESULTS.GRANTED;
-  //   }
-  //   return false;
-  // };
-  // useEffect(() => {
-  //   (async () => {
-  //     console.log("Current Position:wegerg");
-  //     const hasLocationPermission = await RequestLocationPermission();
-  //     if (hasLocationPermission) {
-  //       Geolocation.getCurrentPosition(
-  //         (position) => {
-  //           console.log("Current Position:", position.coords.latitude);
-  //           console.log("Current Position:", position.longitude);
-  //         },
-  //         // (error) => {
-  //         //   Alert.alert('Error', JSON.stringify(error));
-  //         //   console.log("?????",error);
-  //         // },
-  //         { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 }
-  //       );
-  //     } else {
-  //       Alert.alert('Permission Denied', 'Location permission is not granted');
-  //     }
-  //   })();
-  // }, []);
-
   useEffect(() => {
     const fetchRoute = async () => {
+      // const dataaaa=await getData('CURRENTTRIPDATA');
       try {
         const response = await axios.get(
-          `https://api.mapbox.com/directions/v5/mapbox/driving/${startCoordinate.join(',')};${endCoordinate.join(',')}?geometries=geojson&access_token=${accessToken}`
+          `https://api.mapbox.com/directions/v5/mapbox/driving/${startCoordinate.join(
+            ","
+          )};${endCoordinate.join(
+            ","
+          )}?geometries=geojson&access_token=${accessToken}`
         );
         const routeData = response.data.routes[0].geometry;
         const routeGeoJSON = {
-          type: 'FeatureCollection',
+          type: "FeatureCollection",
           features: [
             {
-              type: 'Feature',
+              type: "Feature",
               geometry: routeData,
             },
           ],
         };
-        setRoute(routeGeoJSON);
+        setRoutee(routeGeoJSON);
         setSteps(routeData.coordinates);
       } catch (error) {
-        console.error('Error fetching route:', error);
+        console.error("Error fetching route:", error);
       } finally {
         setLoading(false);
       }
     };
 
     fetchRoute();
+
   }, []);
+  // const fetchRoute = async (startCoord, endCoord) => {
+  //   try {
+  //     const response = await axios.get(
+  //       `https://api.mapbox.com/directions/v5/mapbox/driving/${startCoord.join(
+  //         ","
+  //       )};${endCoord.join(",")}?geometries=geojson&access_token=${accessToken}`
+  //     );
+  //     const routeData = response.data.routes[0].geometry;
+  //     setRoutee({
+  //       type: "FeatureCollection",
+  //       features: [
+  //         {
+  //           type: "Feature",
+  //           geometry: routeData,
+  //         },
+  //       ],
+  //     });
+  //   } catch (error) {
+  //     console.error("Error fetching route:", error);
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
+  const fetchRoute = async (startCoord, endCoord, waypoints) => {
+    try {
+      // Ensure that start, end, and waypoints are correctly formatted as strings
+      const startString = startCoord.join(",");
+      const endString = endCoord.join(",");
+      const waypointsString = waypoints
+        .map((coord) => coord.join(","))
+        .join(";");
+
+      // Construct the full coordinate string for the API request
+      const coordinatesString = [startString, waypointsString, endString]
+        .filter(Boolean)
+        .join(";");
+
+      // Log the coordinates string to verify
+      console.log("Coordinates String for API:", coordinatesString);
+
+      const response = await axios.get(
+        `https://api.mapbox.com/directions/v5/mapbox/driving/${coordinatesString}?geometries=geojson&access_token=${accessToken}`
+      );
+
+      const routeData = response.data.routes[0]?.geometry;
+
+      if (routeData) {
+        setRoutee({
+          type: "FeatureCollection",
+          features: [
+            {
+              type: "Feature",
+              geometry: routeData,
+            },
+          ],
+        });
+      } else {
+        console.error("No route found.");
+      }
+    } catch (error) {
+      console.error("Error fetching route:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
-    if (steps.length === 0) return;
+    const interval = setInterval(() => {
+      Geolocation.getCurrentPosition(
+        (position) => {
+          const { latitude, longitude } = position.coords;
+          setBikePosition([longitude, latitude]);
+          console.log(
+            [longitude, latitude],
+            '--------------------> Driver position'
+          );
+          updateDriverLocation(longitude, latitude);
+          updateTraveledRoute([longitude, latitude]);
+        },
+        (error) => {
+          console.error('Error getting location:', error);
+        },
+        {
+          enableHighAccuracy: true,
+          timeout: 15000, // 15 seconds timeout
+          maximumAge: 10000, // 10 seconds max age for a cached position
+        }
+      );
+    }, 5000); // Run every 5 seconds
 
-    const id = setInterval(() => {
-      try {
-        moveBike();
-      } catch (error) {
-        console.error('Error moving bike:', error);
+    return () => clearInterval(interval); // Clear interval on component unmount
+  }, []);
+
+
+  useEffect(() => {
+    const id = Geolocation.watchPosition(
+      (position) => {
+        const { latitude, longitude } = position.coords;
+        setBikePosition([longitude, latitude]);
+        console.log(
+          [longitude, latitude],
+          '--------------------> Driver position',
+        );
+        updateDriverLocation( longitude, latitude );
+        updateTraveledRoute([longitude, latitude]);
+      },
+      (error) => {
+        console.error("Error getting location:", error);
+      },
+      {
+        enableHighAccuracy: true,
+        distanceFilter: 1,
+        interval: 2000,
+        fastestInterval: 1000,
       }
-    }, 1000); // Move bike every second
+    );
+    setWatchId(id);
 
-    setIntervalId(id);
+    return () => {
+      if (watchId !== null) {
+        Geolocation.clearWatch(watchId);
+      }
+    };
+  }, [steps]);
 
-    return () => clearInterval(id); // Clean up interval on component unmount
-  }, [currentStep, steps]);
-
-  const moveBike = () => {
-    if (currentStep < steps.length - 1) {
-      const nextStep = currentStep + 1;
-      setCurrentStep(nextStep);
-      setBikePosition(steps[nextStep]);
-
-      // Create traveled route
-      const traveledCoordinates = steps.slice(0, nextStep + 1);
+  const updateDriverLocation = async ( longitude, latitude ) => {
+    console.log('longitude',longitude,latitude);
+    
+    const DriverData = await getData("DriverData");
+    const requestData = {
+      token: DriverData.verifytoken,
+      driverid: DriverData._id,
+      tripid: item._id,
+      latitude: latitude,
+      longitude: longitude,
+    };
+    try {
+      const res = await api.driverlocation(requestData);
+      console.log("@@@@@@@@@@@@", requestData);
+      // setLoding(false)
+      if (res.data.success) {
+        console.log("successsssssssssss", res.data);
+        // navigation.navigate("MapViewScreen");
+      } else {
+        Alert.alert(res.data.message);
+      }
+    } catch (err) {
+      console.log("errorweger", err, requestData);
+    }
+  };
+  const updateTraveledRoute = (currentPosition) => {
+    if (steps.length > 0) {
+      const traveledCoordinates = [
+        ...(traveledRoute
+          ? traveledRoute.features[0].geometry.coordinates
+          : []),
+        currentPosition,
+      ];
       const traveledGeoJSON = {
-        type: 'FeatureCollection',
+        type: "FeatureCollection",
         features: [
           {
-            type: 'Feature',
+            type: "Feature",
             geometry: {
-              type: 'LineString',
+              type: "LineString",
               coordinates: traveledCoordinates,
             },
           },
         ],
       };
-      setTraveledRoute(traveledGeoJSON);
-    } else {
-      clearInterval(intervalId);
+      // setTraveledRoute(traveledGeoJSON);
     }
   };
-
   if (loading) {
     return (
       <View style={styles.loadingContainer}>
@@ -187,34 +362,45 @@ const Mapview = ({ navigation }) => {
       </View>
     );
   }
-
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
       <StatusBar barStyle="dark-content" backgroundColor={Colors.white} />
-      
-      <Header title={'Map View'} name={"Arrive at Stop"} 
-        edit 
-        onPress={() => navigation.navigate('ProofDelivery')}
-        back/>
-      
-      <View style={styles.container}>
-        <MapboxGL.MapView style={styles.map} styleURL="mapbox://styles/mapbox/outdoors-v12">
-          <MapboxGL.Camera zoomLevel={15} centerCoordinate={startCoordinate} />
-          
-          {traveledRoute && (
-            <MapboxGL.ShapeSource id="traveledRouteSource" shape={traveledRoute}>
-              <MapboxGL.LineLayer
-                id="traveledRouteLine"
-                style={{
-                  lineColor: 'gray',
-                  lineWidth: 5,
-                }}
-              />
-            </MapboxGL.ShapeSource>
-          )}
 
-          {route && (
-            <MapboxGL.ShapeSource id="routeSource" shape={route}>
+      <Header
+        title={"Map View"}
+        name={"Arrive at Stop"}
+        edit
+        onPress={() => navigation.navigate("ProofDelivery")}
+        back
+      />
+      <View style={styles.container}>
+        <MapboxGL.MapView
+          style={styles.map}
+          styleURL="mapbox://styles/mapbox/outdoors-v12"
+        >
+          <MapboxGL.Camera zoomLevel={15} centerCoordinate={startCoordinate} />
+
+          {/* Render Marker for each stop */}
+          {item.stops.map((stop, index) => (
+            <MapboxGL.MarkerView
+              key={index}
+              coordinate={[
+                parseFloat(stop.longitude),
+                parseFloat(stop.latitude),
+              ]}
+            >
+              <View>
+                <Image
+                  source={IMAGES.location3} // Customize this image according to your design
+                  style={{ height: 30, width: 30 }}
+                />
+              </View>
+            </MapboxGL.MarkerView>
+          ))}
+
+          {/* Render route and other layers */}
+          {routee && (
+            <MapboxGL.ShapeSource id="routeSource" shape={routee}>
               <MapboxGL.LineLayer
                 id="routeLine"
                 style={{
@@ -226,13 +412,12 @@ const Mapview = ({ navigation }) => {
           )}
 
           <MapboxGL.Images images={{ bike: IMAGES.truck1 }} />
-
           <MapboxGL.ShapeSource
             id="bikeSource"
             shape={{
-              type: 'Feature',
+              type: "Feature",
               geometry: {
-                type: 'Point',
+                type: "Point",
                 coordinates: bikePosition,
               },
             }}
@@ -240,13 +425,14 @@ const Mapview = ({ navigation }) => {
             <MapboxGL.SymbolLayer
               id="bikeIcon"
               style={{
-                iconImage: 'bike',
+                iconImage: "bike",
                 iconSize: 0.3,
               }}
             />
           </MapboxGL.ShapeSource>
         </MapboxGL.MapView>
         
+{/*                 
         <View style={styles.infoContainer}>
           <Text style={styles.trackingNumber}>#001456SDER</Text>
           <View style={styles.tempInfo}>
@@ -272,14 +458,24 @@ const Mapview = ({ navigation }) => {
             </View>
           </View>
         </View>
-        
+         */}
         <View style={styles.buttonContainer}>
-          <CustomButton onPress={() => navigation.navigate("NextStop")} title={'Next Stop'} width={widthPercentageToDP('35')} backgroundColor={Colors.white} color={Colors.primary} />
-          <CustomButton onPress={() => navigation.navigate("Details")} title={'Trip Details'} width={widthPercentageToDP('35')} />
+          <CustomButton
+            onPress={() => navigation.navigate("NextStop")}
+            title={"Next Stop"}
+            width={widthPercentageToDP("35")}
+            backgroundColor={Colors.white}
+            color={Colors.primary}
+          />
+          <CustomButton
+            onPress={() => navigation.navigate("Details")}
+            title={"Trip Details"}
+            width={widthPercentageToDP("35")}
+          />
         </View>
       </View>
-      
-      <Modal isVisible={isModalVisible} onBackdropPress={() => setModalVisible(false)}>
+
+      {/* <Modal isVisible={isModalVisible} onBackdropPress={() => setModalVisible(false)}>
         <View style={styles.modalContent}>
           <Text style={styles.modalTitle}>Update Temperature</Text>
           <Text style={styles.modalSubtitle}>Shipment Temperature</Text>
@@ -302,7 +498,7 @@ const Mapview = ({ navigation }) => {
             <CustomButton onPress={() => { navigation.goBack(), setModalVisible(false) }} title={'Update'} width={widthPercentageToDP('68')} />
           </View>
         </View>
-      </Modal>
+      </Modal> */}
     </SafeAreaView>
   );
 };
@@ -316,17 +512,17 @@ const styles = StyleSheet.create({
   },
   loadingContainer: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
   },
   infoContainer: {
     backgroundColor: Colors.white,
-    position: 'absolute',
+    position: "absolute",
     bottom: RFValue(60),
     paddingHorizontal: 24,
     paddingVertical: 10,
-    width: '85%',
-    alignSelf: 'center',
+    width: "85%",
+    alignSelf: "center",
     borderRadius: 10,
   },
   trackingNumber: {
@@ -337,10 +533,10 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   tempInfo: {
-    position: 'absolute',
+    position: "absolute",
     right: 110,
     top: 15,
-    backgroundColor: '#E5E5FF',
+    backgroundColor: "#E5E5FF",
     paddingVertical: 10,
     borderRadius: 5,
     paddingHorizontal: 15,
@@ -348,13 +544,13 @@ const styles = StyleSheet.create({
   tempText: {
     fontSize: 12,
     fontFamily: SemiBold,
-    color: '#0000FF',
+    color: "#0000FF",
   },
   statusInfo: {
-    position: 'absolute',
+    position: "absolute",
     right: 20,
     top: 15,
-    backgroundColor: '#FFF6E5',
+    backgroundColor: "#FFF6E5",
     paddingVertical: 10,
     borderRadius: 5,
     paddingHorizontal: 15,
@@ -362,36 +558,36 @@ const styles = StyleSheet.create({
   statusText: {
     fontSize: 12,
     fontFamily: SemiBold,
-    color: '#FFA500',
+    color: "#FFA500",
   },
   routeDetails: {
     marginTop: 15,
   },
   routeDetailRow: {
-    flexDirection: 'row',
+    flexDirection: "row",
   },
   icon: {
     height: 20,
     width: 20,
   },
   arrow: {
-    height: 22,
-    width: 15,
-    left: 2.5,
-    top: 5,
+    height: 19,
+    width: 12,
+    left: 3,
+    // top: 1,
   },
   routeDetailText: {
     fontSize: 14,
     fontFamily: Regular,
     color: Colors.black,
     paddingLeft: 13,
-    alignSelf: 'center',
+    alignSelf: "center",
   },
   buttonContainer: {
-    position: 'absolute',
+    position: "absolute",
     bottom: RFValue(10),
-    alignSelf: 'center',
-    flexDirection: 'row',
+    alignSelf: "center",
+    flexDirection: "row",
     marginHorizontal: 24,
   },
   modalContent: {
@@ -430,19 +626,19 @@ const styles = StyleSheet.create({
     width: 20,
   },
   modalInputContainer: {
-    backgroundColor: '#E6EFF7',
+    backgroundColor: "#E6EFF7",
     borderRadius: 7,
     marginTop: RFValue(5),
   },
   modalInput: {
-    paddingVertical: Platform.OS === 'ios' ? RFValue(10) : 0,
+    paddingVertical: Platform.OS === "ios" ? RFValue(10) : 0,
     borderWidth: 1,
     borderColor: Colors.gray1,
     borderRadius: 7,
-    backgroundColor: '#FAFBFE',
+    backgroundColor: "#FAFBFE",
     paddingHorizontal: 20,
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
   },
   tempIcon: {
     height: 20,
@@ -454,11 +650,11 @@ const styles = StyleSheet.create({
     fontSize: 14,
     left: 5,
     paddingRight: 20,
-    width: '85%',
+    width: "85%",
   },
   modalNoteContainer: {
     paddingVertical: RFValue(12),
-    backgroundColor: '#E6EFF7',
+    backgroundColor: "#E6EFF7",
     borderRadius: 7,
     paddingHorizontal: 20,
   },
@@ -469,7 +665,7 @@ const styles = StyleSheet.create({
   },
   updateButtonContainer: {
     marginTop: 30,
-    alignSelf: 'center',
+    alignSelf: "center",
   },
 });
 

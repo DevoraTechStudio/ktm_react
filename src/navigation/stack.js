@@ -42,8 +42,8 @@ const screens = () => {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <NavigationContainer>
         <Stack.Navigator
-          // initialRouteName="Auth"
-          initialRouteName="DrawerScreen"
+          // initialRouteName="DrawerScreen"
+          initialRouteName="Auth"
           screenOptions={{ headerShown: false }}
         >
           <Stack.Screen name="Splash" component={Splash} />
@@ -59,7 +59,7 @@ const screens = () => {
           {/* <Stack.Screen name="BottamScreens" component={BottamScreens} /> */}
           <Stack.Screen name="UploadLicence" component={UploadLicence} />
           <Stack.Screen name="EditProfile" component={EditProfile} />
-          <Stack.Screen name="DrawerScreen" component={DrawerScreen} />
+          <Stack.Screen name="DrawerScreen" component={DrawerScreen} options={{gestureEnabled: false}} />
           <Stack.Screen name="NextStop" component={NextStop} />
           {/* <Stack.Screen name="Home" component={Home} /> */}
           <Stack.Screen name="Setting" component={Setting} />

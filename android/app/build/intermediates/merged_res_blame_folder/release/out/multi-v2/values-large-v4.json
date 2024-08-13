@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.ktm.app-mergeReleaseResources-43:/values-large-v4/values-large-v4.xml",
+            "outputFile": "com.ktm.app-mergeReleaseResources-44:/values-large-v4/values-large-v4.xml",
             "map": [
                 {
                     "source": "/Users/dreamworld/.gradle/caches/transforms-4/28c8c3b2c5e8ea7f5e764277adee685f/transformed/appcompat-1.6.1/res/values-large-v4/values-large-v4.xml",
@@ -14,7 +14,7 @@
                     }
                 },
                 {
-                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/c1b08a1643435cabc6cb19612a94dedf/transformed/material-1.6.1/res/values-large-v4/values-large-v4.xml",
+                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/51e26a260cf9e4582fddbb267fd2f72a/transformed/material-1.9.0/res/values-large-v4/values-large-v4.xml",
                     "from": {
                         "startLines": "2,3,4,10",
                         "startColumns": "4,4,4,4",

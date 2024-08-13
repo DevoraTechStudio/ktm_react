@@ -663,6 +663,19 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
+      name=":@@:react-native-loader-kit::release"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/454bcbfdc2f7dc94e88c08a86f8f4fc4/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/454bcbfdc2f7dc94e88c08a86f8f4fc4/transformed/out/jars/libs/R.jar"
+      resolved="KTM:react-native-loader-kit:unspecified"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/454bcbfdc2f7dc94e88c08a86f8f4fc4/transformed/out"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
       name=":@@:react-native-permissions::release"
       jars="/Users/dreamworld/.gradle/caches/transforms-4/ae0ff480373a9907442bdc44d5f801e5/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/ae0ff480373a9907442bdc44d5f801e5/transformed/out/jars/libs/R.jar"
       resolved="KTM:react-native-permissions:unspecified"
@@ -1093,10 +1106,23 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
-      name="com.google.android.material:material:1.6.1@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/c1b08a1643435cabc6cb19612a94dedf/transformed/material-1.6.1/jars/classes.jar"
-      resolved="com.google.android.material:material:1.6.1"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/c1b08a1643435cabc6cb19612a94dedf/transformed/material-1.6.1"
+      name="io.github.maitrungduc1410:AVLoadingIndicatorView:2.1.4@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/e08cdf4558aa5683ccfb558295c2826c/transformed/jetified-AVLoadingIndicatorView-2.1.4/jars/classes.jar"
+      resolved="io.github.maitrungduc1410:AVLoadingIndicatorView:2.1.4"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/e08cdf4558aa5683ccfb558295c2826c/transformed/jetified-AVLoadingIndicatorView-2.1.4"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.android.material:material:1.9.0@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/51e26a260cf9e4582fddbb267fd2f72a/transformed/material-1.9.0/jars/classes.jar"
+      resolved="com.google.android.material:material:1.9.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/51e26a260cf9e4582fddbb267fd2f72a/transformed/material-1.9.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1387,6 +1413,10 @@
       jars="/Users/dreamworld/.gradle/caches/modules-2/files-2.1/androidx.resourceinspection/resourceinspection-annotation/1.0.1/8c21f8ff5d96d5d52c948707f7e4d6ca6773feef/resourceinspection-annotation-1.0.1.jar"
       resolved="androidx.resourceinspection:resourceinspection-annotation:1.0.1"/>
   <library
+      name="androidx.concurrent:concurrent-futures:1.0.0@jar"
+      jars="/Users/dreamworld/.gradle/caches/modules-2/files-2.1/androidx.concurrent/concurrent-futures/1.0.0/c1e77e3ee6f4643b77496a1ddf7a2eef1aefdaa1/concurrent-futures-1.0.0.jar"
+      resolved="androidx.concurrent:concurrent-futures:1.0.0"/>
+  <library
       name="androidx.cardview:cardview:1.0.0@aar"
       jars="/Users/dreamworld/.gradle/caches/transforms-4/304830fd2e85e3cc4cde45757153e0af/transformed/cardview-1.0.0/jars/classes.jar"
       resolved="androidx.cardview:cardview:1.0.0"
@@ -1399,10 +1429,6 @@
       symbolFile="R.txt"
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
-  <library
-      name="androidx.concurrent:concurrent-futures:1.0.0@jar"
-      jars="/Users/dreamworld/.gradle/caches/modules-2/files-2.1/androidx.concurrent/concurrent-futures/1.0.0/c1e77e3ee6f4643b77496a1ddf7a2eef1aefdaa1/concurrent-futures-1.0.0.jar"
-      resolved="androidx.concurrent:concurrent-futures:1.0.0"/>
   <library
       name="androidx.documentfile:documentfile:1.0.0@aar"
       jars="/Users/dreamworld/.gradle/caches/transforms-4/07899e2cdf3454dc08d04eee76f19acc/transformed/documentfile-1.0.0/jars/classes.jar"
@@ -1464,11 +1490,15 @@
       jars="/Users/dreamworld/.gradle/caches/modules-2/files-2.1/com.parse.bolts/bolts-tasks/1.4.0/d85884acf6810a3bbbecb587f239005cbc846dc4/bolts-tasks-1.4.0.jar"
       resolved="com.parse.bolts:bolts-tasks:1.4.0"/>
   <library
-      name="androidx.constraintlayout:constraintlayout-solver:2.0.1@jar"
-      jars="/Users/dreamworld/.gradle/caches/modules-2/files-2.1/androidx.constraintlayout/constraintlayout-solver/2.0.1/30988fe2d77f3fe3bf7551bb8a8b795fad7e7226/constraintlayout-solver-2.0.1.jar"
-      resolved="androidx.constraintlayout:constraintlayout-solver:2.0.1"/>
+      name="com.google.errorprone:error_prone_annotations:2.15.0@jar"
+      jars="/Users/dreamworld/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.15.0/38c8485a652f808c8c149150da4e5c2b0bd17f9a/error_prone_annotations-2.15.0.jar"
+      resolved="com.google.errorprone:error_prone_annotations:2.15.0"/>
   <library
       name="com.google.guava:listenablefuture:1.0@jar"
       jars="/Users/dreamworld/.gradle/caches/modules-2/files-2.1/com.google.guava/listenablefuture/1.0/c949a840a6acbc5268d088e47b04177bf90b3cad/listenablefuture-1.0.jar"
       resolved="com.google.guava:listenablefuture:1.0"/>
+  <library
+      name="androidx.constraintlayout:constraintlayout-solver:2.0.1@jar"
+      jars="/Users/dreamworld/.gradle/caches/modules-2/files-2.1/androidx.constraintlayout/constraintlayout-solver/2.0.1/30988fe2d77f3fe3bf7551bb8a8b795fad7e7226/constraintlayout-solver-2.0.1.jar"
+      resolved="androidx.constraintlayout:constraintlayout-solver:2.0.1"/>
 </libraries>

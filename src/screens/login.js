@@ -1,20 +1,30 @@
+import {
+  Dimensions,
+  Image,
+  KeyboardAvoidingView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  View,
+  Platform,
+  ScrollView,
+  Alert,
+} from "react-native";
+import React, { useState } from "react";
+import { IMAGES } from "../constant/images";
+import { Medium, bottamText } from "../constant/styles";
+import { RFValue } from "react-native-responsive-fontsize";
+import { Colors } from "../constant/colors";
+import Input from "../componets/input";
+import CustomButton from "../componets/button";
+import { widthPercentageToDP } from "react-native-responsive-screen";
+import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import api from "../api/apiCall";
+import { storeData } from "../utils/storeData";
+import Loader from "../componets/loder";
 
-import { Dimensions, Image, KeyboardAvoidingView, StatusBar, StyleSheet, Text, View, Platform, ScrollView, Alert } from 'react-native';
-import React, { useState } from 'react';
-import { IMAGES } from '../constant/images';
-import { Medium, bottamText } from '../constant/styles';
-import { RFValue } from 'react-native-responsive-fontsize';
-import { Colors } from '../constant/colors';
-import Input from '../componets/input';
-import CustomButton from '../componets/button';
-import { widthPercentageToDP } from 'react-native-responsive-screen';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
-import AsyncStorage from '@react-native-async-storage/async-storage';
-import api from '../api/apiCall';
-import { storeData } from '../utils/storeData';
-
-
-const { width, height } = Dimensions.get('window');
+const { width, height } = Dimensions.get("window");
 
 const Login = ({ navigation }) => {
   const [email, setEmail] = useState("");
@@ -22,6 +32,7 @@ const Login = ({ navigation }) => {
   const [show, setShow] = useState(true);
   const [emailError, setEmailError] = useState("");
   const [passwordError, setPasswordError] = useState("");
+  const [loding, setloding] = useState(false);
 
   const validateEmail = (email) => {
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -50,40 +61,47 @@ const Login = ({ navigation }) => {
     }
 
     if (valid) {
-       handleLoginApi();
+      handleLoginApi();
       // navigation.navigate("DrawerScreen");
       // navigation.navigate("Home");
     }
-
   };
 
   const handleLoginApi = async () => {
+    setloding(true);
     const requestData = { email: email, password: password };
 
     try {
       const res = await api.login(requestData);
       console.log(res.data, "@@@@@@@@@@@@", requestData);
       if (res.data.success) {
-        
-        navigation.replace("DrawerScreen");
-      await  storeData('DriverData',res.data.driver)
+        setloding(false);
+        navigation.navigate("DrawerScreen");
+        await storeData("DriverData", res.data.driver);
       } else {
-        Alert.alert(res.data.message)
+        setloding(false);
+        Alert.alert(res.data.message);
       }
     } catch (err) {
-      console.log('error', err);
+      setloding(false);
+      console.log("error", err);
+      Alert.alert(err);
       // if (err instanceof AxiosError) {
       //   Alert.alert("Please check your internet connection.");
       // } else {
       //   Alert.alert("An unexpected error occurred.");
       // }
-     
     }
   };
 
   return (
     <View style={{ flex: 1, backgroundColor: Colors.white }}>
-        <StatusBar translucent backgroundColor="transparent" barStyle={'dark-content'} />
+      <StatusBar
+        translucent
+        backgroundColor="transparent"
+        barStyle={"dark-content"}
+      />
+      {loding && <Loader />}
       <KeyboardAwareScrollView
         bounces={false}
         // enableOnAndroid
@@ -96,9 +114,9 @@ const Login = ({ navigation }) => {
         <Image
           source={IMAGES.login}
           style={{
-            height: height <= 700 ? '55%' : '55%',
-            width: '100%',
-            resizeMode: 'stretch',
+            height: height <= 700 ? "55%" : "55%",
+            width: "100%",
+            resizeMode: "stretch",
             // marginTop: height <= 700 ? -60 : 0
           }}
         />
@@ -131,26 +149,35 @@ const Login = ({ navigation }) => {
           onPress={() => navigation.navigate("EmailVerification")}
           style={{
             marginHorizontal: 24,
-            alignSelf: 'flex-end',
+            alignSelf: "flex-end",
             marginTop: 2,
             fontFamily: Medium,
             fontSize: RFValue(14),
-            color: Colors.black
+            color: Colors.black,
           }}
         >
           Forgot Password?
         </Text>
-        <View style={{ position: 'absolute', bottom: RFValue(40), alignSelf: 'center' }}>
-            <CustomButton onPress={handleLogin} title={'Log In'} width={widthPercentageToDP('85')} />
-          </View>
+        <View
+          style={{
+            position: "absolute",
+            bottom: RFValue(40),
+            alignSelf: "center",
+          }}
+        >
+          <CustomButton
+            onPress={handleLogin}
+            title={"Log In"}
+            width={widthPercentageToDP("85")}
+          />
+        </View>
         <Text style={bottamText}>Kathmandu Logistics LLC Copyright</Text>
       </KeyboardAwareScrollView>
     </View>
   );
-}
+};
 
 export default Login;
-
 
 const styles = StyleSheet.create({
   subContainer: {

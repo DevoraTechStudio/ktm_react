@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.ktm.app-mergeReleaseResources-43:/values-en-rCA/values-en-rCA.xml",
+            "outputFile": "com.ktm.app-mergeReleaseResources-44:/values-en-rCA/values-en-rCA.xml",
             "map": [
                 {
                     "source": "/Users/dreamworld/.gradle/caches/transforms-4/15a55b0b512b857256e2c5c5d4e7e10e/transformed/core-1.9.0/res/values-en-rCA/values-en-rCA.xml",

@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.ktm.app-mergeReleaseResources-43:/values-h360dp-land-v13/values-h360dp-land-v13.xml",
+            "outputFile": "com.ktm.app-mergeReleaseResources-44:/values-h360dp-land-v13/values-h360dp-land-v13.xml",
             "map": [
                 {
-                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/c1b08a1643435cabc6cb19612a94dedf/transformed/material-1.6.1/res/values-h360dp-land-v13/values-h360dp-land-v13.xml",
+                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/51e26a260cf9e4582fddbb267fd2f72a/transformed/material-1.9.0/res/values-h360dp-land-v13/values-h360dp-land-v13.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10",
                         "startColumns": "4,4,4,4,4,4,4,4,4",

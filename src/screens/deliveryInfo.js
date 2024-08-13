@@ -172,7 +172,7 @@ const DeliveryInfo = ({ navigation }) => {
               />
             </MapboxGL.Animated.ShapeSource>
           </MapboxGL.MapView>
-          <View
+          {/* <View
             style={{
               // flexDirection: 'row',
               backgroundColor: Colors.white,
@@ -259,7 +259,7 @@ const DeliveryInfo = ({ navigation }) => {
             </TouchableOpacity>
           
         </View>
-          </View>
+          </View> */}
         </View>
       </SafeAreaView>
     </>

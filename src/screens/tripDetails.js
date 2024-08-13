@@ -16,22 +16,46 @@ import { blue } from "react-native-reanimated/lib/typescript/Colors";
 
 const TripDetails = ({ navigation, route }) => {
   const { item } = route.params;
+  // console.log('i');
+
   const deliveries = [
     {
       id: "1",
       name: item.clientname,
-      tripId: '#'+item._id,
+      tripId: "#" + item._id,
       locations: [item.stops[0].stopadress, item.stops[1].stopadress],
-      invoiceNo: item.truckinfo,
-      invoiceSubmitted: item.trailerinfo,
-      trailertype: item._id,
-      drivername: item.drivername,
+      invoiceNo: item.truckinfo.truckmake,
+      invoiceSubmitted: item.trailerinfo.trailermake,
+      trailertype: item.temperature ? "refrigerator" : "non-refrigerator",
+      drivername: item.drivername.firstname + item.drivername.lastname,
       tenderconfirmation: IMAGES.eye,
       tenderDownload: IMAGES.download,
       tripStartDate: item.tripstartdate,
       tripEndDate: item.tripenddate,
-      route: "En Route",
+      route:
+        item.tripstatus == 0
+          ? "Pandding"
+          : item.tripstatus == 1
+          ? "En Route"
+          : item.tripstatus == 2
+          ? "Deliverd"
+          : "",
     },
+    // {
+    //   id: "1",
+    //   name: item.clientname,
+    //   tripId: '#'+item._id,
+    //   locations: [item.stops[0].stopadress, item.stops[1].stopadress],
+    //   invoiceNo: item.truckinfo,
+    //   invoiceSubmitted: item.trailerinfo,
+    //   trailertype: item._id,
+    //   drivername: item.drivername,
+    //   tenderconfirmation: IMAGES.eye,
+    //   tenderDownload: IMAGES.download,
+    //   tripStartDate: item.tripstartdate,
+    //   tripEndDate: item.tripenddate,
+    //   route: "En Route",
+    // },
   ];
 
   const renderDelivery = ({ item, index }) => (
@@ -210,10 +234,10 @@ const TripDetails = ({ navigation, route }) => {
             />
           </TouchableOpacity>
         </View>
-        <View style={styles.view}>
+        {/* <View style={styles.view}>
           <Text style={styles.txt1}>Driver Name</Text>
           <Text style={styles.txt}>{item.drivername}</Text>
-        </View>
+        </View> */}
         <View style={styles.view}>
           <Text style={styles.txt1}>Trip Start Date</Text>
           <Text style={styles.txt}>{item.tripStartDate}</Text>
@@ -235,7 +259,6 @@ const TripDetails = ({ navigation, route }) => {
         renderItem={renderDelivery}
         keyExtractor={(item) => item.id}
       />
-      
     </SafeAreaView>
   );
 };
@@ -260,6 +283,6 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderColor: Colors.border,
     paddingBottom: 12,
-    alignItems:'center'
+    alignItems: "center",
   },
 });

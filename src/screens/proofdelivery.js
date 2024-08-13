@@ -87,7 +87,7 @@ const ProofDelivery = ({ navigation }) => {
     } else if (!formData.appointmentTime) {
       newErrors.appointmentTime = "Appointment Time is required";
     } else if (!formData.checkInDate) {
-      console.log(">>>>>>>>>>",formData.checkInDate);
+      // console.log(">>>>>>>>>>",formData.checkInDate);
       newErrors.checkInDate = "Check In Date is required";
     } else if (!formData.checkInTime) {
       newErrors.checkInTime = "Check In Time is required";

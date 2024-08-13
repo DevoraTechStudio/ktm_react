@@ -1,5 +1,12 @@
-import React, { useState } from "react";
-import { View, Text, StyleSheet, Image, TouchableOpacity } from "react-native";
+import React, { useEffect, useState } from "react";
+import {
+  View,
+  Text,
+  StyleSheet,
+  Image,
+  TouchableOpacity,
+  Alert,
+} from "react-native";
 import {
   DrawerContentScrollView,
   DrawerItem,
@@ -22,31 +29,44 @@ import Drivers from "../screens/drivers";
 import Mapview from "../screens/mapview";
 import DocumentList from "../screens/documentList";
 import Chat from "../screens/chat";
-import Modal from 'react-native-modal';
+import Modal from "react-native-modal";
+import { getData } from "../utils/storeData";
 
 const Drawer = createDrawerNavigator();
 
 const CustomDrawerContent = (props) => {
   const [isModalVisible, setModalVisible] = useState(false);
-  const [modalType, setModalType] = useState('');
+  const [modalType, setModalType] = useState("");
+  const [current, setcurrent] = useState("");
 
-  const toggleModal = (type = '') => {
+  const toggleModal = (type = "") => {
     setModalType(type);
     setModalVisible(!isModalVisible);
   };
 
   const handleAction = () => {
-    if (modalType === 'logout') {
+    if (modalType === "logout") {
       props.navigation.navigate("Login");
-      console.log('User logged out');
+      console.log("User logged out");
     }
     toggleModal();
   };
-
+  const getcurentTrip = async () => {
+    const dataaaa = await getData("CURRENTTRIPDATA");
+    setcurrent(dataaaa);
+    console.log("dataaaadataaaadataaaadataaaa", dataaaa);
+  };
   const { navigation } = props;
+  useEffect(() => {
+    getcurentTrip();
+  }, []);
 
   return (
-    <DrawerContentScrollView showsVerticalScrollIndicator={false} bounces={false} {...props}>
+    <DrawerContentScrollView
+      showsVerticalScrollIndicator={false}
+      bounces={false}
+      {...props}
+    >
       <View style={styles.profileContainer}>
         <View style={styles.profileInfo}>
           <TouchableOpacity
@@ -89,7 +109,11 @@ const CustomDrawerContent = (props) => {
       />
       <DrawerItem
         label="Map View"
-        onPress={() => navigation.navigate("MapViewScreen")}
+        onPress={() => {
+          current
+            ? navigation.navigate("MapViewScreen", { item: current })
+            : Alert.alert("Your trip not started yet");
+        }}
         labelStyle={styles.drawerItemLabel}
         style={styles.drawerItem}
         icon={() => <Image source={IMAGES.mapview} style={styles.icon1} />}
@@ -159,11 +183,16 @@ const CustomDrawerContent = (props) => {
         icon={() => <Image source={IMAGES.setting1} style={styles.icon} />}
       /> */}
       <TouchableOpacity
-        onPress={() => toggleModal('logout')}
+        onPress={() => toggleModal("logout")}
         style={styles.logoutButton}
       >
         <Image style={{ height: 25, width: 25 }} source={IMAGES.logout3} />
-        <Text style={[styles.text, { fontSize: 14, paddingLeft: 10, fontFamily: Regular }]}>
+        <Text
+          style={[
+            styles.text,
+            { fontSize: 14, paddingLeft: 10, fontFamily: Regular },
+          ]}
+        >
           Log Out
         </Text>
       </TouchableOpacity>
@@ -199,35 +228,45 @@ const CustomDrawerContent = (props) => {
       <Modal
         onBackdropPress={toggleModal}
         onBackButtonPress={toggleModal}
-        animationIn={'zoomIn'}
-        animationOut={'zoomOut'}
+        animationIn={"zoomIn"}
+        animationOut={"zoomOut"}
         isVisible={isModalVisible}
         backdropOpacity={0.6}
-        style={{}}>
-        <View style={{
-          backgroundColor: Colors.white,
-          borderRadius: 10,
-          // marginHorizontal: 24,
-          position: 'absolute',
-          alignSelf: 'center',
-          flex: 1,
-          width: '90%',
-        }}>
+        style={{}}
+      >
+        <View
+          style={{
+            backgroundColor: Colors.white,
+            borderRadius: 10,
+            // marginHorizontal: 24,
+            position: "absolute",
+            alignSelf: "center",
+            flex: 1,
+            width: "90%",
+          }}
+        >
           <View style={styles.modalContent}>
             <Image source={IMAGES.logout1} style={styles.modalImage} />
             <Text style={styles.modalTitle}>
-              {modalType === 'logout' ? 'Are You Sure You Want to Log Out Account?' : 'Are You Sure You Want to Delete Account?'}
+              {modalType === "logout"
+                ? "Are You Sure You Want to Log Out Account?"
+                : "Are You Sure You Want to Delete Account?"}
             </Text>
             <Text style={styles.modalMessage}>
-              {modalType === 'logout' ? 'You will not be able to recover them afterwards.' : 'You will not be able to recover them afterwards.'}
+              {modalType === "logout"
+                ? "You will not be able to recover them afterwards."
+                : "You will not be able to recover them afterwards."}
             </Text>
             <View style={styles.modalActions}>
               <TouchableOpacity style={styles.button} onPress={toggleModal}>
                 <Text style={styles.buttonText}>Cancel</Text>
               </TouchableOpacity>
-              <TouchableOpacity style={[styles.button, styles.confirmButton]} onPress={handleAction}>
+              <TouchableOpacity
+                style={[styles.button, styles.confirmButton]}
+                onPress={handleAction}
+              >
                 <Text style={[styles.buttonText, styles.confirmButtonText]}>
-                  {modalType === 'logout' ? 'Yes, Log Out' : 'Yes, Delete'}
+                  {modalType === "logout" ? "Yes, Log Out" : "Yes, Delete"}
                 </Text>
               </TouchableOpacity>
             </View>
@@ -339,13 +378,13 @@ const styles = StyleSheet.create({
   },
   modalOverlay: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: 'rgba(0, 0, 0, 0.5)',
+    justifyContent: "center",
+    alignItems: "center",
+    backgroundColor: "rgba(0, 0, 0, 0.5)",
   },
   modalContent: {
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     // backgroundColor: Colors.white,
     // borderRadius: 10,
     // alignItems: 'center',
@@ -362,19 +401,19 @@ const styles = StyleSheet.create({
     fontFamily: SemiBold,
     color: Colors.black,
     marginBottom: 10,
-    textAlign: 'center',
+    textAlign: "center",
     marginTop: 10,
   },
   modalMessage: {
     fontSize: 14,
     color: Colors.textGray,
-    textAlign: 'center',
+    textAlign: "center",
     marginBottom: 20,
   },
   modalActions: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    width: '100%',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    width: "100%",
   },
   button: {
     paddingVertical: 10,
@@ -383,7 +422,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.primary,
     marginHorizontal: 10,
     width: "45%",
-    alignItems: 'center',
+    alignItems: "center",
   },
   buttonText: {
     fontSize: 14,
@@ -411,7 +450,7 @@ const DrawerScreen = () => {
         drawerType: "front",
       }}
       drawerContent={(props) => <CustomDrawerContent {...props} />}
-      initialRouteName=""
+      // initialRouteName="MapViewScreen"
     >
       <Drawer.Screen name="Home" component={Home} />
       <Drawer.Screen name="Delivery" component={Delivery} />

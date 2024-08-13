@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.ktm.app-mergeReleaseResources-43:/values-v18/values-v18.xml",
+            "outputFile": "com.ktm.app-mergeReleaseResources-44:/values-v18/values-v18.xml",
             "map": [
                 {
                     "source": "/Users/dreamworld/.gradle/caches/transforms-4/28c8c3b2c5e8ea7f5e764277adee685f/transformed/appcompat-1.6.1/res/values-v18/values-v18.xml",

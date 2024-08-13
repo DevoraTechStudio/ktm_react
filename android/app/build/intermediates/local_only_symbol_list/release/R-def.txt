@@ -29,6 +29,7 @@ drawable src_assets_images_delete
 drawable src_assets_images_delete1
 drawable src_assets_images_deleted
 drawable src_assets_images_delivery
+drawable src_assets_images_docss
 drawable src_assets_images_document
 drawable src_assets_images_dollar
 drawable src_assets_images_dollar2
