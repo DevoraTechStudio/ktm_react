@@ -36,8 +36,9 @@ const locationsData = [
   },
 ];
 
-const Details = () => {
-  const [locations, setLocations] = useState(locationsData);
+const Details = ({route}) => {
+  const {data}=route.params;
+  const [locations, setLocations] = useState(data.stops);
 
   const toggleExpand = (id) => {
     setLocations(locations.map(item => item.id === id ? { ...item, expanded: !item.expanded } : item));
@@ -48,8 +49,8 @@ const Details = () => {
       <View style={styles.locationContainer}>
         <TouchableOpacity onPress={() => toggleExpand(item.id)} style={styles.locationHeader}>
           <View style={{ borderBottomWidth: 0, paddingBottom: 15, borderBottomColor: Colors.border }}>
-            <Text style={styles.locationTitle}>{item.title}</Text>
-            <Text style={styles.locationSubtitle}>{item.subtitle}</Text>
+            <Text style={styles.locationTitle}>{item.customername}</Text>
+            <Text style={styles.locationSubtitle}>{item.notes}</Text>
             <Image 
               source={IMAGES.down} 
               style={[
@@ -67,11 +68,11 @@ const Details = () => {
             </View>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between' , borderBottomWidth: 1, paddingBottom: 15, borderBottomColor: Colors.border }}>
               <Text style={styles.tripDate}>Trip Date</Text>
-              <Text style={styles.tripDetail}>{item.tripDate}</Text>
+              <Text style={styles.tripDetail}>{item.stopdatetime}</Text>
             </View>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between' ,paddingBottom:15}}>
               <Text style={styles.Appointment}>Appointment Time</Text>
-              <Text style={styles.AppointmentTime}>{item.appointmentTime}</Text>
+              <Text style={styles.AppointmentTime}>{item.appointmenttime}</Text>
             </View>
           </View>
         )}
@@ -88,10 +89,16 @@ const Details = () => {
       <ScrollView>
       <View style={styles.container}>
         <View style={styles.header}>
-          <Text style={styles.title}>TQL</Text>
-          <Text style={styles.subtitle}>#001456SDER</Text>
+          <Text style={styles.title}>{data.clientname}</Text>
+          <Text style={styles.subtitle}>{'#Ktm'+data.uniquetripid}</Text>
           <View style={styles.status}>
-            <Text style={styles.statusText}>En Route</Text>
+            <Text style={styles.statusText}>`{data.tripstatus == 0
+          ? "Pandding"
+          : item.tripstatus == 1
+          ? "En Route"
+          : item.tripstatus == 2
+          ? "Deliverd"
+          : ""}`</Text>
           </View>
         
         

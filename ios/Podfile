@@ -14,6 +14,8 @@ $RNMapboxMapsVersion = '= 11.0.0'
 target 'KTM' do
   config = use_native_modules!
 
+  pod 'CocoaDebug', :configurations => ['Debug']
+  
   use_react_native!(
     :path => config[:reactNativePath],
     # An absolute path to your application root.

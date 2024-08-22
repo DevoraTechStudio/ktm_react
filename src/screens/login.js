@@ -23,6 +23,9 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import api from "../api/apiCall";
 import { storeData } from "../utils/storeData";
 import Loader from "../componets/loder";
+import axios from "axios";
+import apiConstant from "../api/apiConstant";
+
 
 const { width, height } = Dimensions.get("window");
 
@@ -66,33 +69,66 @@ const Login = ({ navigation }) => {
       // navigation.navigate("Home");
     }
   };
-
   const handleLoginApi = async () => {
     setloding(true);
+    // const requestData = new FormData();
+    // requestData.append("email", email);
+    // requestData.append("password", password);
     const requestData = { email: email, password: password };
-
-    try {
-      const res = await api.login(requestData);
-      console.log(res.data, "@@@@@@@@@@@@", requestData);
-      if (res.data.success) {
-        setloding(false);
-        navigation.navigate("DrawerScreen");
-        await storeData("DriverData", res.data.driver);
-      } else {
-        setloding(false);
-        Alert.alert(res.data.message);
-      }
-    } catch (err) {
-      setloding(false);
-      console.log("error", err);
-      Alert.alert(err);
-      // if (err instanceof AxiosError) {
-      //   Alert.alert("Please check your internet connection.");
-      // } else {
-      //   Alert.alert("An unexpected error occurred.");
-      // }
+   axios({
+    method: "post",
+    url: apiConstant.login,
+    data: requestData,
+    headers: {
+      'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+    },
+   })
+   .then((res) => {
+    console.log("loginnnnn",res.data);
+    setloding(false);
+    if(res.data.success){
+      console.log("successssssss");
+      navigation.navigate("DrawerScreen");
+     storeData("DriverData", res.data.driver);
+      // navigation.navigate("DrawerScreen");
     }
+   })
+   .catch((err)=> {
+    setloding(false); 
+    console.log("errorrrrrr",err)});
   };
+  
+
+  // const handleLoginApi = async () => {
+  //   setloding(true);
+  //    const requestData = { email: email, password: password };
+     
+  //   // const requestData = new FormData();
+  //   // requestData.append("email", email);
+  //   // requestData.append("password", password);
+  //   try {
+  //     // const res = await axios.post(apiConstant.login, requestData);
+  //     const res = await axios.post("https://13.59.68.22/driverlogin", requestData);
+  //     console.log(res.data, "@@@@@@@@@@@@", requestData);
+  //     if (res.data.success) {
+  //       setloding(false);
+  //       navigation.navigate("DrawerScreen");
+  //       await storeData("DriverData", res.data.driver);
+  //     } else {
+  //       setloding(false);
+  //       Alert.alert(res.data.message);
+  //     }
+  //   } catch (err) {
+  //     setloding(false);
+  //     console.log("error", err);
+
+  //     if (axios.isAxiosError(err)) {
+  //       Alert.alert("Please check your internet connection.");
+  //     } else {
+  //       Alert.alert("An unexpected error occurred.");
+  //     }
+  //   }
+  // };
 
   return (
     <View style={{ flex: 1, backgroundColor: Colors.white }}>

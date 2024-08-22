@@ -24,6 +24,7 @@ const Header = ({
   onPress,
   name,
   onback,
+  onPressss
 }) => {
   const navigation = useNavigation();
   const { width } = Dimensions.get("screen");
@@ -52,6 +53,7 @@ const Header = ({
               position: "absolute",
               right: 24,
               // top: -2,
+              zIndex:30
             }}
           >
             <Text

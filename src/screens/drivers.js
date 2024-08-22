@@ -1,10 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Image, SafeAreaView, FlatList, StyleSheet, Text, View, TouchableOpacity, ScrollView } from 'react-native';
 import { Colors } from '../constant/colors';
 import Header from '../componets/header';
 import { Medium, Regular, SemiBold } from '../constant/styles';
 import { IMAGES } from '../constant/images';
 import DatePicker from 'react-native-date-picker';
+import { getData } from '../utils/storeData';
 
 const deliveries = [
   {
@@ -37,7 +38,16 @@ const Drivers = ({ navigation }) => {
   const [selectedOptions, setSelectedOptions] = useState([]);
   const [isDatePickerVisible, setDatePickerVisible] = useState(false);
   const [date, setDate] = useState(new Date());
-
+  const [data, setData] = useState('');
+  const DriverData = async () => {
+    const DriverData = await getData("DriverData");
+    setData(DriverData);
+    console.log("dataaaadataaaadataaaadataaaa", dataaaa);
+  };
+  // const { navigation } = props;
+  useEffect(() => {
+    DriverData();
+  }, []);
   const renderDelivery = ({ item }) => (
     <View
       style={{

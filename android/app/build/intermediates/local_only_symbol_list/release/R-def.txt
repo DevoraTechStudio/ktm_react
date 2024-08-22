@@ -76,6 +76,7 @@ drawable src_assets_images_no
 drawable src_assets_images_notification
 drawable src_assets_images_notification1
 drawable src_assets_images_notification3
+drawable src_assets_images_notrip
 drawable src_assets_images_passwordreset
 drawable src_assets_images_pdf
 drawable src_assets_images_person
@@ -99,6 +100,7 @@ drawable src_assets_images_time
 drawable src_assets_images_timer
 drawable src_assets_images_trailer
 drawable src_assets_images_traking
+drawable src_assets_images_transparenttruck
 drawable src_assets_images_truck
 drawable src_assets_images_truck1
 drawable src_assets_images_up

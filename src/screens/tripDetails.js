@@ -13,17 +13,18 @@ import Header from "../componets/header";
 import { Medium, Regular, SemiBold } from "../constant/styles";
 import { IMAGES } from "../constant/images";
 import { blue } from "react-native-reanimated/lib/typescript/Colors";
+import { widthPercentageToDP } from "react-native-responsive-screen";
 
 const TripDetails = ({ navigation, route }) => {
   const { item } = route.params;
-  // console.log('i');
 
   const deliveries = [
     {
       id: "1",
       name: item.clientname,
       tripId: "#" + item._id,
-      locations: [item.stops[0].stopadress, item.stops[1].stopadress],
+      locations: item.stops,
+      // locations: [item.stops[0].stopadress, item.stops[1].stopadress,item?.stops[2]?.stopadress],
       invoiceNo: item.truckinfo.truckmake,
       invoiceSubmitted: item.trailerinfo.trailermake,
       trailertype: item.temperature ? "refrigerator" : "non-refrigerator",
@@ -121,58 +122,49 @@ const TripDetails = ({ navigation, route }) => {
               fontSize: 15,
               fontFamily: Medium,
               color: Colors.primary,
-              top: -9,
+              // top: -9,
             }}
           >
             {item.tripId}
           </Text>
           <View style={{ flexDirection: "row" }}>
             <View>
-              {item.locations.map((location, index) => (
-                <>
-                  <View
-                    key={index}
-                    style={{
-                      flexDirection: "row",
-                      alignItems: "center",
-                      width: 237,
-                      marginTop: index === 0 ? 9 : 10,
-                    }}
-                  >
-                    <Image
-                      tintColor={
-                        index === 0 ? Colors.roundblue : Colors.locationgreen
-                      }
-                      source={IMAGES.round}
-                      style={{ height: 20, width: 20 }}
-                    />
-                    {/* {index !== 0 && (
-          <Image style={{ width: 14, height: 20 }} source={IMAGES.arrow} />
-        )} */}
-
-                    <Text
-                      style={{
-                        fontSize: 13,
-                        fontFamily: Medium,
-                        color: Colors.black,
-                        paddingLeft: 10,
-                        width: 250,
-                      }}
-                    >
-                      {location}
-                    </Text>
-                  </View>
-                  {index == 0 && (
-                    <View>
-                      <Image
-                        style={{ height: 22, width: 15, left: 2.5, top: 5 }}
-                        tintColor={Colors.black}
-                        source={IMAGES.arrow}
+            <FlatList
+                        data={item.locations}
+                        renderItem={({ item: dataaa, index: ind }) => {
+                          return (
+                            <View style={styles.lcontainer}>
+                              <Image
+                                source={
+                                  ind === 0 || ind === item.locations.length - 1
+                                    ? IMAGES.roundlocation
+                                    : IMAGES.round
+                                }
+                                style={{ height: 20, width: 20 }}
+                              />
+                              <Text style={styles.littletext}>
+                                {dataaa.stopadress}
+                              </Text>
+                            </View>
+                          );
+                        }}
+                        ItemSeparatorComponent={() => {
+                          return (
+                            <View>
+                              <Image
+                                style={{
+                                  height: 22,
+                                  width: 15,
+                                  left: 2.5,
+                                  top: 5,
+                                }}
+                                tintColor={Colors.black}
+                                source={IMAGES.arrow}
+                              />
+                            </View>
+                          );
+                        }}
                       />
-                    </View>
-                  )}
-                </>
-              ))}
             </View>
           </View>
         </TouchableOpacity>
@@ -284,5 +276,17 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     paddingBottom: 12,
     alignItems: "center",
+  },
+  lcontainer: {
+    flexDirection: "row",
+    marginTop: 10,
+    alignItems: "center",
+  },
+  littletext: {
+    fontSize: 13,
+    fontFamily: Medium,
+    color: Colors.black,
+    paddingLeft: 10,
+    width: widthPercentageToDP(72),
   },
 });

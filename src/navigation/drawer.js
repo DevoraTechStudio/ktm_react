@@ -36,12 +36,17 @@ const Drawer = createDrawerNavigator();
 
 const CustomDrawerContent = (props) => {
   const [isModalVisible, setModalVisible] = useState(false);
+  const [isModalVisible1, setModalVisible1] = useState(false);
   const [modalType, setModalType] = useState("");
   const [current, setcurrent] = useState("");
+  const [data, setData] = useState("");
 
   const toggleModal = (type = "") => {
     setModalType(type);
     setModalVisible(!isModalVisible);
+  };
+  const toggleModal1 = () => {
+    setModalVisible1(!isModalVisible1);
   };
 
   const handleAction = () => {
@@ -53,6 +58,8 @@ const CustomDrawerContent = (props) => {
   };
   const getcurentTrip = async () => {
     const dataaaa = await getData("CURRENTTRIPDATA");
+    const DriverData = await getData("DriverData");
+    setData(DriverData)
     setcurrent(dataaaa);
     console.log("dataaaadataaaadataaaadataaaa", dataaaa);
   };
@@ -83,10 +90,10 @@ const CustomDrawerContent = (props) => {
               </View>
             </View>
             <View style={styles.profileTextContainer}>
-              <Text style={styles.text}>joshcarle@gmail.com</Text>
-              <View style={styles.unverifiedBadge}>
+              <Text style={styles.text}>{data.email}</Text>
+              {/* <View style={styles.unverifiedBadge}>
                 <Text style={styles.unverifiedText}>Unverified</Text>
-              </View>
+              </View> */}
             </View>
           </TouchableOpacity>
           <TouchableOpacity
@@ -112,7 +119,7 @@ const CustomDrawerContent = (props) => {
         onPress={() => {
           current
             ? navigation.navigate("MapViewScreen", { item: current })
-            : Alert.alert("Your trip not started yet");
+            : toggleModal1();
         }}
         labelStyle={styles.drawerItemLabel}
         style={styles.drawerItem}
@@ -225,6 +232,42 @@ const CustomDrawerContent = (props) => {
           </View>
         </View>
       </Modal> */}
+      <Modal
+        onBackdropPress={toggleModal1}
+        onBackButtonPress={toggleModal1}
+        animationIn={"zoomIn"}
+        animationOut={"zoomOut"}
+        isVisible={isModalVisible1}
+        backdropOpacity={0.6}
+        style={{}}
+      >
+        <View
+          style={{
+            backgroundColor: Colors.white,
+            borderRadius: 10,
+            // marginHorizontal: 24,
+            position: "absolute",
+            alignSelf: "center",
+            flex: 1,
+            width: "90%",
+          }}
+        >
+          <View style={styles.modalContent}>
+            {/* <Image source={IMAGES.logout1} style={styles.modalImage} /> */}
+            <Text style={[styles.modalTitle,{marginBottom:30}]}>
+             Your trip not started yet
+            </Text>
+              <TouchableOpacity
+                style={[styles.button, styles.confirmButton]}
+                onPress={toggleModal1}
+              >
+                <Text style={[styles.buttonText, styles.confirmButtonText]}>
+                ok
+                </Text>
+              </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
       <Modal
         onBackdropPress={toggleModal}
         onBackButtonPress={toggleModal}

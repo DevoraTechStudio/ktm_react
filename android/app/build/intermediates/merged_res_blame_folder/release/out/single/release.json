@@ -232,6 +232,10 @@
         "source": "com.ktm.app-res-41:/drawable-mdpi/src_assets_images_location2.png"
     },
     {
+        "merged": "com.ktm.app-merged_res-46:/drawable-mdpi_src_assets_images_transparenttruck.png.flat",
+        "source": "com.ktm.app-res-41:/drawable-mdpi/src_assets_images_transparenttruck.png"
+    },
+    {
         "merged": "com.ktm.app-merged_res-46:/drawable-mdpi_src_assets_images_user.png.flat",
         "source": "com.ktm.app-res-41:/drawable-mdpi/src_assets_images_user.png"
     },
@@ -270,6 +274,10 @@
     {
         "merged": "com.ktm.app-merged_res-46:/drawable-mdpi_src_assets_images_truck1.png.flat",
         "source": "com.ktm.app-res-41:/drawable-mdpi/src_assets_images_truck1.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-46:/drawable-mdpi_src_assets_images_notrip.png.flat",
+        "source": "com.ktm.app-res-41:/drawable-mdpi/src_assets_images_notrip.png"
     },
     {
         "merged": "com.ktm.app-merged_res-46:/drawable-mdpi_src_assets_images_delete.png.flat",

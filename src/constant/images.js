@@ -102,5 +102,7 @@ export const IMAGES = {
     backtruck:require('../assets/images/backtruck.png'),
     mail:require('../assets/images/mail.png'),
     gallary:require('../assets/images/gallary.png'),
-    doc:require('../assets/images/docss.png')
+    doc:require('../assets/images/docss.png'),
+    transparentTruck:require('../assets/images/transparentTruck.png'),
+    notrip:require('../assets/images/notrip.png'),
 }
