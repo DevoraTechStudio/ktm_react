@@ -143,20 +143,20 @@ const Mapview = ({ navigation, route }) => {
   useEffect(() => {
     // Request location permission for Android
     const requestLocationPermission = async () => {
-      if (Platform.OS === 'android') {
+      if (Platform.OS === "android") {
         try {
           const granted = await PermissionsAndroid.request(
             PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
             {
-              title: 'Location Permission',
-              message: 'App needs access to your location.',
-              buttonNeutral: 'Ask Me Later',
-              buttonNegative: 'Cancel',
-              buttonPositive: 'OK',
+              title: "Location Permission",
+              message: "App needs access to your location.",
+              buttonNeutral: "Ask Me Later",
+              buttonNegative: "Cancel",
+              buttonPositive: "OK",
             }
           );
           if (granted !== PermissionsAndroid.RESULTS.GRANTED) {
-            console.log('Location permission denied');
+            console.log("Location permission denied");
             return;
           }
         } catch (err) {
@@ -173,7 +173,10 @@ const Mapview = ({ navigation, route }) => {
         (position) => {
           const { latitude, longitude } = position.coords;
           setBikePosition([longitude, latitude]);
-          console.log([longitude, latitude], "--------------------> Driver position");
+          console.log(
+            [longitude, latitude],
+            "--------------------> Driver position"
+          );
           updateDriverLocation(longitude, latitude);
           updateTraveledRoute([longitude, latitude]);
         },
@@ -214,6 +217,7 @@ const Mapview = ({ navigation, route }) => {
 
     return () => clearInterval(interval); // Clear interval on component unmount
   }, []);
+
   const getLocation = () => {
     Geolocation.getCurrentPosition(
       (position) => {
@@ -509,7 +513,11 @@ const Mapview = ({ navigation, route }) => {
           </MapboxGL.ShapeSource>
         </MapboxGL.MapView>
 
-        <TouchableOpacity activeOpacity={1} onPress={()=>setShow(!show)} style={styles.infoContainer}>
+        <TouchableOpacity
+          activeOpacity={1}
+          onPress={() => setShow(!show)}
+          style={styles.infoContainer}
+        >
           <Text style={styles.trackingNumber}>
             {"#Ktm" + item.uniquetripid}
           </Text>
@@ -522,7 +530,7 @@ const Mapview = ({ navigation, route }) => {
           <View style={styles.statusInfo}>
             <Text style={styles.statusText}>
               {item.tripstatus == 0
-                ? "Pandding"
+                ? "Pending"
                 : item.tripstatus == 1
                 ? "En Route"
                 : item.tripstatus == 2
@@ -537,42 +545,42 @@ const Mapview = ({ navigation, route }) => {
               { transform: [{ rotate: show ? "0deg" : "270deg" }] },
             ]}
           />
-      {show&&    <FlatList
-                        data={item.stops}
-                        renderItem={({ item: dataaa, index: ind }) => {
-                          return (
-                            <View style={styles.lcontainer}>
-                              <Image
-                                source={
-                                  ind === 0 || ind === item.stops.length - 1
-                                    ? IMAGES.roundlocation
-                                    : IMAGES.round
-                                }
-                                style={{ height: 20, width: 20 }}
-                              />
-                              <Text style={styles.littletext}>
-                                {dataaa.stopadress}
-                              </Text>
-                            </View>
-                          );
-                        }}
-                        ItemSeparatorComponent={() => {
-                          return (
-                            <View>
-                              <Image
-                                style={{
-                                  height: 22,
-                                  width: 15,
-                                  left: 2.5,
-                                  top: 5,
-                                }}
-                                tintColor={Colors.black}
-                                source={IMAGES.arrow}
-                              />
-                            </View>
-                          );
-                        }}
-                      />}
+          {show && (
+            <FlatList
+              data={item.stops}
+              renderItem={({ item: dataaa, index: ind }) => {
+                return (
+                  <View style={styles.lcontainer}>
+                    <Image
+                      source={
+                        ind === 0 || ind === item.stops.length - 1
+                          ? IMAGES.roundlocation
+                          : IMAGES.round
+                      }
+                      style={{ height: 20, width: 20 }}
+                    />
+                    <Text style={styles.littletext}>{dataaa.stopadress}</Text>
+                  </View>
+                );
+              }}
+              ItemSeparatorComponent={() => {
+                return (
+                  <View>
+                    <Image
+                      style={{
+                        height: 22,
+                        width: 15,
+                        left: 2.5,
+                        top: 5,
+                      }}
+                      tintColor={Colors.black}
+                      source={IMAGES.arrow}
+                    />
+                  </View>
+                );
+              }}
+            />
+          )}
           {/* <View style={styles.routeDetails}>
             <View style={styles.routeDetailRow}>
               <Image source={IMAGES.round} tintColor={Colors.roundblue} style={styles.icon} />
@@ -802,7 +810,7 @@ const styles = StyleSheet.create({
   collapseIcon: {
     height: 26,
     width: 26,
-    position: 'absolute',
+    position: "absolute",
     right: 10,
     top: 20,
   },

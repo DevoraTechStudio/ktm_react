@@ -35,7 +35,7 @@ const TripDetails = ({ navigation, route }) => {
       tripEndDate: item.tripenddate,
       route:
         item.tripstatus == 0
-          ? "Pandding"
+          ? "Pending"
           : item.tripstatus == 1
           ? "En Route"
           : item.tripstatus == 2
@@ -82,7 +82,8 @@ const TripDetails = ({ navigation, route }) => {
           paddingTop: 15,
         }}
       >
-        <TouchableOpacity onPress={() => navigation.navigate("Order")}>
+        {/* <TouchableOpacity onPress={() => navigation.navigate("Order")}> */}
+        <TouchableOpacity >
           <View
             style={{ flexDirection: "row", justifyContent: "space-between" }}
           >

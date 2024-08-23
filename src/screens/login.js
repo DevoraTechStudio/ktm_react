@@ -9,6 +9,8 @@ import {
   Platform,
   ScrollView,
   Alert,
+  TouchableWithoutFeedback,
+  Keyboard,
 } from "react-native";
 import React, { useState } from "react";
 import { IMAGES } from "../constant/images";
@@ -41,7 +43,11 @@ const Login = ({ navigation }) => {
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailPattern.test(email);
   };
-
+  const DismissKeyboard = ({ children }) => (
+    <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
+      {children}
+    </TouchableWithoutFeedback>
+  );
   const validatePassword = (password) => {
     return password.length >= 1;
   };
@@ -98,7 +104,6 @@ const Login = ({ navigation }) => {
     console.log("errorrrrrr",err)});
   };
   
-
   // const handleLoginApi = async () => {
   //   setloding(true);
   //    const requestData = { email: email, password: password };

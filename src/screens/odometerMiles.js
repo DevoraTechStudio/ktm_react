@@ -1,12 +1,14 @@
 import {
   Alert,
   Image,
+  Keyboard,
   Platform,
   SafeAreaView,
   StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
+  TouchableWithoutFeedback,
   View,
 } from "react-native";
 import React, { useState } from "react";
@@ -26,6 +28,7 @@ import {
 import api from "../api/apiCall";
 import { getData, storeData } from "../utils/storeData";
 import Loader from "../componets/loder";
+import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 
 const OdometerMiles = ({ navigation, route }) => {
   const { item } = route.params;
@@ -42,7 +45,11 @@ const OdometerMiles = ({ navigation, route }) => {
     frontImage: "",
     checkboxes: "",
   });
-
+  const DismissKeyboard = ({ children }) => (
+    <TouchableWithoutFeedback onPress={() => Keyboard.dismiss()}>
+      {children}
+    </TouchableWithoutFeedback>
+  );
   // const selectImage = () => {
   //   launchImageLibrary({ mediaType: "photo" }, (response) => {
   //     console.log('response',response);
@@ -155,7 +162,7 @@ const OdometerMiles = ({ navigation, route }) => {
         setLoding(false);
         console.log("reg");
         navigation.navigate("MapViewScreen", { item: item });
-        await storeData('CURRENTTRIPDATA',item)
+        await storeData("CURRENTTRIPDATA", item);
         // navigation.navigate("MapViewScreen",{tripid:tripid});
       } else {
         setLoding(false);
@@ -167,156 +174,168 @@ const OdometerMiles = ({ navigation, route }) => {
     }
   };
   return (
+    // <DismissKeyboard>
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
       <Header back title={"Pre-Trip Checklist"} />
       {loading && <Loader />}
-      <View
-        style={{
-          flexDirection: "row",
-          alignItems: "center",
-          justifyContent: "space-between",
-          marginTop: 30,
-        }}
+      <KeyboardAwareScrollView
+        bounces={false}
+        // enableOnAndroid
+        extraScrollHeight={35}
+        keyboardShouldPersistTaps="handled"
+        style={styles.subContainer}
+        contentContainerStyle={styles.scrollContent}
+        showsVerticalScrollIndicator={false}
       >
-        <Input
-          iconSource={IMAGES.timer}
-          width={widthPercentageToDP("70%")}
-          value={odometerMiles}
-          onChangeText={handleOdometerChange}
-          validation={"*"}
-          title={"Odometer Miles"}
-          placeholder="Enter Odometer Miles"
-          error={errors.odometerMiles}
-          keyboardType="number-pad"
-        />
-        <TouchableOpacity onPress={selectImage}>
-          <Image
-            source={frontImage ? { uri: frontImage } : IMAGES.image}
-            style={{
-              height: heightPercentageToDP(6),
-              width: heightPercentageToDP(6),
-              borderRadius: 7,
-              right: 24,
-              top: 5,
-              borderWidth: 1,
-              borderColor: errors.frontImage ? Colors.red : Colors.border,
-            }}
-          />
-        </TouchableOpacity>
-      </View>
-      <View style={{ marginHorizontal: 24 }}>
-        <Text
-          style={{
-            fontSize: 14,
-            color: Colors.black,
-            fontFamily: Medium,
-            marginTop: 5,
-          }}
-        >
-          Shipment Temperature<Text style={{ color: Colors.red }}>*</Text>
-        </Text>
         <View
           style={{
-            backgroundColor: Colors.bluegray,
-            backgroundColor: "#E6EFF7",
-            borderRadius: 7,
-            marginTop: RFValue(5),
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+            marginTop: 30,
           }}
         >
-          <View
+          <Input
+            iconSource={IMAGES.timer}
+            width={widthPercentageToDP("70%")}
+            value={odometerMiles}
+            onChangeText={handleOdometerChange}
+            validation={"*"}
+            title={"Odometer Miles"}
+            placeholder="Enter Odometer Miles"
+            error={errors.odometerMiles}
+            keyboardType="number-pad"
+          />
+          <TouchableOpacity onPress={selectImage}>
+            <Image
+              source={frontImage ? { uri: frontImage } : IMAGES.image}
+              style={{
+                height: heightPercentageToDP(6),
+                width: heightPercentageToDP(6),
+                borderRadius: 7,
+                right: 24,
+                top: 5,
+                borderWidth: 1,
+                borderColor: errors.frontImage ? Colors.red : Colors.border,
+              }}
+            />
+          </TouchableOpacity>
+        </View>
+        <View style={{ marginHorizontal: 24 }}>
+          <Text
             style={{
-              paddingVertical: Platform.OS == "ios" && RFValue(10),
-              borderWidth: 1,
-              borderColor: Colors.gray1,
-              borderRadius: 7,
-              backgroundColor: "#FAFBFE",
-              paddingHorizontal: 20,
-              flexDirection: "row",
-              alignItems: "center",
+              fontSize: 14,
+              color: Colors.black,
+              fontFamily: Medium,
+              marginTop: 5,
             }}
           >
-            <Image source={IMAGES.temp} style={{ height: 20, width: 20 }} />
-            <TextInput
-              keyboardType="number-pad"
-              placeholderTextColor={"#68778A"}
-              style={{
-                fontFamily: Medium,
-                color: Colors.bluegray,
-                fontSize: 14,
-                left: 5,
-                paddingRight: 20,
-                width: "85%",
-              }}
-              placeholder="Enter Temperature"
-              value={temperature}
-              onChangeText={handleTemperatureChange}
-            />
-            <View
-              style={{
-                backgroundColor: "#E8EAEF",
-                paddingVertical: 6,
-                borderRadius: 5,
-                paddingHorizontal: 8,
-              }}
-            >
-              <Text style={{ color: Colors.black }}>°F</Text>
-            </View>
-          </View>
-
+            Shipment Temperature<Text style={{ color: Colors.red }}>*</Text>
+          </Text>
           <View
             style={{
-              paddingVertical: RFValue(12),
+              backgroundColor: Colors.bluegray,
               backgroundColor: "#E6EFF7",
               borderRadius: 7,
-              paddingHorizontal: 20,
+              marginTop: RFValue(5),
             }}
           >
-            <Text
+            <View
               style={{
-                fontFamily: Regular,
-                color: Colors.primary,
-                fontSize: 13,
+                paddingVertical: Platform.OS == "ios" && RFValue(10),
+                borderWidth: 1,
+                borderColor: Colors.gray1,
+                borderRadius: 7,
+                backgroundColor: "#FAFBFE",
+                paddingHorizontal: 20,
+                flexDirection: "row",
+                alignItems: "center",
               }}
             >
-              Note: Every 3 Hours Update Temperature
-            </Text>
+              <Image source={IMAGES.temp} style={{ height: 20, width: 20 }} />
+              <TextInput
+                keyboardType="number-pad"
+                placeholderTextColor={"#68778A"}
+                style={{
+                  fontFamily: Medium,
+                  color: Colors.bluegray,
+                  fontSize: 14,
+                  left: 5,
+                  paddingRight: 20,
+                  width: "85%",
+                }}
+                placeholder="Enter Temperature"
+                value={temperature}
+                onChangeText={handleTemperatureChange}
+              />
+              <View
+                style={{
+                  backgroundColor: "#E8EAEF",
+                  paddingVertical: 6,
+                  borderRadius: 5,
+                  paddingHorizontal: 8,
+                }}
+              >
+                <Text style={{ color: Colors.black }}>°F</Text>
+              </View>
+            </View>
+
+            <View
+              style={{
+                paddingVertical: RFValue(12),
+                backgroundColor: "#E6EFF7",
+                borderRadius: 7,
+                paddingHorizontal: 20,
+              }}
+            >
+              <Text
+                style={{
+                  fontFamily: Regular,
+                  color: Colors.primary,
+                  fontSize: 13,
+                }}
+              >
+                Note: Every 3 Hours Update Temperature
+              </Text>
+            </View>
           </View>
-        </View>
-        {errors.temperature ? (
-          <Text style={styles.errorText}>{errors.temperature}</Text>
-        ) : null}
-        <View style={{ marginTop: 20 }}>
-          <View style={styles.checkboxContainer}>
-            <CheckBox
-              style={styles.checkbox}
-              onClick={handleSealedChange}
-              isChecked={isSealed}
-              rightText={"Sealed"}
-              rightTextStyle={styles.checkboxText}
-              checkedCheckBoxColor={Colors.primary}
-              uncheckedCheckBoxColor={Colors.primary}
-            />
-          </View>
-          <View style={styles.checkboxContainer}>
-            <CheckBox
-              style={styles.checkbox}
-              onClick={handlePadlockedChange}
-              isChecked={isPadlocked}
-              rightText={"Padlocked"}
-              rightTextStyle={styles.checkboxText}
-              checkedCheckBoxColor={Colors.primary}
-              uncheckedCheckBoxColor={Colors.primary}
-            />
-          </View>
-          {errors.checkboxes ? (
-            <Text style={styles.errorText}>{errors.checkboxes}</Text>
+          {errors.temperature ? (
+            <Text style={styles.errorText}>{errors.temperature}</Text>
           ) : null}
+          <View style={{ marginTop: 20 }}>
+            <View style={styles.checkboxContainer}>
+              <CheckBox
+                style={styles.checkbox}
+                onClick={handleSealedChange}
+                isChecked={isSealed}
+                rightText={"Sealed"}
+                rightTextStyle={styles.checkboxText}
+                checkedCheckBoxColor={Colors.primary}
+                uncheckedCheckBoxColor={Colors.primary}
+              />
+            </View>
+            <View style={styles.checkboxContainer}>
+              <CheckBox
+                style={styles.checkbox}
+                onClick={handlePadlockedChange}
+                isChecked={isPadlocked}
+                rightText={"Padlocked"}
+                rightTextStyle={styles.checkboxText}
+                checkedCheckBoxColor={Colors.primary}
+                uncheckedCheckBoxColor={Colors.primary}
+              />
+            </View>
+            {errors.checkboxes ? (
+              <Text style={styles.errorText}>{errors.checkboxes}</Text>
+            ) : null}
+          </View>
         </View>
-      </View>
+      </KeyboardAwareScrollView>
       <View style={{ position: "absolute", bottom: 20, width: "100%" }}>
         <CustomButton title={"Submit"} onPress={handleSubmit} />
       </View>
     </SafeAreaView>
+    // </DismissKeyboard>
   );
 };
 

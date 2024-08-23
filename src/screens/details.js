@@ -93,7 +93,7 @@ const Details = ({route}) => {
           <Text style={styles.subtitle}>{'#Ktm'+data.uniquetripid}</Text>
           <View style={styles.status}>
             <Text style={styles.statusText}>`{data.tripstatus == 0
-          ? "Pandding"
+          ? "Pending"
           : item.tripstatus == 1
           ? "En Route"
           : item.tripstatus == 2
