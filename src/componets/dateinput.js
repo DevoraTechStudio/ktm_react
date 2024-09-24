@@ -72,7 +72,8 @@ const DateInput = ({
           mode="date"
           onConfirm={(selectedDate) => {
             setOpen(false);
-            onChange(selectedDate); // Pass the selected date back to the parent component
+            onChange(selectedDate);
+            setDate(selectedDate) // Pass the selected date back to the parent component
           }}
           onCancel={() => {
             setOpen(false);

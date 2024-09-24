@@ -105,4 +105,9 @@ export const IMAGES = {
     doc:require('../assets/images/docss.png'),
     transparentTruck:require('../assets/images/transparentTruck.png'),
     notrip:require('../assets/images/notrip.png'),
+    truckk:require('../assets/images/truckk.png'),
+    xls:require('../assets/images/xls.png'),
+    jpg:require('../assets/images/jpg.png'),
+    pin:require('../assets/images/pin.png'),
+    nochat:require('../assets/images/nochat.png'),
 }

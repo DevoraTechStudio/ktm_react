@@ -1,3 +1,4 @@
 ${PODS_ROOT}/Target Support Files/Pods-KTM-KTMTests/Pods-KTM-KTMTests-resources.sh
 ${PODS_CONFIGURATION_BUILD_DIR}/RNCAsyncStorage/RNCAsyncStorage_resources.bundle
 ${PODS_CONFIGURATION_BUILD_DIR}/React-Core/RCTI18nStrings.bundle
+${PODS_CONFIGURATION_BUILD_DIR}/react-native-cameraroll/RNCameraRollPrivacyInfo.bundle

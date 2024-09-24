@@ -1,10 +1,16 @@
 import React, { useState } from 'react';
-import { Image, SafeAreaView, FlatList, StyleSheet, Text, View, TouchableOpacity, ScrollView } from 'react-native';
+import { Image, SafeAreaView, FlatList, StyleSheet, Text, View, TouchableOpacity, ScrollView, Modal, Alert } from 'react-native';
 import { Colors } from '../constant/colors';
 import Header from '../componets/header';
 import { Medium, Regular, SemiBold } from '../constant/styles';
 import { IMAGES } from '../constant/images';
 import DatePicker from 'react-native-date-picker';
+import ImageViewer from 'react-native-image-zoom-viewer';
+import apiConstant from '../api/apiConstant';
+import RNFS from 'react-native-fs';
+import { CameraRoll } from "@react-native-camera-roll/camera-roll";
+import FileViewer from 'react-native-file-viewer';
+import Loader from '../componets/loder';
 
 const deliveries = [
   {
@@ -23,49 +29,113 @@ const deliveries = [
     // lumperFees: 'Approve',
     // lumperFeesProof: IMAGES.eye,
     route: 'Edit',
-    appointmentTime:'12/02/2015',
-    checkinDate:'12/02/2015 at 14:00',
-    checkoutDate:'12/02/2015 at 14:30',
+    appointmentTime: '12/02/2015',
+    checkinDate: '12/02/2015 at 14:00',
+    checkoutDate: '12/02/2015 at 14:30',
   }
 ];
 
-const Stop = ({ navigation }) => {
+const Stop = ({ navigation, route }) => {
+  const { itemData } = route.params;
+  // console.log('itemDataitemData', itemData);
+
   const options = ['Booked', 'Ready', 'En Route', 'On Hold', 'Delivered', 'Invoiced', 'Paid', 'Cancelled'];
   const [selectedOptions, setSelectedOptions] = useState([]);
   const [isDatePickerVisible, setDatePickerVisible] = useState(false);
   const [date, setDate] = useState(new Date());
+  const [imagee, setImagee] = React.useState([(url = "")]);
+  const [visible, setVisible] = React.useState(false);
+  const [loading, setLoading] = useState(false);
+  const getMimeType = (fileName) => {
+    const extension = fileName.split('.').pop().toLowerCase();
+    const mimeTypes = {
+      'pdf': 'application/pdf',
+      'png': 'image/png',
+      'jpg': 'image/jpeg',
+      'jpeg': 'image/jpeg',
+      'doc': 'application/msword',
+      'docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      'xls': 'application/vnd.ms-excel',
+      'xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      // Add more file types as needed
+    };
 
-  const renderDelivery = ({ item }) => (
-    <View
-      style={{
-        marginHorizontal: 24,
-        borderWidth: 1,
-        borderColor: Colors.border,
-        borderRadius: 7,
-        paddingBottom: 15,
-        marginTop: 10,
-        overflow: 'hidden',
-        marginBottom: item.id === deliveries[deliveries.length - 1].id ? 20 : 0
-      }}
-    >
-     
-      <View style={{ borderBottomWidth: 1, paddingHorizontal: 20, borderColor: Colors.border, paddingBottom: 10, backgroundColor: '#FAFBFE', paddingTop: 15 }}>
-        <TouchableOpacity onPress={() => navigation.navigate('Order')}>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-            <Text style={{ fontSize: 15, fontFamily: Medium, color: Colors.black }}>
-              {item.name}
-            </Text>
-            <View style={{ height: 34, width: 87, justifyContent: 'center', backgroundColor: item.route === 'Edit' ? '#0162B1' : '#E1EFE5', borderRadius: 5 }}>
+    return mimeTypes[extension] || 'application/octet-stream';  // Default MIME type
+  };
+  const handleFileOpen = async (url) => {
+    setLoading(true);
+    const fileName = url.split('/').pop();  // Extract the file name from the URL
+    const localFilePath = `${RNFS.DocumentDirectoryPath}/${fileName}`;  // Path to save the file locally
+    const mimeType = getMimeType(fileName);  // Get the MIME type based on the file extension
+
+    try {
+      // Download the file
+      const downloadResult = await RNFS.downloadFile({
+        fromUrl: url,
+        toFile: localFilePath,
+      }).promise;
+
+      // Check if the download was successful
+      if (downloadResult.statusCode === 200) {
+        console.log('File downloaded successfully:', localFilePath);
+
+        // Open the file using FileViewer with the correct MIME type
+        FileViewer.open(localFilePath, { showOpenWithDialog: true, type: mimeType })
+          .then(() => {
+            setLoading(false);
+            console.log('File opened successfully');
+          })
+          .catch((error) => {
+            setLoading(false);
+            console.error('Error opening file:', error);
+            Alert.alert('Error', 'No app found to open this file. Make sure an appropriate app is installed.');
+          });
+      } else {
+        setLoading(false);
+        Alert.alert('Oops...!', 'somthing went wrong');
+      }
+    } catch (error) {
+      setLoading(false);
+      console.error('File download error:', error);
+      Alert.alert('Oops...!', 'somthing went wrong');
+    }
+  };
+  const renderDelivery = ({ item, index }) => (
+    <>
+      <View style={{ marginTop: 21, flexDirection: 'row', marginHorizontal: 24 }}>
+        <Image style={{ height: 24, width: 24 }} source={IMAGES.flag} />
+        <Text style={{ fontFamily: Medium, fontSize: 15, color: Colors.black, paddingLeft: 15 }}>Delivery-{index + 1}</Text>
+      </View>
+      <View
+        style={{
+          marginHorizontal: 24,
+          borderWidth: 1,
+          borderColor: Colors.border,
+          borderRadius: 7,
+          paddingBottom: 15,
+          marginTop: 10,
+          overflow: 'hidden',
+          marginBottom: item.id === itemData.stops[itemData.stops.length - 1].id ? 20 : 0
+        }}
+      >
+
+        <View style={{ borderBottomWidth: 1, paddingHorizontal: 20, borderColor: Colors.border, paddingBottom: 10, backgroundColor: '#FAFBFE', paddingTop: 15 }}>
+          <TouchableOpacity onPress={() => navigation.navigate('Order')}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+              <Text style={{ fontSize: 15, fontFamily: Medium, color: Colors.black }}>
+                {item.customername}
+              </Text>
+              {/* <View style={{ height: 34, width: 87, justifyContent: 'center', backgroundColor: item.route === 'Edit' ? '#0162B1' : '#E1EFE5', borderRadius: 5 }}>
               <Text style={{ fontSize: 15, fontFamily: SemiBold, color: item.route === 'Edit' ? '#FFFFFF' : '#008000', alignSelf: 'center' }}>
                 {item.route}
               </Text>
+            </View> */}
             </View>
-          </View>
-          <Text style={{ fontSize: 15, fontFamily: Medium, color: Colors.primary, top: -9 }}>
-            {item.tripId}
-          </Text>
-          <View style={{ flexDirection: 'row' }}>
-            {/* <View> */}
+            <Text style={{ fontSize: 15, fontFamily: Medium, color: Colors.primary }}>
+              {item.city}
+            </Text>
+            <View style={{ flexDirection: 'row' }}>
+              {/* <View> */}
               {/* {item.locations.map((location, index) => (
                 <View key={index} style={{ flexDirection: 'row', alignItems: 'center', width: 237, marginTop: index === 0 ? 9 : 20 }}>
                   <Image tintColor={index === 0 ? Colors.roundblue : Colors.locationround} source={IMAGES.round} style={{ height: 20, width: 20 }} />
@@ -74,66 +144,113 @@ const Stop = ({ navigation }) => {
                   </Text>
                 </View>
               ))} */}
-            {/* </View> */}
+              {/* </View> */}
+            </View>
+          </TouchableOpacity>
+        </View>
+        <View style={{ paddingHorizontal: 20 }}>
+          <View style={styles.view}>
+            <Text style={styles.txt1}>Address</Text>
+            <Text style={[styles.txt, { width: 165 }]}>{item.stopadress}</Text>
           </View>
-        </TouchableOpacity>
+          <View style={styles.view}>
+            <Text style={styles.txt1}>Trailer Open Photo</Text>
+            <TouchableOpacity
+              disabled={!item?.traileropenphoto && true}
+              onPress={() => {
+                handleFileOpen(`${apiConstant.image}${item.traileropenphoto}`)
+                // setImagee([{ url: `${apiConstant.image}${item?.leaseagreement}` }])
+                // setVisible(true);
+              }} style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center', position: 'absolute', right: 35 }}>
+              <Image style={{ height: 16, width: 16, alignSelf: 'center' }} tintColor={!item.traileropenphoto ? Colors.gray : Colors.black} source={IMAGES.eye} />
+            </TouchableOpacity>
+            <TouchableOpacity
+            onPress={() => {
+              handleDownloadFile(`${apiConstant.image}${item.traileropenphoto}`)
+            }}
+            style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center', backgroundColor: Colors.primary }}>
+              <Image style={{ height: 16, width: 16, alignSelf: 'center' }} tintColor={Colors.white} source={IMAGES.download} />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.view}>
+            <Text style={styles.txt1}>Bill of Landing Photo</Text>
+            <TouchableOpacity
+              disabled={!item?.billandingphoto && true}
+              onPress={() => {
+                handleFileOpen(`${apiConstant.image}${item.billandingphoto}`)
+                // setImagee([{ url: `${apiConstant.image}${item?.billandingphoto}` }])
+                // setVisible(true);
+              }} style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center', position: 'absolute', right: 35 }}>
+              <Image style={{ height: 16, width: 16, alignSelf: 'center' }} tintColor={!item.billandingphoto ? Colors.gray : Colors.black} source={IMAGES.eye} />
+            </TouchableOpacity>
+            <TouchableOpacity
+              onPress={() => {
+                handleDownloadFile(`${apiConstant.image}${item.billandingphoto}`)
+              }}
+            style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center', backgroundColor: Colors.primary }}>
+              <Image style={{ height: 16, width: 16, alignSelf: 'center' }} tintColor={Colors.white} source={IMAGES.download} />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.view}>
+            <Text style={styles.txt1}>Lumper Fee</Text>
+            <TouchableOpacity
+              disabled={!item?.lumperfeedes && true}
+              onPress={() => {
+                handleFileOpen(`${apiConstant.image}${item.lumperfeedes}`)
+                // setImagee([{ url: `${apiConstant.image}${item?.lumperfeedes}` }])
+                // setVisible(true);
+              }} style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center', position: 'absolute', right: 35 }}>
+              <Image style={{ height: 16, width: 16, alignSelf: 'center' }} tintColor={!item.lumperfeedes ? Colors.gray : Colors.black} source={IMAGES.eye} />
+            </TouchableOpacity>
+            <TouchableOpacity
+             onPress={() => {
+              handleDownloadFile(`${apiConstant.image}${item.lumperfeedes}`)
+            }}
+            style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center', backgroundColor: Colors.primary }}>
+              <Image style={{ height: 16, width: 16, alignSelf: 'center' }} tintColor={Colors.white} source={IMAGES.download} />
+            </TouchableOpacity>
+          </View>
+          <View style={styles.view}>
+            <Text style={styles.txt1}>Appointment Time</Text>
+            <Text style={styles.txt}>{item.appointmenttime}</Text>
+          </View>
+          <View style={styles.view}>
+            <Text style={styles.txt1}>Check In Date & Time</Text>
+            <Text style={styles.txt}>{item.checkintime ? item.checkintime : '-'}  {item.chekindate ? item.chekindate : '-'}</Text>
+          </View>
+          <View style={[styles.view, { borderBottomWidth: 0 }]}>
+            <Text style={styles.txt1}>Check Out Date & Time</Text>
+            <Text style={styles.txt}>{item.checkouttime ? item.checkouttime : '-'}  {item.checkoutdate ? item.checkoutdate : '-'}</Text>
+          </View>
+        </View>
       </View>
-      <View style={{ paddingHorizontal: 20 }}>
-        <View style={styles.view}>
-          <Text style={styles.txt1}>Address</Text>
-          <Text style={[styles.txt,{width:165}]}>{item.invoiceNo}</Text>
-        </View>
-        <View style={styles.view}>
-          <Text style={styles.txt1}>Trailer Open Photo</Text>
-          <View style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center',position:'absolute',right:35 }}>
-            <Image style={{ height: 16, width: 16, alignSelf: 'center' }} tintColor={Colors.black} source={item.tenderConfirmation} />
-          </View>
-          <View style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center', backgroundColor: Colors.primary }}>
-            <Image style={{ height: 16, width: 16, alignSelf: 'center' }} tintColor={Colors.white} source={item.tenderDownload} />
-          </View>
-          
-        </View>
-        <View style={styles.view}>
-          <Text style={styles.txt1}>Bill of Landing Photo</Text>
-          <View style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center',position:'absolute',right:35 }}>
-            <Image style={{ height: 16, width: 16, alignSelf: 'center' }} tintColor={Colors.black} source={item.tenderConfirmation} />
-          </View>
-          <View style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center', backgroundColor: Colors.primary }}>
-            <Image style={{ height: 16, width: 16, alignSelf: 'center' }} tintColor={Colors.white} source={item.tenderDownload} />
-          </View>
-        </View>
-        <View style={styles.view}>
-          <Text style={styles.txt1}>Lumper Fee</Text>
-          <View style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center',position:'absolute',right:35 }}>
-            <Image style={{ height: 16, width: 16, alignSelf: 'center' }} tintColor={Colors.black} source={item.proofOfDelivery} />
-          </View>
-          <View style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center', backgroundColor: Colors.primary }}>
-            <Image style={{ height: 16, width: 16, alignSelf: 'center' }} tintColor={Colors.white} source={item.tenderDownload} />
-          </View>
-        </View>
-        <View style={styles.view}>
-          <Text style={styles.txt1}>Appointment Time</Text>
-          <Text style={styles.txt}>{item.appointmentTime}</Text>
-        </View>
-        <View style={styles.view}>
-          <Text style={styles.txt1}>Check In Date & Time</Text>
-          <Text style={styles.txt}>{item.checkinDate}</Text>
-        </View>
-        <View style={[styles.view,{borderBottomWidth:0}]}>
-          <Text style={styles.txt1}>Check Out Date & Time</Text>
-          <Text style={styles.txt}>{item.checkoutDate}</Text>
-        </View>
-      </View>
-    </View>
+    </>
   );
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
-      <View style={{marginTop:21,flexDirection:'row',marginHorizontal:24}}>
-        <Image style={{height:24,width:24}} source={IMAGES.flag}/>
-        <Text style={{fontFamily:Medium,fontSize:15,color:Colors.black,paddingLeft:15}}>Delivery-1</Text>
-      </View>
-      <FlatList data={deliveries} renderItem={renderDelivery} keyExtractor={item => item.id} />
+      {loading && <Loader />}
+      <FlatList data={itemData.stops} renderItem={renderDelivery} keyExtractor={item => item.id} />
+      <Modal visible={visible} transparent={true}>
+        <ImageViewer
+          imageUrls={imagee} // Array of images
+          enableSwipeDown={true} // Enables swipe down to close
+          onSwipeDown={() => setVisible(false)} // Closes the viewer on swipe down
+          onCancel={() => setVisible(false)} // Closes the viewer on cancel
+          renderIndicator={(currentIndex, allSize) => (
+            <>
+              {allSize > 1 && <View style={{ position: 'absolute', top: 20, left: 20 }}>
+                <Text style={{ color: Colors.white, fontSize: 15, fontFamily: Regular }}>
+                  {currentIndex} / {allSize}
+                </Text>
+              </View>}
+              <TouchableOpacity onPress={() => setVisible(false)} style={{ position: 'absolute', top: 20, right: 30 }}>
+                <Text style={{ color: Colors.white, fontSize: 25 }}>X</Text>
+              </TouchableOpacity>
+            </>
+          )}
+        />
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -145,7 +262,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontFamily: Regular,
     color: Colors.black,
-    
+
   },
   txt1: {
     fontSize: 13,

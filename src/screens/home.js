@@ -30,10 +30,11 @@ import api from "../api/apiCall";
 import apiConstant from "../api/apiConstant";
 import { getData } from "../utils/storeData";
 import Loader from "../componets/loder";
+import Vector from "../componets/vector";
 
 const { width } = Dimensions.get("window");
 
-const Home = ({}) => {
+const Home = ({ }) => {
   const navigation = useNavigation();
   const [modalVisible, setModalVisible] = useState(false);
   const [trips, setTrips] = useState([]);
@@ -78,7 +79,7 @@ const Home = ({}) => {
         // Alert.alert(res.data.message);
       }
     } catch (err) {
-      console.log("errorweger", err, apiConstant.drivertrip, requestData);
+      console.log("error", err);
     }
   };
   const driverpretrip = async () => {
@@ -91,7 +92,7 @@ const Home = ({}) => {
     };
     try {
       const res = await api.driverpretrip(requestData);
-      console.log(res.data, "@@@@@@@@@@@@");
+      // console.log(res.data, "@@@@@@@@@@@@");
       setLoding(false);
       if (res.data.success) {
         setpreTrips(res.data.drivertrips);
@@ -99,7 +100,7 @@ const Home = ({}) => {
         setLoding(false);
       }
     } catch (err) {
-      console.log("errorweger", err, apiConstant.drivertrip, requestData);
+      console.log("err", err);
     }
   };
   useEffect(() => {
@@ -147,7 +148,7 @@ const Home = ({}) => {
             <View
               style={{ flexDirection: "row", justifyContent: "space-between" }}
             >
-              <Text style={styles.eight}>8</Text>
+              <Text style={styles.eight}>0</Text>
               <Image source={IMAGES.right} style={{ height: 40, width: 40 }} />
             </View>
           </View>
@@ -160,7 +161,7 @@ const Home = ({}) => {
             <View
               style={{ flexDirection: "row", justifyContent: "space-between" }}
             >
-              <Text style={styles.dol}>$7,426.23</Text>
+              <Text style={styles.dol}>$0</Text>
               <Image source={IMAGES.dollar} style={{ height: 38, width: 38 }} />
             </View>
           </View>
@@ -181,19 +182,11 @@ const Home = ({}) => {
           <> */}
         <Text style={styles.current}>Current Trip</Text>
         <FlatList
+          bounces={false}
           data={pretrips}
           ListEmptyComponent={() => {
             return (
-              <Image
-                source={IMAGES.notrip}
-                resizeMode="stretch"
-                style={{
-                  height: 220,
-                  width: 300,
-                  alignSelf: "center",
-                  marginVertical: 20,
-                }}
-              />
+              <Vector discriprion={'There is no trip on your right now.'} titile={'No Current Trip Yet!'} />
             );
           }}
           renderItem={({ item, index }) => {
@@ -201,7 +194,7 @@ const Home = ({}) => {
               <View style={styles.jordancontainer}>
                 <View style={styles.jordan}>
                   <Text style={styles.jordantext}>
-                    {item.clientname}
+                    {item.clientname.clientname}
                     {/* {trips.length > 0 ? trips[2]?.clientname : "No client name"}0 */}
                   </Text>
                   <Text style={styles.id}>{"#ktm" + item.uniquetripid}</Text>
@@ -210,10 +203,10 @@ const Home = ({}) => {
                       {item.tripstatus == 0
                         ? "Pending"
                         : item.tripstatus == 1
-                        ? "En Route"
-                        : item.tripstatus == 2
-                        ? "Deliverd"
-                        : ""}
+                          ? "En Route"
+                          : item.tripstatus == 2
+                            ? "Deliverd"
+                            : ""}
                     </Text>
                   </View>
                   <FlatList
@@ -324,8 +317,8 @@ const Home = ({}) => {
                       onPress={() =>
                         navigation.navigate("OdometerMiles", { item: item })
                       }
-                      // onPress={() => navigation.navigate("OdometerMiles",{tripid:trips.length > 0 ? trips[2]._id : 1})}
-                      // onPress={() =>    navigation.navigate("MapViewScreen", { item: trips[2]})}
+                    // onPress={() => navigation.navigate("OdometerMiles",{tripid:trips.length > 0 ? trips[2]._id : 1})}
+                    // onPress={() =>    navigation.navigate("MapViewScreen", { item: trips[2]})}
                     >
                       <Text style={styles.callText}>Start Trip</Text>
                     </TouchableOpacity>
@@ -340,7 +333,7 @@ const Home = ({}) => {
 
         <Text style={[styles.current]}>Planned Trip</Text>
         <View>
-          <Carousel
+          {/* <Carousel
             loop
             width={width}
             height={width / 1.4}
@@ -354,6 +347,7 @@ const Home = ({}) => {
               parallaxScrollingScale: 0.9,
               parallaxScrollingOffset: 65,
             }}
+            
             // onSnapToItem={(index) => console.log('current index:', index)}
             renderItem={({ item, index }) => (
               <TouchableOpacity
@@ -368,8 +362,8 @@ const Home = ({}) => {
                       index == 1
                         ? Colors.yellow
                         : index == 2
-                        ? Colors.darkblue
-                        : Colors.purple,
+                          ? Colors.darkblue
+                          : Colors.purple,
                   },
                 ]}
               >
@@ -433,7 +427,92 @@ const Home = ({}) => {
                 />
               </TouchableOpacity>
             )}
-          />
+          /> */}
+          {trips.length > 0 ? (
+            <Carousel
+              loop
+              width={width}
+              height={width / 1.4}
+              autoPlay={true}
+              data={trips}
+              scrollAnimationDuration={1000}
+              autoPlayInterval={1500}
+              onSnapToItem={handleSnapToItem}
+              mode="parallax"
+              modeConfig={{
+                parallaxScrollingScale: 0.9,
+                parallaxScrollingOffset: 65,
+              }}
+              renderItem={({ item, index }) => (
+                <TouchableOpacity
+                  activeOpacity={1}
+                  onPress={() =>
+                    navigation.navigate("TripDetails", { item: item })
+                  }
+                  style={[
+                    styles.carouselItem,
+                    {
+                      backgroundColor:
+                        index == 1
+                          ? Colors.yellow
+                          : index == 2
+                            ? Colors.darkblue
+                            : Colors.purple,
+                    },
+                  ]}
+                >
+                  <Image
+                    source={IMAGES.transparentTruck}
+                    style={{
+                      height: 250,
+                      width: 300,
+                      position: "absolute",
+                      bottom: 0,
+                      right: 0,
+                    }}
+                  />
+                  <View style={{ flexDirection: "row" }}>
+                    <Text style={styles.client}>Client Name</Text>
+                    <Text style={styles.date}>Trip Date</Text>
+                  </View>
+
+                  <View style={styles.clientname}>
+                    <Text style={styles.clienttext}>{item.clientname.clientname}</Text>
+                    <Text style={styles.tripstart}>
+                      {item.tripstartdate} to {item.tripenddate}
+                    </Text>
+                  </View>
+                  <Text style={styles.loc}>Location</Text>
+                  <FlatList
+                    data={item.stops}
+                    renderItem={({ item: dataaa, index: ind }) => {
+                      return (
+                        <View style={styles.lcontainer}>
+                          <Image
+                            tintColor={Colors.white}
+                            source={
+                              ind === 0 || ind === item.stops.length - 1
+                                ? IMAGES.roundlocation
+                                : IMAGES.round
+                            }
+                            style={{ height: 20, width: 20 }}
+                          />
+                          <Text style={styles.stopadd}>{dataaa.stopadress}</Text>
+                        </View>
+                      );
+                    }}
+                    ListEmptyComponent={() => (
+                      <Text style={{ color: Colors.gray, textAlign: 'center', padding: 20 }}>
+                        No stops available.
+                      </Text>
+                    )}
+                  />
+                </TouchableOpacity>
+              )}
+            />
+          ) : (
+            <Vector discriprion={'There is no trip on your right now.'} titile={'No Plan Trip Yet!'} />
+          )}
           {/* <View style={styles.pagination}>
             {trips.map((_, index) => (
               <View
@@ -463,6 +542,7 @@ const Home = ({}) => {
             ))}
           </View> */}
         </View>
+        <View style={{ marginBottom: 20 }} />
       </ScrollView>
     </SafeAreaView>
   );

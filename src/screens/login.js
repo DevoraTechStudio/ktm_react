@@ -81,33 +81,38 @@ const Login = ({ navigation }) => {
     // requestData.append("email", email);
     // requestData.append("password", password);
     const requestData = { email: email, password: password };
-   axios({
-    method: "post",
-    url: apiConstant.login,
-    data: requestData,
-    headers: {
-      'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-    },
-   })
-   .then((res) => {
-    console.log("loginnnnn",res.data);
-    setloding(false);
-    if(res.data.success){
-      console.log("successssssss");
-      navigation.navigate("DrawerScreen");
-     storeData("DriverData", res.data.driver);
-      // navigation.navigate("DrawerScreen");
-    }
-   })
-   .catch((err)=> {
-    setloding(false); 
-    console.log("errorrrrrr",err)});
+    axios({
+      method: "post",
+      url: apiConstant.login,
+      data: requestData,
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+      },
+    })
+      .then((res) => {
+        console.log("loginnnnn", res.data.success);
+        setloding(false);
+        if (res.data.success) {
+          console.log("successssssss");
+          navigation.navigate("DrawerScreen");
+          storeData("DriverData", res.data.driver);
+          // navigation.navigate("DrawerScreen");
+        }else{
+          console.log("loginfalsennnn");
+          setloding(false);
+          Alert.alert(res.data.message);
+        }
+      })
+      .catch((err) => {
+        setloding(false);
+        console.log("errorrrrrr", err)
+      });
   };
-  
+
   // const handleLoginApi = async () => {
   //   setloding(true);
   //    const requestData = { email: email, password: password };
-     
+
   //   // const requestData = new FormData();
   //   // requestData.append("email", email);
   //   // requestData.append("password", password);
@@ -161,16 +166,16 @@ const Login = ({ navigation }) => {
             // marginTop: height <= 700 ? -60 : 0
           }}
         />
-
         <Input
           value={email}
           onChangeText={(txt) => {
             setEmail(txt);
             setEmailError("");
           }}
-          title={"Email"}
-          placeholder="Email"
+          title={"E-mail"}
+          placeholder="Enter Email"
           error={emailError}
+          keyboardType='email-address'
         />
         <Input
           value={password}
@@ -186,6 +191,7 @@ const Login = ({ navigation }) => {
           color={Colors.black}
           error={passwordError}
         />
+
         <Text
           onPress={() => navigation.navigate("EmailVerification")}
           style={{
@@ -206,6 +212,7 @@ const Login = ({ navigation }) => {
             alignSelf: "center",
           }}
         >
+
           <CustomButton
             onPress={handleLogin}
             title={"Log In"}

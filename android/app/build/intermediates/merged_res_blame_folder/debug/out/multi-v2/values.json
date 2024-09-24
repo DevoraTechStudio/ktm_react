@@ -59,25 +59,6 @@
                     }
                 },
                 {
-                    "source": "/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values/values.xml",
-                    "from": {
-                        "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,16,19,27,30,54",
-                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
-                        "startOffsets": "100,158,215,270,327,371,434,483,542,598,643,700,823,909,1276,1407,2235",
-                        "endLines": "2,3,4,5,6,7,8,9,10,11,12,15,18,26,29,53,57",
-                        "endColumns": "57,56,54,56,43,62,48,58,55,44,56,12,12,12,12,24,24",
-                        "endOffsets": "153,210,265,322,366,429,478,537,593,638,695,818,904,1271,1402,2230,2361"
-                    },
-                    "to": {
-                        "startLines": "1912,1971,1972,1982,1983,2045,2046,2047,2116,2145,2148,5557,5560,9247,9255,11821,12719",
-                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
-                        "startOffsets": "127723,135167,135224,136158,136215,144048,144111,144160,154699,158417,158813,395385,395508,644538,644905,754653,787120",
-                        "endLines": "1912,1971,1972,1982,1983,2045,2046,2047,2116,2145,2148,5559,5562,9254,9257,11844,12722",
-                        "endColumns": "57,56,54,56,43,62,48,58,55,44,56,12,12,12,12,24,24",
-                        "endOffsets": "127776,135219,135274,136210,136254,144106,144155,144214,154750,158457,158865,395503,395589,644900,645031,755476,787246"
-                    }
-                },
-                {
                     "source": "/Users/dreamworld/.gradle/caches/transforms-4/5e35da837db38a7b26b5bd9c60590157/transformed/jetified-autofill-1.1.0/res/values/values.xml",
                     "from": {
                         "startLines": "2,3,19,20,27,32,37,44,53",
@@ -150,26 +131,7 @@
                     }
                 },
                 {
-                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/2ad73f24b1b282d95ab6b4b972af0e35/transformed/recyclerview-1.1.0/res/values/values.xml",
-                    "from": {
-                        "startLines": "2,3,4,5,6,7,8,9,10",
-                        "startColumns": "4,4,4,4,4,4,4,4,4",
-                        "startOffsets": "55,111,170,218,274,349,425,497,563",
-                        "endLines": "2,3,4,5,6,7,8,9,38",
-                        "endColumns": "55,58,47,55,74,75,71,65,24",
-                        "endOffsets": "106,165,213,269,344,420,492,558,2084"
-                    },
-                    "to": {
-                        "startLines": "435,1035,1036,1037,1045,1046,1047,1737,11892",
-                        "startColumns": "4,4,4,4,4,4,4,4,4",
-                        "startOffsets": "22306,63243,63302,63350,64017,64092,64168,117038,758020",
-                        "endLines": "435,1035,1036,1037,1045,1046,1047,1737,11912",
-                        "endColumns": "55,58,47,55,74,75,71,65,24",
-                        "endOffsets": "22357,63297,63345,63401,64087,64163,64235,117099,758855"
-                    }
-                },
-                {
-                    "source": "/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/res/values/strings.xml",
+                    "source": "/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/res/values/strings.xml",
                     "from": {
                         "startLines": "1",
                         "startColumns": "4",
@@ -186,22 +148,22 @@
                     }
                 },
                 {
-                    "source": "/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/res/values/styles.xml",
+                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/2ad73f24b1b282d95ab6b4b972af0e35/transformed/recyclerview-1.1.0/res/values/values.xml",
                     "from": {
-                        "startLines": "3",
-                        "startColumns": "4",
-                        "startOffsets": "54",
-                        "endLines": "6",
-                        "endColumns": "12",
-                        "endOffsets": "267"
+                        "startLines": "2,3,4,5,6,7,8,9,10",
+                        "startColumns": "4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,111,170,218,274,349,425,497,563",
+                        "endLines": "2,3,4,5,6,7,8,9,38",
+                        "endColumns": "55,58,47,55,74,75,71,65,24",
+                        "endOffsets": "106,165,213,269,344,420,492,558,2084"
                     },
                     "to": {
-                        "startLines": "2199",
-                        "startColumns": "4",
-                        "startOffsets": "161790",
-                        "endLines": "2202",
-                        "endColumns": "12",
-                        "endOffsets": "161968"
+                        "startLines": "435,1035,1036,1037,1045,1046,1047,1737,11892",
+                        "startColumns": "4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "22306,63243,63302,63350,64017,64092,64168,117038,758020",
+                        "endLines": "435,1035,1036,1037,1045,1046,1047,1737,11912",
+                        "endColumns": "55,58,47,55,74,75,71,65,24",
+                        "endOffsets": "22357,63297,63345,63401,64087,64163,64235,117099,758855"
                     }
                 },
                 {
@@ -279,23 +241,6 @@
                     }
                 },
                 {
-                    "source": "/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/src/main/res/values/developer-config.xml",
-                    "from": {
-                        "startLines": "2",
-                        "startColumns": "4",
-                        "startOffsets": "102",
-                        "endColumns": "193",
-                        "endOffsets": "291"
-                    },
-                    "to": {
-                        "startLines": "2004",
-                        "startColumns": "4",
-                        "startOffsets": "138670",
-                        "endColumns": "191",
-                        "endOffsets": "138857"
-                    }
-                },
-                {
                     "source": "/Users/dreamworld/.gradle/caches/transforms-4/fe1f55d5d39e41d79f652af55fe1e182/transformed/lifecycle-viewmodel-2.5.1/res/values/values.xml",
                     "from": {
                         "startLines": "2",
@@ -363,6 +308,42 @@
                         "startOffsets": "121331,133874",
                         "endColumns": "67,166",
                         "endOffsets": "121394,134036"
+                    }
+                },
+                {
+                    "source": "/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/debug/values/values.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,16,19,27,30,54",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "100,158,215,270,327,371,434,483,542,598,643,700,823,909,1276,1407,2235",
+                        "endLines": "2,3,4,5,6,7,8,9,10,11,12,15,18,26,29,53,57",
+                        "endColumns": "57,56,54,56,43,62,48,58,55,44,56,12,12,12,12,24,24",
+                        "endOffsets": "153,210,265,322,366,429,478,537,593,638,695,818,904,1271,1402,2230,2361"
+                    },
+                    "to": {
+                        "startLines": "1912,1971,1972,1982,1983,2045,2046,2047,2116,2145,2148,5557,5560,9247,9255,11821,12719",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "127723,135167,135224,136158,136215,144048,144111,144160,154699,158417,158813,395385,395508,644538,644905,754653,787120",
+                        "endLines": "1912,1971,1972,1982,1983,2045,2046,2047,2116,2145,2148,5559,5562,9254,9257,11844,12722",
+                        "endColumns": "57,56,54,56,43,62,48,58,55,44,56,12,12,12,12,24,24",
+                        "endOffsets": "127776,135219,135274,136210,136254,144106,144155,144214,154750,158457,158865,395503,395589,644900,645031,755476,787246"
+                    }
+                },
+                {
+                    "source": "/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/res/values/developer-config.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "102",
+                        "endColumns": "193",
+                        "endOffsets": "291"
+                    },
+                    "to": {
+                        "startLines": "2004",
+                        "startColumns": "4",
+                        "startOffsets": "138670",
+                        "endColumns": "191",
+                        "endOffsets": "138857"
                     }
                 },
                 {
@@ -548,6 +529,23 @@
                     }
                 },
                 {
+                    "source": "/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/build/generated/res/resValues/debug/values/gradleResValues.xml",
+                    "from": {
+                        "startLines": "6",
+                        "startColumns": "4",
+                        "startOffsets": "154",
+                        "endColumns": "63",
+                        "endOffsets": "213"
+                    },
+                    "to": {
+                        "startLines": "1877",
+                        "startColumns": "4",
+                        "startOffsets": "125229",
+                        "endColumns": "63",
+                        "endOffsets": "125288"
+                    }
+                },
+                {
                     "source": "/Users/dreamworld/.gradle/caches/transforms-4/3a96c562f1c3ce9acf9205fe4fcb4bc9/transformed/swiperefreshlayout-1.1.0/res/values/values.xml",
                     "from": {
                         "startLines": "2",
@@ -584,20 +582,22 @@
                     }
                 },
                 {
-                    "source": "/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/build/generated/res/resValues/debug/values/gradleResValues.xml",
+                    "source": "/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/res/values/styles.xml",
                     "from": {
-                        "startLines": "6",
+                        "startLines": "3",
                         "startColumns": "4",
-                        "startOffsets": "154",
-                        "endColumns": "63",
-                        "endOffsets": "213"
+                        "startOffsets": "54",
+                        "endLines": "6",
+                        "endColumns": "12",
+                        "endOffsets": "267"
                     },
                     "to": {
-                        "startLines": "1877",
+                        "startLines": "2199",
                         "startColumns": "4",
-                        "startOffsets": "125229",
-                        "endColumns": "63",
-                        "endOffsets": "125288"
+                        "startOffsets": "161790",
+                        "endLines": "2202",
+                        "endColumns": "12",
+                        "endOffsets": "161968"
                     }
                 },
                 {

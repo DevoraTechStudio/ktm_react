@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Modal from "react-native-modal";
 import { Colors } from "../constant/colors";
 import Header from "../componets/header";
@@ -21,20 +21,21 @@ import {
 import { heightPercentageToDP } from "react-native-responsive-screen";
 import { launchImageLibrary } from "react-native-image-picker";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { clearAllData } from "../utils/storeData";
+import { clearAllData, getData } from "../utils/storeData";
+import apiConstant from "../api/apiConstant";
 
-const DATA = [
-  { title: "First Name", dis: "Josh", icon: IMAGES.user4 },
-  { title: "Last Name", dis: "Josh", icon: IMAGES.name },
-  { title: "Phone Number", dis: "+1 1234567891", icon: IMAGES.call },
-  {
-    title: "Address",
-    dis: "21, Palm - Mina Jebel Ali - Dubai - United Arab Emirates, 563289",
-    icon: IMAGES.location,
-  },
-  { title: "Hire Date", dis: "12/12/1998", icon: IMAGES.calander2 },
-  { title: "Date of Birth", dis: "12/12/1998", icon: IMAGES.calander },
-];
+// const DATA = [
+//   { title: "First Name", dis: "Josh", icon: IMAGES.user4 },
+//   { title: "Last Name", dis: "Josh", icon: IMAGES.name },
+//   { title: "Phone Number", dis: "+1 1234567891", icon: IMAGES.call },
+//   {
+//     title: "Address",
+//     dis: "21, Palm - Mina Jebel Ali - Dubai - United Arab Emirates, 563289",
+//     icon: IMAGES.location,
+//   },
+//   { title: "Hire Date", dis: "12/12/1998", icon: IMAGES.calander2 },
+//   { title: "Date of Birth", dis: "12/12/1998", icon: IMAGES.calander },
+// ];
 
 // const DATA1 = [
 //   { title: "Rating", icon: IMAGES.star },
@@ -43,17 +44,18 @@ const DATA = [
 //   { title: "Log Out", icon: IMAGES.logout },
 //   { title: "Delete Account", icon: IMAGES.delete },
 // ];
-
 const { width, height } = Dimensions.get("screen");
 const Profile = ({ navigation }) => {
   const [isModalVisible, setModalVisible] = useState(false);
   const [modalType, setModalType] = useState("");
+  const [data, setdData] = useState("");
   const [selectedImage, setSelectedImage] = useState(null);
   const OpenGallery = () => {
     const options = {
       title: "Image Picker",
       mediaType: "photo",
       quality: 0.5,
+      includeBase64: true,
     };
     launchImageLibrary(options, (response) => {
       if (!response.didCancel && response.assets) {
@@ -62,34 +64,38 @@ const Profile = ({ navigation }) => {
       }
     });
   };
-  const toggleModal = (type = "") => {
-    setModalType(type);
+  const toggleModal = () => {
     setModalVisible(!isModalVisible);
   };
-
+  const getcurentTrip = async () => {
+    const DriverData = await getData("DriverData");
+    setdData(DriverData);
+    // setcurrent(dataaaa);
+    // console.log("dataaaadataaaadataaaadataaaa", dataaaa);
+  };
   const handleAction = () => {
-    if (modalType === "logout") {
-      RemoveAllKeys();
-      // navigation.navigate("Login");
-      // Handle logout logic here
-      console.log("User logged out");
-    } else if (modalType === "deleteAccount") {
-      navigation.navigate("Login");
-      // Handle delete account logic here
-      console.log("User account deleted");
-    }
+    // if (modalType === "logout") {
+    RemoveAllKeys();
+    // navigation.navigate("Login");
+    // Handle logout logic here
+    //   console.log("User logged out");
+    // } else if (modalType === "deleteAccount") {
+    //   navigation.navigate("Login");
+    //   // Handle delete account logic here
+    //   console.log("User account deleted");
+    // }
     toggleModal();
   };
-
   const renderItem = ({ item }) => (
     <TouchableOpacity
+      disabled
       style={styles.item}
       onPress={() => {
-        if (item.title === "Log Out") {
-          toggleModal("logout");
-        } else if (item.title === "Delete Account") {
-          toggleModal("deleteAccount");
-        }
+        // if (item.title === "Log Out") {
+        //   toggleModal("logout");
+        // } else if (item.title === "Delete Account") {
+        //   toggleModal("deleteAccount");
+        // }
       }}
     >
       <Image source={item.icon} style={styles.icon} />
@@ -99,26 +105,48 @@ const Profile = ({ navigation }) => {
       </View>
     </TouchableOpacity>
   );
-
   const RemoveAllKeys = async () => {
     clearAllData();
     toggleModal();
-    navigation.navigate("Login");
+    navigation.replace("Login");
+    // navigation.reset({
+    //   index: 0,
+    //   routes: [{ name: "Login" }],
+    // });
   };
+  useEffect(() => {
+    getcurentTrip();
+  }, []);
+
+  const DATA = [
+    { title: "First Name", dis: data?.firstname, icon: IMAGES.user4 },
+    { title: "Last Name", dis: data?.lastname, icon: IMAGES.name },
+    {
+      title: "Phone Number",
+      dis: `${data?.countery || ""}${data?.phonenumber || ""}`,
+      icon: IMAGES.call,
+    },
+    { title: "Address", dis: data?.driveraddress, icon: IMAGES.location },
+    { title: "Hire Date", dis: data?.driverhiredate, icon: IMAGES.calander2 },
+    {
+      title: "Date of Birth",
+      dis: data?.driverbirthdate,
+      icon: IMAGES.calander,
+    },
+  ];
 
   return (
     <>
-
-
       <StatusBar barStyle="light-content" backgroundColor={Colors.primary} />
       {/* <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}> */}
       <View
         style={{
           position: "absolute",
           marginHorizontal: 24,
-          top: Platform.OS == 'ios' ? height >= 700 ? 50 : 40 : 48,
+          top: Platform.OS == "ios" ? (height >= 700 ? 50 : 40) : 48,
           flexDirection: "row",
-          alignItems: "center", zIndex: 30
+          alignItems: "center",
+          zIndex: 30,
         }}
       >
         <TouchableOpacity
@@ -153,7 +181,7 @@ const Profile = ({ navigation }) => {
       </View>
       <Image
         source={IMAGES.backtruck}
-        style={{ height: Platform.OS == 'ios' ? "12%" : '12%', width: "100%" }}
+        style={{ height: Platform.OS == "ios" ? "12%" : "12%", width: "100%" }}
         resizeMode="stretch"
       />
       {/* <Header title={"Profile"}  edit name={"Edit Profile"} onPress={()=>navigation.navigate('EditProfile')} back /> */}
@@ -171,23 +199,27 @@ const Profile = ({ navigation }) => {
             </View>
           </View>
         </View> */}
-        <View style={{ alignSelf: "center", marginTop: 15 }}>
-          <TouchableOpacity style={{ zIndex: 30 }} onPress={OpenGallery}>
+        <View style={{ alignSelf: "center", marginTop: 15, zIndex: 30, height: 130, width: 110 }}>
+          {/* <TouchableOpacity style={{ zIndex: 30, height: 130, width: 110 }} onPress={OpenGallery}>
             <Image
               source={IMAGES.camera}
               style={{ height: 130, width: 110 }}
               resizeMode="stretch"
             />
-          </TouchableOpacity>
+          </TouchableOpacity> */}
           <Image
-            source={selectedImage ? { uri: selectedImage } : IMAGES.user}
+            source={{ uri: `${apiConstant.image}${data.driverimg}` }}
+            // source={
+            //   selectedImage ? { uri: selectedImage } : { uri: data.driverimg }
+            // }
+            defaultSource={IMAGES.user}
             style={{
-              height: 90,
-              width: 90,
+              height: 100,
+              width: 100,
               borderRadius: 50,
-              position: "absolute",
               alignSelf: "center",
               top: 10,
+              borderWidth: 2, borderColor: '#CCE0EF', padding: 20
             }}
           />
         </View>
@@ -219,7 +251,7 @@ const Profile = ({ navigation }) => {
         </View>
       </ScrollView>
       <TouchableOpacity
-        onPress={() => toggleModal("logout")}
+        onPress={() => toggleModal()}
         style={{
           flexDirection: "row",
           alignItems: "center",
@@ -283,35 +315,41 @@ const Profile = ({ navigation }) => {
       <Modal
         onBackdropPress={toggleModal}
         onBackButtonPress={toggleModal}
-        animationIn={'zoomIn'}
-        animationOut={'zoomOut'}
+        animationIn={"zoomIn"}
+        animationOut={"zoomOut"}
         isVisible={isModalVisible}
         backdropOpacity={0.6}
-        style={{}}>
-        <View style={{
-          backgroundColor: Colors.white,
-          borderRadius: 10,
-          // marginHorizontal: 24,
-          position: 'absolute',
-          alignSelf: 'center',
-          flex: 1,
-          width: '90%',
-        }}>
+        style={{}}
+      >
+        <View
+          style={{
+            backgroundColor: Colors.white,
+            borderRadius: 10,
+            // marginHorizontal: 24,
+            position: "absolute",
+            alignSelf: "center",
+            flex: 1,
+            width: "90%",
+          }}
+        >
           <View style={styles.modalContent}>
             <Image source={IMAGES.logout1} style={styles.modalImage} />
             <Text style={styles.modalTitle}>
-              {modalType === 'logout' ? 'Are You Sure You Want to Log Out Account?' : 'Are You Sure You Want to Delete Account?'}
+
+              Are you sure you want to
+              log out?
             </Text>
-            <Text style={styles.modalMessage}>
-              {modalType === 'logout' ? 'You will not be able to recover them afterwards.' : 'You will not be able to recover them afterwards.'}
-            </Text>
+
             <View style={styles.modalActions}>
               <TouchableOpacity style={styles.button} onPress={toggleModal}>
                 <Text style={styles.buttonText}>Cancel</Text>
               </TouchableOpacity>
-              <TouchableOpacity style={[styles.button, styles.confirmButton]} onPress={handleAction}>
+              <TouchableOpacity
+                style={[styles.button, styles.confirmButton]}
+                onPress={handleAction}
+              >
                 <Text style={[styles.buttonText, styles.confirmButtonText]}>
-                  {modalType === 'logout' ? 'Yes, Log Out' : 'Yes, Delete'}
+                  Yes, Log Out
                 </Text>
               </TouchableOpacity>
             </View>
@@ -340,7 +378,8 @@ const styles = StyleSheet.create({
   icon: {
     width: RFValue(32),
     height: RFValue(32),
-    marginRight: 10, borderRadius: 2
+    marginRight: 10,
+    borderRadius: 2,
   },
   textContainer: {
     flex: 1,
@@ -443,7 +482,7 @@ const styles = StyleSheet.create({
   modalActions: {
     flexDirection: "row",
     justifyContent: "space-between",
-    width: "100%",
+    width: "100%", marginTop: 15
   },
   button: {
     paddingVertical: 10,

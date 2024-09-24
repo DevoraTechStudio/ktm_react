@@ -15,7 +15,7 @@ import Input from '../componets/input';
 import CustomButton from '../componets/button';
 import { launchImageLibrary } from 'react-native-image-picker';
 
-const EditProfile = ({navigation}) => {
+const EditProfile = ({ navigation }) => {
     const [selectedImage, setSelectedImage] = useState(null);
     const OpenGallery = () => {
         const options = {
@@ -147,7 +147,7 @@ const EditProfile = ({navigation}) => {
                 // color={Colors.black}
                 // error={passwordError}
                 />
-                <CustomButton title={'Save'} marginTop={30} onPress={()=>navigation.navigate("Profile")} />
+                <CustomButton title={'Save'} marginTop={30} onPress={() => navigation.navigate("Profile")} />
                 <View style={{ marginTop: 20 }} />
             </ScrollView>
         </SafeAreaView>

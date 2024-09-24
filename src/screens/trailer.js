@@ -1,19 +1,42 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
+    Alert,
     FlatList,
     Image,
+    Modal,
+    PermissionsAndroid,
+    Platform,
     SafeAreaView,
     ScrollView,
     StyleSheet,
     Text,
+    TouchableOpacity,
     View,
 } from 'react-native';
 import Header from '../componets/header';
 import { Colors } from '../constant/colors';
 import { Medium, Regular } from '../constant/styles';
 import { IMAGES } from '../constant/images';
-
+import { getData } from '../utils/storeData';
+import ImageViewer from 'react-native-image-zoom-viewer';
+import apiConstant from '../api/apiConstant';
+import FileViewer from 'react-native-file-viewer';
+import RNFS from 'react-native-fs';
+import Loader from '../componets/loder';
 const TrailerInfo = () => {
+    const [data, setData] = useState("");
+    const [visible, setVisible] = React.useState(false);
+    const [imagee, setImagee] = React.useState([(url = "")]);
+    const [loading, setLoading] = useState(false);
+    const DriverData = async () => {
+        const DriverData = await getData("DriverData");
+        setData(DriverData.trailerinfo);
+        // console.log("dataaaadataaaadataaaadataaaa", DriverData);
+    };
+    // const { navigation } = props;
+    useEffect(() => {
+        DriverData();
+    }, []);
     const truckData = [
         {
             id: '1',
@@ -32,61 +55,184 @@ const TrailerInfo = () => {
             // checkoutDate:'12/02/2015 at 14:30',
         }
     ];
-
     const documents = [
-        { id: '1', title: 'Registration', expiration: '30/12/2025' },
-        { id: '2', title: 'Insurance', expiration: '30/12/2025' },
-        { id: '3', title: 'DOT Inspection', expiration: '30/12/2025' },
+        { id: '1', title: 'Registration', expiration: data.trailerregistrationexpiry, img: data.trailerregistration },
+        { id: '2', title: 'Insurance', expiration: data.trailerinsuranceexpiry, img: data.trailerinsurance },
+        { id: '3', title: 'DOT Inspection', expiration: data.trailerdotinspectionexpiry, img: data.trailerdotinspection },
 
     ];
+    const requestStoragePermission = async () => {
+        if (Platform.OS === 'android') {
+            try {
+                const granted = await PermissionsAndroid.request(
+                    PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
+                    {
+                        title: "Storage Permission",
+                        message: "App needs access to your storage to download documents",
+                        buttonNeutral: "Ask Me Later",
+                        buttonNegative: "Cancel",
+                        buttonPositive: "OK",
+                    }
+                );
+                return granted === PermissionsAndroid.RESULTS.GRANTED;
+            } catch (err) {
+                console.warn(err);
+                return false;
+            }
+        }
+        return true;
+    };
+    const handleDownloadFile = async (url) => {
+        const hasPermission = await requestStoragePermission();
+        if (!hasPermission) {
+            Alert.alert("Permission Denied", "Cannot download file without permission");
+            return;
+        }
 
-    const renderItem = ({ item ,index}) => (
-        <View style={[styles.view,{ borderBottomWidth:index==documents.length-1?0:1,}]}>
+        setLoading(true);
+        const fileName = url.split("/").pop();
+        const localFilePath =
+            Platform.OS === "android"
+                ? `${RNFS.DownloadDirectoryPath}/${fileName}` // Android download directory
+                : `${RNFS.DocumentDirectoryPath}/${fileName}`; // iOS document directory
+
+        try {
+            // Download the file
+            const downloadResult = await RNFS.downloadFile({
+                fromUrl: url,
+                toFile: localFilePath,
+            }).promise;
+
+            if (downloadResult.statusCode === 200) {
+                Alert.alert("Success", "File downloaded successfully!");
+                console.log("File saved to:", localFilePath);
+            } else {
+                Alert.alert("Error", "Failed to download file.");
+            }
+        } catch (error) {
+            Alert.alert("Error", "Something went wrong while downloading.");
+            console.error("File download error:", error);
+        } finally {
+            setLoading(false);
+        }
+    };
+    const getMimeType = (fileName) => {
+        const extension = fileName.split('.').pop().toLowerCase();
+        const mimeTypes = {
+            'pdf': 'application/pdf',
+            'png': 'image/png',
+            'jpg': 'image/jpeg',
+            'jpeg': 'image/jpeg',
+            'doc': 'application/msword',
+            'docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+            'xls': 'application/vnd.ms-excel',
+            'xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            // Add more file types as needed
+        };
+
+        return mimeTypes[extension] || 'application/octet-stream';  // Default MIME type
+    };
+    const handleFileOpen = async (url) => {
+        setLoading(true);
+        const fileName = url.split('/').pop();  // Extract the file name from the URL
+        const localFilePath = `${RNFS.DocumentDirectoryPath}/${fileName}`;  // Path to save the file locally
+        const mimeType = getMimeType(fileName);  // Get the MIME type based on the file extension
+
+        try {
+            // Download the file
+            const downloadResult = await RNFS.downloadFile({
+                fromUrl: url,
+                toFile: localFilePath,
+            }).promise;
+
+            // Check if the download was successful
+            if (downloadResult.statusCode === 200) {
+                console.log('File downloaded successfully:', localFilePath);
+
+                // Open the file using FileViewer with the correct MIME type
+                FileViewer.open(localFilePath, { showOpenWithDialog: true, type: mimeType })
+                    .then(() => {
+                        setLoading(false);
+                        console.log('File opened successfully');
+                    })
+                    .catch((error) => {
+                        setLoading(false);
+                        console.error('Error opening file:', error);
+                        Alert.alert('Error', 'No app found to open this file. Make sure an appropriate app is installed.');
+                    });
+            } else {
+                Alert.alert('Download Failed', 'Failed to download the file');
+            }
+        } catch (error) {
+            console.error('File download error:', error);
+            Alert.alert('Error', 'Failed to download the file');
+        }
+    };
+
+    const renderItem = ({ item, index }) => (
+        <View style={[styles.view, { borderBottomWidth: index == documents.length - 1 ? 0 : 1, }]}>
             <View>
                 <Text style={styles.txt2}>{item.title}</Text>
                 <Text style={styles.txt1}>Expiration Date: {item.expiration}</Text>
             </View>
-            <View style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center', position: 'absolute', right: 35 }}>
+            <TouchableOpacity
+                onPress={() => {
+                    handleFileOpen(`${apiConstant.image}${item.img}`)
+                    // setImagee([{ url: `${apiConstant.image}${item.img}` }])
+                    // console.log('`${apiConstant.image}${item.img}`', `${apiConstant.image}${item.img}`);
+
+                    // setVisible(true);
+                }} style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center', position: 'absolute', right: 35 }}>
                 <Image style={{ height: 16, width: 16, alignSelf: 'center' }} tintColor={Colors.black} source={truckData[0].tenderConfirmation} />
-            </View>
-            <View style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center', backgroundColor: Colors.primary }}>
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => {
+                handleDownloadFile(`${apiConstant.image}${item.img}`)
+
+            }} style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center', backgroundColor: Colors.primary }}>
                 <Image style={{ height: 16, width: 16, alignSelf: 'center' }} tintColor={Colors.white} source={truckData[0].tenderDownload} />
-            </View>
+            </TouchableOpacity>
         </View>
     );
 
     return (
         <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
             <Header back title={'Trailer Info'} />
+            {loading && <Loader />}
             <ScrollView>
                 <View style={styles.container}>
                     <View style={styles.headerContainer}>
                         <View style={styles.headerRow}>
-                            <Text style={styles.title}>#ktm000001</Text>
+                            <Text style={styles.title}>#ktm{data.TrailerId}</Text>
                             <Text style={styles.plateNumber}>
-                                Plate No.<Text style={styles.plateNumberHighlight}> AA-229-DB</Text>
+                                Plate No.<Text style={styles.plateNumberHighlight}>{data.trailerplatenumber}</Text>
                             </Text>
                         </View>
                     </View>
                     <View style={styles.headerRow2}>
                         <Text style={styles.title2}>Modal Name</Text>
                         <Text style={styles.plateNumber2}>
-                            Tata Signa 5530.S
+                            {data.trailermodel}
                         </Text>
                     </View>
 
                     <View style={styles.headerRow2}>
                         <Text style={styles.title2}>Trailer Year</Text>
                         <Text style={styles.plateNumber2}>
-                            2002
+                            {data.traileryear}
                         </Text>
                     </View>
                     <View style={styles.headerRow2}>
                         <Text style={styles.title2}>VIN Number</Text>
                         <Text style={styles.plateNumber2}>
-                            Tow Truck
+                            {data.trailervin}
                         </Text>
                     </View>
+                    {/* <View style={styles.headerRow2}>
+                        <Text style={styles.title2}>Trailer Type</Text>
+                        <Text style={styles.plateNumber2}>
+                            {data.trailertype}
+                        </Text>
+                    </View> */}
                     <FlatList
                         data={documents}
                         renderItem={renderItem}
@@ -94,6 +240,30 @@ const TrailerInfo = () => {
                         contentContainerStyle={styles.listContentContainer}
                     />
                 </View>
+
+                <Modal visible={visible} transparent={true}>
+                    <>
+                        <ImageViewer
+                            imageUrls={imagee} // Array of images
+                            enableSwipeDown={true} // Enables swipe down to close
+                            onSwipeDown={() => setVisible(false)} // Closes the viewer on swipe down
+                            onCancel={() => setVisible(false)} // Closes the viewer on cancel
+                            renderIndicator={(currentIndex, allSize) => (
+                                <>
+                                    {allSize > 1 && <View style={{ position: 'absolute', top: 20, left: 20 }}>
+                                        <Text style={{ color: Colors.white, fontSize: 15, fontFamily: Regular }}>
+                                            {currentIndex} / {allSize}
+                                        </Text>
+                                    </View>}
+                                    <TouchableOpacity onPress={() => setVisible(false)} style={{ position: 'absolute', top: 20, right: 30 }}>
+                                        <Text style={{ color: Colors.white, fontSize: 25 }}>X</Text>
+                                    </TouchableOpacity>
+                                </>
+                            )}
+                        />
+
+                    </>
+                </Modal>
             </ScrollView>
         </SafeAreaView>
     );

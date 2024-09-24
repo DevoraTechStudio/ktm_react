@@ -1,6 +1,9 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
+  Alert,
   Image,
+  PermissionsAndroid,
+  Platform,
   ScrollView,
   StyleSheet,
   Text,
@@ -13,85 +16,297 @@ import DocumentPicker from "react-native-document-picker";
 import { Colors } from "../constant/colors";
 import { Medium, Regular, SemiBold } from "../constant/styles";
 import { IMAGES } from "../constant/images";
-
-const Documentss = ({ title }) => {
+import { getData } from "../utils/storeData";
+import api from "../api/apiCall";
+import RNFS from "react-native-fs";
+import FileViewer from 'react-native-file-viewer';
+import apiConstant from "../api/apiConstant";
+import Loader from "./loder";
+const Documentss = ({ title, typee, data, dataaaaa }) => {
   const [selectedFiles, setSelectedFiles] = useState([]);
   const [indexToDelete, setIndexToDelete] = useState(null);
   const [isModalVisible, setModalVisible] = useState(false);
   const [isModalVisible2, setModalVisible2] = useState(false);
+  const [delete_id, setDeletee_id] = useState("");
+  const [url, seturl] = useState("");
+  const [base, setBase] = useState("");
+  const [loading, setLoading] = useState(false);
+  // const handleDelete = async () => {
+  //   if (indexToDelete !== null) {
+  //     const DriverData = await getData("DriverData");
 
-  const handleDelete = () => {
+  //     const requestData = {
+  //       driverid: DriverData._id,
+  //       token: DriverData.verifytoken,
+  //       tripid: dataaaaa._id,
+  //       docid: data._id,
+  //       doctype:
+  //         typee === "tenderimg"
+  //           ? "tenderimg"
+  //           : typee === "deliveryproof"
+  //             ? "deliveryproof"
+  //             : typee === "lumperfee"
+  //               ? "lumperfee"
+  //               : typee === "extradoc"
+  //                 ? "extradoc"
+  //                 : typee === "expenseimg"
+  //                   ? "expenseimg"
+  //                   : "",
+  //     };
+  //     try {
+  //       const res = await api.deliverydocumentdelet(requestData);
+  //       console.log("requestData", requestData);
+  //       console.log("@@@@@@@@@@@@", res.data);
+
+  //       if (res.data.success) {
+  //         // navigation.navigate("Expense");
+  //       } else {
+  //         Alert.alert(res.data.message);
+  //       }
+  //     } catch (err) {
+  //       console.log("error", err);
+  //     }
+  //     setSelectedFiles((prevItems) =>
+  //       prevItems.filter((_, itemIndex) => itemIndex !== indexToDelete)
+  //     );
+  //     setIndexToDelete(null);
+  //     toggleModal();
+  //   }
+  // };
+  const handleDelete = async () => {
     if (indexToDelete !== null) {
+      const DriverData = await getData("DriverData");
+      const fileToDelete = selectedFiles[indexToDelete];
+      const docid = fileToDelete._id;
+      console.log('dociddocid', docid);
+      // Remove the deleted file from selectedFiles
       setSelectedFiles((prevItems) =>
         prevItems.filter((_, itemIndex) => itemIndex !== indexToDelete)
       );
       setIndexToDelete(null);
       toggleModal();
+      const requestData = {
+        driverid: DriverData._id,
+        token: DriverData.verifytoken,
+        tripid: dataaaaa._id,
+        docid: docid, // Use the correct _id here
+        doctype:
+          typee === "tenderimg"
+            ? "tender"
+            : typee === "deliveryproof"
+              ? "deliveryproof"
+              : typee === "lumperfee"
+                ? "lumperfee"
+                : typee === "extradoc"
+                  ? "extradoc"
+                  : typee === "expenseimg"
+                    ? "tripexpenses"
+                    : "",
+      };
+      console.log("requestData", requestData);
+      try {
+        const res = await api.deliverydocumentdelet(requestData);
+        // console.log("requestData", requestData);
+        console.log("@@@@@@@@@@@@", res.data);
+
+        if (res.data.success) {
+          // Optionally, show a success message or perform additional actions
+        } else {
+          Alert.alert(res.data.message);
+        }
+      } catch (err) {
+        console.log("error", err);
+      }
+
+
     }
   };
-
+  useEffect(() => {
+    if (data && data.length > 0) {
+      const initialData = data.map((item) => {
+        const fileUri = typee === "lumperfee"
+          ? item.lumperfee
+          : typee === "tenderimg"
+            ? item.tenderimg
+            : typee === "deliveryproof"
+              ? item.deliveryproof
+              : typee === "extradoc"
+                ? item.extradoc
+                : typee === "expenseimg"
+                  ? item.expenseimg
+                  : "";
+        // Determine the file type based on its extension
+        const fileType = fileUri?.endsWith(".pdf") ? "document" : "image";
+        return {
+          uri: fileUri,
+          type: fileType,
+          _id: item._id
+        };
+      });
+      setSelectedFiles(initialData);
+    }
+  }, [data, typee]);
   const toggleModal = () => {
+    // console.log('data._id', data);
     setModalVisible(!isModalVisible);
   };
-
   const toggleModal2 = () => {
+    console.log('data._id', data);
+
     setModalVisible2(!isModalVisible2);
   };
-
-  const openGallery = () => {
+  const openGallery = async () => {
     const options = {
       title: "Image Picker",
       mediaType: "photo",
       quality: 0.5,
+      includeBase64: true,
     };
+
     launchImageLibrary(options, (response) => {
       if (!response.didCancel && response.assets) {
         const uri = response.assets[0].uri;
+        const baseimage = response.assets[0].base64;
+        // console.log('response.assets[0].base64', baseimage);
+
+        setBase(baseimage);
         setSelectedFiles([{ uri, type: "image" }, ...selectedFiles]);
         toggleModal2(false);
+
+        // Call a separate async function after image selection
+        handleExpense(baseimage, response.assets[0].type);
       }
     });
   };
+  const handleExpense = async (baseimage, type) => {
+    const DriverData = await getData("DriverData");
 
+    const requestData = {
+      driverid: DriverData._id,
+      token: DriverData.verifytoken,
+      tripid: dataaaaa._id,
+      ...(typee === "tenderimg" && {
+        tenderimg: `data:${type};base64,${baseimage}`,
+      }),
+      ...(typee === "deliveryproof" && {
+        deliveryproof: `data:${type};base64,${baseimage}`,
+      }),
+      ...(typee === "lumperfee" && {
+        lumperfee: `data:${type};base64,${baseimage}`,
+      }),
+      ...(typee === "extradoc" && {
+        extradoc: `data:${type};base64,${baseimage}`,
+      }),
+      ...(typee === "expenseimg" && {
+        expenseimg: `data:${type};base64,${baseimage}`,
+      }),
+    };
+    try {
+      const res = await api.deliverydocument(requestData);
+      console.log("requestData", requestData);
+      console.log("@@@@@@@@@@@@", res.data);
+
+      if (res.data.success) {
+        // navigation.navigate("Expense");
+      } else {
+        Alert.alert(res.data.message);
+      }
+      console.log("requestData", requestData);
+    } catch (err) {
+      console.log("error", err);
+    }
+  };
   const handleDocumentSelection = async () => {
     try {
       const result = await DocumentPicker.pick({
         type: [DocumentPicker.types.allFiles],
       });
+
       if (result && result.length > 0) {
         const uri = result[0].uri;
         const fileType = result[0].type;
+        console.log("Selected file:", result[0]);
+
+        let base64Data = null;
+
+        // Check if the file is an image and convert it to base64
         if (fileType.startsWith("image/")) {
-          setSelectedFiles([{ uri, type: "image" }, ...selectedFiles]);
+          // Read the image file and convert it to base64
+          base64Data = await RNFS.readFile(uri, "base64");
+          // console.log("Base64 encoded image:", base64Data);
+          setBase(base64Data);
+          handleExpense(base64Data, result[0].type);
+          setSelectedFiles([
+            { uri, type: "image", base64: base64Data },
+            ...selectedFiles,
+          ]);
         } else {
+          // For non-image documents, don't convert to base64
           setSelectedFiles([{ uri, type: "document" }, ...selectedFiles]);
+          base64Data = await RNFS.readFile(uri, "base64");
+          // console.log("Base64 encoded image:", base64Data);
+          setBase(base64Data);
+          handleExpense(base64Data, result[0].type);
         }
+
         toggleModal2(false);
       }
     } catch (err) {
       if (DocumentPicker.isCancel(err)) {
+        // User canceled the picker
       } else {
-        console.error(err);
+        console.error("Error selecting document:", err);
       }
     }
   };
+  // const handleDocumentSelection = async () => {
+  //   try {
+  //     const result = await DocumentPicker.pick({
+  //       type: [DocumentPicker.types.allFiles],
+  //     });
+  //     if (result && result.length > 0) {
+  //       const uri = result[0].uri;
+  //       const fileType = result[0].type;
+  //       console.log("result[0]", result[0]);
 
-
+  //       if (fileType.startsWith("image/")) {
+  //         setSelectedFiles([{ uri, type: "image" }, ...selectedFiles]);
+  //       } else {
+  //         setSelectedFiles([{ uri, type: "document" }, ...selectedFiles]);
+  //       }
+  //       toggleModal2(false);
+  //     }
+  //   } catch (err) {
+  //     if (DocumentPicker.isCancel(err)) {
+  //     } else {
+  //       console.error(err);
+  //     }
+  //   }
+  // };
   const ImagesView = ({ index, item }) => (
     <View key={index} style={styles.itemContainer}>
-      {item.type === "image" ? (
-        <Image style={styles.image} source={{ uri: item.uri }} />
+      {item?.type === "image" ? (
+        <>
+          <Image style={styles.image} source={{ uri: item.uri ? `${apiConstant.image}${item.uri}` : `${apiConstant.image}${item.uri}` }} />
+          {/* {console.log(`${apiConstant.image}${item.uri}`)} */}
+          {/* <Text> {`${apiConstant.image}${item.uri}`} </Text> */}
+        </>
+        // <Image style={styles.image} source={{ uri: item.uri }} />
       ) : (
         <View style={styles.documentContainer}>
           <Image source={IMAGES.doc} style={styles.documentIcon} />
           <Text style={styles.documentText}>Document</Text>
+
         </View>
       )}
       <TouchableOpacity
         style={styles.optionButton}
         onPress={() => {
+          setDeletee_id(item?._id);
           setIndexToDelete(index);
           toggleModal();
+          console.log('urlllll', `${apiConstant.image}${item.uri}`);
+          seturl(`${apiConstant.image}${item.uri}`)
         }}
       >
         <Image
@@ -102,11 +317,163 @@ const Documentss = ({ title }) => {
       </TouchableOpacity>
     </View>
   );
+  const Handexpence = async () => {
+    // setLoding(true);
+    const DriverData = await getData("DriverData");
+    console.log("11111");
+    const requestData = {
+      driverid: DriverData._id,
+      token: DriverData.verifytoken,
+      tripid: dataaaaa._id,
+      ...(typee == "tenderimg" && {
+        tenderimg: `data:image/png;base64,${base}`,
+      }),
+      ...(typee == "deliveryproof" && {
+        deliveryproof: `data:image/png;base64,${base}`,
+      }),
+      ...(typee == "lumperfee" && {
+        lumperfee: `data:image/png;base64,${base}`,
+      }),
+      ...(typee == "extradoc" && { extradoc: `data:image/png;base64,${base}` }),
+    };
+    try {
+      // setLoding(false);
+      const res = await api.deliverydocument(requestData);
+      console.log("requestData", requestData);
+      console.log("@@@@@@@@@@@@", res.data);
+      if (res.data.success) {
+        // navigation.navigate("Expense");
+      } else {
+        // setLoding(false);
+        Alert.alert(res.data.message);
+      }
+    } catch (err) {
+      console.log("error", err);
+      // setLoding(false);
+    }
+  };
+  const requestStoragePermission = async () => {
+    if (Platform.OS === 'android') {
+      try {
+        const granted = await PermissionsAndroid.request(
+          PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
+          {
+            title: "Storage Permission",
+            message: "App needs access to your storage to download documents",
+            buttonNeutral: "Ask Me Later",
+            buttonNegative: "Cancel",
+            buttonPositive: "OK",
+          }
+        );
+        return granted === PermissionsAndroid.RESULTS.GRANTED;
+      } catch (err) {
+        console.warn(err);
+        return false;
+      }
+    }
+    return true;
+  };
+  const handleDownloadFile = async (url) => {
+    const hasPermission = await requestStoragePermission();
+    if (!hasPermission) {
+      Alert.alert("Permission Denied", "Cannot download file without permission");
+      return;
+    }
+  
+    setLoading(true);
+    const fileName = url.split("/").pop();
+    const localFilePath =
+      Platform.OS === "android"
+        ? `${RNFS.DownloadDirectoryPath}/${fileName}` // Android download directory
+        : `${RNFS.DocumentDirectoryPath}/${fileName}`; // iOS document directory
+  
+    try {
+      // Download the file
+      const downloadResult = await RNFS.downloadFile({
+        fromUrl: url,
+        toFile: localFilePath,
+      }).promise;
+  
+      if (downloadResult.statusCode === 200) {
+        Alert.alert("Success", "File downloaded successfully!");
+        console.log("File saved to:", localFilePath);
+      } else {
+        Alert.alert("Error", "Failed to download file.");
+      }
+    } catch (error) {
+      Alert.alert("Error", "Something went wrong while downloading.");
+      console.error("File download error:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+  const getMimeType = (fileName) => {
+    const extension = fileName.split(".").pop().toLowerCase();
+    const mimeTypes = {
+      pdf: "application/pdf",
+      png: "image/png",
+      jpg: "image/jpeg",
+      jpeg: "image/jpeg",
+      doc: "application/msword",
+      docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      xls: "application/vnd.ms-excel",
+      xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      // Add more file types as needed
+    };
+    return mimeTypes[extension] || "application/octet-stream"; // Default MIME type
+  };
+  const handleFileOpen = async (url) => {
+    setLoading(true);
+    console.log("urllll///.......", url);
+
+    const fileName = url.split("/").pop(); // Extract the file name from the URL
+    const localFilePath = `${RNFS.DocumentDirectoryPath}/${fileName}`; // Path to save the file locally
+    const mimeType = getMimeType(fileName); // Get the MIME type based on the file extension
+
+    try {
+      // Download the file
+      const downloadResult = await RNFS.downloadFile({
+        fromUrl: url,
+        toFile: localFilePath,
+      }).promise;
+
+      // Check if the download was successful
+      if (downloadResult.statusCode === 200) {
+        console.log("File downloaded successfully:", localFilePath);
+
+        // Open the file using FileViewer with the correct MIME type
+        FileViewer.open(localFilePath, {
+          showOpenWithDialog: true,
+          type: mimeType,
+        })
+          .then(() => {
+            console.log("File opened successfully");
+            setLoading(false);
+          })
+          .catch((error) => {
+            setLoading(false);
+            console.error("Error opening file:", error);
+            Alert.alert(
+              "Error",
+              "No app found to open this file. Make sure an appropriate app is installed."
+            );
+          });
+      } else {
+        setLoading(false);
+        Alert.alert('Oops...!', 'somthing went wrong');
+      }
+    } catch (error) {
+      setLoading(false);
+      console.error("File download error:", error);
+      Alert.alert('Oops...!', 'somthing went wrong');
+    }
+  };
 
   return (
     <>
       <ScrollView showsVerticalScrollIndicator={false}>
-        <View style={{ marginHorizontal: 24 }}>
+        <View style={{}}>
+      {loading&&<Loader backgroundColor={'transparent'}/>}
           <Text style={styles.titleText}>{title}</Text>
           <ScrollView horizontal showsHorizontalScrollIndicator={false}>
             <TouchableOpacity
@@ -116,13 +483,24 @@ const Documentss = ({ title }) => {
               <Image style={styles.addIcon} source={IMAGES.image2} />
             </TouchableOpacity>
             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-              {selectedFiles.slice(0, 2).map((item, index) => (
+              {selectedFiles.map((item, index) => {
+                // console.log('itemitem', item);
+
+                return (
+                  <>
+                    {/* <Text>{item?._id && item?._id}</Text> */}
+                    <ImagesView key={index} index={index} item={item} />
+                  </>
+                )
+              })}
+              {/* {selectedFiles.slice(0, 2).map((item, index) => (
                 <ImagesView key={index} index={index} item={item} />
-              ))}
+              ))} */}
             </ScrollView>
           </ScrollView>
         </View>
       </ScrollView>
+
 
       <Modal
         isVisible={isModalVisible2}
@@ -183,7 +561,11 @@ const Documentss = ({ title }) => {
             <View style={styles.modalContent2}>
               <TouchableOpacity
                 onPress={() => {
-                  setModalVisible(false), setImageShow(IMAGES.licence);
+
+                  handleFileOpen(url);
+                  console.log('jgjg');
+                  setModalVisible(false);
+                  //  setImageShow(IMAGES.licence);
                 }}
                 style={styles.row}
               >
@@ -201,7 +583,15 @@ const Documentss = ({ title }) => {
             style={{ borderBottomWidth: 1, borderBottomColor: Colors.border }}
           >
             <View style={styles.modalContent2}>
-              <TouchableOpacity style={styles.row}>
+              <TouchableOpacity
+                onPress={() => {
+
+                  handleDownloadFile(url);
+                  setModalVisible(false);
+                  //  setImageShow(IMAGES.licence);
+                }}
+              
+              style={styles.row}>
                 <Image
                   style={styles.icon}
                   tintColor={Colors.primary}
@@ -237,7 +627,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     backgroundColor: Colors.litegray,
-   
+    marginLeft: 24,
   },
   addIcon: {
     height: 24,
@@ -259,22 +649,22 @@ const styles = StyleSheet.create({
     height: "100%",
     width: "100%",
   },
-//   documentContainer: {
-//     justifyContent: "center",
-//     alignItems: "center",
-//   },
+  //   documentContainer: {
+  //     justifyContent: "center",
+  //     alignItems: "center",
+  //   },
   documentIcon: {
     height: 35,
     width: 35,
     justifyContent: "center",
-    alignSelf:'center'
+    alignSelf: "center",
   },
   documentText: {
     fontSize: 10,
     fontFamily: Regular,
     color: Colors.black,
-    alignSelf:'center',
-    marginTop:20,
+    alignSelf: "center",
+    marginTop: 20,
   },
   optionButton: {
     position: "absolute",
@@ -286,7 +676,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: Colors.primary,
     borderRadius: 7,
-    zIndex: 1, 
+    zIndex: 1,
   },
   optionIcon: {
     height: 16,
@@ -297,6 +687,7 @@ const styles = StyleSheet.create({
     fontFamily: Medium,
     color: Colors.black,
     marginTop: 15,
+    paddingHorizontal: 24,
   },
   modal: {
     margin: 0,

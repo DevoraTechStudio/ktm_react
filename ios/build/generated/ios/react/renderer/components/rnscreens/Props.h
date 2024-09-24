@@ -191,6 +191,7 @@ class RNSModalScreenProps final : public ViewProps {
   bool sheetExpandsWhenScrolledToEdge{false};
   bool customAnimationOnSwipe{false};
   bool fullScreenSwipeEnabled{false};
+  bool fullScreenSwipeShadowEnabled{false};
   bool homeIndicatorHidden{false};
   bool preventNativeDismiss{false};
   bool gestureEnabled{true};
@@ -389,6 +390,7 @@ class RNSScreenProps final : public ViewProps {
   bool sheetExpandsWhenScrolledToEdge{false};
   bool customAnimationOnSwipe{false};
   bool fullScreenSwipeEnabled{false};
+  bool fullScreenSwipeShadowEnabled{false};
   bool homeIndicatorHidden{false};
   bool preventNativeDismiss{false};
   bool gestureEnabled{true};

@@ -14,13 +14,17 @@ import Modal from 'react-native-modal';
 const accessToken = 'pk.eyJ1IjoiYWtpYmx1ZTEyMyIsImEiOiJjbHhiemk0NGkwMTc0MmlwdXEzOGE3d2p2In0.h73V6sBZX27GhzZKct8UJQ';
 MapboxGL.setAccessToken(accessToken);
 
-const DeliveryInfo = ({ navigation }) => {
+const DeliveryInfo = ({ navigation,route }) => {
+  const { itemData } = route.params;
+  // console.log('=-=-=-=-==--',itemData.stops[0].latitude);
+  // console.log('=-=-=-=-==--',itemData.stops[0].longitude);
+  
   const startCoordinate = [72.831062, 21.229244];
   const endCoordinate = [72.884964, 21.243111];
   const [isModalVisible, setModalVisible] = useState(false);
-  const [route, setRoute] = useState(null);
+  const [routee, setRoutee] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [bikePosition, setBikePosition] = useState(startCoordinate);
+  const [bikePosition, setBikePosition] = useState(endCoordinate);
   const [steps, setSteps] = useState([]);
   const [currentStep, setCurrentStep] = useState(0);
   const [traveledRoute, setTraveledRoute] = useState(null);
@@ -42,7 +46,7 @@ const DeliveryInfo = ({ navigation }) => {
             },
           ],
         };
-        setRoute(routeGeoJSON);
+        setRoutee(routeGeoJSON);
         setSteps(routeData.coordinates);
       } catch (error) {
         console.error('Error fetching route:', error);
@@ -54,19 +58,19 @@ const DeliveryInfo = ({ navigation }) => {
     fetchRoute();
   }, []);
 
-  useEffect(() => {
-    const id = setInterval(() => {
-      try {
-        moveBike();
-      } catch (error) {
-        console.error('Error moving bike:', error);
-      }
-    }, 1000); // Move bike every second
+  // useEffect(() => {
+  //   const id = setInterval(() => {
+  //     try {
+  //       moveBike();
+  //     } catch (error) {
+  //       console.error('Error moving bike:', error);
+  //     }
+  //   }, 1000); // Move bike every second
 
-    setIntervalId(id);
+  //   setIntervalId(id);
 
-    return () => clearInterval(id); // Clean up interval on component unmount
-  }, [currentStep, steps]);
+  //   return () => clearInterval(id); // Clean up interval on component unmount
+  // }, [currentStep, steps]);
 
   const moveBike = () => {
     if (currentStep < steps.length - 1) {
@@ -139,8 +143,8 @@ const DeliveryInfo = ({ navigation }) => {
               </MapboxGL.ShapeSource>
             )}
 
-            {route && (
-              <MapboxGL.ShapeSource id="routeSource" shape={route}>
+            {routee && (
+              <MapboxGL.ShapeSource id="routeSource" shape={routee}>
                 <MapboxGL.LineLayer
                   id="routeLine"
                   style={{
@@ -358,22 +362,22 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     //  marginHorizontal:20,
-     marginTop:20
+    marginTop: 20
   },
   messageButton: {
     backgroundColor: Colors.white,
     borderRadius: 5,
     paddingVertical: 10,
     paddingHorizontal: 50,
-    borderWidth:1,
-    borderColor:Colors.border,
-   
+    borderWidth: 1,
+    borderColor: Colors.border,
+
   },
   messageText: {
     color: Colors.primary,
     fontSize: 15,
     fontFamily: SemiBold,
-    
+
   },
   callButton: {
     backgroundColor: Colors.primary,

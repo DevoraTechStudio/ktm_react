@@ -72,6 +72,7 @@ const Input = ({
           style={[styles.input, { height: height ? height : heightPercentageToDP(6) }]}
           onFocus={handleFocus}
           onBlur={handleBlur}
+       
           {...rest}
         />
         {rightIcon && (

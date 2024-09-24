@@ -59,6 +59,8 @@
 #import "react/renderer/components/safeareacontext/States.h"
 #import "rnasyncstorage/rnasyncstorage.h"
 #import "rnasyncstorageJSI.h"
+#import "rncameraroll/rncameraroll.h"
+#import "rncamerarollJSI.h"
 #import "RNCGeolocationSpec/RNCGeolocationSpec.h"
 #import "RNCGeolocationSpecJSI.h"
 #import "RNDatePickerSpecs/RNDatePickerSpecs.h"

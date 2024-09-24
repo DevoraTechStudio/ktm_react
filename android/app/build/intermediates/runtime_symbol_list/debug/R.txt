@@ -7312,5 +7312,6 @@ int styleable mapbox_MapView_mapbox_scaleBarTextColor 115
 int styleable mapbox_MapView_mapbox_scaleBarTextSize 116
 int styleable mapbox_MapView_mapbox_scaleBarUseContinuousRendering 117
 int styleable mapbox_MapView_mapbox_styleUri 118
-int xml imagepicker_provider_paths 0x7f120000
-int xml rn_dev_preferences 0x7f120001
+int xml file_viewer_provider_paths 0x7f120000
+int xml imagepicker_provider_paths 0x7f120001
+int xml rn_dev_preferences 0x7f120002

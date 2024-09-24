@@ -10,18 +10,19 @@ import { heightPercentageToDP } from "react-native-responsive-screen";
 import Documents from "./documents";
 import DeliveryInfo from "./deliveryInfo";
 
-const Order = () => {
+const Order = ({ route }) => {
+  const { item } = route.params;
   const Tab = createMaterialTopTabNavigator();
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
-      <Header back title={"#001456SDER"} />
+      <Header back title={"#Ktm" + item.uniquetripid} />
       <Tab.Navigator
         initialRouteName={""}
         style={{ marginTop: heightPercentageToDP("0.5") }}
         screenOptions={{
           // tabBarLabelStyle: {},
           tabBarActiveTintColor: Colors.primary,
-          tabBarInactiveTintColor: Colors.gray1,
+          tabBarInactiveTintColor: Colors.gray,
           tabBarLabelStyle: {
             fontSize: 14,
             fontWeight: "400",
@@ -29,7 +30,7 @@ const Order = () => {
             // textTransform: 'none',
           },
           tabBarLabelStyle: {
-            fontSize: 12,
+            fontSize: 10,
             fontFamily: Medium,
           },
           tabBarIndicatorStyle: {
@@ -42,22 +43,27 @@ const Order = () => {
         <Tab.Screen
           name="DeliveryInfo"
           component={DeliveryInfo}
-          // options={{tabBarLabel: 'Other Rounds'}}
+          initialParams={{ itemData: item }}
+        // options={{tabBarLabel: 'Other Rounds'}}
         />
         <Tab.Screen
           name="Documents"
           component={Documents}
-          // options={{tabBarLabel: 'Other Rounds'}}
+          initialParams={{ itemData: item }}
+
+        // options={{tabBarLabel: 'Other Rounds'}}
         />
         <Tab.Screen
-          name="CommentScreen"
+          name="Comments"
           component={CommentScreen}
-          // options={{tabBarLabel: 'Other Rounds'}}
+          initialParams={{ itemData: item }}
+        // options={{tabBarLabel: 'Other Rounds'}}
         />
         <Tab.Screen
           name="Stop"
           component={Stop}
-          // options={{tabBarLabel: 'Drafted Me'}}
+          initialParams={{ itemData: item }}
+        // options={{tabBarLabel: 'Drafted Me'}}
         />
       </Tab.Navigator>
     </SafeAreaView>

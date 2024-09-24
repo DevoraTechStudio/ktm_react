@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { getData } from "../utils/storeData.js";
-import { Image, StatusBar,  View } from "react-native";
+import { Image, StatusBar, View } from "react-native";
 import { IMAGES } from "../constant/images.js";
 const Auth = (props) => {
   const getAuthData = async () => {
@@ -20,10 +20,10 @@ const Auth = (props) => {
   }, []);
 
   return (
-    <View style={{flex:1}}>
-            <StatusBar translucent backgroundColor="transparent" barStyle={'dark-content'} />
-            <Image source={IMAGES.splash} style={{ height: '100%', width: '100%' }} resizeMode='stretch' />
-        </View>
+    <View style={{ flex: 1 }}>
+      <StatusBar translucent backgroundColor="transparent" barStyle={'dark-content'} />
+      <Image source={IMAGES.splash} style={{ height: '100%', width: '100%' }} resizeMode='stretch' />
+    </View>
   );
 };
 export default Auth;

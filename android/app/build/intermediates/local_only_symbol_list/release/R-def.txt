@@ -52,6 +52,7 @@ drawable src_assets_images_home
 drawable src_assets_images_home1
 drawable src_assets_images_home2
 drawable src_assets_images_info
+drawable src_assets_images_jpg
 drawable src_assets_images_leftarrow
 drawable src_assets_images_licence
 drawable src_assets_images_light
@@ -103,6 +104,7 @@ drawable src_assets_images_traking
 drawable src_assets_images_transparenttruck
 drawable src_assets_images_truck
 drawable src_assets_images_truck1
+drawable src_assets_images_truckk
 drawable src_assets_images_up
 drawable src_assets_images_upload
 drawable src_assets_images_uploadimage
@@ -112,6 +114,7 @@ drawable src_assets_images_user1
 drawable src_assets_images_user2
 drawable src_assets_images_user3
 drawable src_assets_images_user4
+drawable src_assets_images_xls
 integer react_native_dev_server_port
 mipmap ic_launcher
 mipmap ic_launcher_foreground

@@ -177,3 +177,4 @@ ${PODS_ROOT}/CocoaDebug/Sources/Resources/Network.storyboard
 ${PODS_ROOT}/CocoaDebug/Sources/Resources/NetworkCell.xib
 ${PODS_CONFIGURATION_BUILD_DIR}/RNCAsyncStorage/RNCAsyncStorage_resources.bundle
 ${PODS_CONFIGURATION_BUILD_DIR}/React-Core/RCTI18nStrings.bundle
+${PODS_CONFIGURATION_BUILD_DIR}/react-native-cameraroll/RNCameraRollPrivacyInfo.bundle

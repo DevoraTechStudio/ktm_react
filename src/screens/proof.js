@@ -94,6 +94,7 @@ const Proof = ({ navigation }) => {
             title: 'Image Picker',
             mediaType: 'photo',
             quality: 0.5,
+            includeBase64: true,
         };
         launchImageLibrary(options, response => {
             if (!response.didCancel && response.assets) {

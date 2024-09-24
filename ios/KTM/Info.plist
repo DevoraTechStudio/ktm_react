@@ -72,5 +72,13 @@
 	<false/>
 	<key>NSLocationAlwaysUsageDescription</key>
 	<string>Your message to the user explaining why you need their location</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>we needs access to your photo library to save images.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>we needs access to your documents folder to save files.</string>
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
 </dict>
 </plist>

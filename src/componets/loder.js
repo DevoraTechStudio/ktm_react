@@ -3,7 +3,7 @@ import React from "react";
 import LoaderKit from "react-native-loader-kit";
 import { Colors } from "../constant/colors";
 
-const Loader = ({ color }) => {
+const Loader = ({ color,backgroundColor }) => {
   return (
     <View
       style={{
@@ -15,7 +15,7 @@ const Loader = ({ color }) => {
         alignItems: "center",
         justifyContent: "center",
         zIndex: 20,
-        backgroundColor: "#000000",
+        backgroundColor:backgroundColor?backgroundColor: "#000000",
         opacity: 0.7,
         // flex:1
       }}

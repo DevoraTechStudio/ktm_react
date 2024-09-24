@@ -274,25 +274,28 @@ import { Medium, Regular, SemiBold } from '../constant/styles';
 import { IMAGES } from '../constant/images';
 import { blue } from 'react-native-reanimated/lib/typescript/Colors';
 
-const deliveries = [
-  {
-    id: '1',
-    name: 'Alleny Lund',
-    tripId: '#007237AERF',
-    locations: [
-      '8HF8+78C, Jyamrukkot 33200, Nepal',
-     
-    ],
-    customerName: 'Dollar Gill',
-    stopType: 'Pick Up',
-    appointmentDateTime: '12/11/2024 at 14:20',
-    stopDateTime:'Stop Date & Time',
-    notes: 'Look... I feel like I m running out of ways to explain.',
-   
-  },
-];
+// const deliveries = [
+//   {
+//     id: '1',
+//     name: 'Alleny Lund',
+//     tripId: '#007237AERF',
+//     locations: [
+//       '8HF8+78C, Jyamrukkot 33200, Nepal',
 
-const NextStop = ({ navigation }) => {
+//     ],
+//     customerName: 'Dollar Gill',
+//     stopType: 'Pick Up',
+//     appointmentDateTime: '12/11/2024 at 14:20',
+//     stopDateTime: 'Stop Date & Time',
+//     notes: 'Look... I feel like I m running out of ways to explain.',
+
+//   },
+// ];
+
+const NextStop = ({ navigation, route }) => {
+  const { data } = route.params;
+  console.log('data', data);
+  const item = data.stops[0];
   const renderDelivery = ({ item, index }) => (
     <View
       style={{
@@ -324,15 +327,130 @@ const NextStop = ({ navigation }) => {
             fontSize: 15,
             fontFamily: Medium,
             color: Colors.primary,
-            top:5
+            top: 5
           }}
         >
           {item.tripId}
         </Text>
         <View style={{ flexDirection: 'row' }}>
-  
-  <View>
-    {item.locations.map((location, index) => (
+
+          <View>
+            {item.locations.map((location, index) => (
+              <View key={index} style={{ flexDirection: 'row', alignItems: 'center', width: 237, marginTop: index === 0 ? 9 : 20 }}>
+                <Image tintColor={index === 0 ? Colors.roundblue : Colors.locationgreen} source={IMAGES.round} style={{ height: 20, width: 20 }} />
+
+                <Text
+                  style={{
+                    fontSize: 13,
+                    fontFamily: Medium,
+                    color: Colors.black,
+                    paddingLeft: 10,
+                    width: 250
+                  }}
+                >
+                  {location}
+                </Text>
+              </View>
+            ))}
+          </View>
+        </View>
+        {/* </TouchableOpacity> */}
+      </View>
+
+      <View style={{ paddingHorizontal: 20 }}>
+        <View style={styles.view}>
+          <Text style={styles.txt1}>
+            Customer Name
+          </Text>
+          <Text style={styles.txt}>
+            {item.customerName}
+          </Text>
+        </View>
+        <View style={styles.view}>
+          <Text style={styles.txt1}>
+            Stop Type
+          </Text>
+          <Text style={styles.txt}>
+            {item.stopType}
+          </Text>
+        </View>
+        <View style={styles.view}>
+          <Text style={styles.txt1}>
+            Appointment Date & Time
+          </Text>
+          <Text style={styles.txt}>
+            {item.appointmentDateTime}
+          </Text>
+        </View>
+        <View style={styles.view}>
+          <Text style={styles.txt1}>
+            Stop Date & Time
+          </Text>
+          <Text style={styles.txt}>
+            {item.stopDateTime}
+          </Text>
+
+        </View>
+        <View style={[styles.view, { borderBottomWidth: 0 }]}>
+          <Text style={styles.txt1}>
+            Notes
+          </Text>
+          <Text style={[styles.txt, { width: 130 }]}>
+            {item.notes}
+          </Text>
+        </View>
+
+      </View>
+    </View>
+  );
+
+  return (
+    <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
+      <Header back title={"Pick-Up-1"} />
+      {/* <FlatList
+        data={deliveries}
+        renderItem={renderDelivery}
+        keyExtractor={item => item.id}
+      /> */}
+      <View
+        style={{
+          marginHorizontal: 24,
+          borderWidth: 1,
+          borderColor: Colors.border,
+          borderRadius: 7,
+          paddingBottom: 15,
+          marginTop: 30,
+          overflow: 'hidden',
+          // marginBottom: item.id === deliveries[deliveries.length - 1].id ? 20 : 0
+        }}
+      >
+        <View style={{ borderBottomWidth: 1, paddingHorizontal: 20, borderColor: Colors.border, paddingBottom: 10, backgroundColor: Colors.litegray, paddingTop: 15 }}>
+
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <Text
+              style={{
+                fontSize: 15,
+                fontFamily: Medium,
+                color: Colors.black,
+              }}
+            >
+              {item.contactname}
+            </Text>
+          </View>
+          <Text
+            style={{
+              fontSize: 15,
+              fontFamily: Medium,
+              color: Colors.primary,
+              top: 5
+            }}
+          >
+            #KTM1
+          </Text>
+          <View style={{ flexDirection: 'row' }}>
+
+            <View>
+              {/* {item.locations.map((location, index) => (
       <View key={index} style={{ flexDirection: 'row', alignItems: 'center', width: 237, marginTop: index === 0 ? 9 : 20 }}>
         <Image tintColor={index === 0 ? Colors.roundblue : Colors.locationgreen} source={IMAGES.round} style={{ height: 20, width: 20 }} />
       
@@ -348,67 +466,57 @@ const NextStop = ({ navigation }) => {
           {location}
         </Text>
       </View>
-    ))}
-  </View>
-</View>
-        {/* </TouchableOpacity> */}
-      </View>
-      
-      <View style={{ paddingHorizontal: 20 }}>
-        <View style={styles.view}>
-          <Text style={styles.txt1}>
-          Customer Name
-          </Text>
-          <Text style={styles.txt}>
-            {item.customerName}
-          </Text>
+    ))} */}
+            </View>
+          </View>
+          {/* </TouchableOpacity> */}
         </View>
-        <View style={styles.view}>
-          <Text style={styles.txt1}>
-          Stop Type
-          </Text>
-          <Text style={styles.txt}>
-            {item.stopType}
-          </Text>
-        </View>
-        <View style={styles.view}>
-          <Text style={styles.txt1}>
-          Appointment Date & Time
-          </Text>
-          <Text style={styles.txt}>
-            {item.appointmentDateTime}
-          </Text>
-        </View>
-        <View style={styles.view}>
-          <Text style={styles.txt1}>
-          Stop Date & Time
-          </Text>
-          <Text style={styles.txt}>
-            {item.stopDateTime}
-          </Text>
-         
-        </View>
-        <View style={[styles.view,{borderBottomWidth:0}]}>
-          <Text style={styles.txt1}>
-          Notes
-          </Text>
-          <Text style={[styles.txt,{width:130}]}>
-            {item.notes}
-          </Text>
-        </View>
-        
-      </View>
-    </View>
-  );
 
-  return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
-      <Header back title={"Pick-Up-1"} />
-      <FlatList
-        data={deliveries}
-        renderItem={renderDelivery}
-        keyExtractor={item => item.id}
-      />
+        <View style={{ paddingHorizontal: 20 }}>
+          <View style={styles.view}>
+            <Text style={styles.txt1}>
+              Customer Name
+            </Text>
+            <Text style={styles.txt}>
+              {item.customername}
+            </Text>
+          </View>
+          <View style={styles.view}>
+            <Text style={styles.txt1}>
+              Stop Type
+            </Text>
+            <Text style={styles.txt}>
+              {item.stoptype}
+            </Text>
+          </View>
+          <View style={styles.view}>
+            <Text style={styles.txt1}>
+              Appointment Date & Time
+            </Text>
+            <Text style={styles.txt}>
+              {item.appointmenttime}
+            </Text>
+          </View>
+          <View style={styles.view}>
+            <Text style={styles.txt1}>
+              Stop Date & Time
+            </Text>
+            <Text style={styles.txt}>
+              {item.stopdatetime}
+            </Text>
+
+          </View>
+          <View style={[styles.view, { borderBottomWidth: 0 }]}>
+            <Text style={styles.txt1}>
+              Notes
+            </Text>
+            <Text style={[styles.txt, { width: 130 }]}>
+              {item.notes}
+            </Text>
+          </View>
+
+        </View>
+      </View>
     </SafeAreaView>
   );
 }

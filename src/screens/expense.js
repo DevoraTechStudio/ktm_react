@@ -182,6 +182,9 @@ import {
   View,
   Image,
   FlatList,
+  KeyboardAvoidingView,
+  Platform,
+  Alert,
 } from "react-native";
 import Modal from "react-native-modal";
 import { Colors } from "../constant/colors";
@@ -197,47 +200,61 @@ import { launchImageLibrary } from "react-native-image-picker";
 import { IMAGES } from "../constant/images";
 import { Medium, Regular, SemiBold } from "../constant/styles";
 import SelectDropdown from "react-native-select-dropdown";
+import api from "../api/apiCall";
+import { getData } from "../utils/storeData";
 
 const Expense = ({ navigation }) => {
+  const { tripid } = route.params || {};
   const [expenses, setExpenses] = useState([]);
-  const [isModalVisible, setModalVisible] = useState(false);
+  const [isModalVisible, setModalVisible] = useState(true);
+  const [base, setBase] = useState('');
   const [newExpense, setNewExpense] = useState({
     category: "",
     plateNumber: "",
     description: "",
     selectedImage: null,
+    base: '',
   });
   const [typeselectedItem, settypeSelectedItem] = useState("Select");
-
   const toggleModal = () => {
     setModalVisible(!isModalVisible);
   };
-
   const handleSelectItem = (selectedItem, index) => {
     settypeSelectedItem(selectedItem);
     setNewExpense({ ...newExpense, category: selectedItem.title });
   };
-
   const OpenGallery = () => {
     const options = {
       title: "Image Picker",
       mediaType: "photo",
       quality: 0.5,
+      includeBase64: true,
+
     };
     launchImageLibrary(options, (response) => {
       if (!response.didCancel && response.assets) {
         setNewExpense({ ...newExpense, selectedImage: response.assets[0].uri });
+        setBase(response.assets[0].base64);
       }
     });
   };
 
   const addExpense = () => {
+    console.log('hfghgghghghgh');
+
+    console.log(newExpense.plateNumber, "plateNumber");
+    console.log(newExpense.selectedImage, "selectedImage");
+    console.log(newExpense.category, "category");
+    console.log(newExpense.description, "description");
+
     if (
       newExpense.selectedImage &&
       newExpense.plateNumber &&
+      newExpense.description &&
       newExpense.category
     ) {
       setExpenses([...expenses, newExpense]);
+      Handexpence();
       setNewExpense({
         category: "",
         plateNumber: "",
@@ -382,6 +399,36 @@ const Expense = ({ navigation }) => {
     return null;
   };
 
+
+  const Handexpence = async () => {
+    // setLoding(true);
+    const DriverData = await getData("DriverData");
+    console.log("11111");
+    const requestData = {
+      driverid: DriverData._id,
+      token: DriverData.verifytoken,
+      tripid: tripid,
+      expensename: newExpense.category,
+      expenseprice: newExpense.plateNumber,
+      description: newExpense.description,
+      expenseimg: `data:image/jpeg;base64,${base}`,
+    };
+    try {
+      // setLoding(false);
+      const res = await api.expense(requestData);
+      // console.log("@@@@@@@@@@@@", requestData);
+      console.log("@@@@@@@@@@@@", res.data);
+      if (res.data.success) {
+        // navigation.navigate("Expense");
+      } else {
+        // setLoding(false);
+        Alert.alert(res.data.message);
+      }
+    } catch (err) {
+      console.log("error", err);
+      // setLoding(false);
+    }
+  };
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
       <Header
@@ -391,10 +438,8 @@ const Expense = ({ navigation }) => {
         plus={toggleModal}
         onback={() => navigation.navigate("Home")}
       />
-
       {/* Conditionally render empty screen image */}
       {renderEmptyScreenImage()}
-
       {/* List of Added Expenses */}
       <FlatList
         data={expenses}
@@ -402,23 +447,24 @@ const Expense = ({ navigation }) => {
         keyExtractor={(item, index) => index.toString()}
         contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 20 }}
       />
-
       <Modal
         isVisible={isModalVisible}
         onBackdropPress={toggleModal}
         style={styles.modal}
       >
-        <View style={styles.modalContent}>
-          <View
-            style={{ flexDirection: "row", justifyContent: "space-between" }}
-          >
-            <Text style={styles.modalTitle}>Add New Expense</Text>
-            <TouchableOpacity style={styles.closeButton} onPress={toggleModal}>
-              <Image source={IMAGES.close} style={styles.closeIcon} />
-            </TouchableOpacity>
-          </View>
-          <Text
-            style={{ fontFamily: Medium, fontSize: 14, color: Colors.black,marginTop:15 }}
+        <KeyboardAvoidingView behavior={Platform.OS === "ios" ? "padding" : "height"}
+          style={{ flex: 1 }}>
+          <View style={styles.modalContent}>
+            <View
+              style={{ flexDirection: "row", justifyContent: "space-between" }}
+            >
+              <Text style={styles.modalTitle}>Add New Expense</Text>
+              <TouchableOpacity style={styles.closeButton} onPress={toggleModal}>
+                <Image source={IMAGES.close} style={styles.closeIcon} />
+              </TouchableOpacity>
+            </View>
+            {/* <Text
+            style={{ fontFamily: Medium, fontSize: 14, color: Colors.black, marginTop: 15 }}
           >
             Category
             <Text style={{ color: Colors.red, fontFamily: Medium }}>*</Text>
@@ -467,43 +513,56 @@ const Expense = ({ navigation }) => {
             )}
             showsVerticalScrollIndicator={false}
             dropdownStyle={styles.dropdownMenuStyle}
-          />
-          <View style={styles.priceImageRow}>
+          /> */}
             <Input
-              iconSource={IMAGES.dollar2}
-              width={wp("70%")}
-              value={newExpense.plateNumber}
-              onChangeText={(txt) =>
-                setNewExpense({ ...newExpense, plateNumber: txt })
-              }
               validation={"*"}
-              title={"Price"}
-              placeholder="Enter Price"
+              title={"Category"}
+              placeholder="Type here..."
+              width={wp("87%")}
               marginHorizontal={1}
+              value={newExpense.category}
+              onChangeText={(txt) =>
+                setNewExpense({ ...newExpense, category: txt })
+              }
             />
-            <TouchableOpacity onPress={OpenGallery}>
-              <Image
-                resizeMode="stretch"
-                source={
-                  newExpense.selectedImage
-                    ? { uri: newExpense.selectedImage }
-                    : IMAGES.image
+            <View style={styles.priceImageRow}>
+              <Input
+                iconSource={IMAGES.dollar2}
+                width={wp("70%")}
+                value={newExpense.plateNumber}
+                onChangeText={(txt) =>
+                  setNewExpense({ ...newExpense, plateNumber: txt })
                 }
-                style={styles.cameraImage}
+                validation={"*"}
+                title={"Price"}
+                placeholder="Enter Price"
+                marginHorizontal={1}
+                keyboardType={'number-pad'}
               />
-            </TouchableOpacity>
+              <TouchableOpacity onPress={OpenGallery}>
+                <Image
+                  resizeMode="stretch"
+                  source={
+                    newExpense.selectedImage
+                      ? { uri: newExpense.selectedImage }
+                      : IMAGES.image
+                  }
+                  style={[styles.cameraImage, { borderRadius: newExpense.selectedImage && 7, }]}
+                />
+              </TouchableOpacity>
+            </View>
+            <Input
+              validation={"*"}
+              title={"Description"}
+              placeholder="Type here..."
+              width={wp("87%")}
+              marginHorizontal={1}
+              onChangeText={(txt) =>
+                setNewExpense({ ...newExpense, description: txt })
+              }
+            />
           </View>
-          <Input
-            validation={"*"}
-            title={"Description"}
-            placeholder="Type here..."
-            width={wp("87%")}
-            marginHorizontal={1}
-            onChangeText={(txt) =>
-              setNewExpense({ ...newExpense, description: txt })
-            }
-          />
-        </View>
+        </KeyboardAvoidingView>
         <CustomButton onPress={addExpense} title={"Submit"} marginTop={15} />
       </Modal>
     </SafeAreaView>
@@ -519,6 +578,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     backgroundColor: Colors.white,
     width: "100%",
+    height: "88%",
     borderRadius: 10,
     paddingVertical: 35,
   },
@@ -528,7 +588,7 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 15,
     fontFamily: SemiBold,
-    color:Colors.black
+    color: Colors.black
   },
   closeButton: {
     borderWidth: 1,
@@ -589,7 +649,7 @@ const styles = StyleSheet.create({
   cameraImage: {
     height: heightPercentageToDP(6),
     width: heightPercentageToDP(6),
-    borderRadius: 7,
+
     top: 5,
   },
 

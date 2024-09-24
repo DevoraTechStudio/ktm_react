@@ -30,7 +30,9 @@ import Mapview from "../screens/mapview";
 import DocumentList from "../screens/documentList";
 import Chat from "../screens/chat";
 import Modal from "react-native-modal";
-import { getData } from "../utils/storeData";
+import { clearAllData, getData } from "../utils/storeData";
+import apiConstant from "../api/apiConstant";
+import axios from "axios";
 
 const Drawer = createDrawerNavigator();
 
@@ -40,7 +42,8 @@ const CustomDrawerContent = (props) => {
   const [modalType, setModalType] = useState("");
   const [current, setcurrent] = useState("");
   const [data, setData] = useState("");
-
+  const [dataaa, setDataaa] = useState("");
+  const { navigation } = props;
   const toggleModal = (type = "") => {
     setModalType(type);
     setModalVisible(!isModalVisible);
@@ -48,10 +51,14 @@ const CustomDrawerContent = (props) => {
   const toggleModal1 = () => {
     setModalVisible1(!isModalVisible1);
   };
-
   const handleAction = () => {
     if (modalType === "logout") {
-      props.navigation.navigate("Login");
+      clearAllData();
+      // props.navigation.replace("Login");
+      props.navigation.reset({
+        index: 0,
+        routes: [{ name: 'Login' }],
+      });
       console.log("User logged out");
     }
     toggleModal();
@@ -59,13 +66,41 @@ const CustomDrawerContent = (props) => {
   const getcurentTrip = async () => {
     const dataaaa = await getData("CURRENTTRIPDATA");
     const DriverData = await getData("DriverData");
-    setData(DriverData)
-    setcurrent(dataaaa);
-    console.log("dataaaadataaaadataaaadataaaa", dataaaa);
+    setDataaa(DriverData)
+    // setcurrent(dataaaa);
+    // console.log("dataaaadataaaadataaaadataaaa", dataaaa);
   };
-  const { navigation } = props;
+  const handlegetcurentTripnApi = async () => {
+    const DriverData = await getData("DriverData");
+
+    const requestData = {
+      driverid: DriverData._id,
+      token: DriverData.verifytoken,
+    };
+    try {
+      const res = await axios.post(apiConstant.drivercurrenttrip, requestData);
+      // console.log(dataaa.driverimg, "@@@@@@@@@@@@");
+      if (res.data.success) {
+        setcurrent(res.data.success);
+        setData(res.data.drivertrips)
+        // setloding(false);
+        // navigation.navigate("DrawerScreen");
+        // await storeData("DriverData", res.data.driver);
+      } else {
+      }
+    } catch (err) {
+      console.log("error", err);
+
+      if (axios.isAxiosError(err)) {
+        Alert.alert("Please check your internet connection.");
+      } else {
+        Alert.alert("An unexpected error occurred.");
+      }
+    }
+  };
   useEffect(() => {
     getcurentTrip();
+    handlegetcurentTripnApi();
   }, []);
 
   return (
@@ -75,10 +110,16 @@ const CustomDrawerContent = (props) => {
       {...props}
     >
       <View style={styles.profileContainer}>
+        <TouchableOpacity
+          onPress={() => navigation.closeDrawer()}
+          style={styles.closeButton}
+        >
+          <Image source={IMAGES.close} style={styles.closeIcon} />
+        </TouchableOpacity>
         <View style={styles.profileInfo}>
           <TouchableOpacity
             style={{
-              flexDirection: "row",
+              // flexDirection: "row",
               justifyContent: "center",
               alignItems: "center",
             }}
@@ -86,22 +127,17 @@ const CustomDrawerContent = (props) => {
           >
             <View style={styles.profileImageWrapper}>
               <View style={styles.profileImageInnerWrapper}>
-                <Image source={IMAGES.user} style={styles.profileImage} />
+                <Image defaultSource={IMAGES.user} source={{ uri:`${apiConstant.image}${dataaa.driverimg}`  }} style={styles.profileImage} />
               </View>
             </View>
             <View style={styles.profileTextContainer}>
-              <Text style={styles.text}>{data.email}</Text>
+              <Text style={styles.text}>{dataaa.email}</Text>
               {/* <View style={styles.unverifiedBadge}>
                 <Text style={styles.unverifiedText}>Unverified</Text>
               </View> */}
             </View>
           </TouchableOpacity>
-          <TouchableOpacity
-            onPress={() => navigation.closeDrawer()}
-            style={styles.closeButton}
-          >
-            <Image source={IMAGES.close} style={styles.closeIcon} />
-          </TouchableOpacity>
+
         </View>
       </View>
       {/* <Text style={[styles.text, { fontSize: 16, paddingLeft: 20, paddingBottom: 20 }]}>
@@ -118,7 +154,7 @@ const CustomDrawerContent = (props) => {
         label="Map View"
         onPress={() => {
           current
-            ? navigation.navigate("MapViewScreen", { item: current })
+            ? navigation.navigate("MapViewScreen", { item: data[0] })
             : toggleModal1();
         }}
         labelStyle={styles.drawerItemLabel}
@@ -254,17 +290,17 @@ const CustomDrawerContent = (props) => {
         >
           <View style={styles.modalContent}>
             {/* <Image source={IMAGES.logout1} style={styles.modalImage} /> */}
-            <Text style={[styles.modalTitle,{marginBottom:30}]}>
-             Your trip not started yet
+            <Text style={[styles.modalTitle, { marginBottom: 30 }]}>
+              Your trip not started yet
             </Text>
-              <TouchableOpacity
-                style={[styles.button, styles.confirmButton]}
-                onPress={toggleModal1}
-              >
-                <Text style={[styles.buttonText, styles.confirmButtonText]}>
+            <TouchableOpacity
+              style={[styles.button, styles.confirmButton]}
+              onPress={toggleModal1}
+            >
+              <Text style={[styles.buttonText, styles.confirmButtonText]}>
                 ok
-                </Text>
-              </TouchableOpacity>
+              </Text>
+            </TouchableOpacity>
           </View>
         </View>
       </Modal>
@@ -330,9 +366,8 @@ const styles = StyleSheet.create({
     paddingBottom: 15,
   },
   profileInfo: {
-    flexDirection: "row",
-    paddingHorizontal: 10,
-    alignItems: "center",
+    // paddingHorizontal: 10,
+    als: "center",
   },
   profileImageWrapper: {
     backgroundColor: "#E6EFF7",
@@ -357,6 +392,7 @@ const styles = StyleSheet.create({
   },
   profileTextContainer: {
     paddingLeft: 10,
+    marginTop: 10
   },
   text: {
     fontSize: 12,
@@ -385,7 +421,7 @@ const styles = StyleSheet.create({
     height: 30,
     width: 30,
     justifyContent: "center",
-    alignItems: "center",
+    alignItems: "center", zIndex: 30
   },
   closeIcon: {
     height: 24,
@@ -493,7 +529,7 @@ const DrawerScreen = () => {
         drawerType: "front",
       }}
       drawerContent={(props) => <CustomDrawerContent {...props} />}
-      // initialRouteName="MapViewScreen"
+    // initialRouteName="MapViewScreen"
     >
       <Drawer.Screen name="Home" component={Home} />
       <Drawer.Screen name="Delivery" component={Delivery} />
@@ -502,7 +538,7 @@ const DrawerScreen = () => {
       <Drawer.Screen name="Financial" component={Financial} />
       <Drawer.Screen name="TruckInfo" component={TruckInfo} />
       <Drawer.Screen name="Trailer" component={Trailer} />
-      <Drawer.Screen name="Message" component={Message} />
+      {/* <Drawer.Screen name="Message" component={Message} /> */}
       <Drawer.Screen name="Notification" component={Notification} />
       <Drawer.Screen name="MapViewScreen" component={MapViewScreen} />
       <Drawer.Screen name="Drivers" component={Drivers} />

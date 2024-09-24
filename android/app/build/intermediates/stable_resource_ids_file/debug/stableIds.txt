@@ -1,4 +1,5 @@
-com.ktm:xml/rn_dev_preferences = 0x7f120001
+com.ktm:xml/rn_dev_preferences = 0x7f120002
+com.ktm:xml/file_viewer_provider_paths = 0x7f120000
 com.ktm:styleable/ViewPager2 = 0x7f110098
 com.ktm:styleable/View = 0x7f110096
 com.ktm:styleable/Variant = 0x7f110095
@@ -2054,7 +2055,7 @@ com.ktm:dimen/m3_sys_motion_easing_standard_decelerate_control_x2 = 0x7f0601ff
 com.ktm:dimen/m3_sys_motion_easing_standard_control_y1 = 0x7f0601fc
 com.ktm:style/MaterialAlertDialog.Material3.Body.Text.CenterStacked = 0x7f10012b
 com.ktm:drawable/abc_cab_background_top_mtrl_alpha = 0x7f070039
-com.ktm:xml/imagepicker_provider_paths = 0x7f120000
+com.ktm:xml/imagepicker_provider_paths = 0x7f120001
 com.ktm:color/m3_ref_palette_primary99 = 0x7f050131
 com.ktm:dimen/m3_sys_motion_easing_standard_control_x1 = 0x7f0601fa
 com.ktm:dimen/m3_sys_motion_easing_standard_accelerate_control_x2 = 0x7f0601f7

@@ -1,9 +1,9 @@
 <libraries>
   <library
       name=":@@:react-native-pager-view::release"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/e6d0df2d2543fac03bc37b814a8d958f/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/e6d0df2d2543fac03bc37b814a8d958f/transformed/out/jars/libs/R.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/589426fb89abd8687b1a030cc76e8d86/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/589426fb89abd8687b1a030cc76e8d86/transformed/out/jars/libs/R.jar"
       resolved="KTM:react-native-pager-view:unspecified"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/e6d0df2d2543fac03bc37b814a8d958f/transformed/out"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/589426fb89abd8687b1a030cc76e8d86/transformed/out"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -27,9 +27,9 @@
       proguardRules="proguard.txt"/>
   <library
       name=":@@:rnmapbox_maps::release"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/c49aa7f76aa9b1c7cc965fc9c098d7af/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/c49aa7f76aa9b1c7cc965fc9c098d7af/transformed/out/jars/libs/R.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/5b0d42c70a0505d31a663b76ec031fb9/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/5b0d42c70a0505d31a663b76ec031fb9/transformed/out/jars/libs/R.jar"
       resolved="KTM:rnmapbox_maps:unspecified"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/c49aa7f76aa9b1c7cc965fc9c098d7af/transformed/out"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/5b0d42c70a0505d31a663b76ec031fb9/transformed/out"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -40,9 +40,9 @@
       proguardRules="proguard.txt"/>
   <library
       name=":@@:react-native-screens::release"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/12797d7cc00683d7d6a4daa2a0f251df/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/12797d7cc00683d7d6a4daa2a0f251df/transformed/out/jars/libs/R.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/347f831106ec67778c8accdcf2f83eb3/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/347f831106ec67778c8accdcf2f83eb3/transformed/out/jars/libs/R.jar"
       resolved="KTM:react-native-screens:unspecified"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/12797d7cc00683d7d6a4daa2a0f251df/transformed/out"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/347f831106ec67778c8accdcf2f83eb3/transformed/out"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -598,6 +598,19 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
+      name=":@@:react-native-camera-roll_camera-roll::release"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/574a9c45e25d0fbaad512816ffd20460/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/574a9c45e25d0fbaad512816ffd20460/transformed/out/jars/libs/R.jar"
+      resolved="KTM:react-native-camera-roll_camera-roll:unspecified"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/574a9c45e25d0fbaad512816ffd20460/transformed/out"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
       name=":@@:react-native-community_geolocation::release"
       jars="/Users/dreamworld/.gradle/caches/transforms-4/171f3403d8e6640657ff406a1e160940/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/171f3403d8e6640657ff406a1e160940/transformed/out/jars/libs/R.jar"
       resolved="KTM:react-native-community_geolocation:unspecified"
@@ -637,10 +650,36 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
+      name=":@@:react-native-file-viewer::release"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/42b74e4216aa968fc2b757be20031c36/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/42b74e4216aa968fc2b757be20031c36/transformed/out/jars/libs/R.jar"
+      resolved="KTM:react-native-file-viewer:unspecified"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/42b74e4216aa968fc2b757be20031c36/transformed/out"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name=":@@:react-native-fs::release"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/7decbce590fa781fc88e823a9dd9ea28/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/7decbce590fa781fc88e823a9dd9ea28/transformed/out/jars/libs/R.jar"
+      resolved="KTM:react-native-fs:unspecified"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/7decbce590fa781fc88e823a9dd9ea28/transformed/out"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
       name=":@@:react-native-gesture-handler::release"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/5ab8b56e0b0065a4e3950cf3251469be/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/5ab8b56e0b0065a4e3950cf3251469be/transformed/out/jars/libs/R.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/e9fd81d0295e1d9830e266e4bf481199/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/e9fd81d0295e1d9830e266e4bf481199/transformed/out/jars/libs/R.jar"
       resolved="KTM:react-native-gesture-handler:unspecified"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/5ab8b56e0b0065a4e3950cf3251469be/transformed/out"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/e9fd81d0295e1d9830e266e4bf481199/transformed/out"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -690,9 +729,9 @@
       proguardRules="proguard.txt"/>
   <library
       name=":@@:react-native-reanimated::release"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/8f1636628c6cd47a813fcf741129be57/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/8f1636628c6cd47a813fcf741129be57/transformed/out/jars/libs/R.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/fb1d8f4b7c7f75c7a1096d22b5614cda/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/fb1d8f4b7c7f75c7a1096d22b5614cda/transformed/out/jars/libs/R.jar"
       resolved="KTM:react-native-reanimated:unspecified"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/8f1636628c6cd47a813fcf741129be57/transformed/out"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/fb1d8f4b7c7f75c7a1096d22b5614cda/transformed/out"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -716,9 +755,9 @@
       proguardRules="proguard.txt"/>
   <library
       name=":@@:react-native-svg::release"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/a09071660ae21469b7b4c31e5ce98043/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/a09071660ae21469b7b4c31e5ce98043/transformed/out/jars/libs/R.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/eb7e20e9ae5276373460073f458bc820/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/eb7e20e9ae5276373460073f458bc820/transformed/out/jars/libs/R.jar"
       resolved="KTM:react-native-svg:unspecified"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/a09071660ae21469b7b4c31e5ce98043/transformed/out"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/eb7e20e9ae5276373460073f458bc820/transformed/out"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"

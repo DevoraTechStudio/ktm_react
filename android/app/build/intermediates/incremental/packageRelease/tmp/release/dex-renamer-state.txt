@@ -1,8 +1,8 @@
-#Thu Aug 22 18:51:57 IST 2024
-base.0=/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/build/intermediates/dex/release/mergeDexRelease/classes.dex
-base.1=/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/build/intermediates/global_synthetics_dex/release/classes.dex
-base.2=/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/build/intermediates/dex/release/mergeDexRelease/classes2.dex
-base.3=/Users/dreamworld/Documents/Rajvi_Projects/KTM_Appp/ktm_react/android/app/build/intermediates/dex/release/mergeDexRelease/classes3.dex
+#Thu Sep 19 19:13:53 IST 2024
+base.0=/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/build/intermediates/dex/release/mergeDexRelease/classes.dex
+base.1=/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/build/intermediates/global_synthetics_dex/release/classes.dex
+base.2=/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/build/intermediates/dex/release/mergeDexRelease/classes2.dex
+base.3=/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/build/intermediates/dex/release/mergeDexRelease/classes3.dex
 path.0=classes.dex
 path.1=classes.dex
 path.2=classes2.dex

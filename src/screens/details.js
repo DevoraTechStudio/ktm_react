@@ -13,7 +13,7 @@ const locationsData = [
     subtitle: '8hwt+XHW Beni Nepal',
     contactName: 'Albert Dera',
     tripDate: 'July 8',
-    appointmentTime:'15:45',
+    appointmentTime: '15:45',
     expanded: true,
   },
   {
@@ -22,7 +22,7 @@ const locationsData = [
     subtitle: '8GHR+6C Beni, Nepal',
     contactName: 'John Doe',
     tripDate: 'July 10',
-    appointmentTime:'16:45',
+    appointmentTime: '16:45',
     expanded: false,
   },
   {
@@ -31,14 +31,15 @@ const locationsData = [
     subtitle: '7ffc+8W Beni, Nepal',
     contactName: 'Jane Smith',
     tripDate: 'July 12',
-    appointmentTime:'17:45',
+    appointmentTime: '17:45',
     expanded: false,
   },
 ];
 
-const Details = ({route}) => {
-  const {data}=route.params;
+const Details = ({ route }) => {
+  const { data } = route.params;
   const [locations, setLocations] = useState(data.stops);
+  console.log('data', data);
 
   const toggleExpand = (id) => {
     setLocations(locations.map(item => item.id === id ? { ...item, expanded: !item.expanded } : item));
@@ -51,12 +52,12 @@ const Details = ({route}) => {
           <View style={{ borderBottomWidth: 0, paddingBottom: 15, borderBottomColor: Colors.border }}>
             <Text style={styles.locationTitle}>{item.customername}</Text>
             <Text style={styles.locationSubtitle}>{item.notes}</Text>
-            <Image 
-              source={IMAGES.down} 
+            <Image
+              source={IMAGES.down}
               style={[
-                styles.collapseIcon, 
+                styles.collapseIcon,
                 { transform: [{ rotate: item.expanded ? '0deg' : '270deg' }] }
-              ]} 
+              ]}
             />
           </View>
         </TouchableOpacity>
@@ -64,13 +65,13 @@ const Details = ({route}) => {
           <View>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', borderBottomWidth: 1, paddingBottom: 15, borderBottomColor: Colors.border }}>
               <Text style={styles.contactName}>Contact Name</Text>
-              <Text style={styles.contactDetail}>{item.contactName}</Text>
+              <Text style={styles.contactDetail}>{item.contactname}</Text>
             </View>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between' , borderBottomWidth: 1, paddingBottom: 15, borderBottomColor: Colors.border }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', borderBottomWidth: 1, paddingBottom: 15, borderBottomColor: Colors.border }}>
               <Text style={styles.tripDate}>Trip Date</Text>
               <Text style={styles.tripDetail}>{item.stopdatetime}</Text>
             </View>
-            <View style={{ flexDirection: 'row', justifyContent: 'space-between' ,paddingBottom:15}}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingBottom: 15 }}>
               <Text style={styles.Appointment}>Appointment Time</Text>
               <Text style={styles.AppointmentTime}>{item.appointmenttime}</Text>
             </View>
@@ -87,31 +88,32 @@ const Details = ({route}) => {
         title={"Trip Details"}
       />
       <ScrollView>
-      <View style={styles.container}>
-        <View style={styles.header}>
-          <Text style={styles.title}>{data.clientname}</Text>
-          <Text style={styles.subtitle}>{'#Ktm'+data.uniquetripid}</Text>
-          <View style={styles.status}>
-            <Text style={styles.statusText}>`{data.tripstatus == 0
-          ? "Pending"
-          : item.tripstatus == 1
-          ? "En Route"
-          : item.tripstatus == 2
-          ? "Deliverd"
-          : ""}`</Text>
+        <View style={styles.container}>
+          <View style={styles.header}>
+            <Text style={styles.title}>Ruan</Text>
+            {/* <Text style={styles.title}>{data.clientname}</Text> */}
+            <Text style={styles.subtitle}>{'#Ktm' + data.uniquetripid}</Text>
+            <View style={styles.status}>
+              <Text style={styles.statusText}>{data.tripstatus == 0
+                ? "Pending"
+                : data.tripstatus == 1
+                  ? "En Route"
+                  : data.tripstatus == 2
+                    ? "Deliverd"
+                    : ""}</Text>
+            </View>
+
+
+            <FlatList
+              data={locations}
+              renderItem={renderItem}
+              keyExtractor={(item) => item.id}
+            />
           </View>
-        
-        
-        <FlatList
-          data={locations}
-          renderItem={renderItem}
-          keyExtractor={(item) => item.id}
-        />
-        </View>
-        
-        <View style={styles.managerContainer}>
-          <Text style={styles.managerTitle}>Manager Name</Text>
-          <Text style={styles.managerName}>Luke Michael</Text>
+
+          <View style={styles.managerContainer}>
+            <Text style={styles.managerTitle}>Manager Name</Text>
+            <Text style={styles.managerName}>Luke Michael</Text>
           </View>
           <View style={styles.buttonContainer}>
             <TouchableOpacity style={styles.messageButton}>
@@ -120,9 +122,9 @@ const Details = ({route}) => {
             <TouchableOpacity style={styles.callButton}>
               <Text style={styles.callText}>Call</Text>
             </TouchableOpacity>
-          
+
+          </View>
         </View>
-      </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -149,11 +151,11 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.litegray,
     paddingTop: 15,
     position: 'relative',
-    borderBottomWidth:1,
-    borderBottomColor:Colors.border,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
     // borderWidth:1,
     // borderColor:Colors.border,
-    paddingBottom:20
+    paddingBottom: 20
   },
   title: {
     fontSize: 15,
@@ -244,8 +246,8 @@ const styles = StyleSheet.create({
   managerContainer: {
     paddingHorizontal: 20,
     paddingVertical: 15,
-    flexDirection:'row',
-    justifyContent:'space-between'
+    flexDirection: 'row',
+    justifyContent: 'space-between'
   },
   managerTitle: {
     fontSize: 14,
@@ -261,22 +263,22 @@ const styles = StyleSheet.create({
   buttonContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-     marginHorizontal:20
+    marginHorizontal: 20
   },
   messageButton: {
     backgroundColor: Colors.white,
     borderRadius: 5,
     paddingVertical: 10,
     paddingHorizontal: 30,
-    borderWidth:1,
-    borderColor:Colors.border,
-   
+    borderWidth: 1,
+    borderColor: Colors.border,
+
   },
   messageText: {
     color: Colors.primary,
     fontSize: 15,
     fontFamily: SemiBold,
-    
+
   },
   callButton: {
     backgroundColor: Colors.primary,

@@ -13,6 +13,7 @@ import {
   PermissionsAndroid,
   Alert,
   FlatList,
+  Button,
 } from "react-native";
 import MapboxGL from "@rnmapbox/maps";
 import axios from "axios";
@@ -52,7 +53,171 @@ const Mapview = ({ navigation, route }) => {
   const [deliveryTime, setDeliveryTime] = useState(null);
   const [checkpoints, setCheckpoints] = useState([]);
   const [currentCheckpointIndex, setCurrentCheckpointIndex] = useState(0);
+  // const [closestStops, setClosestStops] = useState([]);
   const [show, setShow] = useState(true);
+  // const [bikePosition, setBikePosition] = useState([37.7749, -122.4194]); // Example location
+  const [closestStops, setClosestStops] = useState([]);
+  const GOOGLE_MAPS_API_KEY = 'AIzaSyBVCjdibPBQN8s0Iy06ITwgMvrRZZRLcog'; // Replace with your Google Maps API key
+
+  const getDistance = async (start, end) => {
+    try {
+      const response = await axios.get(
+        `https://maps.googleapis.com/maps/api/distancematrix/json?units=metric&origins=${start.latitude},${start.longitude}&destinations=${end.latitude},${end.longitude}&mode=walking&key=${GOOGLE_MAPS_API_KEY}`
+      );
+
+
+      const element = response.data.rows[0].elements[0];
+
+      if (element.status === "OK") {
+        const distance = element.distance.value / 1000; // Distance in kilometers
+        return distance;
+      } else if (element.status === "ZERO_RESULTS") {
+        console.warn('No route found between the origin and destination.');
+        return Infinity; // Return a high value to filter out this stop
+      } else {
+        console.error('Error in distance calculation:', element.status);
+        return Infinity; // Return a high value in case of other errors
+      }
+    } catch (error) {
+      console.error('Error fetching distance from Google Maps:', error);
+      return Infinity; // Return a high value in case of error
+    }
+  };
+
+  const handleFindClosestStops = async () => {
+    const stops = item.stops;
+
+    // Define a maximum distance (in kilometers) to filter stops
+    const maxDistance = 10;
+
+    // Get distances to each stop
+    const distances = await Promise.all(
+      stops.map(async (stop) => ({
+        ...stop,
+        latitude: parseFloat(stop.latitude),
+        longitude: parseFloat(stop.longitude),
+        distance: await getDistance(
+          { latitude: bikePosition[0], longitude: bikePosition[1] },
+          { latitude: parseFloat(stop.latitude), longitude: parseFloat(stop.longitude) }
+        ),
+      }))
+    );
+
+    // Filter stops within the maximum distance
+    const filteredStops = distances.filter(stop => stop.distance <= maxDistance);
+
+    setClosestStops(filteredStops);
+  };
+  // const getDistance = async (start, end) => {
+  //   try {
+  //     const response = await axios.get(
+  //       `https://api.mapbox.com/directions/v5/mapbox/driving/${start.longitude},${start.latitude};${end.longitude},${end.latitude}?access_token=${accessToken}&geometries=geojson`
+  //     );
+  //     const distance = response.data.routes[0].distance / 1000; // Distance in kilometers
+  //     return distance;
+  //   } catch (error) {
+  //     console.error('Error fetching distance from Mapbox:', error);
+  //     return Infinity; // Return a high value in case of error
+  //   }
+  // };
+  // const getDistance = async (start, end) => {
+  //   try {
+  //     const response = await axios.get(
+  //       `https://api.mapbox.com/directions/v5/mapbox/driving/${start.longitude},${start.latitude};${end.longitude},${end.latitude}?access_token=${accessToken}&geometries=geojson`
+  //     );
+
+  //     // Check if routes exist and are not empty
+  //     if (response.data.routes && response.data.routes.length > 0) {
+  //       const distance = response.data.routes[0].distance / 1000; // Distance in kilometers
+  //       return distance;
+  //     } else {
+  //       console.warn('No routes found for the provided coordinates:', { start, end });
+  //       return Infinity; // Return a high value if no routes found
+  //     }
+  //   } catch (error) {
+  //     console.error('Error fetching distance from Mapbox:', error);
+  //     return Infinity; // Return a high value in case of error
+  //   }
+  // };
+
+  // const getDistance = async (start, end) => {
+  //   try {
+  //     const response = await axios.get(
+  //       `https://api.mapbox.com/directions/v5/mapbox/driving/${start.longitude},${start.latitude};${end.longitude},${end.latitude}?access_token=${accessToken}&geometries=geojson`
+  //     );
+
+  //     // Check if routes exist and are not empty
+  //     if (response.data.routes && response.data.routes.length > 0) {
+  //       const distance = response.data.routes[0].distance / 1000; // Distance in kilometers
+  //       return distance;
+  //     } else {
+  //       console.warn("No routes found for the provided coordinates:", {
+  //         start,
+  //         end,
+  //       });
+  //       return Infinity; // Return a high value if no routes found
+  //     }
+  //   } catch (error) {
+  //     console.error("Error fetching distance from Mapbox:", error);
+  //     return Infinity; // Return a high value in case of error
+  //   }
+  // };
+  // const handleFindClosestStops = async () => {
+  //   const stops = item.stops;
+
+  //   // Define a maximum distance (in kilometers) to filter stops
+  //   const maxDistance = 10;
+
+  //   // Get distances to each stop
+  //   const distances = await Promise.all(
+  //     stops.map(async (stop) => {
+  //       const latitude = parseFloat(stop.latitude);
+  //       const longitude = parseFloat(stop.longitude);
+  //       const distance = await getDistance(
+  //         { latitude: bikePosition[0], longitude: bikePosition[1] }, // Make sure bikePosition is [latitude, longitude]
+  //         { latitude, longitude }
+  //       );
+  //       console.log(`Stop ${stop.stopadress} is ${distance} km away.`);
+  //       return {
+  //         ...stop,
+  //         latitude,
+  //         longitude,
+  //         distance,
+  //       };
+  //     })
+  //   );
+
+  //   // Filter stops within the maximum distance
+  //   const filteredStops = distances.filter(
+  //     (stop) => stop.distance <= maxDistance
+  //   );
+
+  //   setClosestStops(filteredStops);
+  // };
+  // const handleFindClosestStops = async () => {
+  //   const stops = item.stops;
+
+  //   // Define a maximum distance (in kilometers) to filter stops
+  //   const maxDistance = 10;
+
+  //   // Get distances to each stop
+  //   const distances = await Promise.all(
+  //     stops.map(async (stop) => ({
+  //       ...stop,
+  //       latitude: parseFloat(stop.latitude),
+  //       longitude: parseFloat(stop.longitude),
+  //       distance: await getDistance(
+  //         { latitude: bikePosition[0], longitude: bikePosition[1] },
+  //         { latitude: parseFloat(stop.latitude), longitude: parseFloat(stop.longitude) }
+  //       ),
+  //     }))
+  //   );
+
+  //   // Filter stops within the maximum distance
+  //   const filteredStops = distances.filter(stop => stop.distance <= maxDistance);
+
+  //   setClosestStops(filteredStops);
+  // };
   useEffect(() => {
     if (item) {
       const startCoord = [
@@ -169,6 +334,8 @@ const Mapview = ({ navigation, route }) => {
 
     // Function to get location with retries
     const getLocation = (retries = 3) => {
+      // console.log('eeee');
+
       Geolocation.getCurrentPosition(
         (position) => {
           const { latitude, longitude } = position.coords;
@@ -192,11 +359,11 @@ const Mapview = ({ navigation, route }) => {
               console.error("Request timed out:", error.message);
               break;
             default:
-              console.error("Error getting location:", error.message);
+              // console.error("Error getting location:", error.message);
               break;
           }
           if (retries > 0) {
-            console.log("Retrying...");
+            // console.log("Retrying...");
             setTimeout(() => getLocation(retries - 1), 5000); // Retry after 5 seconds
           }
         },
@@ -256,7 +423,7 @@ const Mapview = ({ navigation, route }) => {
         setRoutee(routeGeoJSON);
         setSteps(routeData.coordinates);
       } catch (error) {
-        console.error("Error fetching route:", error);
+        // console.error("Error fetching route:", error);
       } finally {
         setLoading(false);
       }
@@ -446,20 +613,25 @@ const Mapview = ({ navigation, route }) => {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
       <StatusBar barStyle="dark-content" backgroundColor={Colors.white} />
-
       <Header
         title={"Map View"}
         name={"Arrive at Stop"}
         edit
-        onPress={() => navigation.navigate("ProofDelivery")}
+        onPress={() => navigation.navigate("ProofDelivery", { item: item })}
         back
       />
+      {/* <Button title="Find Closest Stops" onPress={handleFindClosestStops} /> */}
+      {/* {closestStops.map(stop => (
+        <Text key={stop._id}>
+          Stop Address: {stop.stopadress}, Distance: {stop.distance.toFixed(2)} km
+        </Text>
+      ))} */}
       <View style={styles.container}>
         <MapboxGL.MapView
           style={styles.map}
           styleURL="mapbox://styles/mapbox/outdoors-v12"
         >
-          <MapboxGL.Camera zoomLevel={15} centerCoordinate={startCoordinate} />
+          <MapboxGL.Camera zoomLevel={14} centerCoordinate={startCoordinate} />
 
           {/* Render Marker for each stop */}
           {item.stops.map((stop, index) => (
@@ -532,10 +704,10 @@ const Mapview = ({ navigation, route }) => {
               {item.tripstatus == 0
                 ? "Pending"
                 : item.tripstatus == 1
-                ? "En Route"
-                : item.tripstatus == 2
-                ? "Deliverd"
-                : ""}
+                  ? "En Route"
+                  : item.tripstatus == 2
+                    ? "Deliverd"
+                    : ""}
             </Text>
           </View>
           <Image
@@ -601,13 +773,15 @@ const Mapview = ({ navigation, route }) => {
 
         <View style={styles.buttonContainer}>
           <CustomButton
-            onPress={() => navigation.navigate("NextStop")}
+            marginHorizontal={1}
+            onPress={() => navigation.navigate("NextStop", { data: item })}
             title={"Next Stop"}
             width={widthPercentageToDP("35")}
             backgroundColor={Colors.white}
             color={Colors.primary}
           />
           <CustomButton
+            marginHorizontal={1}
             onPress={() => navigation.navigate("Details", { data: item })}
             title={"Trip Details"}
             width={widthPercentageToDP("35")}
@@ -728,7 +902,9 @@ const styles = StyleSheet.create({
     bottom: RFValue(10),
     alignSelf: "center",
     flexDirection: "row",
-    marginHorizontal: 24,
+    // marginHorizontal: 24,
+    width: "85%",
+    justifyContent: "space-between",
   },
   modalContent: {
     backgroundColor: Colors.white,
