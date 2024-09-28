@@ -9,6 +9,7 @@ import {
   SafeAreaView,
   TouchableOpacity,
   Alert,
+  RefreshControl,
 } from "react-native";
 import Header from "../componets/header";
 import { IMAGES } from "../constant/images";
@@ -19,45 +20,11 @@ import { getData } from "../utils/storeData";
 import Loader from "../componets/loder";
 import api from "../api/apiCall";
 import apiConstant from "../api/apiConstant";
-import Modal from 'react-native-modal';
+import Modal from "react-native-modal";
+import { io } from "socket.io-client";
 
 const chatData = [
-  // {
-  //   id: "1",
-  //   firstname: "herry poter",
-  //   message: "How Are You Zoe!!!",
-  //   time: "02:25 PM",
-  //   image: IMAGES.user, // replace with actual image URL
-  //   status: "online", // or 'offline'
-  //   read: false,
-  // },
-  // {
-  //   id: "2",
-  //   firstname: "Zoe Graham",
-  //   message: "Hii",
-  //   time: "02:25 PM",
-  //   image: IMAGES.user1, // replace with actual image URL
-  //   status: "offline", // or 'online'
-  //   read: true,
-  // },
-  // {
-  //   id: "3",
-  //   firstname: "valiog jiyana",
-  //   message: "Yesterday I was at 87 Wern Ddu Lane",
-  //   time: "02:25 PM",
-  //   image: IMAGES.user, // replace with actual image URL
-  //   status: "away", // or 'online' or 'offline'
-  //   read: true,
-  // },
-  // {
-  //   id: "4",
-  //   firstname: "kiolina riomika",
-  //   message: "Yesterday I was at 87 Wern Ddu Lane",
-  //   time: "02:25 PM",
-  //   image: IMAGES.user, // replace with actual image URL
-  //   status: "away", // or 'online' or 'offline'
-  //   read: true,
-  // },
+  // Example chat data
 ];
 
 const Chat = ({ navigation }) => {
@@ -65,65 +32,156 @@ const Chat = ({ navigation }) => {
   const [loading, setLoding] = useState(true);
   const [list, setList] = useState(chatData);
   const [visible, setVisible] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
   const [filterType, setFilterType] = useState("admin");
+  const [driverData, setDriverData] = useState(null);
+  const [onlineUsers, setOnlineUsers] = useState({});
+  const [lastMessages, setlastMessages] = useState([]);
+
   // Filter chat data based on the search query for both firstname and lastname
   const filteredChatData = list.filter((chat) => {
-    const fullName = `${chat.firstname} ${chat?.lastname || ''}`.toLowerCase(); // Handle the case if lastname is undefined
-    return fullName.includes(searchQuery.toLowerCase());
+    const fullName = `${chat.firstname} ${chat?.lastname || ""}`.toLowerCase();
+    const matchesSearchQuery = fullName.includes(searchQuery.toLowerCase());
+    // const matchesDriverId = driverData && chat._id != driverData._id; // Match DriverData._id with chat._id
+    return matchesSearchQuery;
   });
 
-  const renderItem = ({ item }) => (
-    <TouchableOpacity
-      onPress={() => navigation.navigate("Message", { item: item })}
-      style={styles.chatItem}
-    >
-      <Image
-        defaultSource={IMAGES.user}
-        source={item.image ? item.image : { uri: `${apiConstant.image}${item.profileimg}` }}
-        style={styles.avatar} />
-      <View>
-        <View style={styles.chatDetails}>
-          <Text style={styles.name}>{item.firstname} {item?.lastname}</Text>
-          <Text style={styles.time}>{item.time}</Text>
-        </View>
-        <View style={styles.chatMeta}>
-          <Text style={styles.message}>{item.message}</Text>
 
-          {!item.read ? (
-            <View style={styles.unreadDot} />
-          ) : (
-            <View
-              style={[styles.unreadDot, { backgroundColor: Colors.white }]}
-            />
-          )}
-        </View>
-      </View>
-    </TouchableOpacity>
-  );
   useEffect(() => {
-    HandlePod();
+    // Handle API call for chat list
+    // HandlePod();
+
+    // Initialize socket connection
+    const socket = io("http://18.118.188.212:3004", {
+      query: {
+        userId: driverData?._id, // Replace with the actual user ID
+      },
+    });
+
+    // Listen for individual user status changes (online/offline)
+    socket.on("user status", (data) => {
+      const { userId, status } = data;
+      updateUserStatus(userId, status);
+    });
+
+    // Listen for all online users
+    socket.on("all online users", (users) => {
+      let updatedUsers = {};
+      users.forEach((userId) => {
+        updatedUsers[userId] = "online";
+      });
+      setOnlineUsers(updatedUsers);
+    });
+
+    // Clean up the socket connection
+    return () => {
+      socket.disconnect();
+    };
+  }, [driverData]);
+
+  // Function to update the status of a user
+  const updateUserStatus = (userId, status) => {
+    setOnlineUsers((prevState) => ({
+      ...prevState,
+      [userId]: status,
+    }));
+  };
+  const formatTime = (timeString) => {
+    if (!timeString) return ""; // Return an empty string if no time is provided
+    const date = new Date(timeString);
+
+    // Extract hours and minutes
+    let hours = date.getHours();
+    let minutes = date.getMinutes();
+
+    // Format minutes to always have two digits (e.g., "04" instead of "4")
+    minutes = minutes < 10 ? `0${minutes}` : minutes;
+
+    // Return formatted time, e.g., "02:54"
+    return `${hours}:${minutes}`;
+  };
+
+  const renderItem = ({ item, index }) => {
+    const userStatus = onlineUsers[item._id] || "offline"; // Get status from onlineUsers or default to offline
+    const lastMessageData = lastMessages.find(
+      (msg) => msg.userId.split("-")[index] === item._id
+    );
+
+    const lastMessageTime = lastMessageData ? lastMessageData.lastMessageTime : null;
+    const formattedTime = lastMessageTime ? formatTime(lastMessageTime) : "";
+
+    return (
+      <TouchableOpacity
+        onPress={() => navigation.navigate("Message", { item: item })}
+        style={styles.chatItem}
+      >
+        <View style={{ width: '15%' }}>
+          <Image
+            defaultSource={IMAGES.user}
+            source={
+              item.image
+                ? item.image
+                : { uri: `${apiConstant.image}${item.profileimg}` }
+            }
+            style={styles.avatar}
+          />
+          <View
+            style={{
+              height: 12,
+              width: 12,
+              borderRadius: 8,
+              backgroundColor: userStatus === 'online' ? 'green' : Colors.gray,
+              position: "absolute",
+              right: 2,
+              bottom: 2,
+              borderWidth: 1,
+              borderColor: Colors.white,
+            }}
+          />
+        </View>
+        <View style={{ flexDirection: 'row', width: '85%', justifyContent: 'space-between' }}>
+          <View style={styles.chatDetails}>
+            <Text numberOfLines={1} style={styles.name}>
+              {item.firstname} {item?.lastname}
+            </Text>
+            <Text numberOfLines={1} style={styles.message}>{lastMessages[index]?.lastMessage}</Text>
+          </View>
+          <View style={styles.chatMeta}>
+            <Text style={styles.time}>{formattedTime}</Text>
+            {!item.read ? (
+              <View style={styles.unreadDot} />
+            ) : (
+              <View
+                style={[styles.unreadDot, { backgroundColor: Colors.white }]}
+              />
+            )}
+          </View>
+        </View>
+      </TouchableOpacity>
+    );
+  };
+
+  useEffect(() => {
+    HandlePod(filterType);
   }, []);
+
   const HandlePod = async (lowerCaseType) => {
     setLoding(true);
     const DriverData = await getData("DriverData");
-    console.log("11111");
+    setDriverData(DriverData);
     const requestData = {
       driverid: DriverData._id,
       token: DriverData.verifytoken,
-      filter: lowerCaseType ? lowerCaseType : "admin",
+      filter: lowerCaseType ? lowerCaseType : "driver",
     };
-    // console.log('requestData', requestData);
 
     try {
-      // setLoding(false);
       const res = await api.chatlist(requestData);
-      // console.log("@@@@@@@@@@@@", requestData);
-      // console.log("@@@@@@@@@@@@----", res.data);
       if (res.data.success) {
         setList(res.data.data);
-
+        setlastMessages(res.data.lastMessages);
+        console.log("res.data.datares.data.data", res.data);
         setLoding(false);
-        // navigation.navigate("Home");
       } else {
         setLoding(false);
         Alert.alert(res.data.message);
@@ -133,15 +191,23 @@ const Chat = ({ navigation }) => {
       setLoding(false);
     }
   };
+
   const handleFilterSelect = (type) => {
     const lowerCaseType = type.toLowerCase();
+    setFilterType(lowerCaseType);
     setVisible(false); // Close the modal
-    console.log('Selected filter type:', lowerCaseType); // Log the lowercase type
     HandlePod(lowerCaseType);
   };
+
   // Function to handle opening the modal
   const handleOpenFilterModal = () => {
     setVisible(true); // Open the modal
+  };
+
+  const handleRefresh = async () => {
+    setRefreshing(true);
+    await HandlePod(filterType);
+    setRefreshing(false); // End refreshing after the data is loaded
   };
   return (
     <SafeAreaView style={styles.container}>
@@ -157,32 +223,52 @@ const Chat = ({ navigation }) => {
         tintColor={Colors.black}
         onPress={handleOpenFilterModal}
       />
-      {/* <View style={{ marginHorizontal: 24 }}> */}
       <FlatList
         showsVerticalScrollIndicator={false}
-        bounces={false}
+        // bounces={false}
         data={filteredChatData}
         renderItem={renderItem}
         keyExtractor={(item) => item.id}
-        contentContainerStyle={{ marginHorizontal: 24, marginBottom: 200 }}
+        contentContainerStyle={{ marginHorizontal: 20, marginBottom: 200 }}
         ListEmptyComponent={() => (
-          <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-            <Image source={IMAGES.nochat} style={{ height: 300, width: 300, marginTop: 30 }} />
+          <View
+            style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
+          >
+            <Image
+              source={IMAGES.nochat}
+              style={{ height: 300, width: 300, marginTop: 30 }}
+            />
           </View>
         )}
+        refreshControl={
+          <RefreshControl
+            tintColor={Colors.primary} // This works on iOS
+            colors={[Colors.primary]}
+            refreshing={refreshing}
+            onRefresh={handleRefresh} // Handle refresh logic
+          />
+        }
       />
-      {/* </View> */}
 
       <Modal isVisible={visible} onBackdropPress={() => setVisible(false)}>
         <View style={styles.modalContainer}>
           <Text style={styles.modalTitle}>Select Filter</Text>
-          <TouchableOpacity style={styles.modalButton} onPress={() => handleFilterSelect('Driver')}>
+          <TouchableOpacity
+            style={styles.modalButton}
+            onPress={() => handleFilterSelect("Driver")}
+          >
             <Text style={styles.modalButtonText}>Driver</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.modalButton} onPress={() => handleFilterSelect('Admin')}>
+          <TouchableOpacity
+            style={styles.modalButton}
+            onPress={() => handleFilterSelect("Admin")}
+          >
             <Text style={styles.modalButtonText}>Admin</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.modalButton} onPress={() => handleFilterSelect('Manager')}>
+          <TouchableOpacity
+            style={styles.modalButton}
+            onPress={() => handleFilterSelect("Manager")}
+          >
             <Text style={styles.modalButtonText}>Manager</Text>
           </TouchableOpacity>
         </View>
@@ -190,7 +276,6 @@ const Chat = ({ navigation }) => {
     </SafeAreaView>
   );
 };
-
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -210,6 +295,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderBottomWidth: 1,
     borderBottomColor: "#f0f0f0",
+    // backgroundColor: 'skyblue'
   },
   avatar: {
     width: 50,
@@ -218,9 +304,10 @@ const styles = StyleSheet.create({
   },
   chatDetails: {
     marginLeft: 12,
-    flexDirection: "row",
-    justifyContent: "space-between",
-    width: "88%",
+    // flexDirection: "row",
+    // justifyContent: "space-between",
+    width: "70%",
+    // backgroundColor:'pink'
   },
   name: {
     fontSize: 15,
@@ -234,10 +321,11 @@ const styles = StyleSheet.create({
     color: Colors.black,
   },
   chatMeta: {
-    flexDirection: "row",
-    marginLeft: 12,
-    width: "88%",
-    justifyContent: "space-between",
+    // marginLeft: 12,
+    // width: "87%",
+    // flexDirection: "row",
+    alignItems: "flex-end",
+    // backgroundColor: 'gray'
   },
   time: {
     fontSize: 12,
@@ -259,13 +347,16 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontFamily: SemiBold,
     marginBottom: 15,
+    color: Colors.black,
   },
   modalButton: {
     paddingVertical: 10,
+
   },
   modalButtonText: {
     fontSize: 16,
-    fontFamily: Regular
+    fontFamily: Regular,
+    color: Colors.black,
   },
 });
 

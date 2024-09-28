@@ -53,6 +53,7 @@ drawable src_assets_images_home1
 drawable src_assets_images_home2
 drawable src_assets_images_info
 drawable src_assets_images_jpg
+drawable src_assets_images_layer
 drawable src_assets_images_leftarrow
 drawable src_assets_images_licence
 drawable src_assets_images_light
@@ -74,6 +75,7 @@ drawable src_assets_images_miles
 drawable src_assets_images_name
 drawable src_assets_images_next
 drawable src_assets_images_no
+drawable src_assets_images_nochat
 drawable src_assets_images_notification
 drawable src_assets_images_notification1
 drawable src_assets_images_notification3
@@ -81,6 +83,7 @@ drawable src_assets_images_notrip
 drawable src_assets_images_passwordreset
 drawable src_assets_images_pdf
 drawable src_assets_images_person
+drawable src_assets_images_pin
 drawable src_assets_images_plus
 drawable src_assets_images_png
 drawable src_assets_images_profile
@@ -88,6 +91,7 @@ drawable src_assets_images_reset
 drawable src_assets_images_right
 drawable src_assets_images_round
 drawable src_assets_images_roundlocation
+drawable src_assets_images_satelite
 drawable src_assets_images_search
 drawable src_assets_images_send
 drawable src_assets_images_setting

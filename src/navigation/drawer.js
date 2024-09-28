@@ -39,6 +39,7 @@ const Drawer = createDrawerNavigator();
 const CustomDrawerContent = (props) => {
   const [isModalVisible, setModalVisible] = useState(false);
   const [isModalVisible1, setModalVisible1] = useState(false);
+  const [isModalVisible2, setModalVisible2] = useState(false);
   const [modalType, setModalType] = useState("");
   const [current, setcurrent] = useState("");
   const [data, setData] = useState("");
@@ -50,6 +51,9 @@ const CustomDrawerContent = (props) => {
   };
   const toggleModal1 = () => {
     setModalVisible1(!isModalVisible1);
+  };
+  const toggleModal2 = () => {
+    setModalVisible2(!isModalVisible2);
   };
   const handleAction = () => {
     if (modalType === "logout") {
@@ -79,7 +83,7 @@ const CustomDrawerContent = (props) => {
     };
     try {
       const res = await axios.post(apiConstant.drivercurrenttrip, requestData);
-      // console.log(dataaa.driverimg, "@@@@@@@@@@@@");
+      console.log(DriverData, "@@@@@@@@@@@@");
       if (res.data.success) {
         setcurrent(res.data.success);
         setData(res.data.drivertrips)
@@ -127,7 +131,7 @@ const CustomDrawerContent = (props) => {
           >
             <View style={styles.profileImageWrapper}>
               <View style={styles.profileImageInnerWrapper}>
-                <Image defaultSource={IMAGES.user} source={{ uri:`${apiConstant.image}${dataaa.driverimg}`  }} style={styles.profileImage} />
+                <Image defaultSource={IMAGES.user} source={{ uri: `${apiConstant.image}${dataaa.driverimg}` }} style={styles.profileImage} />
               </View>
             </View>
             <View style={styles.profileTextContainer}>
@@ -170,6 +174,7 @@ const CustomDrawerContent = (props) => {
       />
       <DrawerItem
         label="Financial Dashboard"
+        // onPress={toggleModal2}
         onPress={() => navigation.navigate("Financial")}
         labelStyle={styles.drawerItemLabel}
         style={styles.drawerItem}
@@ -213,7 +218,8 @@ const CustomDrawerContent = (props) => {
       />
       <DrawerItem
         label="Notification"
-        onPress={() => navigation.navigate("Notification")}
+        onPress={toggleModal2}
+        // onPress={() => navigation.navigate("Notification")}
         labelStyle={styles.drawerItemLabel}
         style={styles.drawerItem}
         icon={() => <Image source={IMAGES.notification3} style={styles.icon} />}
@@ -296,6 +302,42 @@ const CustomDrawerContent = (props) => {
             <TouchableOpacity
               style={[styles.button, styles.confirmButton]}
               onPress={toggleModal1}
+            >
+              <Text style={[styles.buttonText, styles.confirmButtonText]}>
+                ok
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
+      <Modal
+        onBackdropPress={toggleModal2}
+        onBackButtonPress={toggleModal2}
+        animationIn={"zoomIn"}
+        animationOut={"zoomOut"}
+        isVisible={isModalVisible2}
+        backdropOpacity={0.6}
+        style={{}}
+      >
+        <View
+          style={{
+            backgroundColor: Colors.white,
+            borderRadius: 10,
+            // marginHorizontal: 24,
+            position: "absolute",
+            alignSelf: "center",
+            flex: 1,
+            width: "90%",
+          }}
+        >
+          <View style={styles.modalContent}>
+            {/* <Image source={IMAGES.logout1} style={styles.modalImage} /> */}
+            <Text style={[styles.modalTitle, { marginBottom: 30 }]}>
+              Work is inprogress...
+            </Text>
+            <TouchableOpacity
+              style={[styles.button, styles.confirmButton]}
+              onPress={toggleModal2}
             >
               <Text style={[styles.buttonText, styles.confirmButtonText]}>
                 ok

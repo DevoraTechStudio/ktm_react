@@ -29,6 +29,8 @@ const Input = ({
   endIcon,
   none,
   height,
+  secureTextEntry,
+  rightIconnn,
   ...rest
 }) => {
   const [isFocused, setIsFocused] = useState(false);
@@ -43,10 +45,10 @@ const Input = ({
 
   return (
     <View style={{ marginHorizontal: marginHorizontal ? marginHorizontal : 24 }}>
-      <Text style={styles.title}>
+      {title && <Text style={styles.title}>
         {title}
         <Text style={{ color: Colors.red }}>{validation}</Text>
-      </Text>
+      </Text>}
       <View
         style={[
           styles.container,
@@ -69,12 +71,13 @@ const Input = ({
           onChangeText={onChangeText}
           placeholderTextColor={Colors.gray7}
           placeholder={placeholder}
-          style={[styles.input, { height: height ? height : heightPercentageToDP(6) }]}
+          style={[styles.input, { height: height ? height : heightPercentageToDP(6), flex: 1 }]}
           onFocus={handleFocus}
           onBlur={handleBlur}
-       
+          secureTextEntry={secureTextEntry}
           {...rest}
         />
+        {rightIconnn}
         {rightIcon && (
           <TouchableOpacity onPress={onPress}>
             <Image
@@ -85,8 +88,8 @@ const Input = ({
                   tintColor: tintColor
                     ? tintColor
                     : isFocused
-                    ? Colors.primary
-                    : Colors.textGray,
+                      ? Colors.primary
+                      : Colors.textGray,
                 },
               ]}
             />
@@ -137,7 +140,7 @@ const styles = StyleSheet.create({
     fontFamily: Regular,
     marginTop: RFValue(1),
   },
-    endIconContainer: {
+  endIconContainer: {
     marginLeft: RFValue(5),
     height: heightPercentageToDP(6),
     width: heightPercentageToDP(6),
@@ -147,7 +150,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: '#FAFBFE',
-    marginTop:RFValue(5)
+    marginTop: RFValue(5)
   },
   endIcon: {
     height: RFValue(20),

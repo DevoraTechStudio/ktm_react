@@ -5,7 +5,7 @@ import { IMAGES } from "../constant/images.js";
 const Auth = (props) => {
   const getAuthData = async () => {
     const auth = await getData("DriverData");
-    console.log("auth.........,.", auth);
+    // console.log("auth.........,.", auth);
     if (auth) {
       props.navigation.replace("DrawerScreen");
       console.log("DrawerScreen");

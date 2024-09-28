@@ -230,7 +230,7 @@ const Profile = ({ navigation }) => {
             renderItem={renderItem}
             contentContainerStyle={[
               styles.flatListContainer,
-              { marginBottom: 100 },
+              { marginBottom: 50 },
             ]}
             keyExtractor={(item, index) => index.toString()}
           // ListHeaderComponent={() => (

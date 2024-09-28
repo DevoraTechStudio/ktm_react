@@ -133,7 +133,7 @@ const Drivers = ({ navigation }) => {
           <View>
             <Text style={styles.txt2}>Lease Agreement</Text>
             <Text style={styles.txt1}>
-              Expiration Date: {data.leaseagreementexpiry?data.leaseagreementexpiry:'--'}
+              Expiration Date: {data.leaseagreementexpiry ? data.leaseagreementexpiry : '--'}
             </Text>
           </View>
           <TouchableOpacity
@@ -161,6 +161,7 @@ const Drivers = ({ navigation }) => {
             />
           </TouchableOpacity>
           <TouchableOpacity
+            disabled={!item.leaseagreement && true}
             onPress={() => {
               handleDownloadFile(`${apiConstant.image}${item.leaseagreement}`)
               // setImagee([{ url: `${apiConstant.image}${item.leaseagreement}` }])
@@ -174,7 +175,7 @@ const Drivers = ({ navigation }) => {
               borderRadius: 4,
               borderColor: Colors.border,
               justifyContent: "center",
-              backgroundColor: Colors.primary,
+              backgroundColor: !item.leaseagreement ? Colors.gray : Colors.primary,
             }}
           >
             <Image
@@ -188,10 +189,11 @@ const Drivers = ({ navigation }) => {
           <View>
             <Text style={styles.txt2}>Rules and Regulation</Text>
             <Text style={styles.txt1}>
-              Expiration Date: {data.rulesandregulationexpiry?data.rulesandregulationexpiry:'--'}
+              Expiration Date: {data.rulesandregulationexpiry ? data.rulesandregulationexpiry : '--'}
             </Text>
           </View>
           <TouchableOpacity
+            disabled={!item?.rulesandregulation && true}
             onPress={() => {
               handleFileOpen(`${apiConstant.image}${item.rulesandregulation}`)
               // setImagee([{ url: `${apiConstant.image}${item.rulesandregulation}` }])
@@ -211,12 +213,14 @@ const Drivers = ({ navigation }) => {
           >
             <Image
               style={{ height: 16, width: 16, alignSelf: "center" }}
-              tintColor={Colors.black}
+              tintColor={!item.tenderConfirmation ? Colors.gray : Colors.black}
               source={item.tenderConfirmation}
             />
           </TouchableOpacity>
           <TouchableOpacity
+            disabled={!item?.rulesandregulation && true}
             onPress={() => {
+              handleDownloadFile(`${apiConstant.image}${item.rulesandregulation}`)
               // downloadAndSaveFile(`${apiConstant.image}${item.rulesandregulation}`)
               // downloadAndSaveToGallery(`${apiConstant.image}${item.rulesandregulation}`)
             }}
@@ -227,7 +231,7 @@ const Drivers = ({ navigation }) => {
               borderRadius: 4,
               borderColor: Colors.border,
               justifyContent: "center",
-              backgroundColor: Colors.primary,
+              backgroundColor: !item.rulesandregulation ? Colors.gray : Colors.primary,
             }}
           >
             <Image
@@ -241,10 +245,11 @@ const Drivers = ({ navigation }) => {
           <View>
             <Text style={styles.txt2}>Insurance</Text>
             <Text style={styles.txt1}>
-              Expiration Date: {data.insuranceexpiry?data.insuranceexpiry:'--'}
+              Expiration Date: {data.insuranceexpiry ? data.insuranceexpiry : '--'}
             </Text>
           </View>
           <TouchableOpacity
+            disabled={!item?.insurance && true}
             onPress={() => {
               handleFileOpen(`${apiConstant.image}${item.insurance}`)
               // setImagee([{ url: `${apiConstant.image}${item.insurance}` }])
@@ -263,16 +268,17 @@ const Drivers = ({ navigation }) => {
           >
             <Image
               style={{ height: 16, width: 16, alignSelf: "center" }}
-              tintColor={Colors.black}
+              tintColor={!item.insurance ? Colors.gray : Colors.black}
               source={item.tenderConfirmation}
             />
           </TouchableOpacity>
           <TouchableOpacity
-          onPress={() => {
-            handleDownloadFile(`${apiConstant.image}${item.insurance}`)
-            // downloadAndSaveFile(`${apiConstant.image}${item.insurance}`)
-            // downloadAndSaveToGallery(`${apiConstant.image}${item.rulesandregulation}`)
-          }}
+            disabled={!item?.insurance && true}
+            onPress={() => {
+              handleDownloadFile(`${apiConstant.image}${item.insurance}`)
+              // downloadAndSaveFile(`${apiConstant.image}${item.insurance}`)
+              // downloadAndSaveToGallery(`${apiConstant.image}${item.rulesandregulation}`)
+            }}
             style={{
               height: 30,
               width: 30,
@@ -280,7 +286,7 @@ const Drivers = ({ navigation }) => {
               borderRadius: 4,
               borderColor: Colors.border,
               justifyContent: "center",
-              backgroundColor: Colors.primary,
+              backgroundColor: !item.insurance ? Colors.gray : Colors.primary,
             }}
           >
             <Image
@@ -294,10 +300,11 @@ const Drivers = ({ navigation }) => {
           <View>
             <Text style={styles.txt2}>Drug Test</Text>
             <Text style={styles.txt1}>
-              Expiration Date: {data.drugtestexpiry?data.drugtestexpiry:'--'}
+              Expiration Date: {data.drugtestexpiry ? data.drugtestexpiry : '--'}
             </Text>
           </View>
           <TouchableOpacity
+            disabled={!item?.drugtest && true}
             onPress={() => {
               handleFileOpen(`${apiConstant.image}${item.drugtest}`)
               // setImagee([{ url: `${apiConstant.image}${item.drugtest}` }])
@@ -316,16 +323,17 @@ const Drivers = ({ navigation }) => {
           >
             <Image
               style={{ height: 16, width: 16, alignSelf: "center" }}
-              tintColor={Colors.black}
+              tintColor={!item.drugtest ? Colors.gray : Colors.black}
               source={item.tenderConfirmation}
             />
           </TouchableOpacity>
           <TouchableOpacity
-          onPress={() => {
-            handleDownloadFile(`${apiConstant.image}${item.drugtest}`)
-            // downloadAndSaveFile(`${apiConstant.image}${item.drugtest}`)
-            // downloadAndSaveToGallery(`${apiConstant.image}${item.rulesandregulation}`)
-          }}
+            disabled={!item?.drugtest && true}
+            onPress={() => {
+              handleDownloadFile(`${apiConstant.image}${item.drugtest}`)
+              // downloadAndSaveFile(`${apiConstant.image}${item.drugtest}`)
+              // downloadAndSaveToGallery(`${apiConstant.image}${item.rulesandregulation}`)
+            }}
             style={{
               height: 30,
               width: 30,
@@ -333,7 +341,7 @@ const Drivers = ({ navigation }) => {
               borderRadius: 4,
               borderColor: Colors.border,
               justifyContent: "center",
-              backgroundColor: Colors.primary,
+              backgroundColor: !item.drugtest ? Colors.gray : Colors.primary,
             }}
           >
             <Image
@@ -347,10 +355,11 @@ const Drivers = ({ navigation }) => {
           <View>
             <Text style={styles.txt2}>Driver’s License Front& Back</Text>
             <Text style={styles.txt1}>
-              Expiration Date: {data.driverfrontsideexpiry?data.driverfrontsideexpiry:'--'}
+              Expiration Date: {data.driverfrontsideexpiry ? data.driverfrontsideexpiry : '--'}
             </Text>
           </View>
           <TouchableOpacity
+            disabled={!item?.driverfrontside && true}
             onPress={() => {
               handleFileOpen(`${apiConstant.image}${item.driverfrontside}`)
               // setImagee([
@@ -374,16 +383,17 @@ const Drivers = ({ navigation }) => {
           >
             <Image
               style={{ height: 16, width: 16, alignSelf: "center" }}
-              tintColor={Colors.black}
+              tintColor={!item.driverfrontside ? Colors.gray : Colors.black}
               source={item.tenderConfirmation}
             />
           </TouchableOpacity>
           <TouchableOpacity
-           onPress={() => {
-            handleDownloadFile(`${apiConstant.image}${item.driverfrontside}`)
-            // downloadAndSaveFile(`${apiConstant.image}${item.driverfrontside}`)
-            // downloadAndSaveToGallery(`${apiConstant.image}${item.rulesandregulation}`)
-          }}
+            disabled={!item?.driverfrontside && true}
+            onPress={() => {
+              handleDownloadFile(`${apiConstant.image}${item.driverfrontside}`)
+              // downloadAndSaveFile(`${apiConstant.image}${item.driverfrontside}`)
+              // downloadAndSaveToGallery(`${apiConstant.image}${item.rulesandregulation}`)
+            }}
             style={{
               height: 30,
               width: 30,
@@ -391,7 +401,7 @@ const Drivers = ({ navigation }) => {
               borderRadius: 4,
               borderColor: Colors.border,
               justifyContent: "center",
-              backgroundColor: Colors.primary,
+              backgroundColor: !item.driverfrontside ? Colors.gray : Colors.primary,
             }}
           >
             <Image
@@ -426,16 +436,17 @@ const Drivers = ({ navigation }) => {
           <View>
             <Text style={styles.txt2}>DOT Medical Card</Text>
             <Text style={styles.txt1}>
-              Expiration Date: {data.dotmedicalexpiry?data.dotmedicalexpiry:'--'}
+              Expiration Date: {data.dotmedicalexpiry ? data.dotmedicalexpiry : '--'}
             </Text>
           </View>
           <TouchableOpacity
+            disabled={!item?.dotmedical && true}
             onPress={() => {
               handleFileOpen(`${apiConstant.image}${item.dotmedical}`)
               // setImagee([{ url: `${apiConstant.image}${item.dotmedical}` }])
               // setVisible(true);
             }}
-            
+
             style={{
               height: 30,
               width: 30,
@@ -446,20 +457,21 @@ const Drivers = ({ navigation }) => {
               position: "absolute",
               right: 35,
             }}
-            >
+          >
             <Image
               style={{ height: 16, width: 16, alignSelf: "center" }}
-              tintColor={Colors.black}
+              tintColor={!item.dotmedical ? Colors.gray : Colors.black}
               source={item.tenderConfirmation}
-              />
+            />
           </TouchableOpacity>
           <TouchableOpacity
-           onPress={() => {
-            
-            handleDownloadFile(`${apiConstant.image}${item.dotmedical}`)
-            // downloadAndSaveFile(`${apiConstant.image}${item.dotmedical}`)
-            // downloadAndSaveToGallery(`${apiConstant.image}${item.rulesandregulation}`)
-          }}
+            disabled={!item?.dotmedical && true}
+            onPress={() => {
+
+              handleDownloadFile(`${apiConstant.image}${item.dotmedical}`)
+              // downloadAndSaveFile(`${apiConstant.image}${item.dotmedical}`)
+              // downloadAndSaveToGallery(`${apiConstant.image}${item.rulesandregulation}`)
+            }}
             style={{
               height: 30,
               width: 30,
@@ -467,7 +479,7 @@ const Drivers = ({ navigation }) => {
               borderRadius: 4,
               borderColor: Colors.border,
               justifyContent: "center",
-              backgroundColor: Colors.primary,
+              backgroundColor: !item.dotmedical ? Colors.gray : Colors.primary,
             }}
           >
             <Image
@@ -481,10 +493,11 @@ const Drivers = ({ navigation }) => {
           <View>
             <Text style={styles.txt2}>Substance Participation</Text>
             <Text style={styles.txt1}>
-              Expiration Date: {data.substancesexpiry?data.substancesexpiry:'--'}
+              Expiration Date: {data.substancesexpiry ? data.substancesexpiry : '--'}
             </Text>
           </View>
           <TouchableOpacity
+            disabled={!item?.substances && true}
             onPress={() => {
               handleFileOpen(`${apiConstant.image}${item.substances}`)
               // setImagee([{ url: `${apiConstant.image}${item.substances}` }])
@@ -500,21 +513,22 @@ const Drivers = ({ navigation }) => {
               position: "absolute",
               right: 35,
             }}
-            >
+          >
             <Image
               style={{ height: 16, width: 16, alignSelf: "center" }}
-              tintColor={Colors.black}
+              tintColor={!item.substances ? Colors.gray : Colors.black}
               source={item.tenderConfirmation}
-              />
+            />
           </TouchableOpacity>
           <TouchableOpacity
-          onPress={() => {
-            handleDownloadFile(`${apiConstant.image}${item.substances}`)
-            // handleFileOpen(`${apiConstant.image}${item.substances}`)
-            
-            // downloadAndSaveFile(`${apiConstant.image}${item.substances}`)
-            // downloadAndSaveToGallery(`${apiConstant.image}${item.rulesandregulation}`)
-          }}
+            disabled={!item?.substances && true}
+            onPress={() => {
+              handleDownloadFile(`${apiConstant.image}${item.substances}`)
+              // handleFileOpen(`${apiConstant.image}${item.substances}`)
+
+              // downloadAndSaveFile(`${apiConstant.image}${item.substances}`)
+              // downloadAndSaveToGallery(`${apiConstant.image}${item.rulesandregulation}`)
+            }}
             style={{
               height: 30,
               width: 30,
@@ -522,7 +536,7 @@ const Drivers = ({ navigation }) => {
               borderRadius: 4,
               borderColor: Colors.border,
               justifyContent: "center",
-              backgroundColor: Colors.primary,
+              backgroundColor: !item.substances ? Colors.gray : Colors.primary,
             }}
           >
             <Image
@@ -651,21 +665,21 @@ const Drivers = ({ navigation }) => {
       Alert.alert("Permission Denied", "Cannot download file without permission");
       return;
     }
-  
+
     setLoading(true);
     const fileName = url.split("/").pop();
     const localFilePath =
       Platform.OS === "android"
         ? `${RNFS.DownloadDirectoryPath}/${fileName}` // Android download directory
         : `${RNFS.DocumentDirectoryPath}/${fileName}`; // iOS document directory
-  
+
     try {
       // Download the file
       const downloadResult = await RNFS.downloadFile({
         fromUrl: url,
         toFile: localFilePath,
       }).promise;
-  
+
       if (downloadResult.statusCode === 200) {
         Alert.alert("Success", "File downloaded successfully!");
         console.log("File saved to:", localFilePath);
@@ -679,99 +693,6 @@ const Drivers = ({ navigation }) => {
       setLoading(false);
     }
   };
-  // async function downloadAndSaveToGallery(imageUrl) {
-  //   const hasPermission = await requestStoragePermission();
-  //   if (!hasPermission) {
-  //     Alert.alert('Permission not granted');
-  //     return;
-  //   }
-
-  //   const fileName = imageUrl.split('/').pop();
-  //   const downloadDest = `${RNFS.DocumentDirectoryPath}/${fileName}`;
-
-  //   RNFS.downloadFile({
-  //     fromUrl: imageUrl,
-  //     toFile: downloadDest,
-  //   })
-  //     .promise.then(async res => {
-  //       console.log('File downloaded to:', downloadDest);
-  //       try {
-  //         await CameraRoll.save(downloadDest, { type: 'photo' });
-  //         Alert.alert('Image gallery માં successfully save થઇ ગઇ છે!');
-  //       } catch (error) {
-  //         Alert.alert('oops...! ' + error.message);
-  //       }
-  //     })
-  //     .catch(err => {
-  //       console.log('Error downloading file:', err);
-  //       Alert.alert('oops...!');
-  //     });
-  // }
-  // async function downloadAndSaveToGallery(imageUrl) {
-  //   const hasPermission = await requestStoragePermission();
-  //   if (!hasPermission) {
-  //     Alert.alert('Permission not granted');
-  //     return;
-  //   }
-
-  //   const fileName = imageUrl.split('/').pop();
-  //   const tempFilePath = `${RNFS.DocumentDirectoryPath}/${fileName}`;
-  //   const publicFilePath = `${RNFS.PicturesDirectoryPath}/${fileName}`; // Public directory
-
-  //   RNFS.downloadFile({
-  //     fromUrl: imageUrl,
-  //     toFile: tempFilePath,
-  //   })
-  //     .promise.then(async res => {
-  //       try {
-  //         await RNFS.moveFile(tempFilePath, publicFilePath); // Move file to public directory
-  //         await CameraRoll.save(publicFilePath, { type: 'auto' });
-  //         Alert.alert('Image saved to gallery successfully!');
-  //       } catch (error) {
-  //         Alert.alert('Failed to save image to gallery: ' + error.message);
-  //         console.log('Failed to save image to gallery: ' + error.message);
-  //       }
-  //     })
-  //     .catch(err => {
-  //       console.log('Error downloading file:', err);
-  //       Alert.alert('Failed to download file');
-  //     });
-  // }
-  // async function downloadAndSaveFile(imageUrl) {
-  //   const fileName = imageUrl.split('/').pop();
-  //   const downloadDest = `${RNFS.DocumentDirectoryPath}/${fileName}`;
-
-  //   try {
-  //     // Download the file
-  //     await RNFS.downloadFile({
-  //       fromUrl: imageUrl,
-  //       toFile: downloadDest,
-  //     }).promise;
-
-  //     console.log('File downloaded to:', downloadDest);
-
-  //     // For iOS, if you want to open the file
-  //     if (Platform.OS === 'ios') {
-  //       // Example: Open the file using a document viewer
-  //       // You might need to use a library like `react-native-doc-viewer` for opening PDFs
-  //       // import DocumentViewer from 'react-native-doc-viewer';
-  //       // DocumentViewer.openDoc([{ url: downloadDest, fileName: fileName }], (error, url) => {
-  //       //   if (error) {
-  //       //     console.log('Error opening document:', error);
-  //       //   }
-  //       // });
-  //       Alert.alert('File saved to documents directory.');
-  //     } else {
-  //       Alert.alert('File saved to documents directory.');
-
-
-  //     }
-  //   } catch (error) {
-  //     console.log('Failed to save file:', error);
-  //     Alert.alert('Failed to save file: ' + error.message);
-  //   }
-  // }
-
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
       <Header back title={"Driver"} />

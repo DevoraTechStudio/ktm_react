@@ -31,6 +31,7 @@ import apiConstant from "../api/apiConstant";
 import { getData } from "../utils/storeData";
 import Loader from "../componets/loder";
 import Vector from "../componets/vector";
+import axios from "axios";
 
 const { width } = Dimensions.get("window");
 
@@ -41,6 +42,8 @@ const Home = ({ }) => {
   const [pretrips, setpreTrips] = useState([]);
   const [loading, setLoding] = useState(true);
   const [driverdata, setDriverData] = useState("");
+  const [deliverisData, setdeliverisData] = useState('');
+  const [curruntData, setcurentData] = useState('');
   // const plannedTrips = [
   //   { id: 1, clientName: "Client Name" },
   //   { id: 2, TripDate: "Client Two" },
@@ -64,12 +67,12 @@ const Home = ({ }) => {
     };
     try {
       const res = await api.drivertrip(requestData);
-      console.log(
-        res.data,
-        "@@@@@@@@@@@@"
-        // requestData,
-        // apiConstant.drivertrip
-      );
+      // console.log(
+      //   res.data,
+      //   "@@@@@@@@@@@@"
+      //   // requestData,
+      //   // apiConstant.drivertrip
+      // );
       setLoding(false);
       if (res.data.success) {
         setTrips(res.data.drivertrips);
@@ -103,9 +106,70 @@ const Home = ({ }) => {
       console.log("err", err);
     }
   };
+  const handlegetdeliveriesApi = async () => {
+    setLoding(true);
+    const DriverData = await getData("DriverData");
+
+    const requestData = {
+      driverid: DriverData._id,
+      token: DriverData.verifytoken,
+    };
+    try {
+      setLoding(false);
+      const res = await axios.post(apiConstant.drivercompletetrip, requestData);
+      if (res.data.success) {
+        const driverTrips = res.data.drivertrips;
+
+        // Filter trips where tripstatus is "1"
+        const activeTrips = driverTrips.filter((trip) => trip.tripstatus != "1");
+
+        console.log('Number of trips with status "1":', activeTrips.length);
+        setdeliverisData(activeTrips.length);
+      } else {
+      }
+    } catch (err) {
+      setLoding(false);
+      console.log("error", err);
+
+      if (axios.isAxiosError(err)) {
+        Alert.alert("Please check your internet connection.");
+      } else {
+        Alert.alert("An unexpected error occurred.");
+      }
+    }
+  };
+  const drivercurentTripnApi = async () => {
+    const DriverData = await getData("DriverData");
+
+    const requestData = {
+      driverid: DriverData._id,
+      token: DriverData.verifytoken,
+    };
+    try {
+      const res = await axios.post(apiConstant.drivercurrenttrip, requestData);
+      console.log(DriverData, "@@@@@@@@@@@@");
+      if (res.data.success) {
+        setcurentData(res.data.drivertrips);
+        // setloding(false);
+        // navigation.navigate("DrawerScreen");
+        // await storeData("DriverData", res.data.driver);
+      } else {
+      }
+    } catch (err) {
+      console.log("error", err);
+
+      if (axios.isAxiosError(err)) {
+        Alert.alert("Please check your internet connection.");
+      } else {
+        Alert.alert("An unexpected error occurred.");
+      }
+    }
+  };
   useEffect(() => {
     drivertrip();
     driverpretrip();
+    handlegetdeliveriesApi();
+    drivercurentTripnApi();
   }, []);
 
   const progress = useSharedValue(0);
@@ -148,7 +212,7 @@ const Home = ({ }) => {
             <View
               style={{ flexDirection: "row", justifyContent: "space-between" }}
             >
-              <Text style={styles.eight}>0</Text>
+              <Text style={styles.eight}> {deliverisData ? deliverisData : 0} </Text>
               <Image source={IMAGES.right} style={{ height: 40, width: 40 }} />
             </View>
           </View>
@@ -186,7 +250,107 @@ const Home = ({ }) => {
           data={pretrips}
           ListEmptyComponent={() => {
             return (
-              <Vector discriprion={'There is no trip on your right now.'} titile={'No Current Trip Yet!'} />
+              // <Vector discriprion={'There is no trip on your right now.'} titile={'No Current Trip Yet!'} />
+              <FlatList
+                bounces={false}
+                data={curruntData}
+                ListEmptyComponent={() => {
+                  return (
+                    <Vector discriprion={'There is no trip on your right now.'} titile={'No Current Trip Yet!'} />
+                  );
+                }}
+                renderItem={({ item, index }) => {
+                  return (
+                    <View style={styles.jordancontainer}>
+                      <TouchableOpacity onPress={() => navigation.navigate("MapViewScreen", { item: item })} style={styles.jordan}>
+                        <Text style={styles.jordantext}>
+                          {item.clientname.clientname}
+                          {/* {trips.length > 0 ? trips[2]?.clientname : "No client name"}0 */}
+                        </Text>
+                        <Text style={styles.id}>{"#ktm" + item.uniquetripid}</Text>
+                        <View style={styles.encontainer}>
+                          <Text style={styles.entext}>
+                            {item.tripstatus == 0
+                              ? "Pending"
+                              : item.tripstatus == 1
+                                ? "En Route"
+                                : item.tripstatus == 2
+                                  ? "Deliverd"
+                                  : ""}
+                          </Text>
+                        </View>
+                        <FlatList
+                          data={item.stops}
+                          renderItem={({ item: dataaa, index: ind }) => {
+                            return (
+                              <View style={styles.lcontainer}>
+                                <Image
+                                  source={
+                                    ind === 0 || ind === item.stops.length - 1
+                                      ? IMAGES.roundlocation
+                                      : IMAGES.round
+                                  }
+                                  style={{ height: 20, width: 20 }}
+                                />
+                                <Text style={styles.littletext}>
+                                  {dataaa.stopadress}
+                                </Text>
+                              </View>
+                            );
+                          }}
+                          ItemSeparatorComponent={() => {
+                            return (
+                              <View>
+                                <Image
+                                  style={{
+                                    height: 22,
+                                    width: 15,
+                                    left: 2.5,
+                                    top: 5,
+                                  }}
+                                  tintColor={Colors.black}
+                                  source={IMAGES.arrow}
+                                />
+                              </View>
+                            );
+                          }}
+                        />
+
+                      </TouchableOpacity>
+                      <View style={{ paddingHorizontal: 20 }}>
+                        <View style={styles.pickupcontainer}>
+                          <Text style={styles.pickuptext}>Pick Up Date</Text>
+                          <Text style={styles.jun}>{item.tripstartdate}</Text>
+                        </View>
+                        <View style={styles.dropcontainer}>
+                          <Text style={styles.droptext}>Drop Date</Text>
+                          <Text style={styles.june}>{item.tripenddate}</Text>
+                        </View>
+                        <View style={{ marginTop: 20, }}>
+                          <TouchableOpacity
+                            onPress={() =>
+                              navigation.navigate("TripDetails", { item: item })
+                            }
+                            style={styles.messageButton}
+                          >
+                            <Text style={[styles.messageText, { alignSelf: 'center' }]}>Trip Details</Text>
+                          </TouchableOpacity>
+                          {/* <TouchableOpacity
+                          style={styles.callButton}
+                          onPress={() =>
+                            navigation.navigate("OdometerMiles", { item: item })
+                          }
+                        // onPress={() => navigation.navigate("OdometerMiles",{tripid:trips.length > 0 ? trips[2]._id : 1})}
+                        // onPress={() =>    navigation.navigate("MapViewScreen", { item: trips[2]})}
+                        >
+                          <Text style={styles.callText}>Start Trip</Text>
+                        </TouchableOpacity> */}
+                        </View>
+                      </View>
+                    </View>
+                  );
+                }}
+              />
             );
           }}
           renderItem={({ item, index }) => {

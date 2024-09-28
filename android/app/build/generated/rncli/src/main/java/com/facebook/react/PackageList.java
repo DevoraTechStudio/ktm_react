@@ -29,6 +29,8 @@ import com.vinzscam.reactnativefileviewer.RNFileViewerPackage;
 import com.rnfs.RNFSPackage;
 // react-native-gesture-handler
 import com.swmansion.gesturehandler.RNGestureHandlerPackage;
+// react-native-get-random-values
+import org.linusu.RNGetRandomValuesPackage;
 // react-native-image-picker
 import com.imagepicker.ImagePickerPackage;
 // react-native-loader-kit
@@ -99,6 +101,7 @@ public class PackageList {
       new RNFileViewerPackage(),
       new RNFSPackage(),
       new RNGestureHandlerPackage(),
+      new RNGetRandomValuesPackage(),
       new ImagePickerPackage(),
       new LoaderKitPackage(),
       new PagerViewPackage(),

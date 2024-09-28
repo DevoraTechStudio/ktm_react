@@ -291,7 +291,7 @@ const ProofDelivery = ({ navigation, route }) => {
     console.log('requestData', requestData);
 
     try {
-      setLoding(false);
+      // setLoding(false);
       const res = await api.proofofdelivery(requestData);
       // console.log("@@@@@@@@@@@@", requestData);
       console.log("@@@@@@@@@@@@", res.data);
@@ -324,7 +324,7 @@ const ProofDelivery = ({ navigation, route }) => {
           />
           <Input
             title={"Contact Name"}
-            placeholder="Enter Delivery Address"
+            placeholder="Enter Contact Name"
             value={formData.contactName}
             onChangeText={(text) => handleChange("contactName", text)}
             validation={"*"}
@@ -333,10 +333,10 @@ const ProofDelivery = ({ navigation, route }) => {
             iconSource={IMAGES.person}
           />
           <Input
-            title={"conatct Phone"}
-            placeholder="Enter Delivery Address"
+            title={"Conatct Phone"}
+            placeholder="Enter Conatct Phone"
             value={formData.contactPhone}
-            onChangeText={(text) => handleChange("contactPhone", text)}
+            onChangeText={(text) => handleChange("Conatct Phone", text)}
             validation={"*"}
             marginHorizontal={24}
             error={errors.contactPhone}
@@ -344,7 +344,7 @@ const ProofDelivery = ({ navigation, route }) => {
           />
           <Input
             title={"Contact Email"}
-            placeholder="Enter Delivery Address"
+            placeholder="Enter Contact Email"
             value={formData.contactEmail}
             onChangeText={(text) => handleChange("contactEmail", text)}
             validation={"*"}

@@ -211,7 +211,7 @@ const Documents = ({ route }) => {
           data={expenses}
           renderItem={renderExpenseItem}
           keyExtractor={(item, index) => index.toString()}
-          contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 20,}}
+          contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 20, }}
         />
         {/* <View style={{  }} /> */}
         {/* <Expense /> */}
@@ -378,7 +378,7 @@ const Documents = ({ route }) => {
                 title={"Price"}
                 placeholder="Enter Price"
                 marginHorizontal={1}
-                keyboardType={"number-pad"}
+              // keyboardType={"number-pad"}
               />
               <TouchableOpacity onPress={OpenGallery}>
                 <Image

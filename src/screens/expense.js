@@ -203,7 +203,7 @@ import SelectDropdown from "react-native-select-dropdown";
 import api from "../api/apiCall";
 import { getData } from "../utils/storeData";
 
-const Expense = ({ navigation }) => {
+const Expense = ({ navigation, route }) => {
   const { tripid } = route.params || {};
   const [expenses, setExpenses] = useState([]);
   const [isModalVisible, setModalVisible] = useState(true);

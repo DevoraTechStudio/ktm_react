@@ -579,6 +579,9 @@
       name=":@@:react-native-gesture-handler::release"
       project=":react-native-gesture-handler"/>
   <library
+      name=":@@:react-native-get-random-values::release"
+      project=":react-native-get-random-values"/>
+  <library
       name=":@@:react-native-image-picker::release"
       project=":react-native-image-picker"/>
   <library

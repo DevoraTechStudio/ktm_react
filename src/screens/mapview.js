@@ -26,7 +26,8 @@ import { widthPercentageToDP } from "react-native-responsive-screen";
 import Modal from "react-native-modal";
 import Header from "../componets/header";
 import Geolocation from "@react-native-community/geolocation";
-import { request, PERMISSIONS, RESULTS } from "react-native-permissions";
+import { check, request, PERMISSIONS, RESULTS } from "react-native-permissions";
+
 import api from "../api/apiCall";
 import apiConstant from "../api/apiConstant";
 import { getData } from "../utils/storeData";
@@ -38,8 +39,9 @@ MapboxGL.setAccessToken(accessToken);
 const Mapview = ({ navigation, route }) => {
   const { item } = route.params || {};
 
-  const [isModalVisible, setModalVisible] = useState(false);
+  const [Visible, setVisible] = useState(false);
   const [routee, setRoutee] = useState(null);
+  const [urlview, setUrlview] = useState("mapbox://styles/mapbox/outdoors-v12");
   const [loading, setLoading] = useState(true);
   const [currentStep, setCurrentStep] = useState(0);
   const [traveledRoute, setTraveledRoute] = useState(null);
@@ -57,7 +59,7 @@ const Mapview = ({ navigation, route }) => {
   const [show, setShow] = useState(true);
   // const [bikePosition, setBikePosition] = useState([37.7749, -122.4194]); // Example location
   const [closestStops, setClosestStops] = useState([]);
-  const GOOGLE_MAPS_API_KEY = 'AIzaSyBVCjdibPBQN8s0Iy06ITwgMvrRZZRLcog'; // Replace with your Google Maps API key
+  const GOOGLE_MAPS_API_KEY = "AIzaSyBVCjdibPBQN8s0Iy06ITwgMvrRZZRLcog"; // Replace with your Google Maps API key
 
   const getDistance = async (start, end) => {
     try {
@@ -65,21 +67,20 @@ const Mapview = ({ navigation, route }) => {
         `https://maps.googleapis.com/maps/api/distancematrix/json?units=metric&origins=${start.latitude},${start.longitude}&destinations=${end.latitude},${end.longitude}&mode=walking&key=${GOOGLE_MAPS_API_KEY}`
       );
 
-
       const element = response.data.rows[0].elements[0];
 
       if (element.status === "OK") {
         const distance = element.distance.value / 1000; // Distance in kilometers
         return distance;
       } else if (element.status === "ZERO_RESULTS") {
-        console.warn('No route found between the origin and destination.');
+        console.warn("No route found between the origin and destination.");
         return Infinity; // Return a high value to filter out this stop
       } else {
-        console.error('Error in distance calculation:', element.status);
+        console.error("Error in distance calculation:", element.status);
         return Infinity; // Return a high value in case of other errors
       }
     } catch (error) {
-      console.error('Error fetching distance from Google Maps:', error);
+      console.error("Error fetching distance from Google Maps:", error);
       return Infinity; // Return a high value in case of error
     }
   };
@@ -98,13 +99,18 @@ const Mapview = ({ navigation, route }) => {
         longitude: parseFloat(stop.longitude),
         distance: await getDistance(
           { latitude: bikePosition[0], longitude: bikePosition[1] },
-          { latitude: parseFloat(stop.latitude), longitude: parseFloat(stop.longitude) }
+          {
+            latitude: parseFloat(stop.latitude),
+            longitude: parseFloat(stop.longitude),
+          }
         ),
       }))
     );
 
     // Filter stops within the maximum distance
-    const filteredStops = distances.filter(stop => stop.distance <= maxDistance);
+    const filteredStops = distances.filter(
+      (stop) => stop.distance <= maxDistance
+    );
 
     setClosestStops(filteredStops);
   };
@@ -239,7 +245,7 @@ const Mapview = ({ navigation, route }) => {
       setStartCoordinate(startCoord);
       setEndCoordinate(endCoord);
       console.log(endCoord, "-----------> endCoord");
-      setBikePosition(startCoord);
+      // setBikePosition(startCoord);
       // Calculate estimated delivery time
       calculateDeliveryTime(startCoord, endCoord);
       // fetchRoute(startCoord, endCoord);
@@ -304,8 +310,25 @@ const Mapview = ({ navigation, route }) => {
   //   };
   //   requestPermissions();
   // }, []);
+  // const requestLocationPermissioniosssss = async () => {
+  //   try {
+  //     const result = await request(
+  //       Platform.OS === 'ios'
+  //         ? PERMISSIONS.IOS.LOCATION_WHEN_IN_USE
+  //         : PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION
+  //     );
 
+  //     if (result === RESULTS.GRANTED) {
+  //       console.log('Location permission granted');
+  //     } else {
+  //       console.log('Location permission denied');
+  //     }
+  //   } catch (error) {
+  //     console.error('Error requesting location permission:', error);
+  //   }
+  // };
   useEffect(() => {
+    // requestLocationPermissioniosssss();
     // Request location permission for Android
     const requestLocationPermission = async () => {
       if (Platform.OS === "android") {
@@ -553,7 +576,7 @@ const Mapview = ({ navigation, route }) => {
         Geolocation.clearWatch(watchId);
       }
     };
-  }, [steps]);
+  }, [steps, bikePosition]);
 
   const updateDriverLocation = async (longitude, latitude) => {
     console.log("longitude", longitude, latitude);
@@ -568,7 +591,7 @@ const Mapview = ({ navigation, route }) => {
     };
     try {
       const res = await api.driverlocation(requestData);
-      console.log("@@@@@@@@@@@@", requestData);
+      // console.log("@@@@@@@@@@@@", requestData);
       // setLoding(false)
       if (res.data.success) {
         console.log("successsssssssssss", res.data);
@@ -620,6 +643,28 @@ const Mapview = ({ navigation, route }) => {
         onPress={() => navigation.navigate("ProofDelivery", { item: item })}
         back
       />
+      <TouchableOpacity
+        onPress={() => setVisible(!Visible)}
+        style={{ position: "absolute", right: 24, top: 150, zIndex: 30 }}
+      >
+        <Image source={IMAGES.layer} style={{ height: 50, width: 50 }} />
+      </TouchableOpacity>
+      {Visible && (
+        <>
+          <TouchableOpacity
+            onPress={() => setUrlview("mapbox://styles/mapbox/outdoors-v12")}
+            style={{ position: "absolute", right: 24, top: 210, zIndex: 30 }}
+          >
+            <Image source={IMAGES.map} style={{ height: 50, width: 50 }} />
+          </TouchableOpacity>
+          <TouchableOpacity
+            onPress={() => setUrlview(MapboxGL.StyleURL.Satellite)}
+            style={{ position: "absolute", right: 24, top: 270, zIndex: 30 }}
+          >
+            <Image source={IMAGES.satelite} style={{ height: 50, width: 50 }} />
+          </TouchableOpacity>
+        </>
+      )}
       {/* <Button title="Find Closest Stops" onPress={handleFindClosestStops} /> */}
       {/* {closestStops.map(stop => (
         <Text key={stop._id}>
@@ -629,7 +674,8 @@ const Mapview = ({ navigation, route }) => {
       <View style={styles.container}>
         <MapboxGL.MapView
           style={styles.map}
-          styleURL="mapbox://styles/mapbox/outdoors-v12"
+          // styleURL={MapboxGL.StyleURL.Satellite}
+          styleURL={urlview}
         >
           <MapboxGL.Camera zoomLevel={14} centerCoordinate={startCoordinate} />
 
@@ -679,7 +725,7 @@ const Mapview = ({ navigation, route }) => {
               id="bikeIcon"
               style={{
                 iconImage: "bike",
-                iconSize: 0.3,
+                iconSize: 0.2,
               }}
             />
           </MapboxGL.ShapeSource>

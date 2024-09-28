@@ -534,7 +534,7 @@ const Delivery = ({ navigation }) => {
           <View style={styles.view}>
             <Text style={styles.txt1}>Tender Confirmation</Text>
             <TouchableOpacity
-              // disabled={!item.tenderimg && true}
+              disabled={item.tenderimg.length <= 0 && true}
               // onPress={() => setModalVisible1(true)}
               onPress={() => {
                 setSelectData(item.tenderimg);
@@ -554,11 +554,12 @@ const Delivery = ({ navigation }) => {
             >
               <Image
                 style={{ height: 16, width: 16, alignSelf: "center" }}
-                tintColor={Colors.black}
+                tintColor={item.tenderimg.length <= 0 ? Colors.gray : Colors.black}
                 source={IMAGES.eye}
               />
             </TouchableOpacity>
             <TouchableOpacity
+              disabled={item.tenderimg.length <= 0 && true}
               onPress={() => {
                 console.log("item.tenderimg", item.tenderimg);
 
@@ -578,7 +579,7 @@ const Delivery = ({ navigation }) => {
                 borderRadius: 4,
                 borderColor: Colors.border,
                 justifyContent: "center",
-                backgroundColor: Colors.primary,
+                backgroundColor: item.tenderimg.length <= 0 ? Colors.gray : Colors.primary,
               }}
             >
               <Image
@@ -591,7 +592,7 @@ const Delivery = ({ navigation }) => {
           <View style={styles.view}>
             <Text style={styles.txt1}>Proof of Delivery</Text>
             <TouchableOpacity
-              // disabled={!item.deliveryproof && true}
+              disabled={item.deliveryproof.length <= 0 && true}
               onPress={() => {
                 setSelectData(item.deliveryproof);
                 setModalVisible2(true);
@@ -612,11 +613,12 @@ const Delivery = ({ navigation }) => {
             >
               <Image
                 style={{ height: 16, width: 16, alignSelf: "center" }}
-                tintColor={Colors.black}
+                tintColor={item.deliveryproof.length <= 0 ? Colors.gray : Colors.black}
                 source={IMAGES.eye}
               />
             </TouchableOpacity>
             <TouchableOpacity
+              disabled={item.deliveryproof.length <= 0 && true}
               onPress={() => {
 
                 const tenderImages = item.deliveryproof.map(
@@ -633,7 +635,7 @@ const Delivery = ({ navigation }) => {
                 borderRadius: 4,
                 borderColor: Colors.border,
                 justifyContent: "center",
-                backgroundColor: Colors.primary,
+                backgroundColor: item.deliveryproof.length <= 0 ? Colors.gray : Colors.primary,
               }}
             >
               <Image
@@ -668,8 +670,10 @@ const Delivery = ({ navigation }) => {
           <View style={[styles.view, { borderBottomWidth: 0 }]}>
             <Text style={styles.txt1}>Lumper Fees Proof</Text>
             <TouchableOpacity
-              // disabled={!item.lumperfeephoto && true}
+              disabled={item.lumperfee.length <= 0 && true}
               onPress={() => {
+                // console.log('lumperfee',item.lumperfee.length);
+
                 setSelectData(item.lumperfee);
                 setModalVisible3(true);
                 // setImagee([
@@ -689,12 +693,13 @@ const Delivery = ({ navigation }) => {
             >
               <Image
                 style={{ height: 16, width: 16, alignSelf: "center" }}
-                tintColor={Colors.black}
-                // tintColor={!item.lumperfeephoto ? Colors.gray : Colors.black}
+                // tintColor={Colors.black}
+                tintColor={item.lumperfee.length <= 0 ? Colors.gray : Colors.black}
                 source={IMAGES.eye}
               />
             </TouchableOpacity>
             <TouchableOpacity
+              disabled={item.lumperfee.length <= 0 && true}
               onPress={() => {
 
                 const tenderImages = item.lumperfee.map(
@@ -711,7 +716,7 @@ const Delivery = ({ navigation }) => {
                 borderRadius: 4,
                 borderColor: Colors.border,
                 justifyContent: "center",
-                backgroundColor: Colors.primary,
+                backgroundColor: item.lumperfee.length <= 0 ? Colors.gray : Colors.primary,
               }}
             >
               <Image
@@ -786,9 +791,9 @@ const Delivery = ({ navigation }) => {
 
                     <TouchableOpacity
                       onPress={() =>
-                        handleFileOpen([
+                        handleFileOpen(
                           `${apiConstant.image}${item.tenderimg}`,
-                        ])
+                        )
                       }
                       style={{ alignSelf: "center", marginTop: 10 }}
                     >
@@ -994,7 +999,7 @@ const Delivery = ({ navigation }) => {
     try {
       setloding(false);
       const res = await axios.post(apiConstant.drivercompletetrip, requestData);
-      // console.log(res.data, "@handlegetdeliveriesApi", requestData);
+      // console.log(res.data.drivertrips, "@handlegetdeliveriesApi");
       if (res.data.success) {
         // console.log("handlegetdeliveriesApi", DriverData._id);
         setdeliverisData(res.data);

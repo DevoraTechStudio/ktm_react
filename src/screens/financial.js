@@ -1,4 +1,5 @@
 import {
+  FlatList,
   Image,
   SafeAreaView,
   ScrollView,
@@ -6,29 +7,140 @@ import {
   Text,
   View,
 } from "react-native";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Colors } from "../constant/colors";
 import Header from "../componets/header";
 import { IMAGES } from "../constant/images";
 import { Medium, Regular } from "../constant/styles";
 import { PieChart } from "react-native-gifted-charts";
+import { getData } from "../utils/storeData";
+import api from "../api/apiCall";
+import apiConstant from "../api/apiConstant";
+import axios from "axios";
+import { widthPercentageToDP } from "react-native-responsive-screen";
+import Loader from "../componets/loder";
 
 const Financial = () => {
-  const options = [
-    { id: 1, name: "Ruan", color: "#5891AD" },
-    { id: 2, name: "Allen Lund", color: "#FF6F31" },
-    { id: 3, name: "TQL", color: "#004561" },
-    { id: 4, name: "Other", color: "#1C7685" },
-  ];
-  const pieData = [
-    { value: 54, color: "#5891AD", text: "20%" },
-    { value: 80, color: "#FF6F31", text: "25%" },
-    { value: 60, color: "#004561", text: "5%" },
-    { value: 50, color: "#1C7685", text: "2%" },
-  ];
+  const [loading, setLoding] = useState(true);
+  const [data, setData] = useState("");
+  const [cpmplatedata, setcomplateData] = useState([]);
+
+
+  const financialdeshboard = async () => {
+    setLoding(true)
+    const DriverData = await getData("DriverData");
+    // console.log("DriverData", DriverData);
+
+    const requestData = {
+      driverid: DriverData._id,
+      token: DriverData.verifytoken,
+    };
+    try {
+      const res = await api.financial(requestData);
+
+
+      if (res.data.success) {
+        console.log("resresresres", res.data);
+        setData(res.data);
+        setLoding(false);
+        // setTrips(res.data.drivertrips);
+      } else {
+        setLoding(false);
+      }
+    } catch (err) {
+      console.log("error", err);
+    }
+  };
+  const drivercompletetrip = async () => {
+    // setLoding(true);
+    const DriverData = await getData("DriverData");
+
+    const requestData = {
+      driverid: DriverData._id,
+      token: DriverData.verifytoken,
+    };
+    try {
+
+      const res = await axios.post(apiConstant.drivercompletetrip, requestData);
+      console.log(res.data.drivertrips[0], "@handlegetdeliveriesApi");
+      if (res.data.success) {
+        const driverTrips = res.data.drivertrips;
+        const activeTrips = driverTrips.filter((trip) => trip.tripstatus != "1");
+        // console.log("handlegetdeliveriesApi", res.data);
+        setcomplateData(activeTrips);
+        // setLoding(false);
+      } else {
+      }
+    } catch (err) {
+      // setLoding(false);
+      console.log("error", err);
+
+      if (axios.isAxiosError(err)) {
+        Alert.alert("Please check your internet connection.");
+      } else {
+        Alert.alert("An unexpected error occurred.");
+      }
+    }
+  };
+  const totalRate =
+    data?.tripsclient?.reduce(
+      (total, client) => total + client.totalProductRate,
+      0
+    ) || 0;
+  // const dataaaaaa = {
+  //   success: true,
+  //   message: "Successfully found trips",
+  //   tripsclient: [
+  //     {
+  //       clientName: "ktm1",
+  //       clientcolor: "red",
+  //       totalProductRate: 451,
+  //     },
+  //     {
+  //       clientName: "ktm2dsvs",
+  //       clientcolor: "yellow",
+  //       totalProductRate: 400,
+  //     },
+  //     {
+  //       clientName: "ktm3",
+  //       clientcolor: "green",
+  //       totalProductRate: 101,
+  //     },
+  //     {
+  //       clientName: "ktm4qwdf",
+  //       clientcolor: "#5685d2",
+  //       totalProductRate: 198,
+  //     },
+  //     {
+  //       clientName: "ktm3",
+  //       clientcolor: "green",
+  //       totalProductRate: 101,
+  //     },
+  //     {
+  //       clientName: "ktm4",
+  //       clientcolor: "#5685d2",
+  //       totalProductRate: 198,
+  //     },
+  //   ],
+  //   MilesDriven: 0.6561677760000001,
+  //   AverageRate: 1524.0004714891697,
+  // };
+  const pieDataaaaaaa =
+    data?.tripsclient?.map((client) => ({
+      value: client.totalProductRate,
+      color: client.clientcolor,
+      text: `${((client.totalProductRate / totalRate) * 100).toFixed(2)}%`,
+      clientName: client.clientName,
+    })) || [];
+  useEffect(() => {
+    financialdeshboard();
+    drivercompletetrip();
+  }, []);
+
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
       <ScrollView>
+        {loading && <Loader />}
         <Header back title={"Financial Dashboard"} />
         <View style={styles.earningContainer}>
           <Text style={styles.earningText}>Total Earning</Text>
@@ -46,12 +158,13 @@ const Financial = () => {
 
         <View style={styles.statContainer}>
           <Text style={styles.statTitle}>Miles Driven</Text>
-          <Text style={styles.statValue}>6,434mi</Text>
+          <Text style={styles.statValue}>{Math.round(data.MilesDriven)}mi
+          </Text>
         </View>
 
         <View style={styles.statContainer}>
           <Text style={styles.statTitle}>Average Rate</Text>
-          <Text style={styles.statValue}>$3.34/mi</Text>
+          <Text style={styles.statValue}>${Math.round(data.AverageRate)}/mi </Text>
         </View>
 
         <View style={styles.statContainer}>
@@ -74,33 +187,37 @@ const Financial = () => {
               textSize={14}
               // showTextBackground
               textBackgroundRadius={20}
-              data={pieData}
+              data={pieDataaaaaaa}
             />
           </View>
           {/* <Image style={styles.graphImage} source={IMAGES.graph} /> */}
 
           <View style={styles.optionsContainer}>
-            {options.map((option) => (
-              <View style={{ flexDirection: "row" }}>
-                <View
-                  key={option.id}
-                  style={[styles.option, { borderColor: option.color }]}
-                >
-                  <View
-                    style={[styles.dot, { backgroundColor: option.color }]}
-                  />
+            <FlatList
+              data={pieDataaaaaaa}
+              numColumns={3}
+              contentContainerStyle={{}}
+              // keyExtractor={(item) => item.id.toString()} // Ensure the id is a string
+              renderItem={({ item }) => (
+                <View style={{ flexDirection: "row", marginTop: 10, marginHorizontal: 10 }}>
+                  <View style={[styles.option, { borderColor: item.color }]}>
+                    <View style={[styles.dot, { backgroundColor: item.color }]} />
+                  </View>
+                  <Text style={styles.optionText}>{item.clientName}</Text>
                 </View>
-                <Text style={styles.optionText}>{option.name}</Text>
-              </View>
-            ))}
+              )}
+            />
+
+
           </View>
         </View>
         <View style={{ marginHorizontal: 24, marginTop: 24, marginBottom: 50 }}>
           <Text
             style={{ fontSize: 15, fontFamily: Medium, color: Colors.black }}
           >
-            By Trip
+            Complete Trip
           </Text>
+
           <View
             style={{
               borderWidth: 1,
@@ -111,247 +228,97 @@ const Financial = () => {
               paddingBottom: 30,
             }}
           >
-            <View
-              style={{
-                flexDirection: "row",
-                justifyContent: "space-between",
-                alignItems: "center",
+            <FlatList data={cpmplatedata}
+
+              ItemSeparatorComponent={() => {
+                return (
+                  <View style={{ height: 1, backgroundColor: Colors.gray2, marginTop: 15 }} />
+                );
               }}
-            >
-              <View>
-                <Text
-                  style={{
-                    fontFamily: Medium,
-                    fontSize: 15,
-                    color: Colors.black,
-                    marginTop: 15,
-                  }}
-                >
-                  65489513
-                </Text>
-                <Text
-                  style={{
-                    fontFamily: Medium,
-                    fontSize: 13,
-                    color: Colors.gray7,
-                    marginTop: 5,
-                  }}
-                >
-                  Allen Lund
-                </Text>
-              </View>
-              <Text
-                style={{
-                  fontFamily: Medium,
-                  fontSize: 15,
-                  color: Colors.black,
-                }}
-              >
-                $1,304.00
-              </Text>
-            </View>
-            <View
-              style={{
-                flexDirection: "row",
-                marginTop: 8,
-                borderBottomWidth: 1,
-                paddingBottom: 15,
-                borderBlockColor: Colors.border,
-              }}
-            >
-              <Image
-                style={{ height: 20, width: 20 }}
-                tintColor={Colors.roundblue}
-                source={IMAGES.round}
-              />
-              <Text
-                style={{
-                  fontFamily: Medium,
-                  fontSize: 13,
-                  paddingLeft: 10,
-                  color: Colors.black,
-                }}
-              >
-                Chicago, IL
-              </Text>
-              <Image
-                style={[styles.arrow, { transform: [{ rotate: "270deg" }] }]}
-                source={IMAGES.arrow}
-                tintColor={Colors.black}
-              />
-              <Image
-                style={{ height: 20, width: 20, marginLeft: 10 }}
-                source={IMAGES.round}
-              />
-              <Text
-                style={{
-                  fontFamily: Medium,
-                  fontSize: 13,
-                  paddingLeft: 10,
-                  color: Colors.black,
-                }}
-              >
-                Austin, TX
-              </Text>
-            </View>
-            <View
-              style={{
-                flexDirection: "row",
-                justifyContent: "space-between",
-                alignItems: "center",
-              }}
-            >
-              <View>
-                <Text
-                  style={{
-                    fontFamily: Medium,
-                    fontSize: 15,
-                    color: Colors.black,
-                    marginTop: 15,
-                  }}
-                >
-                  R383392
-                </Text>
-                <Text
-                  style={{
-                    fontFamily: Medium,
-                    fontSize: 13,
-                    color: Colors.gray7,
-                    marginTop: 5,
-                  }}
-                >
-                  Ruan
-                </Text>
-              </View>
-              <Text
-                style={{
-                  fontFamily: Medium,
-                  fontSize: 15,
-                  color: Colors.black,
-                }}
-              >
-                $850.00
-              </Text>
-            </View>
-            <View
-              style={{
-                flexDirection: "row",
-                marginTop: 8,
-                borderBottomWidth: 1,
-                paddingBottom: 15,
-                borderBlockColor: Colors.border,
-              }}
-            >
-              <Image
-                style={{ height: 20, width: 20 }}
-                tintColor={Colors.roundblue}
-                source={IMAGES.round}
-              />
-              <Text
-                style={{
-                  fontFamily: Medium,
-                  fontSize: 13,
-                  paddingLeft: 10,
-                  color: Colors.black,
-                }}
-              >
-                Miami, FL
-              </Text>
-              <Image
-                style={[styles.arrow, { transform: [{ rotate: "270deg" }] }]}
-                source={IMAGES.arrow}
-                tintColor={Colors.black}
-              />
-              <Image
-                style={{ height: 20, width: 20, marginLeft: 10 }}
-                source={IMAGES.round}
-              />
-              <Text
-                style={{
-                  fontFamily: Medium,
-                  fontSize: 13,
-                  paddingLeft: 10,
-                  color: Colors.black,
-                }}
-              >
-                Des Moines, IA
-              </Text>
-            </View>
-            <View
-              style={{
-                flexDirection: "row",
-                justifyContent: "space-between",
-                alignItems: "center",
-              }}
-            >
-              <View>
-                <Text
-                  style={{
-                    fontFamily: Medium,
-                    fontSize: 15,
-                    color: Colors.black,
-                    marginTop: 15,
-                  }}
-                >
-                  0038483
-                </Text>
-                <Text
-                  style={{
-                    fontFamily: Medium,
-                    fontSize: 13,
-                    color: Colors.gray7,
-                    marginTop: 5,
-                  }}
-                >
-                  TQL
-                </Text>
-              </View>
-              <Text
-                style={{
-                  fontFamily: Medium,
-                  fontSize: 15,
-                  color: Colors.black,
-                }}
-              >
-                $850.00
-              </Text>
-            </View>
-            <View style={{ flexDirection: "row", marginTop: 8 }}>
-              <Image
-                style={{ height: 20, width: 20 }}
-                tintColor={Colors.roundblue}
-                source={IMAGES.round}
-              />
-              <Text
-                style={{
-                  fontFamily: Medium,
-                  fontSize: 13,
-                  paddingLeft: 10,
-                  color: Colors.black,
-                }}
-              >
-                Dubuque, IA
-              </Text>
-              <Image
-                style={[styles.arrow, { transform: [{ rotate: "270deg" }] }]}
-                source={IMAGES.arrow}
-                tintColor={Colors.black}
-              />
-              <Image
-                style={{ height: 20, width: 20, marginLeft: 10 }}
-                source={IMAGES.round}
-              />
-              <Text
-                style={{
-                  fontFamily: Medium,
-                  fontSize: 13,
-                  paddingLeft: 10,
-                  color: Colors.black,
-                }}
-              >
-                Cambridge, Ma
-              </Text>
-            </View>
+              renderItem={({ item, index }) => {
+                return (
+                  <>
+                    <View
+                      style={{
+                        flexDirection: "row",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                      }}
+                    >
+                      <View>
+                        <Text
+                          style={{
+                            fontFamily: Medium,
+                            fontSize: 15,
+                            color: Colors.black,
+                            marginTop: 15,
+                          }}
+                        >
+                          #ktm{item.uniquetripid}
+                        </Text>
+                        <Text
+                          style={{
+                            fontFamily: Medium,
+                            fontSize: 13,
+                            color: Colors.gray7,
+                            marginTop: 5,
+                          }}
+                        >
+                          {item.clientname.clientname}
+                        </Text>
+                      </View>
+                      <Text
+                        style={{
+                          fontFamily: Medium,
+                          fontSize: 15,
+                          color: Colors.black,
+                        }}
+                      >
+                        ${item.productrate}
+                      </Text>
+                    </View>
+                    <FlatList
+                      data={item.stops}
+                      renderItem={({ item: dataaa, index: ind }) => {
+                        return (
+                          <View style={styles.lcontainer}>
+                            <Image
+                              source={
+                                ind === 0 || ind === item.stops.length - 1
+                                  ? IMAGES.roundlocation
+                                  : IMAGES.round
+                              }
+                              style={{ height: 20, width: 20 }}
+                            />
+                            <Text style={styles.littletext}>
+                              {dataaa.stopadress}
+                            </Text>
+                          </View>
+                        );
+                      }}
+                      ItemSeparatorComponent={() => {
+                        return (
+                          <View>
+                            <Image
+                              style={{
+                                height: 22,
+                                width: 15,
+                                left: 2.5,
+                                top: 5,
+                              }}
+                              tintColor={Colors.black}
+                              source={IMAGES.arrow}
+                            />
+                          </View>
+                        );
+                      }}
+                    />
+
+                  </>
+                )
+              }} />
+
+
           </View>
         </View>
       </ScrollView>
@@ -459,11 +426,12 @@ const styles = StyleSheet.create({
     alignSelf: "center",
   },
   optionsContainer: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginHorizontal: 20,
+    // flexDirection: "row",
+    // justifyContent: "space-between",
+    // marginHorizontal: 20,
     marginTop: 24,
     // padding:10
+    alignSelf: 'center'
   },
   option: {
     flexDirection: "row",
@@ -490,4 +458,16 @@ const styles = StyleSheet.create({
     // marginRight:10
   },
   arrow: { width: 10, height: 18, marginLeft: 10 },
+  lcontainer: {
+    flexDirection: "row",
+    marginTop: 10,
+    alignItems: "center",
+  },
+  littletext: {
+    fontSize: 13,
+    fontFamily: Medium,
+    color: Colors.black,
+    paddingLeft: 10,
+    width: widthPercentageToDP(72),
+  },
 });

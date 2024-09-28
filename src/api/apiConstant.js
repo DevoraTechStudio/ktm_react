@@ -16,4 +16,7 @@ module.exports = {
     chat: `${baseURL}chat`,
     leave: `${baseURL}leave`,
     chatlist: `${baseURL}chatlist`,
+    financial: `${baseURL}financial`,
+    confirmemail: `${baseURL}confirmemail`,
+    createnewpassword: `${baseURL}createnewpassword`,
 }

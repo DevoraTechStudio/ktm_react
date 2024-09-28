@@ -1,5 +1,5 @@
 
-import { Dimensions, Image, KeyboardAvoidingView, StatusBar, StyleSheet, Text, View, Platform, ScrollView, TouchableOpacity } from 'react-native';
+import { Dimensions, Image, KeyboardAvoidingView, StatusBar, StyleSheet, Text, View, Platform, ScrollView, TouchableOpacity, Alert } from 'react-native';
 import React, { useState } from 'react';
 import { IMAGES } from '../constant/images';
 import { Medium, bottamText, dis, title } from '../constant/styles';
@@ -9,13 +9,16 @@ import Input from '../componets/input';
 import CustomButton from '../componets/button';
 import { widthPercentageToDP } from 'react-native-responsive-screen';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
+import apiConstant from '../api/apiConstant';
+import axios from 'axios';
+import Loader from '../componets/loder';
 
 const { width, height } = Dimensions.get('window');
 
 const EmailVerification = ({ navigation }) => {
-      const [email, setEmail] = useState("");
+    const [email, setEmail] = useState("");
     const [emailError, setEmailError] = useState("");
-
+    const [loding, setloding] = useState(false);
     const validateEmail = (email) => {
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         return emailPattern.test(email);
@@ -26,8 +29,38 @@ const EmailVerification = ({ navigation }) => {
             setEmailError("Please enter a valid email address.");
         } else {
             setEmailError("");
-            navigation.navigate("Password",{mail:email});
+            handleemailnApi();
         }
+    };
+
+
+    const handleemailnApi = async () => {
+        setloding(true);
+        const requestData = { email: email };
+        axios({
+            method: "post",
+            url: apiConstant.confirmemail,
+            data: requestData,
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+            },
+        })
+            .then((res) => {
+                console.log("loginnnnn", res.data.success);
+                setloding(false);
+                if (res.data.success) {
+                    console.log("successssssss");
+                    navigation.navigate("Password", { mail: email });
+                } else {
+                    console.log("loginfalsennnn");
+                    setloding(false);
+                    Alert.alert(res.data.message);
+                }
+            })
+            .catch((err) => {
+                setloding(false);
+                console.log("errorrrrrr", err);
+            });
     };
     return (
         <View style={{ flex: 1, backgroundColor: Colors.white }}>
@@ -37,15 +70,16 @@ const EmailVerification = ({ navigation }) => {
                 behavior={Platform.OS === 'ios' && 'padding'} 
                 // keyboardVerticalOffset={Platform.OS === 'ios' ? 64 : 0}
             > */}
-             <KeyboardAwareScrollView
-        bounces={false}
-        // enableOnAndroid
-        extraScrollHeight={40}
-        keyboardShouldPersistTaps="handled"
-        style={styles.subContainer}
-        contentContainerStyle={styles.scrollContent}
-        showsVerticalScrollIndicator={false}
-      >
+            {loding && <Loader />}
+            <KeyboardAwareScrollView
+                bounces={false}
+                // enableOnAndroid
+                extraScrollHeight={40}
+                keyboardShouldPersistTaps="handled"
+                style={styles.subContainer}
+                contentContainerStyle={styles.scrollContent}
+                showsVerticalScrollIndicator={false}
+            >
                 <TouchableOpacity
                     onPress={() => navigation.goBack()}
                     style={{
@@ -58,8 +92,8 @@ const EmailVerification = ({ navigation }) => {
                         width: 35,
                         justifyContent: "center",
                         alignItems: "center",
-                        backgroundColor:Colors.white,
-                         zIndex: 30, top: 45
+                        backgroundColor: Colors.white,
+                        zIndex: 30, top: 60
                     }}
                 >
                     <Image
@@ -90,8 +124,8 @@ const EmailVerification = ({ navigation }) => {
                     <CustomButton onPress={handleSendOtp} title={'Continue'} width={widthPercentageToDP('85')} />
                 </View>
                 <Text style={bottamText}>Kathmandu Logistics LLC Copyright</Text>
-                </KeyboardAwareScrollView>
-                {/* </ScrollView> */}
+            </KeyboardAwareScrollView>
+            {/* </ScrollView> */}
             {/* </KeyboardAvoidingView> */}
         </View>
     );
@@ -108,9 +142,9 @@ const styles = StyleSheet.create({
     }, subContainer: {
         flex: 1,
         // paddingHorizontal: 16,
-      },
-      scrollContent: {
+    },
+    scrollContent: {
         flexGrow: 1,
         // justifyContent: 'center',
-      },
+    },
 })

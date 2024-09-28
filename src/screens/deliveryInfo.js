@@ -14,13 +14,15 @@ import Modal from 'react-native-modal';
 const accessToken = 'pk.eyJ1IjoiYWtpYmx1ZTEyMyIsImEiOiJjbHhiemk0NGkwMTc0MmlwdXEzOGE3d2p2In0.h73V6sBZX27GhzZKct8UJQ';
 MapboxGL.setAccessToken(accessToken);
 
-const DeliveryInfo = ({ navigation,route }) => {
+const DeliveryInfo = ({ navigation, route }) => {
   const { itemData } = route.params;
-  // console.log('=-=-=-=-==--',itemData.stops[0].latitude);
-  // console.log('=-=-=-=-==--',itemData.stops[0].longitude);
-  
-  const startCoordinate = [72.831062, 21.229244];
-  const endCoordinate = [72.884964, 21.243111];
+  // const startCoordinate = [itemData.stops[0].longitude, itemData.stops[0].latitude];
+  // const endCoordinate = [itemData.stops[itemData.stops.length - 1].longitude, itemData.stops[itemData.stops.length - 1].latitude];
+
+  // console.log('Start Coordinate:', startCoordinate);
+  // console.log('End Coordinate:', endCoordinate);
+
+
   const [isModalVisible, setModalVisible] = useState(false);
   const [routee, setRoutee] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -29,13 +31,21 @@ const DeliveryInfo = ({ navigation,route }) => {
   const [currentStep, setCurrentStep] = useState(0);
   const [traveledRoute, setTraveledRoute] = useState(null);
   const [intervalId, setIntervalId] = useState(null);
-
+  const [startCoordinate, setStartCoordinate] = useState([itemData.stops[0].longitude, itemData.stops[0].latitude]);
+  const [endCoordinate, setEndCoordinate] = useState([itemData.stops[itemData.stops.length - 1].longitude, itemData.stops[itemData.stops.length - 1].latitude]);
   useEffect(() => {
     const fetchRoute = async () => {
       try {
         const response = await axios.get(
-          `https://api.mapbox.com/directions/v5/mapbox/driving/${startCoordinate.join(',')};${endCoordinate.join(',')}?geometries=geojson&access_token=${accessToken}`
+          `https://api.mapbox.com/directions/v5/mapbox/driving/${startCoordinate.join(
+            ","
+          )};${endCoordinate.join(
+            ","
+          )}?geometries=geojson&access_token=${accessToken}`
         );
+        // const response = await axios.get(
+        //   `https://api.mapbox.com/directions/v5/mapbox/driving/${startCoordinate.join(',')};${endCoordinate.join(',')}?geometries=geojson&access_token=${accessToken}`
+        // );
         const routeData = response.data.routes[0].geometry;
         const routeGeoJSON = {
           type: 'FeatureCollection',
@@ -57,7 +67,83 @@ const DeliveryInfo = ({ navigation,route }) => {
 
     fetchRoute();
   }, []);
+  useEffect(() => {
+    if (itemData) {
+      const startCoord = [
+        parseFloat(itemData.stops[0].longitude),
+        parseFloat(itemData.stops[0].latitude),
+      ];
+      // const endCoord = [
+      //   parseFloat(item.stops[1].longitude),
+      //   parseFloat(item.stops[1].latitude),
+      // ];
+      const endCoord = [
+        parseFloat(itemData.stops[itemData.stops.length - 1].longitude),
+        parseFloat(itemData.stops[itemData.stops.length - 1].latitude),
+      ];
+      const waypoints = itemData.stops
+        .slice(1, -1)
+        .map((stop) => [parseFloat(stop.longitude), parseFloat(stop.latitude)]);
 
+      setStartCoordinate(startCoord);
+      setEndCoordinate(endCoord);
+      console.log(endCoord, "-----------> endCoord");
+      setBikePosition(endCoord);
+      // Calculate estimated delivery time
+      // calculateDeliveryTime(startCoord, endCoord);
+      // fetchRoute(startCoord, endCoord);
+      // // setCheckpoints(item.stops.map(stop => [parseFloat(stop.longitude), parseFloat(stop.latitude)]));
+      fetchRoute(startCoord, endCoord, waypoints);
+      // setCheckpoints(
+      //   itemData.stops.map((stop) => [
+      //     parseFloat(stop.longitude),
+      //     parseFloat(stop.latitude),
+      //   ])
+      // );
+    }
+  }, [itemData]);
+  const fetchRoute = async (startCoord, endCoord, waypoints) => {
+    try {
+      // Ensure that start, end, and waypoints are correctly formatted as strings
+      const startString = startCoord.join(",");
+      const endString = endCoord.join(",");
+      const waypointsString = waypoints
+        .map((coord) => coord.join(","))
+        .join(";");
+
+      // Construct the full coordinate string for the API request
+      const coordinatesString = [startString, waypointsString, endString]
+        .filter(Boolean)
+        .join(";");
+
+      // Log the coordinates string to verify
+      console.log("Coordinates String for API:", coordinatesString);
+
+      const response = await axios.get(
+        `https://api.mapbox.com/directions/v5/mapbox/driving/${coordinatesString}?geometries=geojson&access_token=${accessToken}`
+      );
+
+      const routeData = response.data.routes[0]?.geometry;
+
+      if (routeData) {
+        setRoutee({
+          type: "FeatureCollection",
+          features: [
+            {
+              type: "Feature",
+              geometry: routeData,
+            },
+          ],
+        });
+      } else {
+        console.error("No route found.");
+      }
+    } catch (error) {
+      console.error("Error fetching route:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
   // useEffect(() => {
   //   const id = setInterval(() => {
   //     try {
@@ -72,48 +158,6 @@ const DeliveryInfo = ({ navigation,route }) => {
   //   return () => clearInterval(id); // Clean up interval on component unmount
   // }, [currentStep, steps]);
 
-  const moveBike = () => {
-    if (currentStep < steps.length - 1) {
-      const nextStep = currentStep + 1;
-      setCurrentStep(nextStep);
-      setBikePosition(steps[nextStep]);
-
-      // Create traveled route
-      const traveledCoordinates = steps.slice(0, nextStep + 1);
-      const traveledGeoJSON = {
-        type: 'FeatureCollection',
-        features: [
-          {
-            type: 'Feature',
-            geometry: {
-              type: 'LineString',
-              coordinates: traveledCoordinates,
-            },
-          },
-        ],
-      };
-      setTraveledRoute(traveledGeoJSON);
-
-      // Update remaining route
-      const remainingCoordinates = steps.slice(nextStep);
-      const remainingGeoJSON = {
-        type: 'FeatureCollection',
-        features: [
-          {
-            type: 'Feature',
-            geometry: {
-              type: 'LineString',
-              coordinates: remainingCoordinates,
-            },
-          },
-        ],
-      };
-      // setRoute(remainingGeoJSON);
-    } else {
-      // console.log('Bike has reached the end of the route');
-      // clearInterval(intervalId);
-    }
-  };
 
   if (loading) {
     return (
@@ -142,6 +186,24 @@ const DeliveryInfo = ({ navigation,route }) => {
                 />
               </MapboxGL.ShapeSource>
             )}
+            {itemData.stops.map((stop, index) => (
+              index < itemData.stops.length - 1 && ( // Check if it's not the last index
+                <MapboxGL.MarkerView
+                  key={index}
+                  coordinate={[
+                    parseFloat(stop.longitude),
+                    parseFloat(stop.latitude),
+                  ]}
+                >
+                  <View>
+                    <Image
+                      source={IMAGES.location3} // Customize this image according to your design
+                      style={{ height: 30, width: 30 }}
+                    />
+                  </View>
+                </MapboxGL.MarkerView>
+              )
+            ))}
 
             {routee && (
               <MapboxGL.ShapeSource id="routeSource" shape={routee}>
@@ -171,7 +233,7 @@ const DeliveryInfo = ({ navigation,route }) => {
                 id="bikeIcon"
                 style={{
                   iconImage: 'bike',
-                  iconSize: 0.3,
+                  iconSize: 0.2,
                 }}
               />
             </MapboxGL.Animated.ShapeSource>

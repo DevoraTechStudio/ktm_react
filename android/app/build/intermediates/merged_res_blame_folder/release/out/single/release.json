@@ -152,6 +152,10 @@
         "source": "com.ktm.app-main-47:/mipmap-xhdpi/ic_launcher_foreground.png"
     },
     {
+        "merged": "com.ktm.app-merged_res-46:/drawable-mdpi_src_assets_images_pin.png.flat",
+        "source": "com.ktm.app-res-41:/drawable-mdpi/src_assets_images_pin.png"
+    },
+    {
         "merged": "com.ktm.app-merged_res-46:/drawable-mdpi_src_assets_images_search.png.flat",
         "source": "com.ktm.app-res-41:/drawable-mdpi/src_assets_images_search.png"
     },
@@ -336,6 +340,10 @@
         "source": "com.ktm.app-res-41:/drawable-mdpi/src_assets_images_map.png"
     },
     {
+        "merged": "com.ktm.app-merged_res-46:/drawable-mdpi_src_assets_images_satelite.png.flat",
+        "source": "com.ktm.app-res-41:/drawable-mdpi/src_assets_images_satelite.png"
+    },
+    {
         "merged": "com.ktm.app-merged_res-46:/drawable-mdpi_src_assets_images_home2.png.flat",
         "source": "com.ktm.app-res-41:/drawable-mdpi/src_assets_images_home2.png"
     },
@@ -414,6 +422,10 @@
     {
         "merged": "com.ktm.app-merged_res-46:/drawable-mdpi_src_assets_images_share.png.flat",
         "source": "com.ktm.app-res-41:/drawable-mdpi/src_assets_images_share.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-46:/drawable-mdpi_src_assets_images_nochat.png.flat",
+        "source": "com.ktm.app-res-41:/drawable-mdpi/src_assets_images_nochat.png"
     },
     {
         "merged": "com.ktm.app-merged_res-46:/drawable-mdpi_node_modules_reactnavigation_drawer_src_views_assets_toggledrawericon.png.flat",
@@ -522,6 +534,10 @@
     {
         "merged": "com.ktm.app-merged_res-46:/drawable-mdpi_src_assets_images_leftarrow.png.flat",
         "source": "com.ktm.app-res-41:/drawable-mdpi/src_assets_images_leftarrow.png"
+    },
+    {
+        "merged": "com.ktm.app-merged_res-46:/drawable-mdpi_src_assets_images_layer.png.flat",
+        "source": "com.ktm.app-res-41:/drawable-mdpi/src_assets_images_layer.png"
     },
     {
         "merged": "com.ktm.app-merged_res-46:/drawable-mdpi_src_assets_images_delete1.png.flat",

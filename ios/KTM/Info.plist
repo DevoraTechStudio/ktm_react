@@ -72,6 +72,15 @@
 	<false/>
 	<key>NSLocationAlwaysUsageDescription</key>
 	<string>Your message to the user explaining why you need their location</string>
+
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>We need your location to provide better services.</string>
+	<key>NSLocationTemporaryUsageDescriptionDictionary</key>
+	<dict>
+		<key>Location</key>
+		<string>We need your location for the map and tracking functionality.</string>
+	</dict>
+
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>we needs access to your photo library to save images.</string>
 	<key>NSDocumentsFolderUsageDescription</key>

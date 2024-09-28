@@ -321,6 +321,7 @@ const TripDetails = ({ navigation, route }) => {
           <View style={[styles.view, {}]}>
             <Text style={styles.txt1}>Tender Confirmation</Text>
             <TouchableOpacity
+              disabled={item.tenderimg.length <= 0 && true}
               onPress={() => {
                 // console.log('item.tenderimg',item);
 
@@ -334,7 +335,7 @@ const TripDetails = ({ navigation, route }) => {
                 borderRadius: 4,
                 borderColor: Colors.border,
                 justifyContent: "center",
-                left: 40,
+                left: 38,
                 marginTop: -10,
               }}
             >
@@ -345,8 +346,8 @@ const TripDetails = ({ navigation, route }) => {
               />
             </TouchableOpacity>
             <TouchableOpacity
+              disabled={item.tenderimg.length <= 0 && true}
               onPress={() => {
-
                 const tenderImages = item.tenderimg.map(
                   (img) => `${apiConstant.image}${img.tenderimg}`
                 );
@@ -360,7 +361,7 @@ const TripDetails = ({ navigation, route }) => {
                 borderRadius: 4,
                 borderColor: Colors.border,
                 justifyContent: "center",
-                backgroundColor: Colors.primary,
+                backgroundColor: item.tenderimg.length <= 0 ? Colors.gray : Colors.primary,
                 marginTop: -10,
               }}
             >

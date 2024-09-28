@@ -110,4 +110,6 @@ export const IMAGES = {
     jpg:require('../assets/images/jpg.png'),
     pin:require('../assets/images/pin.png'),
     nochat:require('../assets/images/nochat.png'),
+    layer:require('../assets/images/layer.png'),
+    satelite:require('../assets/images/satelite.png'),
 }

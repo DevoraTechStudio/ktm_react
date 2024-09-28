@@ -28,6 +28,7 @@
             <option value="$PROJECT_DIR$/../node_modules/@rnmapbox/maps/android" />
             <option value="$PROJECT_DIR$/../node_modules/react-native-date-picker/android" />
             <option value="$PROJECT_DIR$/../node_modules/react-native-document-picker/android" />
+            <option value="$PROJECT_DIR$/../node_modules/react-native-file-viewer/android" />
             <option value="$PROJECT_DIR$/../node_modules/react-native-fs/android" />
             <option value="$PROJECT_DIR$/../node_modules/react-native-gesture-handler/android" />
             <option value="$PROJECT_DIR$/../node_modules/react-native-image-picker/android" />

@@ -100,11 +100,11 @@ const LeaveForm = () => {
         console.log('requestData', requestData);
 
         try {
-            setLoding(false);
             const res = await api.leave(requestData);
             // console.log("@@@@@@@@@@@@", requestData);
             console.log("@@@@@@@@@@@@", res.data);
             if (res.data.success) {
+                setLoding(false);
                 navigation.navigate("Home");
             } else {
                 setLoding(false);

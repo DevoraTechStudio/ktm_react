@@ -176,6 +176,7 @@ const TrailerInfo = () => {
                 <Text style={styles.txt1}>Expiration Date: {item.expiration}</Text>
             </View>
             <TouchableOpacity
+              disabled={!item.img && true}
                 onPress={() => {
                     handleFileOpen(`${apiConstant.image}${item.img}`)
                     // setImagee([{ url: `${apiConstant.image}${item.img}` }])
@@ -183,12 +184,14 @@ const TrailerInfo = () => {
 
                     // setVisible(true);
                 }} style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center', position: 'absolute', right: 35 }}>
-                <Image style={{ height: 16, width: 16, alignSelf: 'center' }} tintColor={Colors.black} source={truckData[0].tenderConfirmation} />
+                <Image style={{ height: 16, width: 16, alignSelf: 'center' }}  tintColor={!item.img ? Colors.gray : Colors.black} source={truckData[0].tenderConfirmation} />
             </TouchableOpacity>
-            <TouchableOpacity onPress={() => {
+            <TouchableOpacity
+             disabled={!item.img && true}
+            onPress={() => {
                 handleDownloadFile(`${apiConstant.image}${item.img}`)
 
-            }} style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center', backgroundColor: Colors.primary }}>
+            }} style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center',   backgroundColor: !item.img ? Colors.gray : Colors.primary, }}>
                 <Image style={{ height: 16, width: 16, alignSelf: 'center' }} tintColor={Colors.white} source={truckData[0].tenderDownload} />
             </TouchableOpacity>
         </View>

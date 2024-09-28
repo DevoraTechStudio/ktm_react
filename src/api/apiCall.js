@@ -37,6 +37,9 @@ const api = {
     chat: (requestData) => apiClient.post(apiConstant.chat, requestData),
     leave: (requestData) => apiClient.post(apiConstant.leave, requestData),
     chatlist: (requestData) => apiClient.post(apiConstant.chatlist, requestData),
+    financial: (requestData) => apiClient.post(apiConstant.financial, requestData),
+    createnewpassword: (requestData) => apiClient.post(apiConstant.createnewpassword, requestData),
+    confirmemail: (requestData) => apiClient.post(apiConstant.confirmemail, requestData),
 
 };
 

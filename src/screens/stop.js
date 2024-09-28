@@ -37,7 +37,7 @@ const deliveries = [
 
 const Stop = ({ navigation, route }) => {
   const { itemData } = route.params;
-  // console.log('itemDataitemData', itemData);
+  console.log('itemDataitemData=======', itemData.stops);
 
   const options = ['Booked', 'Ready', 'En Route', 'On Hold', 'Delivered', 'Invoiced', 'Paid', 'Cancelled'];
   const [selectedOptions, setSelectedOptions] = useState([]);
@@ -120,7 +120,7 @@ const Stop = ({ navigation, route }) => {
       >
 
         <View style={{ borderBottomWidth: 1, paddingHorizontal: 20, borderColor: Colors.border, paddingBottom: 10, backgroundColor: '#FAFBFE', paddingTop: 15 }}>
-          <TouchableOpacity onPress={() => navigation.navigate('Order')}>
+          <TouchableOpacity disabled>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
               <Text style={{ fontSize: 15, fontFamily: Medium, color: Colors.black }}>
                 {item.customername}
@@ -165,10 +165,10 @@ const Stop = ({ navigation, route }) => {
               <Image style={{ height: 16, width: 16, alignSelf: 'center' }} tintColor={!item.traileropenphoto ? Colors.gray : Colors.black} source={IMAGES.eye} />
             </TouchableOpacity>
             <TouchableOpacity
-            onPress={() => {
-              handleDownloadFile(`${apiConstant.image}${item.traileropenphoto}`)
-            }}
-            style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center', backgroundColor: Colors.primary }}>
+              onPress={() => {
+                handleDownloadFile(`${apiConstant.image}${item.traileropenphoto}`)
+              }}
+              style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center', backgroundColor: !item.traileropenphoto ? Colors.gray : Colors.primary }}>
               <Image style={{ height: 16, width: 16, alignSelf: 'center' }} tintColor={Colors.white} source={IMAGES.download} />
             </TouchableOpacity>
           </View>
@@ -187,26 +187,26 @@ const Stop = ({ navigation, route }) => {
               onPress={() => {
                 handleDownloadFile(`${apiConstant.image}${item.billandingphoto}`)
               }}
-            style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center', backgroundColor: Colors.primary }}>
+              style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center', backgroundColor:  !item.billandingphoto ? Colors.gray : Colors.primary }}>
               <Image style={{ height: 16, width: 16, alignSelf: 'center' }} tintColor={Colors.white} source={IMAGES.download} />
             </TouchableOpacity>
           </View>
           <View style={styles.view}>
             <Text style={styles.txt1}>Lumper Fee</Text>
             <TouchableOpacity
-              disabled={!item?.lumperfeedes && true}
+              disabled={!item?.lumperfeephoto && true}
               onPress={() => {
-                handleFileOpen(`${apiConstant.image}${item.lumperfeedes}`)
+                handleFileOpen(`${apiConstant.image}${item.lumperfeephoto}`)
                 // setImagee([{ url: `${apiConstant.image}${item?.lumperfeedes}` }])
                 // setVisible(true);
               }} style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center', position: 'absolute', right: 35 }}>
-              <Image style={{ height: 16, width: 16, alignSelf: 'center' }} tintColor={!item.lumperfeedes ? Colors.gray : Colors.black} source={IMAGES.eye} />
+              <Image style={{ height: 16, width: 16, alignSelf: 'center' }} tintColor={!item.lumperfeephoto ? Colors.gray : Colors.black} source={IMAGES.eye} />
             </TouchableOpacity>
             <TouchableOpacity
-             onPress={() => {
-              handleDownloadFile(`${apiConstant.image}${item.lumperfeedes}`)
-            }}
-            style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center', backgroundColor: Colors.primary }}>
+              onPress={() => {
+                handleDownloadFile(`${apiConstant.image}${item.lumperfeephoto}`)
+              }}
+              style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center', backgroundColor: !item.lumperfeephoto ? Colors.gray : Colors.primary }}>
               <Image style={{ height: 16, width: 16, alignSelf: 'center' }} tintColor={Colors.white} source={IMAGES.download} />
             </TouchableOpacity>
           </View>

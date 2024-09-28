@@ -511,7 +511,7 @@ const NextStop = ({ navigation, route }) => {
               Notes
             </Text>
             <Text style={[styles.txt, { width: 130 }]}>
-              {item.notes}
+              {item.notes ? item.notes : '--'}
             </Text>
           </View>
 
