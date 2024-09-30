@@ -107,7 +107,7 @@ const Proof = ({ navigation }) => {
     return (
         <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
             <Header back title={"Proof Of Delivery"} />
-            <View style={{ flex: 1,  paddingTop: 20 }}>
+            <View style={{ flex: 1, paddingTop: 20 }}>
                 <View style={styles.row}>
                     <Input
                         width={widthPercentageToDP(70)}

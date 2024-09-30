@@ -45,7 +45,7 @@ const screens = () => {
         <Stack.Navigator
           // initialRouteName="Expense"
           initialRouteName="Auth"
-          screenOptions={{ headerShown: false }}
+          screenOptions={{ headerShown: false, }}
         >
           <Stack.Screen name="Splash" component={Splash} />
           <Stack.Screen name="Auth" component={Auth} />

@@ -58,14 +58,17 @@ const CustomDrawerContent = (props) => {
   const handleAction = () => {
     if (modalType === "logout") {
       clearAllData();
-      // props.navigation.replace("Login");
-      props.navigation.reset({
-        index: 0,
-        routes: [{ name: 'Login' }],
-      });
-      console.log("User logged out");
+      toggleModal();
+      navigation.navigate("Login");
+      // clearAllData();
+      // // props.navigation.replace("Login");
+      // props.navigation.reset({
+      //   index: 0,
+      //   routes: [{ name: 'Login' }],
+      // });
+      // console.log("User logged out");
     }
-    toggleModal();
+    // toggleModal();
   };
   const getcurentTrip = async () => {
     const dataaaa = await getData("CURRENTTRIPDATA");

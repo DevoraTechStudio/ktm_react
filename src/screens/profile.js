@@ -84,7 +84,7 @@ const Profile = ({ navigation }) => {
     //   // Handle delete account logic here
     //   console.log("User account deleted");
     // }
-    toggleModal();
+    // toggleModal();
   };
   const renderItem = ({ item }) => (
     <TouchableOpacity
@@ -108,7 +108,8 @@ const Profile = ({ navigation }) => {
   const RemoveAllKeys = async () => {
     clearAllData();
     toggleModal();
-    navigation.replace("Login");
+    navigation.navigate("Login");
+    // navigation.replace("Login");
     // navigation.reset({
     //   index: 0,
     //   routes: [{ name: "Login" }],

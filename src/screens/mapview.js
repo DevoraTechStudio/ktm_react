@@ -363,10 +363,10 @@ const Mapview = ({ navigation, route }) => {
         (position) => {
           const { latitude, longitude } = position.coords;
           setBikePosition([longitude, latitude]);
-          console.log(
-            [longitude, latitude],
-            "--------------------> Driver position"
-          );
+          // console.log(
+          //   [longitude, latitude],
+          //   "--------------------> Driver position"
+          // );
           updateDriverLocation(longitude, latitude);
           updateTraveledRoute([longitude, latitude]);
         },
@@ -576,7 +576,7 @@ const Mapview = ({ navigation, route }) => {
         Geolocation.clearWatch(watchId);
       }
     };
-  }, [steps, bikePosition]);
+  }, [steps]);
 
   const updateDriverLocation = async (longitude, latitude) => {
     console.log("longitude", longitude, latitude);

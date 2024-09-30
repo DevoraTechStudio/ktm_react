@@ -407,7 +407,7 @@ const styles = StyleSheet.create({
     right: 0,
   },
   clientContainer: {
-    height: 339,
+    height: 345,
     borderWidth: 1,
     marginHorizontal: 24,
     marginTop: 24,
@@ -429,7 +429,7 @@ const styles = StyleSheet.create({
     // flexDirection: "row",
     // justifyContent: "space-between",
     // marginHorizontal: 20,
-    marginTop: 24,
+    marginTop: 15,
     // padding:10
     alignSelf: 'center'
   },

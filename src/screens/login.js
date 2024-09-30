@@ -6,6 +6,7 @@ import {
   Text,
   View,
   Alert,
+  TextInput,
 } from "react-native";
 import React, { useState } from "react";
 import { IMAGES } from "../constant/images";
@@ -31,7 +32,7 @@ const { height } = Dimensions.get("window");
 const Login = ({ navigation }) => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [show, setShow] = useState(true);
+  const [show, setShow] = useState(false);
   const [emailError, setEmailError] = useState("");
   const [passwordError, setPasswordError] = useState("");
   const [loding, setloding] = useState(false);
@@ -100,7 +101,6 @@ const Login = ({ navigation }) => {
         console.log("errorrrrrr", err);
       });
   };
-
   return (
     <View style={{ flex: 1, backgroundColor: Colors.white }}>
       <StatusBar
@@ -137,6 +137,7 @@ const Login = ({ navigation }) => {
           error={emailError}
           keyboardType="email-address"
           secureTextEntry={false}
+          autoComplete="off"
         />
         <Input
           value={password}
@@ -151,7 +152,33 @@ const Login = ({ navigation }) => {
           onPress={() => setShow(!show)}
           color={Colors.black}
           error={passwordError}
+          autoComplete="off"
         />
+ {/* <TextInput
+        style={styles.input}
+        placeholder="Email"
+        value={email}
+        onChangeText={setEmail}
+        keyboardType="email-address"
+        autoCapitalize="none"
+        autoCorrect={false}
+        textContentType="username"  // For iOS, helps prevent autofill
+        autoCompleteType="off"      // For Android, prevent autofill
+        importantForAutofill="no"   // Ensure Android autofill is off
+      />
+
+      <TextInput
+        style={styles.input}
+        placeholder="Password"
+        value={password}
+        onChangeText={setPassword}
+        secureTextEntry
+        autoCapitalize="none"
+        autoCorrect={false}
+        textContentType="password"  // iOS fix for preventing autofill
+        autoCompleteType="off"      // Android-specific fix for autofill
+        importantForAutofill="no"   // Android-specific fix
+      /> */}
         <Text
           onPress={() => navigation.navigate("EmailVerification")}
           style={styles.Forgot}

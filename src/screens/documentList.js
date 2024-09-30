@@ -59,29 +59,32 @@ const DocumentList = () => {
     }
     return true;
   };
-  const handleDownloadFile = async (url) => {
+  const handleDownloadFile = async (url, no) => {
     const hasPermission = await requestStoragePermission();
     if (!hasPermission) {
       Alert.alert("Permission Denied", "Cannot download file without permission");
       return;
     }
-  
+
     setLoading(true);
     const fileName = url.split("/").pop();
     const localFilePath =
       Platform.OS === "android"
         ? `${RNFS.DownloadDirectoryPath}/${fileName}` // Android download directory
         : `${RNFS.DocumentDirectoryPath}/${fileName}`; // iOS document directory
-  
+
     try {
       // Download the file
       const downloadResult = await RNFS.downloadFile({
         fromUrl: url,
         toFile: localFilePath,
       }).promise;
-  
+
       if (downloadResult.statusCode === 200) {
-        Alert.alert("Success", "File downloaded successfully!");
+        if (!no) {
+
+          Alert.alert("Success", "File downloaded successfully!");
+        }
         console.log("File saved to:", localFilePath);
       } else {
         Alert.alert("Error", "Failed to download file.");
@@ -232,15 +235,15 @@ const DocumentList = () => {
             <TouchableOpacity
               onPress={() => handleFileOpen(item.url)}
               style={styles.documentAction}
-              >
+            >
               <Image
                 style={styles.documentActionIcon}
                 tintColor={Colors.black}
                 source={IMAGES.eye}
-                />
+              />
             </TouchableOpacity>
             <TouchableOpacity
-                onPress={() => handleDownloadFile(item.url)}
+              onPress={() => handleDownloadFile(item.url)}
               style={[styles.documentAction, styles.documentDownload]}
             >
               <Image
@@ -254,9 +257,32 @@ const DocumentList = () => {
       </View>
     </View>
   );
+  const handleDownloadAllFiles = async () => {
+    const hasPermission = await requestStoragePermission();
+    if (!hasPermission) {
+      Alert.alert("Permission Denied", "Cannot download files without permission");
+      return;
+    }
+    setLoading(true);
+    try {
+      for (const doc of tripDocuments) {
+        if (doc.url) {
+          await handleDownloadFile(doc.url, "no"); // Download each file
+        }
+      }
+      // Only show the alert once after all downloads are complete
+      Alert.alert("Success", "All documents downloaded successfully!");
+    } catch (error) {
+      Alert.alert("Error", "Something went wrong while downloading.");
+      console.error("File download error:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
 
   return (
-    <SafeAreaView style={{ flex: 1,backgroundColor:Colors.white }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
       <Header back title={"Documents"} />
       {loading && <Loader />}
       <FlatList
@@ -273,6 +299,7 @@ const DocumentList = () => {
       />
       <View style={{ position: "relative", bottom: 5, marginHorizontal: 24 }}>
         <TouchableOpacity
+          onPress={handleDownloadAllFiles}
           style={{
             height: 45,
             backgroundColor: Colors.primary,

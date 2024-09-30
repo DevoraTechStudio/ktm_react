@@ -96,21 +96,32 @@
 //     },
 // });
 
-import { Dimensions, Image, KeyboardAvoidingView, StatusBar, StyleSheet, Text, View, Platform, ScrollView, TouchableOpacity } from 'react-native';
-import React, { useState } from 'react';
-import { IMAGES } from '../constant/images';
-import { Medium, bottamText, dis, title } from '../constant/styles';
-import { RFValue } from 'react-native-responsive-fontsize';
-import { Colors } from '../constant/colors';
-import Input from '../componets/input';
-import CustomButton from '../componets/button';
-import { widthPercentageToDP } from 'react-native-responsive-screen';
-import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
-import axios from 'axios';
-import apiConstant from '../api/apiConstant';
-import Loader from '../componets/loder';
+import {
+  Dimensions,
+  Image,
+  KeyboardAvoidingView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  View,
+  Platform,
+  ScrollView,
+  TouchableOpacity,
+} from "react-native";
+import React, { useState } from "react";
+import { IMAGES } from "../constant/images";
+import { Medium, bottamText, dis, title } from "../constant/styles";
+import { RFValue } from "react-native-responsive-fontsize";
+import { Colors } from "../constant/colors";
+import Input from "../componets/input";
+import CustomButton from "../componets/button";
+import { widthPercentageToDP } from "react-native-responsive-screen";
+import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
+import axios from "axios";
+import apiConstant from "../api/apiConstant";
+import Loader from "../componets/loder";
 
-const { width, height } = Dimensions.get('window');
+const { width, height } = Dimensions.get("window");
 
 const Password = ({ navigation, route }) => {
   const { mail } = route.params;
@@ -129,7 +140,7 @@ const Password = ({ navigation, route }) => {
       setPasswordError("");
       return true;
     }
-  }
+  };
 
   const validateConfirmPassword = () => {
     if (confirmPassword !== password) {
@@ -139,7 +150,7 @@ const Password = ({ navigation, route }) => {
       setConfirmPasswordError("");
       return true;
     }
-  }
+  };
 
   const onSavePressed = () => {
     const isPasswordValid = validatePassword();
@@ -148,7 +159,7 @@ const Password = ({ navigation, route }) => {
     if (isPasswordValid && isConfirmPasswordValid) {
       handlepasswordlnApi();
     }
-  }
+  };
   const handlepasswordlnApi = async () => {
     setloding(true);
     const requestData = { email: mail, confirmpassword: confirmPassword };
@@ -179,7 +190,11 @@ const Password = ({ navigation, route }) => {
   };
   return (
     <View style={{ flex: 1, backgroundColor: Colors.white }}>
-      <StatusBar translucent backgroundColor="transparent" barStyle={'dark-content'} />
+      <StatusBar
+        translucent
+        backgroundColor="transparent"
+        barStyle={"dark-content"}
+      />
       {loding && <Loader />}
       {/* <KeyboardAvoidingView 
         style={{ flex: 1 }} 
@@ -196,10 +211,23 @@ const Password = ({ navigation, route }) => {
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
       >
-        <Image source={IMAGES.passwordreset} style={{ height: height <= 700 ? '60%' : '50%', width: '100%', resizeMode: 'stretch', marginTop: height <= 700 ? -80 : 0 }} />
+        <Image
+          source={IMAGES.passwordreset}
+          style={{
+            height: height <= 700 ? "60%" : "50%",
+            width: "100%",
+            resizeMode: "stretch",
+            marginTop: height <= 700 ? -80 : 0,
+          }}
+        />
         <View style={{ marginHorizontal: 24, paddingBottom: 10 }}>
           <Text style={styles.title}>Enter new password</Text>
-          <Text style={styles.dis}>You are changing password on{'\n'}<Text style={{ color: Colors.black, fontSize: RFValue(12), }}>{mail}</Text></Text>
+          <Text style={styles.dis}>
+            You are changing password on{"\n"}
+            <Text style={{ color: Colors.black, fontSize: RFValue(12) }}>
+              {mail}
+            </Text>
+          </Text>
         </View>
         <TouchableOpacity
           onPress={() => navigation.goBack()}
@@ -214,7 +242,8 @@ const Password = ({ navigation, route }) => {
             justifyContent: "center",
             alignItems: "center",
             backgroundColor: Colors.white,
-            zIndex: 30, top: 60
+            zIndex: 30,
+            top: 60,
           }}
         >
           <Image
@@ -239,7 +268,9 @@ const Password = ({ navigation, route }) => {
         /> */}
         <Input
           value={password}
-          onChangeText={(text) => { setPassword(text), setPasswordError('') }}
+          onChangeText={(text) => {
+            setPassword(text), setPasswordError("");
+          }}
           title={"Password"}
           placeholder="Password"
           secureTextEntry={showPassword}
@@ -247,10 +278,14 @@ const Password = ({ navigation, route }) => {
           onPress={() => setShowPassword(!showPassword)}
           color={Colors.black}
         />
-        {passwordError ? <Text style={styles.errorText}>{passwordError}</Text> : null}
+        {passwordError ? (
+          <Text style={styles.errorText}>{passwordError}</Text>
+        ) : null}
         <Input
           value={confirmPassword}
-          onChangeText={(text) => { setConfirmPassword(text), setConfirmPasswordError('') }}
+          onChangeText={(text) => {
+            setConfirmPassword(text), setConfirmPasswordError("");
+          }}
           title={"Confirm Password"}
           placeholder="Confirm Password"
           secureTextEntry={showConfirmPassword}
@@ -259,10 +294,21 @@ const Password = ({ navigation, route }) => {
           color={Colors.black}
         />
 
-
-        {confirmPasswordError ? <Text style={styles.errorText}>{confirmPasswordError}</Text> : null}
-        <View style={{ position: 'absolute', bottom: RFValue(20), alignSelf: 'center' }}>
-          <CustomButton onPress={onSavePressed} title={'Log In'} width={widthPercentageToDP('85')} />
+        {confirmPasswordError ? (
+          <Text style={styles.errorText}>{confirmPasswordError}</Text>
+        ) : null}
+        <View
+          style={{
+            position: "absolute",
+            bottom: RFValue(20),
+            alignSelf: "center",
+          }}
+        >
+          <CustomButton
+            onPress={onSavePressed}
+            title={"Log In"}
+            width={widthPercentageToDP("85")}
+          />
         </View>
       </KeyboardAwareScrollView>
       {/* <Text style={bottamText}>Kathmandu Logistics LLC Copyright</Text> */}
@@ -270,20 +316,21 @@ const Password = ({ navigation, route }) => {
       {/* </KeyboardAvoidingView> */}
     </View>
   );
-}
+};
 
 export default Password;
 const styles = StyleSheet.create({
   title: {
-    ...title
+    ...title,
   },
   dis: {
-    ...dis
+    ...dis,
   },
   errorText: {
-    color: 'red',
+    color: "red",
     // marginBottom: 5,
-    marginLeft: 24, bottom: 10
+    marginLeft: 24,
+    bottom: 10,
   },
   subContainer: {
     flex: 1,

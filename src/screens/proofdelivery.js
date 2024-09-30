@@ -8,6 +8,7 @@ import {
   TouchableOpacity,
   Text,
   Alert,
+  FlatList,
 } from "react-native";
 import {
   heightPercentageToDP,
@@ -27,13 +28,13 @@ import axios from "axios";
 import apiConstant from "../api/apiConstant";
 import Loader from "../componets/loder";
 import Modal from "react-native-modal";
-import { Regular, SemiBold } from "../constant/styles";
+import { Medium, Regular, SemiBold } from "../constant/styles";
 import DocumentPicker from "react-native-document-picker";
 import RNFS from "react-native-fs";
+import { RFValue } from "react-native-responsive-fontsize";
 const ProofDelivery = ({ navigation, route }) => {
   const [formData, setFormData] = useState({
     name: "",
-    address: "",
     contactName: "",
     contactPhone: "",
     contactEmail: "",
@@ -65,8 +66,13 @@ const ProofDelivery = ({ navigation, route }) => {
   const [isModalVisible1, setModalVisible1] = useState(false);
   const [isModalVisible2, setModalVisible2] = useState(false);
   const [isModalVisible3, setModalVisible3] = useState(false);
+  const [stopaddress, setstopaddress] = useState(false);
+  const [selectedItem, setSelectedItem] = useState(null);
+  const [id, setId] = useState(null);
+  const [adderror, setadderror] = useState("");
 
   const { item } = route.params;
+  console.log('item.stops', item.stops);
 
   const toggleModal1 = () => {
 
@@ -211,8 +217,8 @@ const ProofDelivery = ({ navigation, route }) => {
   const validate = () => {
     const newErrors = {};
 
-    if (!formData.address) {
-      newErrors.address = "Delivery Address is required";
+    if (!selectedItem) {
+      setadderror(" Select Delivery Address is required");
     } else if (!formData.price) {
       newErrors.price = "Description is required";
     } else if (!formData.contactName) {
@@ -272,7 +278,7 @@ const ProofDelivery = ({ navigation, route }) => {
       driverid: DriverData._id,
       token: DriverData.verifytoken,
       tripid: item._id,
-      deliveryaddressid: item.stops[1]._id,
+      deliveryaddressid: id,
       appointmenttime: formData.appointmentTime,
       chekindate: formData.checkInDate,
       checkintime: formData.checkInTime,
@@ -306,13 +312,60 @@ const ProofDelivery = ({ navigation, route }) => {
       setLoding(false);
     }
   };
+  const handleSelect = (selectedStop) => {
+    setadderror('')
+    // Set selected item and log the selected address
+    setSelectedItem(selectedStop);
+    console.log("Selected Address: ", selectedStop._id);
+    setId(selectedStop._id)
+  };
   return (
     <SafeAreaView style={styles.container}>
       <Header back title={"Proof Of Delivery (Point 1)"} />
       <ScrollView bounces={false} contentContainerStyle={styles.scrollView} showsVerticalScrollIndicator={false}>
         {loading && <Loader />}
         <View style={styles.formContainer}>
-          <Input
+          <View style={{ marginHorizontal: 24 }}>
+            <Text style={styles.title}>
+              Delivery Address
+              <Text style={{ color: Colors.red }}>*</Text>
+            </Text>
+            <FlatList data={item.stops.filter(stop => stop.stoptype !== 'pickup')} contentContainerStyle={{ marginBottom: 10 }}
+              renderItem={({ item }) => {
+                const isSelected = selectedItem?.stopadress === item.stopadress;
+                return (
+                  <TouchableOpacity
+                    onPress={() => handleSelect(item)}
+                    style={{
+                      borderWidth: 1,
+                      borderColor: isSelected ? Colors.primary : Colors.gray1,
+                      borderRadius: 10,
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      padding: 10,
+                      marginVertical: RFValue(5),
+                      backgroundColor: isSelected ? '#E6EFF7' : '#FAFBFE', // Change background color if selected
+                    }}>
+                    <Text style={{
+                      fontSize: 13,
+                      color: Colors.black,
+                      fontFamily: Regular,
+                    }}>
+                      {item.stopadress}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              }}
+              ListFooterComponent={() => {
+                return (
+                  <>
+                    {adderror && <Text style={styles.error}>{adderror}</Text>}
+                  </>
+                )
+              }}
+            />
+          </View>
+          {/* <Input
             title={"Delivery Address"}
             placeholder="Enter Delivery Address"
             value={formData.address}
@@ -321,7 +374,7 @@ const ProofDelivery = ({ navigation, route }) => {
             marginHorizontal={24}
             error={errors.address}
             iconSource={IMAGES.location2}
-          />
+          /> */}
           <Input
             title={"Contact Name"}
             placeholder="Enter Contact Name"
@@ -336,7 +389,7 @@ const ProofDelivery = ({ navigation, route }) => {
             title={"Conatct Phone"}
             placeholder="Enter Conatct Phone"
             value={formData.contactPhone}
-            onChangeText={(text) => handleChange("Conatct Phone", text)}
+            onChangeText={(text) => handleChange("contactPhone", text)}
             validation={"*"}
             marginHorizontal={24}
             error={errors.contactPhone}
@@ -776,6 +829,18 @@ const styles = StyleSheet.create({
     height: 22,
     width: 22,
     marginTop: 10,
+  },
+  title: {
+    fontSize: 14,
+    fontFamily: Medium,
+    color: Colors.black,
+    marginTop: RFValue(3),
+  },
+  error: {
+    color: Colors.red,
+    fontSize: RFValue(10),
+    fontFamily: Regular,
+    marginTop: RFValue(1),
   },
 });
 

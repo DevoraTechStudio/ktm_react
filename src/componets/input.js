@@ -26,11 +26,17 @@ const Input = ({
   width,
   tintColor,
   marginHorizontal,
-  endIcon,
-  none,
   height,
   secureTextEntry,
+  keyboardType,
   rightIconnn,
+  autoCompleteType,
+  textContentType,
+  showSoftInputOnFocus,
+  autoCorrect,
+  contextMenuHidden,
+  autoFocus,
+  autoCapitalize,
   ...rest
 }) => {
   const [isFocused, setIsFocused] = useState(false);
@@ -45,10 +51,12 @@ const Input = ({
 
   return (
     <View style={{ marginHorizontal: marginHorizontal ? marginHorizontal : 24 }}>
-      {title && <Text style={styles.title}>
-        {title}
-        <Text style={{ color: Colors.red }}>{validation}</Text>
-      </Text>}
+      {title && (
+        <Text style={styles.title}>
+          {title}
+          <Text style={{ color: Colors.red }}>{validation}</Text>
+        </Text>
+      )}
       <View
         style={[
           styles.container,
@@ -71,10 +79,22 @@ const Input = ({
           onChangeText={onChangeText}
           placeholderTextColor={Colors.gray7}
           placeholder={placeholder}
-          style={[styles.input, { height: height ? height : heightPercentageToDP(6), flex: 1 }]}
+          style={[
+            styles.input,
+            { height: height ? height : heightPercentageToDP(6), flex: 1 },
+          ]}
           onFocus={handleFocus}
           onBlur={handleBlur}
+          keyboardType={keyboardType}
           secureTextEntry={secureTextEntry}
+          autoCompleteType={autoCompleteType}
+          textContentType={textContentType}
+          autoFocus={autoFocus}
+          contextMenuHidden={contextMenuHidden}
+          showSoftInputOnFocus={showSoftInputOnFocus}
+          autoCorrect={autoCorrect}
+          autoCapitalize={autoCapitalize}
+         
           {...rest}
         />
         {rightIconnn}
@@ -88,8 +108,8 @@ const Input = ({
                   tintColor: tintColor
                     ? tintColor
                     : isFocused
-                      ? Colors.primary
-                      : Colors.textGray,
+                    ? Colors.primary
+                    : Colors.textGray,
                 },
               ]}
             />
@@ -105,7 +125,6 @@ export default Input;
 
 const styles = StyleSheet.create({
   container: {
-    // height: height ? height : heightPercentageToDP(6),
     borderWidth: 1,
     borderColor: Colors.gray1,
     borderRadius: 10,
@@ -140,23 +159,4 @@ const styles = StyleSheet.create({
     fontFamily: Regular,
     marginTop: RFValue(1),
   },
-  endIconContainer: {
-    marginLeft: RFValue(5),
-    height: heightPercentageToDP(6),
-    width: heightPercentageToDP(6),
-    borderWidth: 1,
-    borderColor: Colors.gray1,
-    borderRadius: 10,
-    justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#FAFBFE',
-    marginTop: RFValue(5)
-  },
-  endIcon: {
-    height: RFValue(20),
-    width: RFValue(20),
-    // marginTop:RFValue(4)
-  },
 });
-
-

@@ -105,7 +105,6 @@ const Delivery = ({ navigation }) => {
   const [expenses, setExpenses] = useState([]);
   const [eventDate, setEventDate] = useState([]);
   const [deliverisData, setdeliverisData] = useState([]);
-  const [loding, setloding] = useState(true);
   // console.log('deliverisData',deliverisData);
   const [visible, setVisible] = React.useState(false);
   const [modalVisible1, setModalVisible1] = useState(false);
@@ -113,7 +112,7 @@ const Delivery = ({ navigation }) => {
   const [modalVisible3, setModalVisible3] = useState(false);
   const [imagee, setImagee] = React.useState([(url = "")]);
   const [selectdata, setSelectData] = useState([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [formData, setFormData] = useState({
     checkInDate: "",
     checkOutDate: "",
@@ -989,7 +988,7 @@ const Delivery = ({ navigation }) => {
     </TouchableOpacity>
   );
   const handlegetdeliveriesApi = async () => {
-    setloding(true);
+    setLoading(true);
     const DriverData = await getData("DriverData");
 
     const requestData = {
@@ -997,16 +996,17 @@ const Delivery = ({ navigation }) => {
       token: DriverData.verifytoken,
     };
     try {
-      setloding(false);
+
       const res = await axios.post(apiConstant.drivercompletetrip, requestData);
       // console.log(res.data.drivertrips, "@handlegetdeliveriesApi");
       if (res.data.success) {
-        // console.log("handlegetdeliveriesApi", DriverData._id);
+        setLoading(false);
+        // setLoading.log("handlegetdeliveriesApi", DriverData._id);
         setdeliverisData(res.data);
       } else {
       }
     } catch (err) {
-      setloding(false);
+      setLoading(false);
       console.log("error", err);
 
       if (axios.isAxiosError(err)) {
