@@ -1,4 +1,4 @@
-module Pods_KTM_KTMTests {
+framework module Pods_KTM_KTMTests {
   umbrella header "Pods-KTM-KTMTests-umbrella.h"
 
   export *

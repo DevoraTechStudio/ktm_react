@@ -22,15 +22,124 @@ import { getData } from "../utils/storeData";
 import api from "../api/apiCall";
 import { launchImageLibrary } from "react-native-image-picker";
 import apiConstant from "../api/apiConstant";
+import ImageViewer from "react-native-image-zoom-viewer";
+import Modal from "react-native-modal";
 
 const Message = ({ route, navigation }) => {
-  const socket = io("http://18.118.188.212:3004");
+  const socket = io("http://3.144.221.56:3004");
   const { item } = route.params;
 
   const [messages, setMessages] = useState([]);
   const [isConnected, setIsConnected] = useState(false);
   const [driver, setDriver] = useState("");
+  const [visible, setVisible] = React.useState(false);
+  const [imagee, setImagee] = React.useState([(url = "")]);
+  // useEffect(() => {
+  //   dataaaaaaset();
+  //   const fetchDataAndHandleSocket = async () => {
+  //     try {
+  //       const DriverData = await getData("DriverData");
 
+  //       // IDs for fetching chat history
+  //       const senderId = DriverData._id;
+  //       const receiverId = item._id;
+  //       const tripId = "123456";
+
+  //       // Handle the socket events
+  //       const handleSocketEvents = () => {
+  //         socket.on("connect", () => {
+  //           console.log("Connected to server");
+  //           setIsConnected(true);
+  //           socket.emit("fetch history", {
+  //             senderId,
+  //             receiverId,
+  //             tripid: tripId,
+  //           });
+  //         });
+
+  //         socket.on("disconnect", () => {
+  //           console.log("Disconnected from the server");
+  //           setIsConnected(false);
+  //         });
+
+  //         socket.on("connect_error", (error) => {
+  //           console.error("Connection error:", error.message);
+  //           setIsConnected(false);
+  //         });
+  //         socket.on("chat history", (chatHistory) => {
+  //           const filteredMessages = chatHistory
+  //             .filter(
+  //               (chat) => chat.type === "mainchat" || chat.type === "image"
+  //             )
+  //             .map((chat) => ({
+  //               _id: chat._id || Math.random().toString(36).substring(7),
+  //               text: chat.message,
+  //               createdAt: new Date(chat.timestamp),
+  //               user: {
+  //                 _id: chat.senderId,
+  //                 name: chat.sendername,
+  //               },
+  //               image: chat.attachment
+  //                 ? `${apiConstant.image}${chat.attachment}`
+  //                 : null, // Properly assign image
+  //             }))
+  //             .reverse();
+
+  //           if (filteredMessages.length > 0) {
+  //             setMessages(filteredMessages);
+  //           }
+  //         });
+
+  //         socket.on("private message", (newMessage) => {
+  //           // console.log("New message received:", newMessage);
+
+  //           const formattedMessage = {
+  //             _id: newMessage._id || Math.random().toString(36).substring(7),
+  //             text: newMessage.message || "",
+  //             createdAt: new Date(newMessage.timestamp),
+  //             user: {
+  //               _id: newMessage.senderId,
+  //               name: newMessage.sendername,
+  //               avatar: null,
+  //             },
+  //             attachment: newMessage.attachment
+  //               ? `${apiConstant.image}${newMessage.attachment}`
+  //               : null, // Add this line
+  //           };
+
+  //           setMessages((prevMessages) =>
+  //             GiftedChat.append(prevMessages, [formattedMessage])
+  //           );
+  //         });
+  //       };
+
+  //       handleSocketEvents();
+  //     } catch (error) {
+  //       console.error(
+  //         "Error in fetching data or setting up socket:",
+  //         error.message
+  //       );
+  //     }
+  //   };
+
+  //   fetchDataAndHandleSocket();
+
+  //   return () => {
+  //     socket.off("connect");
+  //     socket.off("disconnect");
+  //     socket.off("connect_error");
+  //     socket.off("chat history");
+  //     socket.off("private message");
+  //   };
+  // }, []);
+
+  // const onSend = useCallback((messages = []) => {
+  //   const messageText = messages[0]?.text || "";
+  //   sendMessage(messageText);
+  //   setMessages((previousMessages) =>
+  //     GiftedChat.append(previousMessages, messages)
+  //   );
+  // }, []);
   useEffect(() => {
     dataaaaaaset();
     const fetchDataAndHandleSocket = async () => {
@@ -47,7 +156,17 @@ const Message = ({ route, navigation }) => {
           socket.on("connect", () => {
             console.log("Connected to server");
             setIsConnected(true);
-            socket.emit("fetch history", { senderId, receiverId, tripid: tripId });
+            socket.emit("fetch history", {
+              senderId,
+              receiverId,
+              tripid: tripId,
+            });
+
+            // Emit 'mark as read' when connecting or fetching chat history
+            socket.emit("mark as read", {
+              senderId: receiverId, // Receiver is the person you're chatting with
+              receiverId: senderId, // Sender is the driver (current user)
+            });
           });
 
           socket.on("disconnect", () => {
@@ -59,9 +178,12 @@ const Message = ({ route, navigation }) => {
             console.error("Connection error:", error.message);
             setIsConnected(false);
           });
+
           socket.on("chat history", (chatHistory) => {
             const filteredMessages = chatHistory
-              .filter((chat) => chat.type === "mainchat" || chat.type === "image")
+              .filter(
+                (chat) => chat.type === "mainchat" || chat.type === "image"
+              )
               .map((chat) => ({
                 _id: chat._id || Math.random().toString(36).substring(7),
                 text: chat.message,
@@ -70,38 +192,58 @@ const Message = ({ route, navigation }) => {
                   _id: chat.senderId,
                   name: chat.sendername,
                 },
-                image: chat.attachment ? `${apiConstant.image}${chat.attachment}` : null, // Properly assign image
+                image: chat.attachment
+                  ? `${apiConstant.image}${chat.attachment}`
+                  : null, // Properly assign image
               }))
               .reverse();
 
             if (filteredMessages.length > 0) {
+              console.log('==-=-=-=',filteredMessages);
+              
               setMessages(filteredMessages);
             }
+
+            // Emit 'mark as read' once messages are displayed to the user
+            socket.emit("mark as read", {
+              senderId: receiverId, // Receiver is the person you're chatting with
+              receiverId: senderId, // Sender is the driver (current user)
+            });
           });
 
           socket.on("private message", (newMessage) => {
-            // console.log("New message received:", newMessage);
-
             const formattedMessage = {
               _id: newMessage._id || Math.random().toString(36).substring(7),
-              text: newMessage.message || '',
+              text: newMessage.message || "",
               createdAt: new Date(newMessage.timestamp),
               user: {
                 _id: newMessage.senderId,
                 name: newMessage.sendername,
                 avatar: null,
               },
-              attachment: newMessage.attachment ? `${apiConstant.image}${newMessage.attachment}` : null, // Add this line
+              attachment: newMessage.attachment
+                ? `${apiConstant.image}${newMessage.attachment}`
+                : null,
             };
 
-            setMessages((prevMessages) => GiftedChat.append(prevMessages, [formattedMessage]));
-          });
+            setMessages((prevMessages) =>
+              GiftedChat.append(prevMessages, [formattedMessage])
+            );
 
-        }
+            // Emit 'mark as read' when a new message is received
+            socket.emit("mark as read", {
+              senderId: newMessage.senderId, // Receiver is the sender of the new message
+              receiverId: DriverData._id, // Sender is the driver (current user)
+            });
+          });
+        };
 
         handleSocketEvents();
       } catch (error) {
-        console.error("Error in fetching data or setting up socket:", error.message);
+        console.error(
+          "Error in fetching data or setting up socket:",
+          error.message
+        );
       }
     };
 
@@ -116,18 +258,10 @@ const Message = ({ route, navigation }) => {
     };
   }, []);
 
-  // const onSend = useCallback((messages = []) => {
-  //   const messageText = messages[0]?.text || "";
-  //   sendMessage(messageText);
-  //   setMessages((previousMessages) =>
-  //     GiftedChat.append(previousMessages, messages)
-  //   );
-  // }, []);
   const onSend = useCallback((messages = []) => {
     const messageText = messages[0]?.text || "";
     sendMessage(messageText); // Send message through the socket
   }, []);
-
 
   const dataaaaaaset = async () => {
     const DriverData = await getData("DriverData");
@@ -152,14 +286,14 @@ const Message = ({ route, navigation }) => {
     };
 
     socket.emit("private message", newMessage);
-    try {
-      const res = await api.chat(newMessage);
-      if (!res.data) {
-        console.error("Failed to send message");
-      }
-    } catch (err) {
-      console.error("Error sending message:", err);
-    }
+    // try {
+    //   const res = await api.chat(newMessage);
+    //   if (!res.data) {
+    //     console.error("Failed to send message");
+    //   }
+    // } catch (err) {
+    //   console.error("Error sending message:", err);
+    // }
   };
 
   const sendImageMessage = async (imageMessage) => {
@@ -170,23 +304,22 @@ const Message = ({ route, navigation }) => {
       token: DriverData.verifytoken,
       receivername: item.firstname,
       receiverId: item._id,
+      sendername: DriverData.firstname,
       tripid: "123456",
       type: "mainchat",
       senderimg: DriverData.driverimg,
       timestamp: Date.now(),
       attachment: imageMessage.image, // Include image data
     };
-
-
-    try {
-      socket.emit("private message", newMessage);
-      const res = await api.chat(newMessage);
-      if (!res.data.success) {
-        console.error("Failed to send message");
-      }
-    } catch (err) {
-      console.error("Error sending message:", err);
-    }
+    socket.emit("private message", newMessage);
+    // try {
+    //   const res = await api.chat(newMessage);
+    //   if (!res.data.success) {
+    //     console.error("Failed to send message");
+    //   }
+    // } catch (err) {
+    //   console.error("Error sending message:", err);
+    // }
 
     // Update the local state
     setMessages((previousMessages) =>
@@ -230,17 +363,25 @@ const Message = ({ route, navigation }) => {
     const { currentMessage } = props;
 
     // Check if there's an image
-    const imageUri = currentMessage.image ? currentMessage.image : `${apiConstant.image}${currentMessage.attachment}`;
+    const imageUri = currentMessage.image
+      ? currentMessage.image
+      : `${apiConstant.image}${currentMessage.attachment}`;
 
     if (imageUri) {
       return (
-        <View style={{ margin: 5 }}>
+        <TouchableOpacity
+          onPress={() => {
+            setVisible(true);
+            setImagee([{ url: imageUri }]);
+          }}
+          style={{ margin: 5 }}
+        >
           <Image
             source={{ uri: imageUri }}
             style={{ width: 150, height: 150, borderRadius: 15 }}
             resizeMode="cover"
           />
-        </View>
+        </TouchableOpacity>
       );
     }
 
@@ -272,7 +413,7 @@ const Message = ({ route, navigation }) => {
           createdAt: new Date(),
           user: {
             _id: driver._id,
-            name: driver.name || 'User', // Replace with actual user name
+            name: driver.name || "User", // Replace with actual user name
           },
           image: `data:${asset.type};base64,${base64}`, // Base64 image
         };
@@ -285,8 +426,8 @@ const Message = ({ route, navigation }) => {
 
   const renderSend = (props) => {
     return (
-      <View style={{ flexDirection: "row", alignItems: 'center' }}>
-        <TouchableOpacity onPress={OpenGallery} style={{ marginRight: 10 }}>
+      <View style={{ flexDirection: "row", alignItems: "center" }}>
+        <TouchableOpacity onPress={OpenGallery} style={{ marginRight: -10 }}>
           <Image source={IMAGES.pin} style={{ height: 25, width: 25 }} />
         </TouchableOpacity>
         <Send {...props}>
@@ -320,34 +461,41 @@ const Message = ({ route, navigation }) => {
 
   const MessengerBarContainer = (props) => {
     return (
-      <InputToolbar
-        {...props}
-        containerStyle={{
-          backgroundColor: Colors.darkgray,
-          marginHorizontal: 20,
-          borderRadius: 10,
-          borderTopColor: "transparent",
-        }}
-      />
+      <View style={{ height: 55, justifyContent: "center" }}>
+        <InputToolbar
+          {...props}
+          containerStyle={{
+            backgroundColor: Colors.darkgray,
+            marginHorizontal: 20,
+            borderRadius: 10,
+            borderTopColor: "transparent",
+          }}
+        />
+      </View>
     );
   };
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
-      <Header
-        back
-        onback={() => navigation.goBack()}
-        title={item.firstname}
-      />
+      <Header back onback={() => navigation.goBack()} title={item.firstname} />
       <View style={{ flex: 1 }}>
         {messages.length === 0 && (
-          <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-            <Text style={{ fontSize: 18, color: Colors.textGray, fontFamily: Regular }}>
+          <View
+            style={{ flex: 1, justifyContent: "center", alignItems: "center" }}
+          >
+            <Text
+              style={{
+                fontSize: 18,
+                color: Colors.textGray,
+                fontFamily: Regular,
+              }}
+            >
               No messages yet...!
             </Text>
           </View>
         )}
         <GiftedChat
+        
           messages={messages}
           onSend={(messages) => {
             onSend(messages);
@@ -369,8 +517,29 @@ const Message = ({ route, navigation }) => {
           renderTime={renderTime}
           renderMessageImage={renderMessageImage} // Add this line
           textInputStyle={{ color: "#000" }}
+          showAvatarForEveryMessage={true}
         />
       </View>
+      <Modal visible={visible} transparent={true}>
+        <ImageViewer
+          imageUrls={imagee} // Array of images
+          enableSwipeDown={true} // Enables swipe down to close
+          onSwipeDown={() => setVisible(false)} // Closes the viewer on swipe down
+          onCancel={() => setVisible(false)} // Closes the viewer on cancel
+          renderIndicator={(currentIndex, allSize) => (
+            <>
+              <TouchableOpacity
+                onPress={() => setVisible(false)}
+                style={{ position: "absolute", top: 20, right: 30 }}
+              >
+                <Text style={{ color: Colors.white, fontSize: 25 }}>
+                  X
+                </Text>
+              </TouchableOpacity>
+            </>
+          )}
+        />
+      </Modal>
     </SafeAreaView>
   );
 };

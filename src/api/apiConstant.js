@@ -19,4 +19,5 @@ module.exports = {
     financial: `${baseURL}financial`,
     confirmemail: `${baseURL}confirmemail`,
     createnewpassword: `${baseURL}createnewpassword`,
+    notifactionapi: `${baseURL}notifactionapi`,
 }

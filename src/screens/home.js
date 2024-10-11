@@ -11,12 +11,13 @@ import {
   Dimensions,
   View,
   Alert,
+  BackHandler,
 } from "react-native";
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { Colors } from "../constant/colors";
 import { IMAGES } from "../constant/images";
 import { Medium, Regular, SemiBold } from "../constant/styles";
-import { useNavigation } from "@react-navigation/native";
+import { useFocusEffect, useNavigation } from "@react-navigation/native";
 import { Images } from "@rnmapbox/maps";
 import { widthPercentageToDP } from "react-native-responsive-screen";
 import Modal from "react-native-modal";
@@ -53,6 +54,26 @@ const Home = ({ }) => {
 
   const firstTrip = trips[1];
   // console.log(">>>>>>>>.",firstTrip);
+  const handleBackPress = useCallback(() => {
+    Alert.alert("Hold on!", "Are you sure you want to exit?", [
+      {
+        text: "Cancel",
+        onPress: () => null,
+        style: "cancel",
+      },
+      { text: "YES", onPress: () => BackHandler.exitApp() },
+    ]);
+    return true;
+  }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      BackHandler.addEventListener("hardwareBackPress", handleBackPress);
+      return () => {
+        BackHandler.removeEventListener("hardwareBackPress", handleBackPress);
+      };
+    }, [handleBackPress])
+  );
 
   const handleSnapToItem = (index) => {
     setActiveIndex(index);
@@ -147,7 +168,7 @@ const Home = ({ }) => {
     };
     try {
       const res = await axios.post(apiConstant.drivercurrenttrip, requestData);
-      console.log(DriverData, "@@@@@@@@@@@@");
+      // console.log(DriverData, "@@@@@@@@@@@@");
       if (res.data.success) {
         setcurentData(res.data.drivertrips);
         // setloding(false);
@@ -178,6 +199,15 @@ const Home = ({ }) => {
       count: index - progress.valueOf,
       animated: true,
     });
+  };
+  const formatDate = (dateString) => {
+    if (dateString) {
+      // Extract year, month, and day from the string "YYYY-MM-DD"
+      const [year, month, day] = dateString.split("-");
+      // Format as MM/DD/YY
+      return `${month}-${day}-${year.slice(2)}`;
+    }
+    return '';
   };
 
   return (
@@ -268,8 +298,22 @@ const Home = ({ }) => {
                           {/* {trips.length > 0 ? trips[2]?.clientname : "No client name"}0 */}
                         </Text>
                         <Text style={styles.id}>{"#ktm" + item.uniquetripid}</Text>
-                        <View style={styles.encontainer}>
-                          <Text style={styles.entext}>
+                        <View style={[styles.encontainer, {
+                          backgroundColor:
+                            item.tripstatus == 0
+                              ? "#e7772c1a"
+                              : item.tripstatus == 1
+                                ? "#e7772c1a"
+                                : "#2ab3001a",
+                        }]}>
+                          <Text style={[styles.entext, {
+                            color:
+                              item.tripstatus == 0
+                                ? "#e7772c"
+                                : item.tripstatus == 1
+                                  ? "#e7772c"
+                                  : "#2ab300",
+                          }]}>
                             {item.tripstatus == 0
                               ? "Pending"
                               : item.tripstatus == 1
@@ -282,13 +326,13 @@ const Home = ({ }) => {
                         <FlatList
                           data={item.stops}
                           renderItem={({ item: dataaa, index: ind }) => {
+                            // console.log('-0-0-0-00-', dataaa);
+
                             return (
                               <View style={styles.lcontainer}>
                                 <Image
-                                  source={
-                                    ind === 0 || ind === item.stops.length - 1
-                                      ? IMAGES.roundlocation
-                                      : IMAGES.round
+                                  tintColor={dataaa.stoptype == 'delivery' ? Colors.green : Colors.primary}
+                                  source={IMAGES.round
                                   }
                                   style={{ height: 20, width: 20 }}
                                 />
@@ -320,11 +364,11 @@ const Home = ({ }) => {
                       <View style={{ paddingHorizontal: 20 }}>
                         <View style={styles.pickupcontainer}>
                           <Text style={styles.pickuptext}>Pick Up Date</Text>
-                          <Text style={styles.jun}>{item.tripstartdate}</Text>
+                          <Text style={styles.jun}>{formatDate(item.tripstartdate)}</Text>
                         </View>
                         <View style={styles.dropcontainer}>
                           <Text style={styles.droptext}>Drop Date</Text>
-                          <Text style={styles.june}>{item.tripenddate}</Text>
+                          <Text style={styles.june}>{formatDate(item.tripenddate)}</Text>
                         </View>
                         <View style={{ marginTop: 20, }}>
                           <TouchableOpacity
@@ -362,8 +406,22 @@ const Home = ({ }) => {
                     {/* {trips.length > 0 ? trips[2]?.clientname : "No client name"}0 */}
                   </Text>
                   <Text style={styles.id}>{"#ktm" + item.uniquetripid}</Text>
-                  <View style={styles.encontainer}>
-                    <Text style={styles.entext}>
+                  <View style={[styles.encontainer, {
+                    backgroundColor:
+                      item.tripstatus == 0
+                        ? "#e7772c1a"
+                        : item.tripstatus == 1
+                          ? "#e7772c1a"
+                          : "#2ab3001a",
+                  }]}>
+                    <Text style={[styles.entext, {
+                      color:
+                        item.tripstatus == 0
+                          ? "#e7772c"
+                          : item.tripstatus == 1
+                            ? "#e7772c"
+                            : "#2ab300",
+                    }]}>
                       {item.tripstatus == 0
                         ? "Pending"
                         : item.tripstatus == 1
@@ -379,10 +437,8 @@ const Home = ({ }) => {
                       return (
                         <View style={styles.lcontainer}>
                           <Image
-                            source={
-                              ind === 0 || ind === item.stops.length - 1
-                                ? IMAGES.roundlocation
-                                : IMAGES.round
+                            tintColor={dataaa.stoptype == 'delivery' ? Colors.green : Colors.primary}
+                            source={IMAGES.round
                             }
                             style={{ height: 20, width: 20 }}
                           />
@@ -593,87 +649,90 @@ const Home = ({ }) => {
             )}
           /> */}
           {trips.length > 0 ? (
-            <Carousel
-              loop
-              width={width}
-              height={width / 1.4}
-              autoPlay={true}
-              data={trips}
-              scrollAnimationDuration={1000}
-              autoPlayInterval={1500}
-              onSnapToItem={handleSnapToItem}
-              mode="parallax"
-              modeConfig={{
-                parallaxScrollingScale: 0.9,
-                parallaxScrollingOffset: 65,
-              }}
-              renderItem={({ item, index }) => (
-                <TouchableOpacity
-                  activeOpacity={1}
-                  onPress={() =>
-                    navigation.navigate("TripDetails", { item: item })
-                  }
-                  style={[
-                    styles.carouselItem,
-                    {
-                      backgroundColor:
-                        index == 1
-                          ? Colors.yellow
-                          : index == 2
-                            ? Colors.darkblue
-                            : Colors.purple,
-                    },
-                  ]}
-                >
-                  <Image
-                    source={IMAGES.transparentTruck}
-                    style={{
-                      height: 250,
-                      width: 300,
-                      position: "absolute",
-                      bottom: 0,
-                      right: 0,
-                    }}
-                  />
-                  <View style={{ flexDirection: "row" }}>
-                    <Text style={styles.client}>Client Name</Text>
-                    <Text style={styles.date}>Trip Date</Text>
-                  </View>
+            <>
+              <Carousel
+                loop
+                width={width}
+                height={width / 1.2}
+                autoPlay={true}
+                data={trips}
+                scrollAnimationDuration={1000}
+                autoPlayInterval={1500}
+                onSnapToItem={handleSnapToItem}
+                mode="parallax"
+                modeConfig={{
+                  parallaxScrollingScale: 0.9,
+                  parallaxScrollingOffset: 65,
+                }}
+                renderItem={({ item, index }) => (
+                  <TouchableOpacity
+                    activeOpacity={1}
+                    onPress={() =>
+                      navigation.navigate("TripDetails", { item: item })
+                    }
+                    style={[
+                      styles.carouselItem,
+                      {
+                        backgroundColor:
+                          index == 1
+                            ? Colors.yellow
+                            : index == 2
+                              ? Colors.darkblue
+                              : Colors.purple,
+                      },
+                    ]}
+                  >
+                    <Image
+                      source={IMAGES.transparentTruck}
+                      style={{
+                        height: 250,
+                        width: 300,
+                        position: "absolute",
+                        bottom: 0,
+                        right: 0,
+                      }}
+                    />
+                    <View style={{ flexDirection: "row" }}>
+                      <Text style={styles.client}>Client Name</Text>
+                      <Text style={styles.date}>Trip Date</Text>
+                    </View>
 
-                  <View style={styles.clientname}>
-                    <Text style={styles.clienttext}>{item.clientname.clientname}</Text>
-                    <Text style={styles.tripstart}>
-                      {item.tripstartdate} to {item.tripenddate}
-                    </Text>
-                  </View>
-                  <Text style={styles.loc}>Location</Text>
-                  <FlatList
-                    data={item.stops}
-                    renderItem={({ item: dataaa, index: ind }) => {
-                      return (
-                        <View style={styles.lcontainer}>
-                          <Image
-                            tintColor={Colors.white}
-                            source={
-                              ind === 0 || ind === item.stops.length - 1
-                                ? IMAGES.roundlocation
-                                : IMAGES.round
-                            }
-                            style={{ height: 20, width: 20 }}
-                          />
-                          <Text style={styles.stopadd}>{dataaa.stopadress}</Text>
-                        </View>
-                      );
-                    }}
-                    ListEmptyComponent={() => (
-                      <Text style={{ color: Colors.gray, textAlign: 'center', padding: 20 }}>
-                        No stops available.
+                    <View style={styles.clientname}>
+                      <Text style={styles.clienttext}>{item.clientname.clientname}</Text>
+                      <Text style={styles.tripstart}>
+                        {item.tripstartdate} to {item.tripenddate}
                       </Text>
-                    )}
-                  />
-                </TouchableOpacity>
-              )}
-            />
+                    </View>
+                    <Text style={styles.loc}>Location</Text>
+                    <FlatList
+                      data={item.stops}
+                      renderItem={({ item: dataaa, index: ind }) => {
+                        return (
+                          <View style={styles.lcontainer}>
+                            <Image
+                              tintColor={Colors.white}
+                              source={
+                                ind === 0 || ind === item.stops.length - 1
+                                  ? IMAGES.roundlocation
+                                  : IMAGES.round
+                              }
+                              style={{ height: 20, width: 20 }}
+                            />
+                            <Text style={styles.stopadd}>{dataaa.stopadress}</Text>
+                          </View>
+                        );
+                      }}
+                      ListEmptyComponent={() => (
+                        <Text style={{ color: Colors.gray, textAlign: 'center', padding: 20 }}>
+                          No stops available.
+                        </Text>
+                      )}
+                    />
+                  </TouchableOpacity>
+                )}
+              />
+              {/* <View style={{ marginBottom: 20 }} />  */}
+            </>
           ) : (
             <Vector discriprion={'There is no trip on your right now.'} titile={'No Plan Trip Yet!'} />
           )}
@@ -706,7 +765,8 @@ const Home = ({ }) => {
             ))}
           </View> */}
         </View>
-        <View style={{ marginBottom: 20 }} />
+        {/* <View style={{ marginBottom: 20 }} /> */}
+        {/* <View style={{ marginBottom: 20 }} /> */}
       </ScrollView>
     </SafeAreaView>
   );
@@ -752,7 +812,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     borderRadius: 5,
     // paddingVertical: 16,
-    paddingHorizontal: 22,
+    paddingHorizontal: 18,
     borderWidth: 1,
     borderColor: Colors.border,
     height: 40,
@@ -766,7 +826,7 @@ const styles = StyleSheet.create({
   callButton: {
     backgroundColor: Colors.primary,
     borderRadius: 5,
-    paddingHorizontal: 33,
+    paddingHorizontal: 30,
     height: 40,
     justifyContent: "center",
   },
@@ -908,7 +968,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     right: 20,
     top: 15,
-    backgroundColor: "#F8EEE9",
+
     padding: 8,
     borderRadius: 5,
   },

@@ -15,7 +15,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "0A2E6BA6D5360D619D7CABED3467AA69"
-               BuildableName = "libCocoaDebug.a"
+               BuildableName = "CocoaDebug.framework"
                BlueprintName = "CocoaDebug"
                ReferencedContainer = "container:Pods.xcodeproj">
             </BuildableReference>

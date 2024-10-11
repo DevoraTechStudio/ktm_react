@@ -112,4 +112,5 @@ export const IMAGES = {
     nochat:require('../assets/images/nochat.png'),
     layer:require('../assets/images/layer.png'),
     satelite:require('../assets/images/satelite.png'),
+    nonotification:require('../assets/images/nonotification.png'),
 }

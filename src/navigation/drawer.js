@@ -86,7 +86,7 @@ const CustomDrawerContent = (props) => {
     };
     try {
       const res = await axios.post(apiConstant.drivercurrenttrip, requestData);
-      console.log(DriverData, "@@@@@@@@@@@@");
+      // console.log(DriverData, "@@@@@@@@@@@@");
       if (res.data.success) {
         setcurrent(res.data.success);
         setData(res.data.drivertrips)
@@ -221,8 +221,8 @@ const CustomDrawerContent = (props) => {
       />
       <DrawerItem
         label="Notification"
-        onPress={toggleModal2}
-        // onPress={() => navigation.navigate("Notification")}
+        // onPress={toggleModal2}
+        onPress={() => navigation.navigate("Notification")}
         labelStyle={styles.drawerItemLabel}
         style={styles.drawerItem}
         icon={() => <Image source={IMAGES.notification3} style={styles.icon} />}

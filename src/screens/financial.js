@@ -1,4 +1,5 @@
 import {
+  Alert,
   FlatList,
   Image,
   SafeAreaView,
@@ -139,8 +140,9 @@ const Financial = () => {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
+       {loading && <Loader />}
       <ScrollView>
-        {loading && <Loader />}
+       
         <Header back title={"Financial Dashboard"} />
         <View style={styles.earningContainer}>
           <Text style={styles.earningText}>Total Earning</Text>
@@ -172,12 +174,14 @@ const Financial = () => {
           <Text style={styles.statValue}>4,938mi</Text>
         </View>
 
-        <View style={[styles.statContainer, { borderBottomWidth: 0 }]}>
+        <View style={[styles.statContainer]}>
           <Text style={styles.statTitle}>Empty</Text>
           <Text style={styles.statValue}>1,498mi</Text>
         </View>
 
-        <View style={styles.clientContainer}>
+       { pieDataaaaaaa.length > 0&&
+       
+       <View style={styles.clientContainer}>
           <Text style={styles.clientTitle}>Client</Text>
           <View style={{ alignSelf: "center" }}>
             <PieChart
@@ -210,8 +214,8 @@ const Financial = () => {
 
 
           </View>
-        </View>
-        <View style={{ marginHorizontal: 24, marginTop: 24, marginBottom: 50 }}>
+        </View>}
+        {cpmplatedata.length > 0 ? <View style={{ marginHorizontal: 24, marginTop: 24, marginBottom: 50 }}>
           <Text
             style={{ fontSize: 15, fontFamily: Medium, color: Colors.black }}
           >
@@ -279,14 +283,12 @@ const Financial = () => {
                     </View>
                     <FlatList
                       data={item.stops}
-                      renderItem={({ item: dataaa, index: ind }) => {
+                      renderItem={({ item: dataaa, index }) => {
                         return (
                           <View style={styles.lcontainer}>
                             <Image
-                              source={
-                                ind === 0 || ind === item.stops.length - 1
-                                  ? IMAGES.roundlocation
-                                  : IMAGES.round
+                              tintColor={dataaa.stoptype == 'delivery' ? Colors.green : Colors.primary}
+                              source={IMAGES.round
                               }
                               style={{ height: 20, width: 20 }}
                             />
@@ -320,7 +322,7 @@ const Financial = () => {
 
 
           </View>
-        </View>
+        </View> : ''}
       </ScrollView>
     </SafeAreaView>
   );

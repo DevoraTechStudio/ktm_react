@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "902491780741",
+    "project_id": "ktmapp-3e5fd",
+    "storage_bucket": "ktmapp-3e5fd.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:902491780741:android:c2bac5a9e163f3d8f45bec",
+        "android_client_info": {
+          "package_name": "com.ktm"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCdfiAwYls0oCjQo19tOK0_mT0xLEKQjNA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -7,8 +7,11 @@ import {
   View,
   Alert,
   TextInput,
+  Platform,
+  PermissionsAndroid,
+  BackHandler,
 } from "react-native";
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { IMAGES } from "../constant/images";
 import { Medium, Regular, bottamText } from "../constant/styles";
 import { RFValue } from "react-native-responsive-fontsize";
@@ -26,7 +29,8 @@ import { storeData } from "../utils/storeData";
 import Loader from "../componets/loder";
 import axios from "axios";
 import apiConstant from "../api/apiConstant";
-
+import messaging from '@react-native-firebase/messaging';
+import { useFocusEffect } from "@react-navigation/native";
 const { height } = Dimensions.get("window");
 
 const Login = ({ navigation }) => {
@@ -36,8 +40,92 @@ const Login = ({ navigation }) => {
   const [emailError, setEmailError] = useState("");
   const [passwordError, setPasswordError] = useState("");
   const [loding, setloding] = useState(false);
-  const [maskedPassword, setMaskedPassword] = useState("");
+  const [token, setToken] = useState("");
+  const handleBackPress = useCallback(() => {
+    Alert.alert("Hold on!", "Are you sure you want to exit?", [
+      {
+        text: "Cancel",
+        onPress: () => null,
+        style: "cancel",
+      },
+      { text: "YES", onPress: () => BackHandler.exitApp() },
+    ]);
+    return true;
+  }, []);
 
+  useFocusEffect(
+    useCallback(() => {
+      BackHandler.addEventListener("hardwareBackPress", handleBackPress);
+      return () => {
+        BackHandler.removeEventListener("hardwareBackPress", handleBackPress);
+      };
+    }, [handleBackPress])
+  );
+  const requestNotificationPermission = async () => {
+    if (Platform.OS === 'android' && Platform.Version >= 33) {
+      try {
+        const granted = await PermissionsAndroid.request(
+          PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS,
+          {
+            title: "Notification Permission",
+            message:
+              "This app needs access to notifications to show updates and alerts.",
+            buttonNeutral: "Ask Me Later",
+            buttonNegative: "Cancel",
+            buttonPositive: "OK",
+          }
+        );
+        if (granted === PermissionsAndroid.RESULTS.GRANTED) {
+          console.log("Notification permission granted");
+        } else {
+          console.log("Notification permission denied");
+          Alert.alert(
+            "Permission Denied",
+            "You won't receive notifications without enabling this permission."
+          );
+        }
+      } catch (err) {
+        console.warn('Error requesting notification permission:', err);
+      }
+    }
+  };
+  // Request permission and get the FCM token
+  const getFCMToken = async () => {
+    try {
+      // Request permission to show notifications (iOS)
+      const authStatus = await messaging().requestPermission();
+      const enabled =
+        authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+        authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+
+      if (enabled) {
+        console.log('Notification permission granted.');
+
+        // Register device for remote messages (iOS)
+        await messaging().registerDeviceForRemoteMessages();
+
+        // Get the FCM token
+        const token = await messaging().getToken();
+        setToken(token);
+        console.log('FCM Token:', token);
+        return token;
+      } else {
+        console.log('Notification permission denied.');
+        Alert.alert('Permission Denied', 'Notification permission is required to receive notifications.');
+      }
+    } catch (error) {
+      console.error('Error fetching FCM token:', error);
+    }
+  };
+  useEffect(() => {
+    // Handle permission request and FCM token fetching
+    const initNotificationSetup = async () => {
+      await requestNotificationPermission(); // Android-specific permission
+      await getFCMToken(); // Fetch FCM token
+    };
+
+    initNotificationSetup();
+  }, []);
   const validateEmail = (email) => {
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailPattern.test(email);
@@ -84,8 +172,9 @@ const Login = ({ navigation }) => {
     })
       .then((res) => {
         console.log("loginnnnn", res.data.success);
-        setloding(false);
+   
         if (res.data.success) {
+          setloding(false);
           console.log("successssssss");
           navigation.navigate("DrawerScreen");
           storeData("DriverData", res.data.driver);
@@ -154,7 +243,7 @@ const Login = ({ navigation }) => {
           error={passwordError}
           autoComplete="off"
         />
- {/* <TextInput
+        {/* <TextInput
         style={styles.input}
         placeholder="Email"
         value={email}
@@ -221,83 +310,3 @@ const styles = StyleSheet.create({
     alignSelf: "center",
   },
 });
-{
-  /* <Input
-          value={show ? password : maskedPassword}
-          onChangeText={(txt) => {
-            setPassword(txt);
-            setMaskedPassword('•'.repeat(password.length));
-            setPasswordError("");
-          }}
-          title={"Password"}
-          placeholder="Enter password"
-          rightIcon={!show ? IMAGES.eyeoff : IMAGES.eye}
-          onPress={() => {
-            setShow(!show); // Toggle show state
-          }}
-          color={Colors.black}
-          error={passwordError}
-        /> */
-}
-
-{
-  /* <Input
-          value={email}
-          onChangeText={(txt) => {
-            setEmail(txt);
-            setEmailError("");
-          }}
-          title={"E-mail"}
-          placeholder="Enter Email"
-          error={emailError}
-          keyboardType="email-address"   // Correct keyboard for email input
-          secureTextEntry={false}
-        />
-        <View style={{ marginHorizontal: 24 }}>
-          <Text style={styles.title}>
-            Password
-            <Text style={{ color: Colors.red }}>*</Text>
-          </Text>
-          <View
-            style={[
-              styles.container,
-              // style,
-              isFocused && styles.focused,
-              { backgroundColor: isFocused ? '#E6EFF7' : '#FAFBFE' },
-            ]}
-          >
-            <TextInput
-              value={password}
-              onChangeText={(txt) => {
-                setPassword(txt);
-                setPasswordError("");
-              }}
-              placeholderTextColor={Colors.gray7}
-              placeholder="Enter password"
-              // secureTextEntry={true}
-              style={[styles.input, { height: heightPercentageToDP(6) }]}
-              onFocus={handleFocus}
-              onBlur={handleBlur}
-              keyboardType="default"
-            />
-
-          </View>
-          <Text style={styles.error}>swgrwg</Text>
-        </View> */
-}
-{
-  /* <Input
-          value={password}
-          onChangeText={(txt) => {
-            setPassword(txt);
-            setPasswordError("");
-          }}
-          title={"Password"}
-          placeholder="Enter password"
-          secureTextEntry={true}
-          rightIcon={show ? IMAGES.eyeoff : IMAGES.eye}
-          onPress={() => setShow(!show)}
-          color={Colors.black}
-          error={passwordError}
-        /> */
-}

@@ -15,7 +15,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "7DAB0558A9E49472FF97CC4EAE4EC23E"
-               BuildableName = "librnmapbox-maps.a"
+               BuildableName = "rnmapbox_maps.framework"
                BlueprintName = "rnmapbox-maps"
                ReferencedContainer = "container:Pods.xcodeproj">
             </BuildableReference>

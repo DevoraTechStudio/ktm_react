@@ -46,13 +46,12 @@ const Chat = ({ navigation }) => {
     return matchesSearchQuery;
   });
 
-
   useEffect(() => {
     // Handle API call for chat list
     // HandlePod();
 
     // Initialize socket connection
-    const socket = io("http://18.118.188.212:3004", {
+    const socket = io("http://3.144.221.56:3004", {
       query: {
         userId: driverData?._id, // Replace with the actual user ID
       },
@@ -104,7 +103,7 @@ const Chat = ({ navigation }) => {
   const renderItem = ({ item, index }) => {
     const userStatus = onlineUsers[item._id] || "offline"; // Get status from onlineUsers or default to offline
     const lastMessageData = lastMessages.find(
-      (msg) => msg.userId.split("-")[index] === item._id
+      (msg) => msg.userId.split("-")[index] != item._id
     );
 
     const lastMessageTime = lastMessageData ? lastMessageData.lastMessageTime : null;
@@ -144,11 +143,12 @@ const Chat = ({ navigation }) => {
             <Text numberOfLines={1} style={styles.name}>
               {item.firstname} {item?.lastname}
             </Text>
-            <Text numberOfLines={1} style={styles.message}>{lastMessages[index]?.lastMessage}</Text>
+            {/* <Text numberOfLines={1} style={styles.message}>{lastMessages[index]?.lastMessage}</Text> */}
+            <Text numberOfLines={1} style={styles.message}>{lastMessages[index]?.lastMessageAttachment ? 'Image' : lastMessages[index]?.lastMessage}</Text>
           </View>
           <View style={styles.chatMeta}>
             <Text style={styles.time}>{formattedTime}</Text>
-            {!item.read ? (
+            {lastMessages[index]?.lastMessageread == false ? (
               <View style={styles.unreadDot} />
             ) : (
               <View
@@ -180,7 +180,7 @@ const Chat = ({ navigation }) => {
       if (res.data.success) {
         setList(res.data.data);
         setlastMessages(res.data.lastMessages);
-        console.log("res.data.datares.data.data", res.data);
+        // console.log("res.data.datares.data.data", requestData);
         setLoding(false);
       } else {
         setLoding(false);

@@ -46,7 +46,7 @@
 //   const [messages, setMessages] = useState([]);
 //   const [isConnected, setIsConnected] = useState(false);
 //   const [base, setBase] = useState('');
-//   const socket = io("http://18.118.188.212:3004");
+//   const socket = io("http://3.144.221.56:3004");
 
 //   useEffect(() => {
 //     // Define the IDs you'll use for fetching chat history
@@ -580,15 +580,18 @@ import { io } from "socket.io-client";
 import api from "../api/apiCall";
 import { launchImageLibrary } from "react-native-image-picker";
 import apiConstant from "../api/apiConstant";
-
+import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
+import Modal from "react-native-modal";
+import ImageViewer from "react-native-image-zoom-viewer";
 const CommentScreen = ({ route }) => {
   const { itemData } = route.params;
   console.log('itemDataitemData', itemData);
-
+  const [visible, setVisible] = React.useState(false);
+  const [imagee, setImagee] = React.useState([(url = "")]);
   const [msg, setMsg] = useState("");
   const [messages, setMessages] = useState([]);
   const [base, setBase] = useState('');
-  const socket = io("http://18.118.188.212:3004");
+  const socket = io("http://3.144.221.56:3004");
 
   useEffect(() => {
     const senderId = itemData.drivername._id;
@@ -642,14 +645,14 @@ const CommentScreen = ({ route }) => {
       setMsg("");
       setBase("");
 
-      try {
-        const res = await api.chat(newMessage);
-        if (!res.data.success) {
-          console.error("Failed to send message");
-        }
-      } catch (err) {
-        console.error("Error sending message:", err);
-      }
+      // try {
+      //   const res = await api.chat(newMessage);
+      //   if (!res.data.success) {
+      //     console.error("Failed to send message");
+      //   }
+      // } catch (err) {
+      //   console.error("Error sending message:", err);
+      // }
     }
   };
   const sendMessageImage = async (base) => {
@@ -716,48 +719,92 @@ const CommentScreen = ({ route }) => {
         </View>
         {item.message && <Text style={styles.commentText}>{item.message}</Text>}
         {item.attachment && (
-          <Image
-            source={{ uri: `${apiConstant.image}${item.attachment}` }}
-            style={styles.image}
-            resizeMode="cover"
-          />
+          <TouchableOpacity
+            onPress={() => {
+              setVisible(true);
+              setImagee([{ url:`${apiConstant.image}${item.attachment}` }]);
+              
+            }}
+          >
+            <Image
+              source={{ uri: `${apiConstant.image}${item.attachment}` }}
+              style={styles.image}
+              resizeMode="cover"
+            />
+          </TouchableOpacity>
         )}
+        <Modal visible={visible} transparent={true}>
+          <ImageViewer
+            imageUrls={imagee} // Array of images
+            enableSwipeDown={true} // Enables swipe down to close
+            onSwipeDown={() => setVisible(false)} // Closes the viewer on swipe down
+            onCancel={() => setVisible(false)} // Closes the viewer on cancel
+            renderIndicator={(currentIndex, allSize) => (
+              <>
+                <TouchableOpacity
+                  onPress={() => setVisible(false)}
+                  style={{ position: "absolute", top: 20, right: 30 }}
+                >
+                  <Text style={{ color: Colors.white, fontSize: 25 }}>
+                    X
+                  </Text>
+                </TouchableOpacity>
+              </>
+            )}
+          />
+        </Modal>
       </View>
     );
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
-      <View style={styles.container}>
-        <FlatList
-          data={messages}
-          keyExtractor={(item) => item.id}
-          contentContainerStyle={{ paddingHorizontal: 24 }}
-          renderItem={renderMessage}
-        />
-        <View style={styles.inputContainer}>
-          <TouchableOpacity onPress={openGallery}>
-            <Image source={IMAGES.pin} style={{ height: 25, width: 25 }} />
-          </TouchableOpacity>
-          <TextInput
-            value={msg}
-            onChangeText={setMsg}
-            style={styles.textInput}
-            placeholderTextColor={Colors.border1}
-            placeholder="Type message..."
+    <KeyboardAwareScrollView
+      bounces={false}
+      // enableOnAndroid
+      // extraScrollHeight={35}
+      keyboardShouldPersistTaps="handled"
+      style={styles.subContainer}
+      contentContainerStyle={styles.scrollContent}
+      showsVerticalScrollIndicator={false}
+    >
+      <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
+        <View style={styles.container}>
+          <FlatList
+            data={messages}
+            keyExtractor={(item) => item.id}
+            contentContainerStyle={{ paddingHorizontal: 24 }}
+            renderItem={renderMessage}
           />
-          <TouchableOpacity onPress={sendMessage}>
-            <Image source={IMAGES.send} style={{ height: 40, width: 40 }} />
-          </TouchableOpacity>
+          <View style={styles.inputContainer}>
+            <TouchableOpacity onPress={openGallery}>
+              <Image source={IMAGES.pin} style={{ height: 25, width: 25 }} />
+            </TouchableOpacity>
+            <TextInput
+              value={msg}
+              onChangeText={setMsg}
+              style={styles.textInput}
+              placeholderTextColor={Colors.border1}
+              placeholder="Type message..."
+            />
+            <TouchableOpacity onPress={sendMessage}>
+              <Image source={IMAGES.send} style={{ height: 40, width: 40 }} />
+            </TouchableOpacity>
+          </View>
         </View>
-      </View>
-    </SafeAreaView>
+      </SafeAreaView>
+    </KeyboardAwareScrollView>
   );
 };
 
 export default CommentScreen;
 
 const styles = StyleSheet.create({
+  subContainer: {
+    flex: 1,
+  },
+  scrollContent: {
+    flexGrow: 1,
+  },
   container: {
     flex: 1,
     backgroundColor: Colors.white,

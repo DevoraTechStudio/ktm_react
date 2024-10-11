@@ -1,4 +1,4 @@
-module rnmapbox_maps {
+framework module rnmapbox_maps {
   umbrella header "rnmapbox-maps-umbrella.h"
 
   export *

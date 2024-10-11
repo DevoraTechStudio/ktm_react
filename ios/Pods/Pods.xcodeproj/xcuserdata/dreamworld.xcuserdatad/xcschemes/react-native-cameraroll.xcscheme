@@ -15,7 +15,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "BA3F5E5AA483B263B69601DE2FA269CB"
-               BuildableName = "libreact-native-cameraroll.a"
+               BuildableName = "react_native_cameraroll.framework"
                BlueprintName = "react-native-cameraroll"
                ReferencedContainer = "container:Pods.xcodeproj">
             </BuildableReference>

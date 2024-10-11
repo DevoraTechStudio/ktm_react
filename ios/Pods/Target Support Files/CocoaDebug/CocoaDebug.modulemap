@@ -1,4 +1,4 @@
-module CocoaDebug {
+framework module CocoaDebug {
   umbrella header "CocoaDebug-umbrella.h"
 
   export *

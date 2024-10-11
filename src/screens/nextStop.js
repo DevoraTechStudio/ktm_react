@@ -294,8 +294,8 @@ import { blue } from 'react-native-reanimated/lib/typescript/Colors';
 
 const NextStop = ({ navigation, route }) => {
   const { data } = route.params;
-  console.log('data', data);
   const item = data.stops[0];
+  console.log('data', data);
   const renderDelivery = ({ item, index }) => (
     <View
       style={{
@@ -434,7 +434,7 @@ const NextStop = ({ navigation, route }) => {
                 color: Colors.black,
               }}
             >
-              {item.contactname}
+              {data?.clientname.clientname?data?.clientname.clientname:"--"}
             </Text>
           </View>
           <Text
@@ -450,6 +450,22 @@ const NextStop = ({ navigation, route }) => {
           <View style={{ flexDirection: 'row' }}>
 
             <View>
+              {/* {item.locations.map((location, index) => ( */}
+              <View style={{ flexDirection: 'row', alignItems: 'center', width: 237, marginTop: 9 }}>
+                <Image tintColor={Colors.roundblue} source={IMAGES.round} style={{ height: 20, width: 20 }} />
+
+                <Text
+                  style={{
+                    fontSize: 13,
+                    fontFamily: Medium,
+                    color: Colors.black,
+                    paddingLeft: 10,
+                    width: 250
+                  }}
+                >
+                  {item.stopadress}
+                </Text>
+              </View>
               {/* {item.locations.map((location, index) => (
       <View key={index} style={{ flexDirection: 'row', alignItems: 'center', width: 237, marginTop: index === 0 ? 9 : 20 }}>
         <Image tintColor={index === 0 ? Colors.roundblue : Colors.locationgreen} source={IMAGES.round} style={{ height: 20, width: 20 }} />
@@ -502,7 +518,7 @@ const NextStop = ({ navigation, route }) => {
               Stop Date & Time
             </Text>
             <Text style={styles.txt}>
-              {item.stopdatetime}
+              {item.stopdatetime ? item.stopdatetime : '--'}
             </Text>
 
           </View>

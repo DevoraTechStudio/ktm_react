@@ -300,7 +300,7 @@ const ProofDelivery = ({ navigation, route }) => {
       // setLoding(false);
       const res = await api.proofofdelivery(requestData);
       // console.log("@@@@@@@@@@@@", requestData);
-      console.log("@@@@@@@@@@@@", res.data);
+      // console.log("@@@@@@@@@@@@", res.data);
       if (res.data.success) {
         navigation.navigate("Expense", { tripid: item._id });
       } else {

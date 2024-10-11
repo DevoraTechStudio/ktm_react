@@ -15,7 +15,8 @@ target 'KTM' do
   config = use_native_modules!
 
   pod 'CocoaDebug', :configurations => ['Debug']
-  
+  use_frameworks! :linkage => :static
+  $RNFirebaseAsStaticFramework = true
   use_react_native!(
     :path => config[:reactNativePath],
     # An absolute path to your application root.

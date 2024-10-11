@@ -1,5 +1,5 @@
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import {
   View,
   Text,
@@ -8,12 +8,17 @@ import {
   Image,
   StyleSheet,
   SafeAreaView,
+  Alert,
 } from "react-native";
 import Header from "../componets/header";
 import { IMAGES } from "../constant/images";
 import { Colors } from "../constant/colors";
 import Input from "../componets/input";
 import { Medium, Regular } from "../constant/styles";
+import { getData } from "../utils/storeData";
+import axios from "axios";
+import apiConstant from "../api/apiConstant";
+import Loader from "../componets/loder";
 
 const chatData = [
   {
@@ -46,15 +51,56 @@ const chatData = [
 ];
 
 const Notification = () => {
-  const renderItem = ({ item,index }) => (
+  const [dataaa, setDataaa] = useState([]);
+  const [loading, setLoding] = useState(true);
+
+  const handlegetdeliveriesApi = async () => {
+    setLoding(true);
+    const DriverData = await getData("DriverData");
+
+    const requestData = {
+      driverid: DriverData._id,
+      token: DriverData.verifytoken,
+    };
+    try {
+      const res = await axios.post(apiConstant.notifactionapi, requestData);
+      if (res.data.success) {
+        setDataaa(res.data.data);
+        setLoding(false);
+      } else {
+        setLoding(false);
+      }
+    } catch (err) {
+      setLoding(false);
+      console.log("error", err);
+      if (axios.isAxiosError(err)) {
+        Alert.alert("Please check your internet connection.");
+      } else {
+        Alert.alert("An unexpected error occurred.");
+      }
+    }
+  };
+  useEffect(() => {
+    handlegetdeliveriesApi();
+  }, [])
+
+  const formatTime = (dateString) => {
+    const date = new Date(dateString);
+    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); // Displays in HH:MM format
+  };
+  const renderItem = ({ item, index }) => (
     <View style={styles.chatItem}>
-      <View style={[styles.noti,{backgroundColor:index === 0 ? "#E7F4FA" : index === 1 ? "#F2F2FE" : "#E6F9F0"}]}>
-      <Image source={item.image} style={[styles.avatar,{tintColor:index === 0 ? "#1495CF" : index === 1 ? "#797EF6" : "#06C167"}]} />
+      <View style={[styles.noti, { backgroundColor: "#F2F2FE" }]}>
+        <Image source={item.type == "Message" ? IMAGES.message : IMAGES.truck} style={[styles.avatar, { tintColor: "#797EF6", resizeMode: 'stretch' }]} />
       </View>
+      {/* <View style={[styles.noti, { backgroundColor: index === 0 ? "#E7F4FA" : index === 1 ? "#F2F2FE" : "#E6F9F0" }]}>
+        <Image source={item.image} style={[styles.avatar, { tintColor: index === 0 ? "#1495CF" : index === 1 ? "#797EF6" : "#06C167" }]} />
+      </View> */}
       <View>
         <View style={styles.chatDetails}>
-          <Text style={styles.name}>{item.name}</Text>
-          <Text style={styles.time}>{item.time}</Text>
+          <Text style={styles.name}>{item.fromidname}</Text>
+          <Text style={styles.time}>{formatTime(item.createdAt)}</Text>
+
         </View>
         <View style={styles.chatMeta}>
           <Text style={styles.message}>{item.message}</Text>
@@ -73,16 +119,34 @@ const Notification = () => {
         placeholder="Search"
         iconSource={IMAGES.search}
       /> */}
-     
-      <View style={{ marginHorizontal: 24 }}>
-      <Text style={{marginTop:15,fontFamily:Medium,fontSize:15,color:Colors.black,marginBottom:15}}>Today</Text>
-        <FlatList
+      {loading && <Loader />}
+      {/* <View style={{ marginHorizontal: 24 }}> */}
+      {/* <Text style={{ marginTop: 15, fontFamily: Medium, fontSize: 15, color: Colors.black, marginBottom: 15 }}>Today</Text> */}
+      <FlatList
+        showsVerticalScrollIndicator={false}
         bounces={false}
+        data={dataaa}
+        renderItem={renderItem}
+        keyExtractor={(item) => item.id}
+        contentContainerStyle={{ marginTop: 15, paddingBottom: 20, marginHorizontal: 24 }}
+        ListEmptyComponent={() => {
+          return (
+            <View>
+              <Image source={IMAGES.nonotification} style={{ height: 200, width: 190, alignSelf: 'center', marginTop: 50 }} resizeMode="stretch" />
+              {/* <Text style={{ color: Colors.gray, fontSize: 18, fontFamily: Regular, alignSelf: 'center', marginTop: 10 }}>
+                  No notifications
+                </Text> */}
+            </View>
+          )
+        }}
+      />
+      {/* <FlatList
+          bounces={false}
           data={chatData}
           renderItem={renderItem}
           keyExtractor={(item) => item.id}
-        />
-      </View>
+        /> */}
+      {/* </View> */}
     </SafeAreaView>
   );
 };
@@ -101,10 +165,10 @@ const styles = StyleSheet.create({
     borderBottomColor: "#f0f0f0",
   },
   avatar: {
-    width: 22,
+    width: 23,
     height: 22,
     borderRadius: 25,
-    alignSelf:'center'
+    alignSelf: 'center'
   },
   chatDetails: {
     // flex: 1,
@@ -126,7 +190,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     fontFamily: Regular,
     marginTop: 4,
-    color:Colors.gray7,
+    color: Colors.gray7,
     width: "88%",
     // backgroundColor: "red",
   },
@@ -142,8 +206,8 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: Colors.gray7,
   },
- 
-  noti:{height:34,width:34,borderRadius:5,justifyContent:'center'}
+
+  noti: { height: 34, width: 34, borderRadius: 5, justifyContent: 'center' }
 });
 
 export default Notification;

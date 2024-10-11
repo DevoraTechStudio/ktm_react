@@ -54,176 +54,38 @@ const Mapview = ({ navigation, route }) => {
   const [watchId, setWatchId] = useState(null);
   const [deliveryTime, setDeliveryTime] = useState(null);
   const [checkpoints, setCheckpoints] = useState([]);
-  const [currentCheckpointIndex, setCurrentCheckpointIndex] = useState(0);
-  // const [closestStops, setClosestStops] = useState([]);
   const [show, setShow] = useState(true);
-  // const [bikePosition, setBikePosition] = useState([37.7749, -122.4194]); // Example location
-  const [closestStops, setClosestStops] = useState([]);
-  const GOOGLE_MAPS_API_KEY = "AIzaSyBVCjdibPBQN8s0Iy06ITwgMvrRZZRLcog"; // Replace with your Google Maps API key
-
-  const getDistance = async (start, end) => {
-    try {
-      const response = await axios.get(
-        `https://maps.googleapis.com/maps/api/distancematrix/json?units=metric&origins=${start.latitude},${start.longitude}&destinations=${end.latitude},${end.longitude}&mode=walking&key=${GOOGLE_MAPS_API_KEY}`
-      );
-
-      const element = response.data.rows[0].elements[0];
-
-      if (element.status === "OK") {
-        const distance = element.distance.value / 1000; // Distance in kilometers
-        return distance;
-      } else if (element.status === "ZERO_RESULTS") {
-        console.warn("No route found between the origin and destination.");
-        return Infinity; // Return a high value to filter out this stop
-      } else {
-        console.error("Error in distance calculation:", element.status);
-        return Infinity; // Return a high value in case of other errors
-      }
-    } catch (error) {
-      console.error("Error fetching distance from Google Maps:", error);
-      return Infinity; // Return a high value in case of error
-    }
-  };
-
-  const handleFindClosestStops = async () => {
-    const stops = item.stops;
-
-    // Define a maximum distance (in kilometers) to filter stops
-    const maxDistance = 10;
-
-    // Get distances to each stop
-    const distances = await Promise.all(
-      stops.map(async (stop) => ({
-        ...stop,
-        latitude: parseFloat(stop.latitude),
-        longitude: parseFloat(stop.longitude),
-        distance: await getDistance(
-          { latitude: bikePosition[0], longitude: bikePosition[1] },
-          {
-            latitude: parseFloat(stop.latitude),
-            longitude: parseFloat(stop.longitude),
-          }
-        ),
-      }))
-    );
-
-    // Filter stops within the maximum distance
-    const filteredStops = distances.filter(
-      (stop) => stop.distance <= maxDistance
-    );
-
-    setClosestStops(filteredStops);
-  };
-  // const getDistance = async (start, end) => {
-  //   try {
-  //     const response = await axios.get(
-  //       `https://api.mapbox.com/directions/v5/mapbox/driving/${start.longitude},${start.latitude};${end.longitude},${end.latitude}?access_token=${accessToken}&geometries=geojson`
-  //     );
-  //     const distance = response.data.routes[0].distance / 1000; // Distance in kilometers
-  //     return distance;
-  //   } catch (error) {
-  //     console.error('Error fetching distance from Mapbox:', error);
-  //     return Infinity; // Return a high value in case of error
-  //   }
-  // };
-  // const getDistance = async (start, end) => {
-  //   try {
-  //     const response = await axios.get(
-  //       `https://api.mapbox.com/directions/v5/mapbox/driving/${start.longitude},${start.latitude};${end.longitude},${end.latitude}?access_token=${accessToken}&geometries=geojson`
-  //     );
-
-  //     // Check if routes exist and are not empty
-  //     if (response.data.routes && response.data.routes.length > 0) {
-  //       const distance = response.data.routes[0].distance / 1000; // Distance in kilometers
-  //       return distance;
-  //     } else {
-  //       console.warn('No routes found for the provided coordinates:', { start, end });
-  //       return Infinity; // Return a high value if no routes found
-  //     }
-  //   } catch (error) {
-  //     console.error('Error fetching distance from Mapbox:', error);
-  //     return Infinity; // Return a high value in case of error
-  //   }
-  // };
-
-  // const getDistance = async (start, end) => {
-  //   try {
-  //     const response = await axios.get(
-  //       `https://api.mapbox.com/directions/v5/mapbox/driving/${start.longitude},${start.latitude};${end.longitude},${end.latitude}?access_token=${accessToken}&geometries=geojson`
-  //     );
-
-  //     // Check if routes exist and are not empty
-  //     if (response.data.routes && response.data.routes.length > 0) {
-  //       const distance = response.data.routes[0].distance / 1000; // Distance in kilometers
-  //       return distance;
-  //     } else {
-  //       console.warn("No routes found for the provided coordinates:", {
-  //         start,
-  //         end,
-  //       });
-  //       return Infinity; // Return a high value if no routes found
-  //     }
-  //   } catch (error) {
-  //     console.error("Error fetching distance from Mapbox:", error);
-  //     return Infinity; // Return a high value in case of error
-  //   }
-  // };
-  // const handleFindClosestStops = async () => {
-  //   const stops = item.stops;
-
-  //   // Define a maximum distance (in kilometers) to filter stops
-  //   const maxDistance = 10;
-
-  //   // Get distances to each stop
-  //   const distances = await Promise.all(
-  //     stops.map(async (stop) => {
-  //       const latitude = parseFloat(stop.latitude);
-  //       const longitude = parseFloat(stop.longitude);
-  //       const distance = await getDistance(
-  //         { latitude: bikePosition[0], longitude: bikePosition[1] }, // Make sure bikePosition is [latitude, longitude]
-  //         { latitude, longitude }
+  // useEffect(() => {
+  //   const id = Geolocation.watchPosition(
+  //     position => {
+  //       const { latitude, longitude } = position.coords;
+  //       // setBikePosition([longitude, latitude]);
+  //       console.log(
+  //         [longitude, latitude],
+  //         '--------------------> Driver position',
   //       );
-  //       console.log(`Stop ${stop.stopadress} is ${distance} km away.`);
-  //       return {
-  //         ...stop,
-  //         latitude,
-  //         longitude,
-  //         distance,
-  //       };
-  //     })
+  //       // updateDriverLocation(longitude, latitude);
+  //       // updateTraveledRoute([longitude, latitude]);
+  //     },
+  //     error => {
+  //       console.error('Error getting location:', error);
+  //     },
+  //     {
+  //       enableHighAccuracy: true,
+  //       distanceFilter: 1,
+  //       interval: 2000,
+  //       fastestInterval: 1000,
+  //     },
   //   );
+  //   setWatchId(id);
 
-  //   // Filter stops within the maximum distance
-  //   const filteredStops = distances.filter(
-  //     (stop) => stop.distance <= maxDistance
-  //   );
+  //   return () => {
+  //     if (watchId !== null) {
+  //       Geolocation.clearWatch(watchId);
+  //     }
+  //   }; // Cleanup on component unmount
+  // }, [steps]);
 
-  //   setClosestStops(filteredStops);
-  // };
-  // const handleFindClosestStops = async () => {
-  //   const stops = item.stops;
-
-  //   // Define a maximum distance (in kilometers) to filter stops
-  //   const maxDistance = 10;
-
-  //   // Get distances to each stop
-  //   const distances = await Promise.all(
-  //     stops.map(async (stop) => ({
-  //       ...stop,
-  //       latitude: parseFloat(stop.latitude),
-  //       longitude: parseFloat(stop.longitude),
-  //       distance: await getDistance(
-  //         { latitude: bikePosition[0], longitude: bikePosition[1] },
-  //         { latitude: parseFloat(stop.latitude), longitude: parseFloat(stop.longitude) }
-  //       ),
-  //     }))
-  //   );
-
-  //   // Filter stops within the maximum distance
-  //   const filteredStops = distances.filter(stop => stop.distance <= maxDistance);
-
-  //   setClosestStops(filteredStops);
-  // };
   useEffect(() => {
     if (item) {
       const startCoord = [
@@ -244,7 +106,7 @@ const Mapview = ({ navigation, route }) => {
 
       setStartCoordinate(startCoord);
       setEndCoordinate(endCoord);
-      console.log(endCoord, "-----------> endCoord");
+      // console.log(endCoord, "-----------> endCoord");
       // setBikePosition(startCoord);
       // Calculate estimated delivery time
       calculateDeliveryTime(startCoord, endCoord);
@@ -259,6 +121,7 @@ const Mapview = ({ navigation, route }) => {
       );
     }
   }, [item]);
+
   const calculateDeliveryTime = async (startCoord, endCoord) => {
     try {
       // Calculate distance using Mapbox Directions API
@@ -289,140 +152,208 @@ const Mapview = ({ navigation, route }) => {
     return `${hours} hr ${minutes} min`;
   };
 
-  // useEffect(() => {
-  //   const requestPermissions = async () => {
-  //     if (Platform.OS === "android") {
-  //       try {
-  //         const result = await PermissionsAndroid.request(
-  //           PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION
-  //         );
-  //         if (result === PermissionsAndroid.RESULTS.GRANTED) {
-  //           getLocation();
-  //         } else {
-  //           console.log("Location permission denied");
-  //         }
-  //       } catch (error) {
-  //         console.error("Permission error:", error);
-  //       }
-  //     } else {
-  //       getLocation();
-  //     }
-  //   };
-  //   requestPermissions();
-  // }, []);
-  // const requestLocationPermissioniosssss = async () => {
-  //   try {
-  //     const result = await request(
-  //       Platform.OS === 'ios'
-  //         ? PERMISSIONS.IOS.LOCATION_WHEN_IN_USE
-  //         : PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION
-  //     );
+  const getLocation = () => {
+    Geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude } = position.coords;
+        console.log("Current Position:---", latitude);
+        console.log("Current Position:---", longitude);
+        setLocation(position.coords);
+        setBikePosition([longitude, latitude]);
+        updateDriverLocation(longitude, latitude);
+        updateTraveledRoute([longitude, latitude]);
+      },
+      (error) => {
+        console.log("Error:", error.code, error.message);
+      },
+      // {
+      //   enableHighAccuracy: true,
+      //   timeout: 20000, // Adjusted timeout
+      //   maximumAge: 10000, // Accept location data up to 10 seconds old
+      // }
+    );
+  };
+  useEffect(() => {
+    console.log(
+      '--------------------> Driver position',
+    );
+    const id123 = Geolocation.watchPosition(
+      position => {
+        const { latitude, longitude } = position.coords;
+        setBikePosition([longitude, latitude]);
+        console.log(
+          [longitude, latitude],
+          '--------------------> Driver position',
+        );
+        // updateDriverLocation(longitude, latitude);
+        // updateTraveledRoute([longitude, latitude]);
+      },
+      error => {
+        console.error('Error getting location:', error);
+      },
+      {
+        enableHighAccuracy: true,
+        distanceFilter: 1,
+        interval: 2000,
+        fastestInterval: 1000,
+      },
+    );
+    setWatchId(id123);
 
-  //     if (result === RESULTS.GRANTED) {
-  //       console.log('Location permission granted');
-  //     } else {
-  //       console.log('Location permission denied');
-  //     }
-  //   } catch (error) {
-  //     console.error('Error requesting location permission:', error);
+    return () => {
+      if (watchId !== null) {
+        Geolocation.clearWatch(watchId);
+      }
+    }; // Cleanup on component unmount
+  }, []);
+  const watchPosition = () => {
+    console.log('=======')
+    try {
+      console.log('*********')
+      const watchId = Geolocation.watchPosition(
+        (position) => {
+          const { latitude, longitude } = position.coords;
+          console.log('Current Position:', latitude, longitude);
+        },
+        (error) => {
+          console.error('Error getting location', error);
+        },
+        {
+          enableHighAccuracy: true,  // Use high accuracy GPS
+          distanceFilter: 0,         // Get updates as frequently as possible
+          interval: 5000,            // Update every 5 seconds
+          fastestInterval: 2000,     // Minimum wait time between updates
+        }
+      );
+      return watchId;
+    } catch (error) {
+      console.error('An error occurred while watching position:', error);
+    }
+  };
+
+  // // To clear the watcher when no longer needed
+  // const clearWatch = (watchId) => {
+  //   if (watchId != null) {
+  //     Geolocation.clearWatch(watchId);
+  //     console.log('Watch position cleared');
   //   }
   // };
+
+  const getLocationnnnnn = () => {
+
+    // try {
+    //   console.log('847574584==-=');
+    //   const watchId = Geolocation.watchPosition(
+    //     (position) => {
+    //       console.log('=-=-=-=-=-=-=-=-=-=-==-=');
+
+    //       const { latitude, longitude } = position.coords;
+    //       console.log("Current Position:---", latitude, longitude);
+    //       // setCurrentPosition({ latitude, longitude });
+    //     },
+    //     (error) => console.log('Error', error),
+
+    //   );
+    //   // Store the watch ID for later clearing if necessary
+    //   setWatchId(watchId);
+
+    // } catch (error) {
+    //   console.error('An unexpected error occurred while setting up watchPosition:', error);
+    // }
+  };
+
   useEffect(() => {
-    // requestLocationPermissioniosssss();
-    // Request location permission for Android
-    const requestLocationPermission = async () => {
-      if (Platform.OS === "android") {
-        try {
-          const granted = await PermissionsAndroid.request(
-            PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
-            {
-              title: "Location Permission",
-              message: "App needs access to your location.",
-              buttonNeutral: "Ask Me Later",
-              buttonNegative: "Cancel",
-              buttonPositive: "OK",
-            }
-          );
-          if (granted !== PermissionsAndroid.RESULTS.GRANTED) {
-            console.log("Location permission denied");
-            return;
-          }
-        } catch (err) {
-          console.warn(err);
-          return;
-        }
-      }
+    getLocation();
+    // Set interval to get location every 5 seconds
+    const interval = setInterval(() => {
       getLocation();
+      // getLocationnnnnn();
+      watchPosition();
+    }, 5000); // Call getLocation every 5 seconds
+
+    // Clear the interval when the component unmounts to prevent memory leaks
+    return () => clearInterval(interval);
+  }, []);
+  useEffect(() => {
+    const requestLocationPermission = async () => {
+      if (Platform.OS === 'android') {
+        const fineLocationGranted = await PermissionsAndroid.request(
+          PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
+          {
+            title: "Location Permission",
+            message: "This app needs access to your location",
+            buttonNeutral: "Ask Me Later",
+            buttonNegative: "Cancel",
+            buttonPositive: "OK",
+          }
+        );
+        const backgroundLocationGranted = await PermissionsAndroid.request(
+          PermissionsAndroid.PERMISSIONS.ACCESS_BACKGROUND_LOCATION,
+          {
+            title: "Background Location Permission",
+            message: "This app needs access to your location in the background",
+            buttonNeutral: "Ask Me Later",
+            buttonNegative: "Cancel",
+            buttonPositive: "OK",
+          }
+        );
+        return (
+          fineLocationGranted === PermissionsAndroid.RESULTS.GRANTED &&
+          backgroundLocationGranted === PermissionsAndroid.RESULTS.GRANTED
+        );
+      }
+      // if (Platform.OS === "android") {
+      //   try {
+      //     const granted = await PermissionsAndroid.request(
+      //       PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION
+      //     );
+      //     if (granted !== PermissionsAndroid.RESULTS.GRANTED) {
+      //       console.log("Location permission denied");
+      //       return;
+      //     }
+      //     if (!granted) {
+      //       console.log("Location permission not granted");
+      //     }
+      //   } catch (err) {
+      //     console.warn(err);
+      //   }
+      // }
+      startWatchingLocation();
     };
 
-    // Function to get location with retries
-    const getLocation = (retries = 3) => {
-      // console.log('eeee');
+    const startWatchingLocation = () => {
 
-      Geolocation.getCurrentPosition(
+      const id = Geolocation.watchPosition(
         (position) => {
           const { latitude, longitude } = position.coords;
           setBikePosition([longitude, latitude]);
-          // console.log(
-          //   [longitude, latitude],
-          //   "--------------------> Driver position"
-          // );
+          console.log(
+            [longitude, latitude],
+            "--------------------> Driver position"
+          );
           updateDriverLocation(longitude, latitude);
           updateTraveledRoute([longitude, latitude]);
         },
         (error) => {
-          switch (error.code) {
-            case Geolocation.PERMISSION_DENIED:
-              console.error("Permission denied:", error.message);
-              break;
-            case Geolocation.POSITION_UNAVAILABLE:
-              console.error("Position unavailable:", error.message);
-              break;
-            case Geolocation.TIMEOUT:
-              console.error("Request timed out:", error.message);
-              break;
-            default:
-              // console.error("Error getting location:", error.message);
-              break;
-          }
-          if (retries > 0) {
-            // console.log("Retrying...");
-            setTimeout(() => getLocation(retries - 1), 5000); // Retry after 5 seconds
-          }
+          console.error("Error getting location:", error);
         },
         {
           enableHighAccuracy: true,
-          timeout: 20000, // Increased timeout
-          maximumAge: 10000,
+          distanceFilter: 1, // Trigger on 1 meter change
+          interval: 2000, // Interval for updates
+          fastestInterval: 1000, // Fastest interval
         }
       );
+
+      // Clean up the watch when the component unmounts
+      return () => Geolocation.clearWatch(id);
     };
 
-    requestLocationPermission();
+    requestLocationPermission(); // Request permission and start watching
 
-    // Set interval to get location every 5 seconds
-    const interval = setInterval(() => {
-      getLocation(); // Request location periodically
-    }, 5000);
-
-    return () => clearInterval(interval); // Clear interval on component unmount
   }, []);
-
-  const getLocation = () => {
-    Geolocation.getCurrentPosition(
-      (position) => {
-        console.log("Current Position:", position.coords.latitude);
-        console.log("Current Position:", position.coords.longitude);
-        setLocation(position.coords);
-        // updateDriverLocation(position.coords.longitude,position.coords.latitude);
-      },
-      (error) => {
-        console.log("Error:", error.code, error.message);
-      }
-    );
-  };
-
   useEffect(() => {
+    // getLocation();
     const fetchRoute = async () => {
       // const dataaaa=await getData('CURRENTTRIPDATA');
       try {
@@ -454,6 +385,7 @@ const Mapview = ({ navigation, route }) => {
 
     fetchRoute();
   }, []);
+
   // const fetchRoute = async (startCoord, endCoord) => {
   //   try {
   //     const response = await axios.get(
@@ -492,7 +424,7 @@ const Mapview = ({ navigation, route }) => {
         .join(";");
 
       // Log the coordinates string to verify
-      console.log("Coordinates String for API:", coordinatesString);
+      // console.log("Coordinates String for API:", coordinatesString);
 
       const response = await axios.get(
         `https://api.mapbox.com/directions/v5/mapbox/driving/${coordinatesString}?geometries=geojson&access_token=${accessToken}`
@@ -547,39 +479,9 @@ const Mapview = ({ navigation, route }) => {
   //   return () => clearInterval(interval); // Clear interval on component unmount
   // }, []);
 
-  useEffect(() => {
-    const id = Geolocation.watchPosition(
-      (position) => {
-        const { latitude, longitude } = position.coords;
-        setBikePosition([longitude, latitude]);
-        console.log(
-          [longitude, latitude],
-          "--------------------> Driver position"
-        );
-        updateDriverLocation(longitude, latitude);
-        updateTraveledRoute([longitude, latitude]);
-      },
-      (error) => {
-        console.error("Error getting location:", error);
-      },
-      {
-        enableHighAccuracy: true,
-        distanceFilter: 1,
-        interval: 2000,
-        fastestInterval: 1000,
-      }
-    );
-    setWatchId(id);
-
-    return () => {
-      if (watchId !== null) {
-        Geolocation.clearWatch(watchId);
-      }
-    };
-  }, [steps]);
 
   const updateDriverLocation = async (longitude, latitude) => {
-    console.log("longitude", longitude, latitude);
+    // console.log("longitude", longitude, latitude);
 
     const DriverData = await getData("DriverData");
     const requestData = {
@@ -645,32 +547,26 @@ const Mapview = ({ navigation, route }) => {
       />
       <TouchableOpacity
         onPress={() => setVisible(!Visible)}
-        style={{ position: "absolute", right: 24, top: 150, zIndex: 30 }}
+        style={{ position: "absolute", right: 10, top: 120, zIndex: 30 }}
       >
-        <Image source={IMAGES.layer} style={{ height: 50, width: 50 }} />
+        <Image source={IMAGES.layer} style={{ height: 40, width: 40 }} />
       </TouchableOpacity>
       {Visible && (
         <>
           <TouchableOpacity
             onPress={() => setUrlview("mapbox://styles/mapbox/outdoors-v12")}
-            style={{ position: "absolute", right: 24, top: 210, zIndex: 30 }}
+            style={{ position: "absolute", right: 10, top: 170, zIndex: 30 }}
           >
-            <Image source={IMAGES.map} style={{ height: 50, width: 50 }} />
+            <Image source={IMAGES.map} style={{ height: 40, width: 40 }} />
           </TouchableOpacity>
           <TouchableOpacity
             onPress={() => setUrlview(MapboxGL.StyleURL.Satellite)}
-            style={{ position: "absolute", right: 24, top: 270, zIndex: 30 }}
+            style={{ position: "absolute", right: 10, top: 220, zIndex: 30 }}
           >
-            <Image source={IMAGES.satelite} style={{ height: 50, width: 50 }} />
+            <Image source={IMAGES.satelite} style={{ height: 40, width: 40 }} />
           </TouchableOpacity>
         </>
       )}
-      {/* <Button title="Find Closest Stops" onPress={handleFindClosestStops} /> */}
-      {/* {closestStops.map(stop => (
-        <Text key={stop._id}>
-          Stop Address: {stop.stopadress}, Distance: {stop.distance.toFixed(2)} km
-        </Text>
-      ))} */}
       <View style={styles.container}>
         <MapboxGL.MapView
           style={styles.map}
@@ -770,11 +666,12 @@ const Mapview = ({ navigation, route }) => {
                 return (
                   <View style={styles.lcontainer}>
                     <Image
-                      source={
-                        ind === 0 || ind === item.stops.length - 1
-                          ? IMAGES.roundlocation
-                          : IMAGES.round
+                      tintColor={
+                        dataaa.stoptype == "delivery"
+                          ? Colors.green
+                          : Colors.primary
                       }
+                      source={IMAGES.round}
                       style={{ height: 20, width: 20 }}
                     />
                     <Text style={styles.littletext}>{dataaa.stopadress}</Text>
@@ -799,22 +696,6 @@ const Mapview = ({ navigation, route }) => {
               }}
             />
           )}
-          {/* <View style={styles.routeDetails}>
-            <View style={styles.routeDetailRow}>
-              <Image source={IMAGES.round} tintColor={Colors.roundblue} style={styles.icon} />
-              <Text style={styles.routeDetailText}>8H92+XHW, Beni 33200, Nepal</Text>
-            </View>
-            <Image style={styles.arrow} tintColor={Colors.black} source={IMAGES.arrow} />
-            <View style={styles.routeDetailRow}>
-              <Image source={IMAGES.round} style={styles.icon} />
-              <Text style={styles.routeDetailText}>8GFV+6C, Beni 33200, Nepal</Text>
-            </View>
-            <Image style={styles.arrow} tintColor={Colors.black} source={IMAGES.arrow} />
-            <View style={styles.routeDetailRow}>
-              <Image source={IMAGES.round} style={styles.icon} />
-              <Text style={styles.routeDetailText}>8GFV+6C, Beni 33200, Nepal</Text>
-            </View>
-          </View> */}
         </TouchableOpacity>
 
         <View style={styles.buttonContainer}>
@@ -834,31 +715,6 @@ const Mapview = ({ navigation, route }) => {
           />
         </View>
       </View>
-
-      {/* <Modal isVisible={isModalVisible} onBackdropPress={() => setModalVisible(false)}>
-        <View style={styles.modalContent}>
-          <Text style={styles.modalTitle}>Update Temperature</Text>
-          <Text style={styles.modalSubtitle}>Shipment Temperature</Text>
-          <TouchableOpacity
-            onPress={() => setModalVisible(false)}
-            style={styles.closeButton}
-          >
-            <Image source={IMAGES.close} style={styles.closeButtonImage} />
-          </TouchableOpacity>
-          <View style={styles.modalInputContainer}>
-            <View style={styles.modalInput}>
-              <Image source={IMAGES.temp} style={styles.tempIcon} />
-              <TextInput placeholderTextColor={'#68778A'} style={styles.tempInput} placeholder='Enter Temperature' />
-            </View>
-            <View style={styles.modalNoteContainer}>
-              <Text style={styles.modalNote}>Note: Every 3 Hours Update Temperature</Text>
-            </View>
-          </View>
-          <View style={styles.updateButtonContainer}>
-            <CustomButton onPress={() => { navigation.goBack(), setModalVisible(false) }} title={'Update'} width={widthPercentageToDP('68')} />
-          </View>
-        </View>
-      </Modal> */}
     </SafeAreaView>
   );
 };
@@ -879,14 +735,16 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     position: "absolute",
     bottom: RFValue(60),
-    paddingHorizontal: 24,
+    paddingHorizontal: 15,
     paddingVertical: 10,
     width: "85%",
     alignSelf: "center",
     borderRadius: 10,
+    // alignItems:'center',
+    justifyContent: "center",
   },
   trackingNumber: {
-    fontSize: 15,
+    fontSize: 12,
     fontFamily: SemiBold,
     color: Colors.primary,
     paddingBottom: 12,
@@ -894,12 +752,12 @@ const styles = StyleSheet.create({
   },
   tempInfo: {
     position: "absolute",
-    right: 155,
+    right: 142,
     top: 15,
     backgroundColor: "#E5E5FF",
-    paddingVertical: 10,
+    paddingVertical: 8,
     borderRadius: 5,
-    paddingHorizontal: 15,
+    paddingHorizontal: 10,
   },
   tempText: {
     fontSize: 12,
@@ -908,12 +766,12 @@ const styles = StyleSheet.create({
   },
   statusInfo: {
     position: "absolute",
-    right: 50,
+    right: 40,
     top: 15,
     backgroundColor: "#FFF6E5",
-    paddingVertical: 10,
+    paddingVertical: 8,
     borderRadius: 5,
-    paddingHorizontal: 15,
+    paddingHorizontal: 10,
   },
   statusText: {
     fontSize: 12,

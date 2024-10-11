@@ -1,5 +1,5 @@
 ${PODS_ROOT}/Target Support Files/Pods-KTM-KTMTests/Pods-KTM-KTMTests-resources.sh
-${PODS_ROOT}/CocoaDebug/Sources/Resources/App.storyboard
+${BUILT_PRODUCTS_DIR}/CocoaDebug/CocoaDebug.framework/App.storyboardc
 ${PODS_ROOT}/CocoaDebug/Sources/Resources/FileType/icon_file_type_7z.png
 ${PODS_ROOT}/CocoaDebug/Sources/Resources/FileType/icon_file_type_7z@2x.png
 ${PODS_ROOT}/CocoaDebug/Sources/Resources/FileType/icon_file_type_7z@3x.png
@@ -171,10 +171,19 @@ ${PODS_ROOT}/CocoaDebug/Sources/Resources/images/_icon_file_type_mail@2x.png
 ${PODS_ROOT}/CocoaDebug/Sources/Resources/images/_icon_file_type_network@2x.png
 ${PODS_ROOT}/CocoaDebug/Sources/Resources/images/_icon_file_type_sandbox@2x.png
 ${PODS_ROOT}/CocoaDebug/Sources/Resources/images/_icon_file_type_up@2x.png
-${PODS_ROOT}/CocoaDebug/Sources/Resources/Logs.storyboard
-${PODS_ROOT}/CocoaDebug/Sources/Resources/Manager.storyboard
-${PODS_ROOT}/CocoaDebug/Sources/Resources/Network.storyboard
-${PODS_ROOT}/CocoaDebug/Sources/Resources/NetworkCell.xib
+${BUILT_PRODUCTS_DIR}/CocoaDebug/CocoaDebug.framework/Logs.storyboardc
+${BUILT_PRODUCTS_DIR}/CocoaDebug/CocoaDebug.framework/Manager.storyboardc
+${BUILT_PRODUCTS_DIR}/CocoaDebug/CocoaDebug.framework/Network.storyboardc
+${BUILT_PRODUCTS_DIR}/CocoaDebug/CocoaDebug.framework/NetworkCell.nib
+${PODS_CONFIGURATION_BUILD_DIR}/FirebaseCore/FirebaseCore_Privacy.bundle
+${PODS_CONFIGURATION_BUILD_DIR}/FirebaseCoreExtension/FirebaseCoreExtension_Privacy.bundle
+${PODS_CONFIGURATION_BUILD_DIR}/FirebaseCoreInternal/FirebaseCoreInternal_Privacy.bundle
+${PODS_CONFIGURATION_BUILD_DIR}/FirebaseInstallations/FirebaseInstallations_Privacy.bundle
+${PODS_CONFIGURATION_BUILD_DIR}/FirebaseMessaging/FirebaseMessaging_Privacy.bundle
+${PODS_CONFIGURATION_BUILD_DIR}/GoogleDataTransport/GoogleDataTransport_Privacy.bundle
+${PODS_CONFIGURATION_BUILD_DIR}/GoogleUtilities/GoogleUtilities_Privacy.bundle
+${PODS_CONFIGURATION_BUILD_DIR}/PromisesObjC/FBLPromises_Privacy.bundle
 ${PODS_CONFIGURATION_BUILD_DIR}/RNCAsyncStorage/RNCAsyncStorage_resources.bundle
 ${PODS_CONFIGURATION_BUILD_DIR}/React-Core/RCTI18nStrings.bundle
+${PODS_CONFIGURATION_BUILD_DIR}/nanopb/nanopb_Privacy.bundle
 ${PODS_CONFIGURATION_BUILD_DIR}/react-native-cameraroll/RNCameraRollPrivacyInfo.bundle

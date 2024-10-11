@@ -35,10 +35,28 @@ import Chat from "../screens/chat";
 import Auth from "../screens/auth";
 import Message from "../screens/message";
 // import ProofDelivery from '../screens/proofdelivery';
-
+import messaging from '@react-native-firebase/messaging';
+import { Alert } from "react-native";
 const Stack = createNativeStackNavigator();
 
 const screens = () => {
+
+
+  messaging().setBackgroundMessageHandler(async remoteMessage => {
+    console.log('Message handled in the background!', remoteMessage);
+    // You can process the message here, such as displaying a notification
+    // Or perform actions based on the message
+  });
+
+  React.useEffect(() => {
+    const unsubscribe = messaging().onMessage(async remoteMessage => {
+      console.log('Foreground message received!', remoteMessage);
+      Alert.alert('New FCM Message!', JSON.stringify(remoteMessage));
+    });
+
+    return unsubscribe;
+  }, []);
+
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <NavigationContainer>

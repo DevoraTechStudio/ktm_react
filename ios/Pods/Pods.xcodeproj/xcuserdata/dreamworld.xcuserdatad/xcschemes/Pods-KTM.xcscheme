@@ -15,7 +15,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "54A6A005A2AC25F669525AB671C949E9"
-               BuildableName = "libPods-KTM.a"
+               BuildableName = "Pods_KTM.framework"
                BlueprintName = "Pods-KTM"
                ReferencedContainer = "container:Pods.xcodeproj">
             </BuildableReference>

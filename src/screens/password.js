@@ -107,6 +107,7 @@ import {
   Platform,
   ScrollView,
   TouchableOpacity,
+  Alert,
 } from "react-native";
 import React, { useState } from "react";
 import { IMAGES } from "../constant/images";
@@ -173,8 +174,8 @@ const Password = ({ navigation, route }) => {
     })
       .then((res) => {
         console.log("loginnnnn", res.data.success);
-        setloding(false);
         if (res.data.success) {
+          setloding(false);
           console.log("successssssss");
           navigation.navigate("Login");
         } else {

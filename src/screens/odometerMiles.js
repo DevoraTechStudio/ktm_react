@@ -279,7 +279,7 @@ const OdometerMiles = ({ navigation, route }) => {
               </View>
             </View>
 
-            <View
+            {/* <View
               style={{
                 paddingVertical: RFValue(12),
                 backgroundColor: "#E6EFF7",
@@ -296,7 +296,7 @@ const OdometerMiles = ({ navigation, route }) => {
               >
                 Note: Every 3 Hours Update Temperature
               </Text>
-            </View>
+            </View> */}
           </View>
           {errors.temperature ? (
             <Text style={styles.errorText}>{errors.temperature}</Text>

@@ -17,6 +17,10 @@ import com.reactnativecommunity.asyncstorage.AsyncStoragePackage;
 import com.reactnativecommunity.cameraroll.CameraRollPackage;
 // @react-native-community/geolocation
 import com.reactnativecommunity.geolocation.GeolocationPackage;
+// @react-native-firebase/app
+import io.invertase.firebase.app.ReactNativeFirebaseAppPackage;
+// @react-native-firebase/messaging
+import io.invertase.firebase.messaging.ReactNativeFirebaseMessagingPackage;
 // @rnmapbox/maps
 import com.rnmapbox.rnmbx.RNMBXPackage;
 // react-native-date-picker
@@ -95,6 +99,8 @@ public class PackageList {
       new AsyncStoragePackage(),
       new CameraRollPackage(),
       new GeolocationPackage(),
+      new ReactNativeFirebaseAppPackage(),
+      new ReactNativeFirebaseMessagingPackage(),
       new RNMBXPackage(),
       new DatePickerPackage(),
       new RNDocumentPickerPackage(),

@@ -31,7 +31,7 @@ const TruckInfo = () => {
     const DriverData = async () => {
         const DriverData = await getData("DriverData");
         setData(DriverData.truckinfo);
-        console.log("dataaaadataaaadataaaadataaaa", DriverData);
+        // console.log("dataaaadataaaadataaaadataaaa", DriverData);
     };
     useEffect(() => {
         DriverData();

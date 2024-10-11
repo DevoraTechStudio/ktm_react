@@ -52,7 +52,7 @@ import io from 'socket.io-client';
 //     socket.on('message', (data) => {
 //       console.log('Received message:', data);
 //     });
-const socket = io('http://18.118.188.212:3004'); // Replace with your server address
+const socket = io('http://3.144.221.56:3004'); // Replace with your server address
 
 socket.on('connect', () => {
   console.log('Connected to server===========');

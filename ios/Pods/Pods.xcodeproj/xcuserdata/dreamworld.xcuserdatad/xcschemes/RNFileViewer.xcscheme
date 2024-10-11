@@ -15,7 +15,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "16F2C73263FF257BA65693EF22D8119C"
-               BuildableName = "libRNFileViewer.a"
+               BuildableName = "RNFileViewer.framework"
                BlueprintName = "RNFileViewer"
                ReferencedContainer = "container:Pods.xcodeproj">
             </BuildableReference>

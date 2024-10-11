@@ -1,5 +1,7 @@
 import {
   Image,
+  PermissionsAndroid,
+  Platform,
   SafeAreaView,
   StatusBar,
   StyleSheet,
@@ -8,26 +10,23 @@ import {
   View,
 } from 'react-native';
 import React, { useCallback, useEffect, useState } from 'react';
-import { Colors } from 'src/constatns/colors';
-import Header from '@components/header';
-import { Images } from 'src/constatns/images';
-import { RFValue } from 'react-native-responsive-fontsize';
-import { FONTS } from 'src/constatns/fonts';
-import { Medium, Regular } from 'src/constatns/style';
+// import { Colors } from 'src/constatns/colors';
+// import { Medium, Regular } from 'src/constatns/style';
 import { useFocusEffect, useRoute } from '@react-navigation/native';
 import Geolocation from '@react-native-community/geolocation';
 import MapboxGL from '@rnmapbox/maps';
 import axios from 'axios';
-import { getRequestData } from 'src/api/requestData';
-import api from 'src/api/apicall';
+import { Colors } from '../constant/colors';
+// import { getRequestData } from 'src/api/requestData';
+// import api from 'src/api/apicall';
 
 // import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps'
 const accessToken =
-  'pk.eyJ1IjoiYWtpYmx1ZTEyMyIsImEiOiJjbHhiemk0NGkwMTc0MmlwdXEzOGE3d2p2In0.h73V6sBZX27GhzZKct8UJQ';
+  "pk.eyJ1IjoiYWtpYmx1ZTEyMyIsImEiOiJjbHhiemk0NGkwMTc0MmlwdXEzOGE3d2p2In0.h73V6sBZX27GhzZKct8UJQ";
 MapboxGL.setAccessToken(accessToken);
-const Tracking = ({ navigation }) => {
+const Tracking = ({ }) => {
   const routes = useRoute();
-  const { order } = routes.params;
+  // const { order } = routes.params;
   const [route, setRoute] = useState(null);
   const [traveledRoute, setTraveledRoute] = useState(null);
   const [currentStep, setCurrentStep] = useState(0);
@@ -40,84 +39,92 @@ const Tracking = ({ navigation }) => {
   const [watchId, setWatchId] = useState(null);
 
   useEffect(() => {
-    if (order) {
-      const startCoord = [
-        parseFloat(order.warehouse_longitude),
-        parseFloat(order.warehouse_latitude),
-      ];
-      const endCoord = [
-        parseFloat(order.order_address_longitude),
-        parseFloat(order.order_address_latitude),
-      ];
-      setStartCoordinate(startCoord);
-      setEndCoordinate(endCoord);
-      console.log(endCoord, '-----------> endCoord');
-      setBikePosition(startCoord);
-      // Calculate estimated delivery time
-      calculateDeliveryTime(startCoord, endCoord);
-      fetchRoute(startCoord, endCoord);
-    }
-  }, [order]);
-  const calculateDeliveryTime = async (startCoord, endCoord) => {
-    try {
-      // Calculate distance using Mapbox Directions API
-      const response = await axios.get(
-        `https://api.mapbox.com/directions/v5/mapbox/driving/${startCoord.join(
-          ',',
-        )};${endCoord.join(',')}?access_token=${accessToken}`,
-      );
-      // if (response.data.routes.length === 0) {
-      //   console.error('No route found.');
-      //   return;
-      // }
-      const distance = response.data.routes[0].distance; // Distance in meters
-      const averageSpeed = 30; // Assume average speed in km/hour (adjust as necessary)
-      const travelTimeInSeconds = distance / ((averageSpeed * 1000) / 3600); // Convert distance to travel time in seconds
 
-      // Format travel time for display
-      const formattedTravelTime = formatTravelTime(travelTimeInSeconds);
-      setDeliveryTime(formattedTravelTime);
-    } catch (error) {
-      console.error('Error calculating delivery time:', error);
-    }
-  };
+    const startCoord = [
+      parseFloat(45.792650),
+      parseFloat(13.4134995),
+    ];
+    const endCoord = [
+      parseFloat(-40.995129),
+      parseFloat(-79.132557),
+    ];
+    setStartCoordinate(startCoord);
+    setEndCoordinate(endCoord);
+    console.log(endCoord, '-----------> endCoord');
+    setBikePosition(startCoord);
+    // Calculate estimated delivery time
+    // calculateDeliveryTime(startCoord, endCoord);
+    // fetchRoute(startCoord, endCoord);
 
-  const formatTravelTime = seconds => {
-    const hours = Math.floor(seconds / 3600);
-    const minutes = Math.floor((seconds % 3600) / 60);
-    return `${hours} hr ${minutes} min`;
-  };
-
-  const fetchRoute = async (startCoord, endCoord) => {
-    try {
-      const response = await axios.get(
-        `https://api.mapbox.com/directions/v5/mapbox/driving/${startCoord.join(
-          ',',
-        )};${endCoord.join(
-          ',',
-        )}?geometries=geojson&access_token=${accessToken}`,
-      );
-      if (response.data.routes.length === 0) {
-        console.error('No route found.');
-        return;
-      }
-      const routeData = response.data.routes[0].geometry;
-      setSteps(routeData.coordinates);
-      setRoute({
-        type: 'FeatureCollection',
-        features: [
-          {
-            type: 'Feature',
-            geometry: routeData,
-          },
-        ],
-      });
-    } catch (error) {
-      console.error('Error fetching route:', error);
-    }
-  };
+  }, []);
+  // const fetchRoute = async (startCoord, endCoord) => {
+  //   try {
+  //     const response = await axios.get(
+  //       `https://api.mapbox.com/directions/v5/mapbox/driving/${startCoord.join(
+  //         ',',
+  //       )};${endCoord.join(
+  //         ',',
+  //       )}?geometries=geojson&access_token=${accessToken}`,
+  //     );
+  //     if (response.data.routes.length === 0) {
+  //       console.error('No route found.');
+  //       return;
+  //     }
+  //     const routeData = response.data.routes[0].geometry;
+  //     setSteps(routeData.coordinates);
+  //     setRoute({
+  //       type: 'FeatureCollection',
+  //       features: [
+  //         {
+  //           type: 'Feature',
+  //           geometry: routeData,
+  //         },
+  //       ],
+  //     });
+  //   } catch (error) {
+  //     console.error('Error fetching route:', error);
+  //   }
+  // };
   useEffect(() => {
-    const id = Geolocation.watchPosition(
+    const requestLocationPermission = async () => {
+      if (Platform.OS === 'android') {
+        const fineLocationGranted = await PermissionsAndroid.request(
+          PermissionsAndroid.PERMISSIONS.ACCESS_FINE_LOCATION,
+          {
+            title: "Location Permission",
+            message: "This app needs access to your location",
+            buttonNeutral: "Ask Me Later",
+            buttonNegative: "Cancel",
+            buttonPositive: "OK",
+          }
+        );
+        const backgroundLocationGranted = await PermissionsAndroid.request(
+          PermissionsAndroid.PERMISSIONS.ACCESS_BACKGROUND_LOCATION,
+          {
+            title: "Background Location Permission",
+            message: "This app needs access to your location in the background",
+            buttonNeutral: "Ask Me Later",
+            buttonNegative: "Cancel",
+            buttonPositive: "OK",
+          }
+        );
+        return (
+          fineLocationGranted === PermissionsAndroid.RESULTS.GRANTED &&
+          backgroundLocationGranted === PermissionsAndroid.RESULTS.GRANTED
+        );
+      }
+    };
+
+
+
+    requestLocationPermission(); // Request permission and start watching
+
+  }, []);
+  useEffect(() => {
+    console.log(
+      '--------------------> Driver position',
+    );
+    const id123 = Geolocation.watchPosition(
       position => {
         const { latitude, longitude } = position.coords;
         setBikePosition([longitude, latitude]);
@@ -125,8 +132,8 @@ const Tracking = ({ navigation }) => {
           [longitude, latitude],
           '--------------------> Driver position',
         );
-        updateDriverLocation(longitude, latitude);
-        updateTraveledRoute([longitude, latitude]);
+        // updateDriverLocation(longitude, latitude);
+        // updateTraveledRoute([longitude, latitude]);
       },
       error => {
         console.error('Error getting location:', error);
@@ -138,25 +145,25 @@ const Tracking = ({ navigation }) => {
         fastestInterval: 1000,
       },
     );
-    setWatchId(id);
+    setWatchId(id123);
 
     return () => {
       if (watchId !== null) {
         Geolocation.clearWatch(watchId);
       }
     }; // Cleanup on component unmount
-  }, [steps]);
+  }, []);
 
   const updateDriverLocation = async (longitude, latitude) => {
     try {
-      const userData = await getRequestData();
+      // const userData = await getRequestData();
       const requestData = {
         ...userData,
         longitude,
         latitude,
       };
       // console.log(requestData, "$$$$");
-      const updateRes = await api.updatelocation(requestData);
+      // const updateRes = await api.updatelocation(requestData);
       // Handle the response if needed
     } catch (error) {
       console.error('Error updating location:', error);
@@ -188,9 +195,9 @@ const Tracking = ({ navigation }) => {
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
 
-      <View style={styles.container}>
+      <View style={{ backgroundColor: 'red', flex: 1, }}>
         <MapboxGL.MapView
-          style={styles.map}
+          style={{ flex: 1 }}
           styleURL="mapbox://styles/mapbox/outdoors-v12">
           <MapboxGL.Camera zoomLevel={17} centerCoordinate={startCoordinate} />
 
@@ -198,7 +205,7 @@ const Tracking = ({ navigation }) => {
           <MapboxGL.MarkerView id="startMarker" coordinate={startCoordinate}>
             <View>
               <Image
-                source={require('../assets/images/warehouse.png')}
+                source={require('../assets/images/truck1.png')}
                 style={{ height: 30, width: 30 }}
               />
             </View>
@@ -207,17 +214,16 @@ const Tracking = ({ navigation }) => {
           <MapboxGL.MarkerView id="endMarker" coordinate={endCoordinate}>
             <View>
               <Image
-                source={require('../assets/images/locationIcon.png')}
+                source={require('../assets/images/truck1.png')}
                 style={{ height: 30, width: 30 }}
               />
             </View>
           </MapboxGL.MarkerView>
 
           <MapboxGL.Images
-            images={{ start: require('../assets/images/Vehicle.png') }}
+            images={{ start: require('../assets/images/truck1.png') }}
           />
 
-          {/ Display Traveled Route /}
           {traveledRoute && (
             <MapboxGL.ShapeSource
               id="traveledRouteSource"

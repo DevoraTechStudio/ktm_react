@@ -240,7 +240,7 @@ const TripDetails = ({ navigation, route }) => {
                   style={{
                     fontSize: 13,
                     fontFamily: Regular,
-                    color: item.route === "En Route" ? "#FFA500" : "#008000",
+                    color: item.route === "En Route" ? "#e7772c" : "#008000",
                     alignSelf: "center",
                   }}
                 >
@@ -266,13 +266,11 @@ const TripDetails = ({ navigation, route }) => {
                     return (
                       <View style={styles.lcontainer}>
                         <Image
-                          source={
-                            ind === 0 || ind === item.locations.length - 1
-                              ? IMAGES.roundlocation
-                              : IMAGES.round
-                          }
-                          style={{ height: 20, width: 20 }}
-                        />
+                                  tintColor={dataaa.stoptype == 'delivery' ? Colors.green : Colors.primary}
+                                  source={IMAGES.round
+                                  }
+                                  style={{ height: 20, width: 20 }}
+                                />
                         <Text style={styles.littletext}>
                           {dataaa.stopadress}
                         </Text>

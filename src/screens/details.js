@@ -1,5 +1,5 @@
 
-import { Image, SafeAreaView, StyleSheet, Text, TouchableOpacity, View, FlatList, ScrollView } from 'react-native'
+import { Image, SafeAreaView, StyleSheet, Text, TouchableOpacity, View, FlatList, ScrollView, Linking } from 'react-native'
 import React, { useState } from 'react'
 import { Colors } from '../constant/colors'
 import Header from '../componets/header'
@@ -36,7 +36,7 @@ const locationsData = [
   },
 ];
 
-const Details = ({ route }) => {
+const Details = ({ route,navigation }) => {
   const { data } = route.params;
   const [locations, setLocations] = useState(data.stops);
   console.log('data', data);
@@ -51,7 +51,7 @@ const Details = ({ route }) => {
         <TouchableOpacity onPress={() => toggleExpand(item.id)} style={styles.locationHeader}>
           <View style={{ borderBottomWidth: 0, paddingBottom: 15, borderBottomColor: Colors.border }}>
             <Text style={styles.locationTitle}>{item.customername}</Text>
-            <Text style={styles.locationSubtitle}>{item.notes}</Text>
+            <Text style={styles.locationSubtitle}>{item.stopadress}</Text>
             <Image
               source={IMAGES.down}
               style={[
@@ -69,11 +69,11 @@ const Details = ({ route }) => {
             </View>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', borderBottomWidth: 1, paddingBottom: 15, borderBottomColor: Colors.border }}>
               <Text style={styles.tripDate}>Trip Date</Text>
-              <Text style={styles.tripDetail}>{item.stopdatetime}</Text>
+              <Text style={styles.tripDetail}>{item.appointmenttime}</Text>
             </View>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingBottom: 15 }}>
               <Text style={styles.Appointment}>Appointment Time</Text>
-              <Text style={styles.AppointmentTime}>{item.appointmenttime}</Text>
+              <Text style={styles.AppointmentTime}>{item.stopdatetime}</Text>
             </View>
           </View>
         )}
@@ -90,8 +90,8 @@ const Details = ({ route }) => {
       <ScrollView>
         <View style={styles.container}>
           <View style={styles.header}>
-            <Text style={styles.title}>Ruan</Text>
-            {/* <Text style={styles.title}>{data.clientname}</Text> */}
+            {/* <Text style={styles.title}>Ruan</Text> */}
+            <Text style={styles.title}>{data.clientname.clientname}</Text>
             <Text style={styles.subtitle}>{'#Ktm' + data.uniquetripid}</Text>
             <View style={styles.status}>
               <Text style={styles.statusText}>{data.tripstatus == 0
@@ -113,13 +113,21 @@ const Details = ({ route }) => {
 
           <View style={styles.managerContainer}>
             <Text style={styles.managerTitle}>Manager Name</Text>
-            <Text style={styles.managerName}>Luke Michael</Text>
+            <Text style={styles.managerName}>{data.manager.firstname}</Text>
           </View>
           <View style={styles.buttonContainer}>
-            <TouchableOpacity style={styles.messageButton}>
+            <TouchableOpacity
+             onPress={() => navigation.navigate("Message", { item: data.manager })}
+            style={styles.messageButton}>
               <Text style={styles.messageText}>Message</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.callButton}>
+            <TouchableOpacity
+
+              onPress={() => {
+                const phoneNumber = data.manager.phonenumber;
+                Linking.openURL(`tel:${phoneNumber}`);
+              }}
+              style={styles.callButton}>
               <Text style={styles.callText}>Call</Text>
             </TouchableOpacity>
 
@@ -196,9 +204,10 @@ const styles = StyleSheet.create({
     color: Colors.black,
   },
   locationSubtitle: {
-    fontSize: 14,
-    fontFamily: Medium,
+    fontSize: 13,
+    fontFamily: Regular,
     color: Colors.black,
+    marginTop: 8
   },
   collapseIcon: {
     height: 24,

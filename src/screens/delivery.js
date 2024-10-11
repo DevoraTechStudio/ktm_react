@@ -29,9 +29,9 @@ import apiConstant from "../api/apiConstant";
 import Loader from "../componets/loder";
 import Vector from "../componets/vector";
 import ImageViewer from "react-native-image-zoom-viewer";
+import Modal from "react-native-modal";
 import FileViewer from "react-native-file-viewer";
 import RNFS from "react-native-fs";
-import Modal from "react-native-modal";
 // import mime from 'mime-types';  // Import mime-types
 
 const deliveries = [
@@ -424,7 +424,7 @@ const Delivery = ({ navigation }) => {
                       ? "#e7772c1a"
                       : item.tripstatus == 1
                         ? "#e7772c1a"
-                        : "#E1E2FE",
+                        : "#2ab3001a",
                   borderRadius: 5,
                 }}
               >
@@ -434,10 +434,10 @@ const Delivery = ({ navigation }) => {
                     fontFamily: Regular,
                     color:
                       item.tripstatus == 0
-                        ? "#FFA500"
+                        ? "#e7772c"
                         : item.tripstatus == 1
                           ? "#e7772c"
-                          : "#0000FF",
+                          : "#2ab300",
                     alignSelf: "center",
                   }}
                 >
@@ -476,7 +476,7 @@ const Delivery = ({ navigation }) => {
                     >
                       <Image
                         tintColor={
-                          index === 0 ? Colors.roundblue : Colors.locationgreen
+                          location.stoptype == 'delivery' ? Colors.green : Colors.primary
                         }
                         source={IMAGES.round}
                         style={{ height: 20, width: 20 }}
@@ -619,13 +619,14 @@ const Delivery = ({ navigation }) => {
             <TouchableOpacity
               disabled={item.deliveryproof.length <= 0 && true}
               onPress={() => {
+                console.log("item.tenderimg", item.deliveryproof);
 
                 const tenderImages = item.deliveryproof.map(
                   (img) => `${apiConstant.image}${img.deliveryproof}`
                 );
+                console.log("tenderImagestenderImages", tenderImages);
 
                 handleDownloadFiles(tenderImages);
-                // downloadFile(item.tenderimg)
               }}
               style={{
                 height: 30,
@@ -996,7 +997,6 @@ const Delivery = ({ navigation }) => {
       token: DriverData.verifytoken,
     };
     try {
-
       const res = await axios.post(apiConstant.drivercompletetrip, requestData);
       // console.log(res.data.drivertrips, "@handlegetdeliveriesApi");
       if (res.data.success) {
@@ -1004,6 +1004,7 @@ const Delivery = ({ navigation }) => {
         // setLoading.log("handlegetdeliveriesApi", DriverData._id);
         setdeliverisData(res.data);
       } else {
+        setLoading(false);
       }
     } catch (err) {
       setLoading(false);

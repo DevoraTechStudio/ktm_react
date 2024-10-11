@@ -40,7 +40,8 @@
         "ios/RNMBX/RNMBXFabricHelpers.h",
         "ios/RNMBX/RNMBXFabricPropConvert.h",
         "ios/RNMBX/rnmapbox_maps-Swift.pre.h"
-      ]
+      ],
+      "compiler_flags": "-DRNMBX_USE_FRAMEWORKS=1"
     }
   ],
   "swift_version": "5.0"

@@ -379,21 +379,21 @@ const Documentss = ({ title, typee, data, dataaaaa }) => {
       Alert.alert("Permission Denied", "Cannot download file without permission");
       return;
     }
-  
+
     setLoading(true);
     const fileName = url.split("/").pop();
     const localFilePath =
       Platform.OS === "android"
         ? `${RNFS.DownloadDirectoryPath}/${fileName}` // Android download directory
         : `${RNFS.DocumentDirectoryPath}/${fileName}`; // iOS document directory
-  
+
     try {
       // Download the file
       const downloadResult = await RNFS.downloadFile({
         fromUrl: url,
         toFile: localFilePath,
       }).promise;
-  
+
       if (downloadResult.statusCode === 200) {
         Alert.alert("Success", "File downloaded successfully!");
         console.log("File saved to:", localFilePath);
@@ -471,18 +471,18 @@ const Documentss = ({ title, typee, data, dataaaaa }) => {
 
   return (
     <>
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView bounces={false} showsVerticalScrollIndicator={false}>
         <View style={{}}>
-      {loading&&<Loader backgroundColor={'transparent'}/>}
+          {loading && <Loader backgroundColor={'transparent'} />}
           <Text style={styles.titleText}>{title}</Text>
-          <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+          <ScrollView bounces={false} horizontal showsHorizontalScrollIndicator={false}>
             <TouchableOpacity
               onPress={toggleModal2}
               style={styles.addContainer}
             >
               <Image style={styles.addIcon} source={IMAGES.image2} />
             </TouchableOpacity>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+            <ScrollView bounces={false} horizontal showsHorizontalScrollIndicator={false}>
               {selectedFiles.map((item, index) => {
                 // console.log('itemitem', item);
 
@@ -590,8 +590,8 @@ const Documentss = ({ title, typee, data, dataaaaa }) => {
                   setModalVisible(false);
                   //  setImageShow(IMAGES.licence);
                 }}
-              
-              style={styles.row}>
+
+                style={styles.row}>
                 <Image
                   style={styles.icon}
                   tintColor={Colors.primary}

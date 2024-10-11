@@ -15,7 +15,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "0C864F697AC1B60B2AD38AA9B4A8415A"
-               BuildableName = "libreact-native-loader-kit.a"
+               BuildableName = "react_native_loader_kit.framework"
                BlueprintName = "react-native-loader-kit"
                ReferencedContainer = "container:Pods.xcodeproj">
             </BuildableReference>
