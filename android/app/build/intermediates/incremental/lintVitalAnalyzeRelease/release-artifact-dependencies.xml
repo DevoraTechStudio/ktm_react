@@ -1,6 +1,12 @@
 <dependencies>
   <compile
-      roots=":@@:react-native-pager-view::release,com.facebook.react:react-android:0.74.2:release@aar,:@@:rnmapbox_maps::release,:@@:react-native-screens::release,com.facebook.fresco:imagepipeline-okhttp3:3.1.3@aar,com.squareup.okhttp3:okhttp-urlconnection:4.9.2@jar,com.squareup.okhttp3:okhttp:4.9.2@jar,com.squareup.okio:okio:2.9.0@jar,androidx.appcompat:appcompat:1.6.1@aar,androidx.fragment:fragment:1.3.6@aar,androidx.activity:activity:1.6.0@aar,androidx.lifecycle:lifecycle-viewmodel-savedstate:2.5.1@aar,androidx.savedstate:savedstate:1.2.0@aar,com.facebook.fresco:fresco:3.1.3@aar,com.facebook.fresco:middleware:3.1.3@aar,com.facebook.fresco:ui-common:3.1.3@aar,com.facebook.fresco:fbcore:3.1.3@aar,com.mapbox.maps:android:10.18.0@aar,com.mapbox.maps:base:10.18.0@aar,com.mapbox.plugin:maps-gestures:10.18.0@aar,com.mapbox.mapboxsdk:mapbox-android-gestures:0.9.1@aar,com.mapbox.maps:android-core:10.18.0@aar,com.facebook.fresco:imagepipeline:3.1.3@aar,com.facebook.fresco:imagepipeline-base:3.1.3@aar,org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.21@jar,androidx.loader:loader:1.0.0@aar,androidx.lifecycle:lifecycle-viewmodel:2.5.1@aar,androidx.lifecycle:lifecycle-viewmodel:2.5.1@aar,androidx.appcompat:appcompat-resources:1.6.1@aar,androidx.swiperefreshlayout:swiperefreshlayout:1.1.0@aar,androidx.drawerlayout:drawerlayout:1.1.1@aar,androidx.vectordrawable:vectordrawable-animated:1.1.0@aar,androidx.vectordrawable:vectordrawable:1.1.0@aar,androidx.viewpager:viewpager:1.0.0@aar,androidx.customview:customview:1.1.0@aar,androidx.core:core-ktx:1.9.0@aar,androidx.core:core:1.9.0@aar,androidx.core:core:1.9.0@aar,androidx.cursoradapter:cursoradapter:1.0.0@aar,androidx.interpolator:interpolator:1.0.0@aar,androidx.lifecycle:lifecycle-runtime:2.5.1@aar,androidx.versionedparcelable:versionedparcelable:1.1.1@aar,androidx.collection:collection:1.1.0@jar,androidx.lifecycle:lifecycle-livedata:2.0.0@aar,androidx.arch.core:core-runtime:2.1.0@aar,androidx.arch.core:core-common:2.1.0@jar,androidx.lifecycle:lifecycle-livedata-core:2.5.1@aar,androidx.lifecycle:lifecycle-livedata-core:2.5.1@aar,androidx.lifecycle:lifecycle-common:2.5.1@jar,androidx.annotation:annotation-jvm:1.6.0@jar,androidx.annotation:annotation-experimental:1.3.0@aar,org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0@jar,org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.0@jar,org.jetbrains.kotlin:kotlin-stdlib:1.9.22@jar,org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.22@jar,com.mapbox.mapboxsdk:mapbox-sdk-turf:6.11.0@jar,com.facebook.react:hermes-android:0.74.2:release@aar,:@@:react-native-async-storage_async-storage::release,:@@:react-native-camera-roll_camera-roll::release,:@@:react-native-community_geolocation::release,:@@:react-native-date-picker::release,:@@:react-native-document-picker::release,:@@:react-native-file-viewer::release,:@@:react-native-fs::release,:@@:react-native-gesture-handler::release,:@@:react-native-get-random-values::release,:@@:react-native-image-picker::release,:@@:react-native-loader-kit::release,:@@:react-native-permissions::release,:@@:react-native-reanimated::release,:@@:react-native-safe-area-context::release,:@@:react-native-svg::release,org.jetbrains:annotations:23.0.0@jar,androidx.tracing:tracing:1.1.0@aar,androidx.autofill:autofill:1.1.0@aar,com.facebook.fbjni:fbjni:0.6.0@aar,com.facebook.soloader:soloader:0.10.5@aar,com.facebook.soloader:nativeloader:0.10.5@jar,com.facebook.soloader:annotation:0.10.5@jar,com.facebook.fresco:drawee:3.1.3@aar,com.facebook.infer.annotation:infer-annotation:0.18.0@jar,com.google.code.findbugs:jsr305:3.0.2@jar,org.jetbrains.kotlin:kotlin-annotations-jvm:1.3.72@jar,com.facebook.fresco:imagepipeline-native:3.1.3@aar,com.facebook.fresco:memory-type-ashmem:3.1.3@aar,com.facebook.fresco:memory-type-native:3.1.3@aar,com.facebook.fresco:memory-type-java:3.1.3@aar,com.facebook.fresco:nativeimagefilters:3.1.3@aar,com.facebook.fresco:nativeimagetranscoder:3.1.3@aar,com.facebook.yoga:proguard-annotations:1.19.0@jar,javax.inject:javax.inject:1@jar,com.mapbox.common:okhttp:23.10.0@aar,com.mapbox.common:common:23.10.0@aar,com.mapbox.base:common:0.8.0@aar,com.mapbox.mapboxsdk:mapbox-sdk-geojson:6.11.0@jar,com.google.code.gson:gson:2.8.9@jar,com.mapbox.plugin:maps-annotation:10.18.0@aar,com.mapbox.extension:maps-style:10.18.0@aar,com.mapbox.plugin:maps-logo:10.18.0@aar,com.mapbox.plugin:maps-compass:10.18.0@aar,com.mapbox.plugin:maps-attribution:10.18.0@aar,com.mapbox.plugin:maps-locationcomponent:10.18.0@aar,com.mapbox.plugin:maps-animation:10.18.0@aar,com.mapbox.plugin:maps-scalebar:10.18.0@aar,com.mapbox.plugin:maps-overlay:10.18.0@aar,com.mapbox.extension:maps-localization:10.18.0@aar,com.mapbox.plugin:maps-lifecycle:10.18.0@aar,com.mapbox.plugin:maps-viewport:10.18.0@aar">
+      roots=":@@:react-native-firebase_messaging::release,:@@:react-native-firebase_app::release,:@@:react-native-pager-view::release,com.facebook.react:react-android:0.74.2:release@aar,:@@:rnmapbox_maps::release,:@@:react-native-screens::release,com.facebook.fresco:imagepipeline-okhttp3:3.1.3@aar,com.squareup.okhttp3:okhttp-urlconnection:4.9.2@jar,com.squareup.okhttp3:okhttp:4.9.2@jar,com.squareup.okio:okio:2.9.0@jar,androidx.appcompat:appcompat:1.6.1@aar,androidx.fragment:fragment:1.5.7@aar,androidx.activity:activity:1.6.0@aar,androidx.lifecycle:lifecycle-viewmodel-savedstate:2.5.1@aar,androidx.savedstate:savedstate:1.2.0@aar,com.facebook.fresco:fresco:3.1.3@aar,com.facebook.fresco:middleware:3.1.3@aar,com.facebook.fresco:ui-common:3.1.3@aar,com.facebook.fresco:fbcore:3.1.3@aar,com.mapbox.maps:android:10.18.0@aar,com.mapbox.maps:base:10.18.0@aar,com.mapbox.plugin:maps-gestures:10.18.0@aar,com.mapbox.mapboxsdk:mapbox-android-gestures:0.9.1@aar,com.mapbox.maps:android-core:10.18.0@aar,com.facebook.fresco:imagepipeline:3.1.3@aar,com.facebook.fresco:imagepipeline-base:3.1.3@aar,org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22@jar,androidx.loader:loader:1.1.0@aar,androidx.lifecycle:lifecycle-viewmodel:2.5.1@aar,androidx.lifecycle:lifecycle-viewmodel:2.5.1@aar,androidx.appcompat:appcompat-resources:1.6.1@aar,androidx.swiperefreshlayout:swiperefreshlayout:1.1.0@aar,androidx.drawerlayout:drawerlayout:1.1.1@aar,androidx.vectordrawable:vectordrawable-animated:1.1.0@aar,androidx.vectordrawable:vectordrawable:1.1.0@aar,androidx.viewpager:viewpager:1.0.0@aar,androidx.customview:customview:1.1.0@aar,androidx.core:core-ktx:1.9.0@aar,androidx.core:core:1.9.0@aar,androidx.core:core:1.9.0@aar,androidx.cursoradapter:cursoradapter:1.0.0@aar,androidx.interpolator:interpolator:1.0.0@aar,androidx.lifecycle:lifecycle-runtime:2.5.1@aar,androidx.versionedparcelable:versionedparcelable:1.1.1@aar,androidx.collection:collection:1.1.0@jar,androidx.arch.core:core-common:2.1.0@jar,androidx.lifecycle:lifecycle-livedata-core:2.5.1@aar,androidx.lifecycle:lifecycle-livedata-core:2.5.1@aar,androidx.lifecycle:lifecycle-common:2.5.1@jar,androidx.annotation:annotation-jvm:1.6.0@jar,androidx.annotation:annotation-experimental:1.3.0@aar,org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0@jar,org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.0@jar,org.jetbrains.kotlin:kotlin-stdlib:1.9.22@jar,org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.22@jar,com.mapbox.mapboxsdk:mapbox-sdk-turf:6.11.0@jar,com.facebook.react:hermes-android:0.74.2:release@aar,:@@:react-native-async-storage_async-storage::release,:@@:react-native-camera-roll_camera-roll::release,:@@:react-native-community_geolocation::release,:@@:react-native-date-picker::release,:@@:react-native-document-picker::release,:@@:react-native-file-viewer::release,:@@:react-native-fs::release,:@@:react-native-gesture-handler::release,:@@:react-native-get-random-values::release,:@@:react-native-image-picker::release,:@@:react-native-loader-kit::release,:@@:react-native-permissions::release,:@@:react-native-reanimated::release,:@@:react-native-safe-area-context::release,:@@:react-native-svg::release,org.jetbrains:annotations:23.0.0@jar,androidx.tracing:tracing:1.1.0@aar,androidx.autofill:autofill:1.1.0@aar,com.facebook.fbjni:fbjni:0.6.0@aar,com.facebook.soloader:soloader:0.10.5@aar,com.facebook.soloader:nativeloader:0.10.5@jar,com.facebook.soloader:annotation:0.10.5@jar,com.facebook.fresco:drawee:3.1.3@aar,com.facebook.infer.annotation:infer-annotation:0.18.0@jar,com.google.code.findbugs:jsr305:3.0.2@jar,org.jetbrains.kotlin:kotlin-annotations-jvm:1.3.72@jar,com.facebook.fresco:imagepipeline-native:3.1.3@aar,com.facebook.fresco:memory-type-ashmem:3.1.3@aar,com.facebook.fresco:memory-type-native:3.1.3@aar,com.facebook.fresco:memory-type-java:3.1.3@aar,com.facebook.fresco:nativeimagefilters:3.1.3@aar,com.facebook.fresco:nativeimagetranscoder:3.1.3@aar,com.facebook.yoga:proguard-annotations:1.19.0@jar,javax.inject:javax.inject:1@jar,com.mapbox.common:okhttp:23.10.0@aar,com.mapbox.common:common:23.10.0@aar,com.mapbox.base:common:0.8.0@aar,com.mapbox.mapboxsdk:mapbox-sdk-geojson:6.11.0@jar,com.google.code.gson:gson:2.8.9@jar,com.mapbox.plugin:maps-annotation:10.18.0@aar,com.mapbox.extension:maps-style:10.18.0@aar,com.mapbox.plugin:maps-logo:10.18.0@aar,com.mapbox.plugin:maps-compass:10.18.0@aar,com.mapbox.plugin:maps-attribution:10.18.0@aar,com.mapbox.plugin:maps-locationcomponent:10.18.0@aar,com.mapbox.plugin:maps-animation:10.18.0@aar,com.mapbox.plugin:maps-scalebar:10.18.0@aar,com.mapbox.plugin:maps-overlay:10.18.0@aar,com.mapbox.extension:maps-localization:10.18.0@aar,com.mapbox.plugin:maps-lifecycle:10.18.0@aar,com.mapbox.plugin:maps-viewport:10.18.0@aar">
+    <dependency
+        name=":@@:react-native-firebase_messaging::release"
+        simpleName="KTM:react-native-firebase_messaging"/>
+    <dependency
+        name=":@@:react-native-firebase_app::release"
+        simpleName="KTM:react-native-firebase_app"/>
     <dependency
         name=":@@:react-native-pager-view::release"
         simpleName="KTM:react-native-pager-view"/>
@@ -29,7 +35,7 @@
         name="androidx.appcompat:appcompat:1.6.1@aar"
         simpleName="androidx.appcompat:appcompat"/>
     <dependency
-        name="androidx.fragment:fragment:1.3.6@aar"
+        name="androidx.fragment:fragment:1.5.7@aar"
         simpleName="androidx.fragment:fragment"/>
     <dependency
         name="androidx.activity:activity:1.6.0@aar"
@@ -74,10 +80,10 @@
         name="com.facebook.fresco:imagepipeline-base:3.1.3@aar"
         simpleName="com.facebook.fresco:imagepipeline-base"/>
     <dependency
-        name="org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.21@jar"
+        name="org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22@jar"
         simpleName="org.jetbrains.kotlin:kotlin-stdlib-jdk8"/>
     <dependency
-        name="androidx.loader:loader:1.0.0@aar"
+        name="androidx.loader:loader:1.1.0@aar"
         simpleName="androidx.loader:loader"/>
     <dependency
         name="androidx.lifecycle:lifecycle-viewmodel:2.5.1@aar"
@@ -124,12 +130,6 @@
     <dependency
         name="androidx.collection:collection:1.1.0@jar"
         simpleName="androidx.collection:collection"/>
-    <dependency
-        name="androidx.lifecycle:lifecycle-livedata:2.0.0@aar"
-        simpleName="androidx.lifecycle:lifecycle-livedata"/>
-    <dependency
-        name="androidx.arch.core:core-runtime:2.1.0@aar"
-        simpleName="androidx.arch.core:core-runtime"/>
     <dependency
         name="androidx.arch.core:core-common:2.1.0@jar"
         simpleName="androidx.arch.core:core-common"/>
@@ -318,7 +318,7 @@
         simpleName="com.mapbox.plugin:maps-viewport"/>
   </compile>
   <package
-      roots=":@@:react-native-async-storage_async-storage::release,:@@:react-native-camera-roll_camera-roll::release,:@@:react-native-community_geolocation::release,:@@:rnmapbox_maps::release,:@@:react-native-date-picker::release,:@@:react-native-document-picker::release,:@@:react-native-file-viewer::release,:@@:react-native-fs::release,:@@:react-native-gesture-handler::release,:@@:react-native-get-random-values::release,:@@:react-native-image-picker::release,:@@:react-native-loader-kit::release,:@@:react-native-pager-view::release,:@@:react-native-permissions::release,:@@:react-native-reanimated::release,:@@:react-native-safe-area-context::release,:@@:react-native-screens::release,:@@:react-native-svg::release,com.facebook.react:react-android:0.74.2:release@aar,com.mapbox.maps:android:10.18.0@aar,androidx.appcompat:appcompat-resources:1.6.1@aar,com.mapbox.plugin:maps-annotation:10.18.0@aar,com.mapbox.extension:maps-localization:10.18.0@aar,com.mapbox.extension:maps-style:10.18.0@aar,com.mapbox.plugin:maps-logo:10.18.0@aar,com.mapbox.plugin:maps-compass:10.18.0@aar,com.mapbox.plugin:maps-gestures:10.18.0@aar,com.mapbox.plugin:maps-attribution:10.18.0@aar,com.mapbox.plugin:maps-viewport:10.18.0@aar,com.mapbox.plugin:maps-locationcomponent:10.18.0@aar,com.mapbox.plugin:maps-scalebar:10.18.0@aar,com.mapbox.plugin:maps-overlay:10.18.0@aar,io.github.maitrungduc1410:AVLoadingIndicatorView:2.1.4@aar,com.google.android.material:material:1.9.0@aar,androidx.constraintlayout:constraintlayout:2.0.1@aar,androidx.appcompat:appcompat:1.6.1@aar,com.facebook.fresco:imagepipeline-okhttp3:3.1.3@aar,com.squareup.okhttp3:okhttp-urlconnection:4.9.2@jar,com.mapbox.common:okhttp:23.10.0@aar,com.squareup.okhttp3:okhttp:4.9.2@jar,com.squareup.okio:okio:2.9.0@jar,org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0@jar,androidx.viewpager2:viewpager2:1.0.0@aar,com.google.android.gms:play-services-location:21.0.1@aar,com.google.android.gms:play-services-base:18.1.0@aar,com.google.android.gms:play-services-tasks:18.0.2@aar,com.google.android.gms:play-services-basement:18.1.0@aar,androidx.fragment:fragment:1.3.6@aar,androidx.fragment:fragment:1.3.6@aar,androidx.activity:activity:1.6.0@aar,androidx.dynamicanimation:dynamicanimation:1.0.0@aar,androidx.legacy:legacy-support-core-utils:1.0.0@aar,androidx.loader:loader:1.0.0@aar,androidx.lifecycle:lifecycle-viewmodel:2.5.1@aar,androidx.lifecycle:lifecycle-viewmodel:2.5.1@aar,androidx.lifecycle:lifecycle-viewmodel-savedstate:2.5.1@aar,org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.0@jar,androidx.savedstate:savedstate:1.2.0@aar,com.facebook.fresco:fresco:3.1.3@aar,com.facebook.fresco:drawee:3.1.3@aar,com.facebook.fresco:nativeimagefilters:3.1.3@aar,com.facebook.fresco:memory-type-native:3.1.3@aar,com.facebook.fresco:memory-type-java:3.1.3@aar,com.facebook.fresco:imagepipeline-native:3.1.3@aar,com.facebook.fresco:memory-type-ashmem:3.1.3@aar,com.facebook.fresco:imagepipeline:3.1.3@aar,com.facebook.fresco:nativeimagetranscoder:3.1.3@aar,com.facebook.fresco:imagepipeline-base:3.1.3@aar,com.facebook.fresco:middleware:3.1.3@aar,com.facebook.fresco:ui-common:3.1.3@aar,com.facebook.fresco:soloader:3.1.3@aar,com.facebook.fresco:fbcore:3.1.3@aar,com.mapbox.plugin:maps-animation:10.18.0@aar,com.mapbox.plugin:maps-lifecycle:10.18.0@aar,com.mapbox.module:maps-telemetry:10.18.0@aar,com.mapbox.maps:base:10.18.0@aar,com.mapbox.maps:android-core:10.18.0@aar,com.mapbox.common:common:23.10.0@aar,com.mapbox.mapboxsdk:mapbox-android-gestures:0.9.1@aar,org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.21@jar,com.facebook.react:hermes-android:0.74.2:release@aar,androidx.swiperefreshlayout:swiperefreshlayout:1.1.0@aar,androidx.emoji2:emoji2-views-helper:1.2.0@aar,androidx.emoji2:emoji2:1.2.0@aar,androidx.lifecycle:lifecycle-process:2.4.1@aar,androidx.startup:startup-runtime:1.1.1@aar,androidx.tracing:tracing:1.1.0@aar,com.mapbox.common:logger:0.8.0@aar,com.mapbox.common:loader:0.8.0@aar,com.mapbox.base:common:0.8.0@aar,com.mapbox.base:annotations:0.8.0@jar,androidx.asynclayoutinflater:asynclayoutinflater:1.0.0@aar,androidx.exifinterface:exifinterface:1.3.3@aar,androidx.coordinatorlayout:coordinatorlayout:1.2.0@aar,androidx.autofill:autofill:1.1.0@aar,androidx.vectordrawable:vectordrawable-animated:1.1.0@aar,androidx.vectordrawable:vectordrawable:1.1.0@aar,androidx.recyclerview:recyclerview:1.1.0@aar,androidx.viewpager:viewpager:1.0.0@aar,androidx.core:core-ktx:1.9.0@aar,androidx.drawerlayout:drawerlayout:1.1.1@aar,androidx.transition:transition:1.2.0@aar,androidx.customview:customview:1.1.0@aar,androidx.core:core:1.9.0@aar,androidx.core:core:1.9.0@aar,androidx.cursoradapter:cursoradapter:1.0.0@aar,androidx.lifecycle:lifecycle-runtime:2.5.1@aar,androidx.resourceinspection:resourceinspection-annotation:1.0.1@jar,androidx.interpolator:interpolator:1.0.0@aar,androidx.versionedparcelable:versionedparcelable:1.1.1@aar,androidx.collection:collection:1.1.0@jar,androidx.concurrent:concurrent-futures:1.0.0@jar,androidx.lifecycle:lifecycle-livedata:2.0.0@aar,androidx.lifecycle:lifecycle-livedata-core:2.5.1@aar,androidx.lifecycle:lifecycle-livedata-core:2.5.1@aar,androidx.arch.core:core-runtime:2.1.0@aar,androidx.arch.core:core-common:2.1.0@jar,androidx.lifecycle:lifecycle-common:2.5.1@jar,androidx.cardview:cardview:1.0.0@aar,androidx.documentfile:documentfile:1.0.0@aar,androidx.localbroadcastmanager:localbroadcastmanager:1.0.0@aar,androidx.print:print:1.0.0@aar,androidx.annotation:annotation-jvm:1.6.0@jar,androidx.annotation:annotation-experimental:1.3.0@aar,org.jetbrains.kotlin:kotlin-stdlib:1.9.22@jar,org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.22@jar,com.mapbox.mapboxsdk:mapbox-sdk-turf:6.11.0@jar,com.facebook.fbjni:fbjni:0.6.0@aar,com.facebook.infer.annotation:infer-annotation:0.18.0@jar,com.facebook.soloader:soloader:0.10.5@aar,com.facebook.yoga:proguard-annotations:1.19.0@jar,com.google.code.findbugs:jsr305:3.0.2@jar,javax.inject:javax.inject:1@jar,com.mapbox.mapboxsdk:mapbox-sdk-geojson:6.11.0@jar,org.apache.commons:commons-lang3:3.8@jar,net.time4j:time4j-android:4.8-2021a@aar,com.facebook.soloader:nativeloader:0.10.5@jar,org.jetbrains.kotlin:kotlin-annotations-jvm:1.3.72@jar,com.facebook.soloader:annotation:0.10.5@jar,org.jetbrains:annotations:23.0.0@jar,com.google.code.gson:gson:2.8.9@jar,com.parse.bolts:bolts-tasks:1.4.0@jar,com.google.errorprone:error_prone_annotations:2.15.0@jar,com.google.guava:listenablefuture:1.0@jar,androidx.constraintlayout:constraintlayout-solver:2.0.1@jar">
+      roots=":@@:react-native-async-storage_async-storage::release,:@@:react-native-camera-roll_camera-roll::release,:@@:react-native-community_geolocation::release,:@@:react-native-firebase_messaging::release,:@@:react-native-firebase_app::release,:@@:rnmapbox_maps::release,:@@:react-native-date-picker::release,:@@:react-native-document-picker::release,:@@:react-native-file-viewer::release,:@@:react-native-fs::release,:@@:react-native-gesture-handler::release,:@@:react-native-get-random-values::release,:@@:react-native-image-picker::release,:@@:react-native-loader-kit::release,:@@:react-native-pager-view::release,:@@:react-native-permissions::release,:@@:react-native-reanimated::release,:@@:react-native-safe-area-context::release,:@@:react-native-screens::release,:@@:react-native-svg::release,com.facebook.react:react-android:0.74.2:release@aar,com.mapbox.maps:android:10.18.0@aar,androidx.appcompat:appcompat-resources:1.6.1@aar,com.mapbox.plugin:maps-annotation:10.18.0@aar,com.mapbox.extension:maps-localization:10.18.0@aar,com.mapbox.extension:maps-style:10.18.0@aar,com.mapbox.plugin:maps-logo:10.18.0@aar,com.mapbox.plugin:maps-compass:10.18.0@aar,com.mapbox.plugin:maps-gestures:10.18.0@aar,com.mapbox.plugin:maps-attribution:10.18.0@aar,com.mapbox.plugin:maps-viewport:10.18.0@aar,com.mapbox.plugin:maps-locationcomponent:10.18.0@aar,com.mapbox.plugin:maps-scalebar:10.18.0@aar,com.mapbox.plugin:maps-overlay:10.18.0@aar,io.github.maitrungduc1410:AVLoadingIndicatorView:2.1.4@aar,com.google.android.material:material:1.9.0@aar,androidx.constraintlayout:constraintlayout:2.0.1@aar,androidx.appcompat:appcompat:1.6.1@aar,com.facebook.fresco:imagepipeline-okhttp3:3.1.3@aar,com.squareup.okhttp3:okhttp-urlconnection:4.9.2@jar,com.mapbox.common:okhttp:23.10.0@aar,com.squareup.okhttp3:okhttp:4.9.2@jar,com.squareup.okio:okio:2.9.0@jar,com.google.firebase:firebase-messaging:24.0.1@aar,com.google.firebase:firebase-installations:18.0.0@aar,com.google.firebase:firebase-common-ktx:21.0.0@aar,com.google.firebase:firebase-common:21.0.0@aar,org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.8.0@jar,org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0@jar,com.google.android.gms:play-services-auth:21.2.0@aar,androidx.viewpager2:viewpager2:1.0.0@aar,com.google.android.gms:play-services-location:21.0.1@aar,com.google.android.gms:play-services-auth-api-phone:18.0.2@aar,com.google.android.gms:play-services-auth-base:18.0.10@aar,com.google.android.gms:play-services-fido:20.0.1@aar,com.google.android.gms:play-services-base:18.3.0@aar,com.google.firebase:firebase-iid-interop:17.1.0@aar,com.google.android.gms:play-services-cloud-messaging:17.2.0@aar,com.google.firebase:firebase-installations-interop:17.1.1@aar,com.google.android.gms:play-services-tasks:18.1.0@aar,com.google.firebase:firebase-measurement-connector:19.0.0@aar,com.google.android.gms:play-services-stats:17.0.2@aar,com.google.android.gms:play-services-basement:18.3.0@aar,androidx.fragment:fragment:1.5.7@aar,androidx.fragment:fragment:1.5.7@aar,androidx.activity:activity:1.6.0@aar,androidx.dynamicanimation:dynamicanimation:1.0.0@aar,androidx.legacy:legacy-support-core-utils:1.0.0@aar,androidx.loader:loader:1.1.0@aar,androidx.lifecycle:lifecycle-viewmodel:2.5.1@aar,androidx.lifecycle:lifecycle-viewmodel:2.5.1@aar,androidx.lifecycle:lifecycle-viewmodel-savedstate:2.5.1@aar,org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.0@jar,androidx.savedstate:savedstate:1.2.0@aar,com.facebook.fresco:fresco:3.1.3@aar,com.facebook.fresco:drawee:3.1.3@aar,com.facebook.fresco:nativeimagefilters:3.1.3@aar,com.facebook.fresco:memory-type-native:3.1.3@aar,com.facebook.fresco:memory-type-java:3.1.3@aar,com.facebook.fresco:imagepipeline-native:3.1.3@aar,com.facebook.fresco:memory-type-ashmem:3.1.3@aar,com.facebook.fresco:imagepipeline:3.1.3@aar,com.facebook.react:hermes-android:0.74.2:release@aar,androidx.swiperefreshlayout:swiperefreshlayout:1.1.0@aar,androidx.emoji2:emoji2-views-helper:1.2.0@aar,androidx.emoji2:emoji2:1.2.0@aar,com.mapbox.plugin:maps-animation:10.18.0@aar,com.mapbox.plugin:maps-lifecycle:10.18.0@aar,com.mapbox.module:maps-telemetry:10.18.0@aar,com.mapbox.maps:base:10.18.0@aar,com.mapbox.maps:android-core:10.18.0@aar,com.mapbox.common:common:23.10.0@aar,androidx.lifecycle:lifecycle-process:2.4.1@aar,androidx.startup:startup-runtime:1.1.1@aar,androidx.tracing:tracing:1.1.0@aar,com.mapbox.common:logger:0.8.0@aar,com.mapbox.common:loader:0.8.0@aar,com.mapbox.base:common:0.8.0@aar,com.mapbox.base:annotations:0.8.0@jar,androidx.asynclayoutinflater:asynclayoutinflater:1.0.0@aar,androidx.exifinterface:exifinterface:1.3.3@aar,androidx.coordinatorlayout:coordinatorlayout:1.2.0@aar,androidx.autofill:autofill:1.1.0@aar,androidx.vectordrawable:vectordrawable-animated:1.1.0@aar,androidx.vectordrawable:vectordrawable:1.1.0@aar,com.facebook.fresco:nativeimagetranscoder:3.1.3@aar,com.facebook.fresco:imagepipeline-base:3.1.3@aar,com.facebook.fresco:middleware:3.1.3@aar,com.facebook.fresco:ui-common:3.1.3@aar,com.facebook.fresco:soloader:3.1.3@aar,com.facebook.fresco:fbcore:3.1.3@aar,androidx.recyclerview:recyclerview:1.1.0@aar,androidx.core:core-ktx:1.9.0@aar,androidx.viewpager:viewpager:1.0.0@aar,androidx.drawerlayout:drawerlayout:1.1.1@aar,androidx.transition:transition:1.2.0@aar,androidx.customview:customview:1.1.0@aar,androidx.core:core:1.9.0@aar,androidx.core:core:1.9.0@aar,androidx.cursoradapter:cursoradapter:1.0.0@aar,androidx.lifecycle:lifecycle-runtime:2.5.1@aar,androidx.resourceinspection:resourceinspection-annotation:1.0.1@jar,androidx.interpolator:interpolator:1.0.0@aar,com.mapbox.mapboxsdk:mapbox-android-gestures:0.9.1@aar,androidx.versionedparcelable:versionedparcelable:1.1.1@aar,androidx.collection:collection:1.1.0@jar,androidx.lifecycle:lifecycle-livedata-core:2.5.1@aar,androidx.lifecycle:lifecycle-livedata-core:2.5.1@aar,androidx.arch.core:core-runtime:2.1.0@aar,androidx.arch.core:core-common:2.1.0@jar,androidx.lifecycle:lifecycle-common:2.5.1@jar,com.google.firebase:firebase-components:18.0.0@aar,com.google.firebase:firebase-datatransport:18.2.0@aar,com.google.android.datatransport:transport-backend-cct:3.1.9@aar,com.google.firebase:firebase-encoders-json:18.0.0@aar,com.google.android.datatransport:transport-runtime:3.1.9@aar,com.google.firebase:firebase-encoders-proto:16.0.0@jar,com.google.android.datatransport:transport-api:3.1.0@aar,com.google.firebase:firebase-encoders:17.0.0@jar,androidx.concurrent:concurrent-futures:1.1.0@jar,androidx.cardview:cardview:1.0.0@aar,androidx.documentfile:documentfile:1.0.0@aar,androidx.localbroadcastmanager:localbroadcastmanager:1.0.0@aar,androidx.print:print:1.0.0@aar,androidx.annotation:annotation-jvm:1.6.0@jar,androidx.annotation:annotation-experimental:1.3.0@aar,org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22@jar,org.jetbrains.kotlin:kotlin-stdlib:1.9.22@jar,org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.22@jar,com.mapbox.mapboxsdk:mapbox-sdk-turf:6.11.0@jar,com.facebook.fbjni:fbjni:0.6.0@aar,com.facebook.infer.annotation:infer-annotation:0.18.0@jar,com.facebook.soloader:soloader:0.10.5@aar,com.facebook.yoga:proguard-annotations:1.19.0@jar,com.google.code.findbugs:jsr305:3.0.2@jar,com.google.firebase:firebase-annotations:16.2.0@jar,javax.inject:javax.inject:1@jar,com.mapbox.mapboxsdk:mapbox-sdk-geojson:6.11.0@jar,org.apache.commons:commons-lang3:3.8@jar,net.time4j:time4j-android:4.8-2021a@aar,com.facebook.soloader:nativeloader:0.10.5@jar,org.jetbrains.kotlin:kotlin-annotations-jvm:1.3.72@jar,com.facebook.soloader:annotation:0.10.5@jar,org.jetbrains:annotations:23.0.0@jar,com.google.code.gson:gson:2.8.9@jar,com.parse.bolts:bolts-tasks:1.4.0@jar,com.google.errorprone:error_prone_annotations:2.26.0@jar,com.google.guava:listenablefuture:1.0@jar,androidx.constraintlayout:constraintlayout-solver:2.0.1@jar">
     <dependency
         name=":@@:react-native-async-storage_async-storage::release"
         simpleName="KTM:react-native-async-storage_async-storage"/>
@@ -328,6 +328,12 @@
     <dependency
         name=":@@:react-native-community_geolocation::release"
         simpleName="KTM:react-native-community_geolocation"/>
+    <dependency
+        name=":@@:react-native-firebase_messaging::release"
+        simpleName="KTM:react-native-firebase_messaging"/>
+    <dependency
+        name=":@@:react-native-firebase_app::release"
+        simpleName="KTM:react-native-firebase_app"/>
     <dependency
         name=":@@:rnmapbox_maps::release"
         simpleName="KTM:rnmapbox_maps"/>
@@ -443,8 +449,26 @@
         name="com.squareup.okio:okio:2.9.0@jar"
         simpleName="com.squareup.okio:okio"/>
     <dependency
+        name="com.google.firebase:firebase-messaging:24.0.1@aar"
+        simpleName="com.google.firebase:firebase-messaging"/>
+    <dependency
+        name="com.google.firebase:firebase-installations:18.0.0@aar"
+        simpleName="com.google.firebase:firebase-installations"/>
+    <dependency
+        name="com.google.firebase:firebase-common-ktx:21.0.0@aar"
+        simpleName="com.google.firebase:firebase-common-ktx"/>
+    <dependency
+        name="com.google.firebase:firebase-common:21.0.0@aar"
+        simpleName="com.google.firebase:firebase-common"/>
+    <dependency
+        name="org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.8.0@jar"
+        simpleName="org.jetbrains.kotlinx:kotlinx-coroutines-play-services"/>
+    <dependency
         name="org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.8.0@jar"
         simpleName="org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm"/>
+    <dependency
+        name="com.google.android.gms:play-services-auth:21.2.0@aar"
+        simpleName="com.google.android.gms:play-services-auth"/>
     <dependency
         name="androidx.viewpager2:viewpager2:1.0.0@aar"
         simpleName="androidx.viewpager2:viewpager2"/>
@@ -452,16 +476,40 @@
         name="com.google.android.gms:play-services-location:21.0.1@aar"
         simpleName="com.google.android.gms:play-services-location"/>
     <dependency
-        name="com.google.android.gms:play-services-base:18.1.0@aar"
+        name="com.google.android.gms:play-services-auth-api-phone:18.0.2@aar"
+        simpleName="com.google.android.gms:play-services-auth-api-phone"/>
+    <dependency
+        name="com.google.android.gms:play-services-auth-base:18.0.10@aar"
+        simpleName="com.google.android.gms:play-services-auth-base"/>
+    <dependency
+        name="com.google.android.gms:play-services-fido:20.0.1@aar"
+        simpleName="com.google.android.gms:play-services-fido"/>
+    <dependency
+        name="com.google.android.gms:play-services-base:18.3.0@aar"
         simpleName="com.google.android.gms:play-services-base"/>
     <dependency
-        name="com.google.android.gms:play-services-tasks:18.0.2@aar"
+        name="com.google.firebase:firebase-iid-interop:17.1.0@aar"
+        simpleName="com.google.firebase:firebase-iid-interop"/>
+    <dependency
+        name="com.google.android.gms:play-services-cloud-messaging:17.2.0@aar"
+        simpleName="com.google.android.gms:play-services-cloud-messaging"/>
+    <dependency
+        name="com.google.firebase:firebase-installations-interop:17.1.1@aar"
+        simpleName="com.google.firebase:firebase-installations-interop"/>
+    <dependency
+        name="com.google.android.gms:play-services-tasks:18.1.0@aar"
         simpleName="com.google.android.gms:play-services-tasks"/>
     <dependency
-        name="com.google.android.gms:play-services-basement:18.1.0@aar"
+        name="com.google.firebase:firebase-measurement-connector:19.0.0@aar"
+        simpleName="com.google.firebase:firebase-measurement-connector"/>
+    <dependency
+        name="com.google.android.gms:play-services-stats:17.0.2@aar"
+        simpleName="com.google.android.gms:play-services-stats"/>
+    <dependency
+        name="com.google.android.gms:play-services-basement:18.3.0@aar"
         simpleName="com.google.android.gms:play-services-basement"/>
     <dependency
-        name="androidx.fragment:fragment:1.3.6@aar"
+        name="androidx.fragment:fragment:1.5.7@aar"
         simpleName="androidx.fragment:fragment"/>
     <dependency
         name="androidx.activity:activity:1.6.0@aar"
@@ -473,7 +521,7 @@
         name="androidx.legacy:legacy-support-core-utils:1.0.0@aar"
         simpleName="androidx.legacy:legacy-support-core-utils"/>
     <dependency
-        name="androidx.loader:loader:1.0.0@aar"
+        name="androidx.loader:loader:1.1.0@aar"
         simpleName="androidx.loader:loader"/>
     <dependency
         name="androidx.lifecycle:lifecycle-viewmodel:2.5.1@aar"
@@ -512,23 +560,17 @@
         name="com.facebook.fresco:imagepipeline:3.1.3@aar"
         simpleName="com.facebook.fresco:imagepipeline"/>
     <dependency
-        name="com.facebook.fresco:nativeimagetranscoder:3.1.3@aar"
-        simpleName="com.facebook.fresco:nativeimagetranscoder"/>
+        name="com.facebook.react:hermes-android:0.74.2:release@aar"
+        simpleName="com.facebook.react:hermes-android"/>
     <dependency
-        name="com.facebook.fresco:imagepipeline-base:3.1.3@aar"
-        simpleName="com.facebook.fresco:imagepipeline-base"/>
+        name="androidx.swiperefreshlayout:swiperefreshlayout:1.1.0@aar"
+        simpleName="androidx.swiperefreshlayout:swiperefreshlayout"/>
     <dependency
-        name="com.facebook.fresco:middleware:3.1.3@aar"
-        simpleName="com.facebook.fresco:middleware"/>
+        name="androidx.emoji2:emoji2-views-helper:1.2.0@aar"
+        simpleName="androidx.emoji2:emoji2-views-helper"/>
     <dependency
-        name="com.facebook.fresco:ui-common:3.1.3@aar"
-        simpleName="com.facebook.fresco:ui-common"/>
-    <dependency
-        name="com.facebook.fresco:soloader:3.1.3@aar"
-        simpleName="com.facebook.fresco:soloader"/>
-    <dependency
-        name="com.facebook.fresco:fbcore:3.1.3@aar"
-        simpleName="com.facebook.fresco:fbcore"/>
+        name="androidx.emoji2:emoji2:1.2.0@aar"
+        simpleName="androidx.emoji2:emoji2"/>
     <dependency
         name="com.mapbox.plugin:maps-animation:10.18.0@aar"
         simpleName="com.mapbox.plugin:maps-animation"/>
@@ -547,24 +589,6 @@
     <dependency
         name="com.mapbox.common:common:23.10.0@aar"
         simpleName="com.mapbox.common:common"/>
-    <dependency
-        name="com.mapbox.mapboxsdk:mapbox-android-gestures:0.9.1@aar"
-        simpleName="com.mapbox.mapboxsdk:mapbox-android-gestures"/>
-    <dependency
-        name="org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.21@jar"
-        simpleName="org.jetbrains.kotlin:kotlin-stdlib-jdk8"/>
-    <dependency
-        name="com.facebook.react:hermes-android:0.74.2:release@aar"
-        simpleName="com.facebook.react:hermes-android"/>
-    <dependency
-        name="androidx.swiperefreshlayout:swiperefreshlayout:1.1.0@aar"
-        simpleName="androidx.swiperefreshlayout:swiperefreshlayout"/>
-    <dependency
-        name="androidx.emoji2:emoji2-views-helper:1.2.0@aar"
-        simpleName="androidx.emoji2:emoji2-views-helper"/>
-    <dependency
-        name="androidx.emoji2:emoji2:1.2.0@aar"
-        simpleName="androidx.emoji2:emoji2"/>
     <dependency
         name="androidx.lifecycle:lifecycle-process:2.4.1@aar"
         simpleName="androidx.lifecycle:lifecycle-process"/>
@@ -605,14 +629,32 @@
         name="androidx.vectordrawable:vectordrawable:1.1.0@aar"
         simpleName="androidx.vectordrawable:vectordrawable"/>
     <dependency
+        name="com.facebook.fresco:nativeimagetranscoder:3.1.3@aar"
+        simpleName="com.facebook.fresco:nativeimagetranscoder"/>
+    <dependency
+        name="com.facebook.fresco:imagepipeline-base:3.1.3@aar"
+        simpleName="com.facebook.fresco:imagepipeline-base"/>
+    <dependency
+        name="com.facebook.fresco:middleware:3.1.3@aar"
+        simpleName="com.facebook.fresco:middleware"/>
+    <dependency
+        name="com.facebook.fresco:ui-common:3.1.3@aar"
+        simpleName="com.facebook.fresco:ui-common"/>
+    <dependency
+        name="com.facebook.fresco:soloader:3.1.3@aar"
+        simpleName="com.facebook.fresco:soloader"/>
+    <dependency
+        name="com.facebook.fresco:fbcore:3.1.3@aar"
+        simpleName="com.facebook.fresco:fbcore"/>
+    <dependency
         name="androidx.recyclerview:recyclerview:1.1.0@aar"
         simpleName="androidx.recyclerview:recyclerview"/>
     <dependency
-        name="androidx.viewpager:viewpager:1.0.0@aar"
-        simpleName="androidx.viewpager:viewpager"/>
-    <dependency
         name="androidx.core:core-ktx:1.9.0@aar"
         simpleName="androidx.core:core-ktx"/>
+    <dependency
+        name="androidx.viewpager:viewpager:1.0.0@aar"
+        simpleName="androidx.viewpager:viewpager"/>
     <dependency
         name="androidx.drawerlayout:drawerlayout:1.1.1@aar"
         simpleName="androidx.drawerlayout:drawerlayout"/>
@@ -638,17 +680,14 @@
         name="androidx.interpolator:interpolator:1.0.0@aar"
         simpleName="androidx.interpolator:interpolator"/>
     <dependency
+        name="com.mapbox.mapboxsdk:mapbox-android-gestures:0.9.1@aar"
+        simpleName="com.mapbox.mapboxsdk:mapbox-android-gestures"/>
+    <dependency
         name="androidx.versionedparcelable:versionedparcelable:1.1.1@aar"
         simpleName="androidx.versionedparcelable:versionedparcelable"/>
     <dependency
         name="androidx.collection:collection:1.1.0@jar"
         simpleName="androidx.collection:collection"/>
-    <dependency
-        name="androidx.concurrent:concurrent-futures:1.0.0@jar"
-        simpleName="androidx.concurrent:concurrent-futures"/>
-    <dependency
-        name="androidx.lifecycle:lifecycle-livedata:2.0.0@aar"
-        simpleName="androidx.lifecycle:lifecycle-livedata"/>
     <dependency
         name="androidx.lifecycle:lifecycle-livedata-core:2.5.1@aar"
         simpleName="androidx.lifecycle:lifecycle-livedata-core"/>
@@ -661,6 +700,33 @@
     <dependency
         name="androidx.lifecycle:lifecycle-common:2.5.1@jar"
         simpleName="androidx.lifecycle:lifecycle-common"/>
+    <dependency
+        name="com.google.firebase:firebase-components:18.0.0@aar"
+        simpleName="com.google.firebase:firebase-components"/>
+    <dependency
+        name="com.google.firebase:firebase-datatransport:18.2.0@aar"
+        simpleName="com.google.firebase:firebase-datatransport"/>
+    <dependency
+        name="com.google.android.datatransport:transport-backend-cct:3.1.9@aar"
+        simpleName="com.google.android.datatransport:transport-backend-cct"/>
+    <dependency
+        name="com.google.firebase:firebase-encoders-json:18.0.0@aar"
+        simpleName="com.google.firebase:firebase-encoders-json"/>
+    <dependency
+        name="com.google.android.datatransport:transport-runtime:3.1.9@aar"
+        simpleName="com.google.android.datatransport:transport-runtime"/>
+    <dependency
+        name="com.google.firebase:firebase-encoders-proto:16.0.0@jar"
+        simpleName="com.google.firebase:firebase-encoders-proto"/>
+    <dependency
+        name="com.google.android.datatransport:transport-api:3.1.0@aar"
+        simpleName="com.google.android.datatransport:transport-api"/>
+    <dependency
+        name="com.google.firebase:firebase-encoders:17.0.0@jar"
+        simpleName="com.google.firebase:firebase-encoders"/>
+    <dependency
+        name="androidx.concurrent:concurrent-futures:1.1.0@jar"
+        simpleName="androidx.concurrent:concurrent-futures"/>
     <dependency
         name="androidx.cardview:cardview:1.0.0@aar"
         simpleName="androidx.cardview:cardview"/>
@@ -679,6 +745,9 @@
     <dependency
         name="androidx.annotation:annotation-experimental:1.3.0@aar"
         simpleName="androidx.annotation:annotation-experimental"/>
+    <dependency
+        name="org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22@jar"
+        simpleName="org.jetbrains.kotlin:kotlin-stdlib-jdk8"/>
     <dependency
         name="org.jetbrains.kotlin:kotlin-stdlib:1.9.22@jar"
         simpleName="org.jetbrains.kotlin:kotlin-stdlib"/>
@@ -703,6 +772,9 @@
     <dependency
         name="com.google.code.findbugs:jsr305:3.0.2@jar"
         simpleName="com.google.code.findbugs:jsr305"/>
+    <dependency
+        name="com.google.firebase:firebase-annotations:16.2.0@jar"
+        simpleName="com.google.firebase:firebase-annotations"/>
     <dependency
         name="javax.inject:javax.inject:1@jar"
         simpleName="javax.inject:javax.inject"/>
@@ -734,7 +806,7 @@
         name="com.parse.bolts:bolts-tasks:1.4.0@jar"
         simpleName="com.parse.bolts:bolts-tasks"/>
     <dependency
-        name="com.google.errorprone:error_prone_annotations:2.15.0@jar"
+        name="com.google.errorprone:error_prone_annotations:2.26.0@jar"
         simpleName="com.google.errorprone:error_prone_annotations"/>
     <dependency
         name="com.google.guava:listenablefuture:1.0@jar"

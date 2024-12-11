@@ -41,15 +41,15 @@ const LeaveForm = () => {
     if (!startDate) {
       newErrors.startDate = "Start Date is required";
     }
-    if (!startTime) {
-      newErrors.startTime = "Start Time is required";
-    }
+    // if (!startTime) {
+    //   newErrors.startTime = "Start Time is required";
+    // }
     if (!endDate) {
       newErrors.endDate = "End Date is required";
     }
-    if (!endTime) {
-      newErrors.endTime = "End Time is required";
-    }
+    // if (!endTime) {
+    //   newErrors.endTime = "End Time is required";
+    // }
     return newErrors;
   };
 
@@ -92,8 +92,8 @@ const LeaveForm = () => {
       token: DriverData.verifytoken,
       startdate: startDate,
       starttime: startTime,
-      endtime: endDate,
-      enddate: endTime,
+      endtime: endTime,
+      enddate: endDate,
       reason: reason,
     };
     console.log("requestData", requestData);
@@ -118,9 +118,8 @@ const LeaveForm = () => {
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
       <Header back title="Leave Form" />
       {loading && <Loader />}
-      <View style={styles.container}>
-        <View style={styles.dateTimeRow}>
-          <DateInput
+      <View style={{marginTop:15}}> 
+      <DateInput
             style={{
               borderColor: errors.startDate ? Colors.red : Colors.gray1,
             }}
@@ -131,19 +130,11 @@ const LeaveForm = () => {
             width={149}
             validation={"*"}
             error={errors.startDate}
+            flex
           />
-          <Time
-            title={"Start Time"}
-            validation={"*"}
-            iconSource={IMAGES.time}
-            width={150}
-            value={startTime}
-            onChange={(time) => handleChange("startTime", time)}
-            error={errors.startTime}
-          />
-        </View>
-        <View style={styles.dateTimeRow}>
-          <DateInput
+          </View>
+          <View style={{marginTop:15}}> 
+      <DateInput
             title="End Date"
             iconSource={IMAGES.date}
             value={endDate}
@@ -151,17 +142,10 @@ const LeaveForm = () => {
             width={149}
             validation={"*"}
             error={errors.endDate}
+            flex
           />
-          <Time
-            title={"End Time"}
-            validation={"*"}
-            iconSource={IMAGES.time}
-            width={150}
-            value={endTime}
-            onChange={(time) => handleChange("endTime", time)}
-            error={errors.endTime}
-          />
-        </View>
+          </View>
+          <View style={{marginTop:15}}> 
         <Input
           validation="*"
           title="Leave Reason"

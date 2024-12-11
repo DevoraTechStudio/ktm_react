@@ -210,9 +210,6 @@ const Profile = ({ navigation }) => {
           </TouchableOpacity> */}
           <Image
             source={{ uri: `${apiConstant.image}${data.driverimg}` }}
-            // source={
-            //   selectedImage ? { uri: selectedImage } : { uri: data.driverimg }
-            // }
             defaultSource={IMAGES.user}
             style={{
               height: 100,
@@ -220,9 +217,22 @@ const Profile = ({ navigation }) => {
               borderRadius: 50,
               alignSelf: "center",
               top: 10,
-              borderWidth: 2, borderColor: '#CCE0EF', padding: 20
+              borderWidth: 2,
+              borderColor: '#CCE0EF',
+              padding: 20,
+              ...(data.driverimg ? {} : {
+                height: 100,
+                width: 100,
+                borderRadius: 50,
+                alignSelf: "center",
+                top: 10,
+                borderWidth: 2,
+                borderColor: '#CCE0EF',
+                padding: 20,
+              }),
             }}
           />
+
         </View>
         <View>
           <FlatList

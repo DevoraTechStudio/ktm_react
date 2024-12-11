@@ -54,6 +54,7 @@ drawable src_assets_images_home2
 drawable src_assets_images_info
 drawable src_assets_images_jpg
 drawable src_assets_images_layer
+drawable src_assets_images_left
 drawable src_assets_images_leftarrow
 drawable src_assets_images_licence
 drawable src_assets_images_light
@@ -76,6 +77,7 @@ drawable src_assets_images_name
 drawable src_assets_images_next
 drawable src_assets_images_no
 drawable src_assets_images_nochat
+drawable src_assets_images_nonotification
 drawable src_assets_images_notification
 drawable src_assets_images_notification1
 drawable src_assets_images_notification3
@@ -89,6 +91,7 @@ drawable src_assets_images_png
 drawable src_assets_images_profile
 drawable src_assets_images_reset
 drawable src_assets_images_right
+drawable src_assets_images_right1
 drawable src_assets_images_round
 drawable src_assets_images_roundlocation
 drawable src_assets_images_satelite
@@ -100,6 +103,7 @@ drawable src_assets_images_share
 drawable src_assets_images_splash
 drawable src_assets_images_star
 drawable src_assets_images_started
+drawable src_assets_images_steps
 drawable src_assets_images_temp
 drawable src_assets_images_time
 drawable src_assets_images_timer
@@ -110,6 +114,7 @@ drawable src_assets_images_truck
 drawable src_assets_images_truck1
 drawable src_assets_images_truckk
 drawable src_assets_images_up
+drawable src_assets_images_up1
 drawable src_assets_images_upload
 drawable src_assets_images_uploadimage
 drawable src_assets_images_uploadimage2
@@ -124,5 +129,12 @@ mipmap ic_launcher
 mipmap ic_launcher_foreground
 mipmap ic_launcher_round
 string app_name
+string gcm_defaultSenderId
+string google_api_key
+string google_app_id
+string google_crash_reporting_api_key
+string google_storage_bucket
 string mapbox_access_token
+string project_id
 style AppTheme
+xml network_security_config

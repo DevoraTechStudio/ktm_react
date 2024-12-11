@@ -25,6 +25,7 @@ import RNFS from 'react-native-fs';
 import { CameraRoll } from "@react-native-camera-roll/camera-roll";
 import FileViewer from 'react-native-file-viewer';
 import Loader from "../componets/loder";
+import axios from "axios";
 
 const Drivers = ({ navigation }) => {
   const [selectedOptions, setSelectedOptions] = useState([]);
@@ -33,12 +34,41 @@ const Drivers = ({ navigation }) => {
   const [visible, setVisible] = React.useState(false);
   const [imagee, setImagee] = React.useState([(url = "")]);
   const [data, setData] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+  // const DriverData = async () => {
+  //   const DriverData = await getData("DriverData");
+  //   setData(DriverData);
+  //   console.log("dataaaadataaaadataaaadataaaa", DriverData);
+  // };
   const DriverData = async () => {
+    console.log('====44');
     const DriverData = await getData("DriverData");
-    setData(DriverData);
-    console.log("dataaaadataaaadataaaadataaaa", DriverData);
-  };
+    console.log('====',DriverData);
+    
+    const requestData = { token: DriverData.verifytoken ,driverid: DriverData._id };
+    axios({
+      method: "post",
+      url: apiConstant.updateapi,
+      data: requestData,
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+      },
+    })
+      .then((res) => {
+        console.log("loginnnnn", res.data.success);
+        if (res.data.success) {
+            setLoading(false);
+          setData(res.data.driver);
+        } else {
+          setLoading(false);
+          Alert.alert(res.data.message);
+        }
+      })
+      .catch((err) => {
+        setLoading(false);
+        console.log("errorrrrrr", err);
+      });
+};
   // const { navigation } = props;
   useEffect(() => {
     DriverData();
@@ -64,6 +94,8 @@ const Drivers = ({ navigation }) => {
       leaseagreement: data.leaseagreement,
       rulesandregulation: data.rulesandregulation,
       insuranceexpiry: data.insuranceexpiry,
+      insurance: data.insurance,
+      drugtest: data.drugtest,
       drugtestexpiry: data.drugtestexpiry,
       driverfrontside: data.driverfrontside,
       driverbackside: data.driverbackside,
@@ -249,9 +281,11 @@ const Drivers = ({ navigation }) => {
             </Text>
           </View>
           <TouchableOpacity
-            disabled={!item?.insurance && true}
+            // disabled={!item?.insurance && true}
             onPress={() => {
               handleFileOpen(`${apiConstant.image}${item.insurance}`)
+              console.log(`${apiConstant.image}${item.insurance}`,data.insurance);
+              
               // setImagee([{ url: `${apiConstant.image}${item.insurance}` }])
               // setVisible(true);
             }}

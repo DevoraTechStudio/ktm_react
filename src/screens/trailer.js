@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
     Alert,
     FlatList,
@@ -23,20 +23,50 @@ import apiConstant from '../api/apiConstant';
 import FileViewer from 'react-native-file-viewer';
 import RNFS from 'react-native-fs';
 import Loader from '../componets/loder';
+import axios from 'axios';
+import { useFocusEffect } from '@react-navigation/native';
 const TrailerInfo = () => {
     const [data, setData] = useState("");
-    const [visible, setVisible] = React.useState(false);
-    const [imagee, setImagee] = React.useState([(url = "")]);
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(true);
+
     const DriverData = async () => {
+        console.log('====44');
         const DriverData = await getData("DriverData");
-        setData(DriverData.trailerinfo);
-        // console.log("dataaaadataaaadataaaadataaaa", DriverData);
+        console.log('====', DriverData);
+
+        const requestData = { token: DriverData.verifytoken, driverid: DriverData._id };
+        axios({
+            method: "post",
+            url: apiConstant.updateapi,
+            data: requestData,
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+            },
+        })
+            .then((res) => {
+                console.log("loginnnnn", res.data.success);
+                if (res.data.success) {
+                    setLoading(false);
+                    setData(res.data.driver.trailerinfo);
+                } else {
+                    setLoading(false);
+                    Alert.alert(res.data.message);
+                }
+            })
+            .catch((err) => {
+                setLoading(false);
+                console.log("errorrrrrr", err);
+            });
     };
     // const { navigation } = props;
     useEffect(() => {
         DriverData();
     }, []);
+    useFocusEffect(
+        useCallback(() => {
+            DriverData(); // Fetch data when screen is focused
+        }, []) // Dependencies
+    );
     const truckData = [
         {
             id: '1',
@@ -176,7 +206,7 @@ const TrailerInfo = () => {
                 <Text style={styles.txt1}>Expiration Date: {item.expiration}</Text>
             </View>
             <TouchableOpacity
-              disabled={!item.img && true}
+                disabled={!item.img && true}
                 onPress={() => {
                     handleFileOpen(`${apiConstant.image}${item.img}`)
                     // setImagee([{ url: `${apiConstant.image}${item.img}` }])
@@ -184,14 +214,14 @@ const TrailerInfo = () => {
 
                     // setVisible(true);
                 }} style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center', position: 'absolute', right: 35 }}>
-                <Image style={{ height: 16, width: 16, alignSelf: 'center' }}  tintColor={!item.img ? Colors.gray : Colors.black} source={truckData[0].tenderConfirmation} />
+                <Image style={{ height: 16, width: 16, alignSelf: 'center' }} tintColor={!item.img ? Colors.gray : Colors.black} source={truckData[0].tenderConfirmation} />
             </TouchableOpacity>
             <TouchableOpacity
-             disabled={!item.img && true}
-            onPress={() => {
-                handleDownloadFile(`${apiConstant.image}${item.img}`)
+                disabled={!item.img && true}
+                onPress={() => {
+                    handleDownloadFile(`${apiConstant.image}${item.img}`)
 
-            }} style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center',   backgroundColor: !item.img ? Colors.gray : Colors.primary, }}>
+                }} style={{ height: 30, width: 30, borderWidth: 1, borderRadius: 4, borderColor: Colors.border, justifyContent: 'center', backgroundColor: !item.img ? Colors.gray : Colors.primary, }}>
                 <Image style={{ height: 16, width: 16, alignSelf: 'center' }} tintColor={Colors.white} source={truckData[0].tenderDownload} />
             </TouchableOpacity>
         </View>
@@ -244,29 +274,7 @@ const TrailerInfo = () => {
                     />
                 </View>
 
-                <Modal visible={visible} transparent={true}>
-                    <>
-                        <ImageViewer
-                            imageUrls={imagee} // Array of images
-                            enableSwipeDown={true} // Enables swipe down to close
-                            onSwipeDown={() => setVisible(false)} // Closes the viewer on swipe down
-                            onCancel={() => setVisible(false)} // Closes the viewer on cancel
-                            renderIndicator={(currentIndex, allSize) => (
-                                <>
-                                    {allSize > 1 && <View style={{ position: 'absolute', top: 20, left: 20 }}>
-                                        <Text style={{ color: Colors.white, fontSize: 15, fontFamily: Regular }}>
-                                            {currentIndex} / {allSize}
-                                        </Text>
-                                    </View>}
-                                    <TouchableOpacity onPress={() => setVisible(false)} style={{ position: 'absolute', top: 20, right: 30 }}>
-                                        <Text style={{ color: Colors.white, fontSize: 25 }}>X</Text>
-                                    </TouchableOpacity>
-                                </>
-                            )}
-                        />
 
-                    </>
-                </Modal>
             </ScrollView>
         </SafeAreaView>
     );

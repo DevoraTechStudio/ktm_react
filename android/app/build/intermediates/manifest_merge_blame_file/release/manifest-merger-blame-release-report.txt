@@ -29,210 +29,459 @@
 17    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 17-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:9:1-77
 17-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:9:18-74
-18
-19    <queries>
-19-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:31:7-37:13
-20        <intent>
-20-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:32:5-36:14
-21            <action android:name="android.intent.action.VIEW" />
-21-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:33:7-59
-21-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:33:15-56
-22            <!-- If you don't know the MIME type in advance, set "mimeType" to "*/*". -->
-23            <data android:mimeType="application/pdf" />
-23-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:35:7-50
-23-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:35:13-47
-24        </intent>
-25    </queries>
-26
-27    <uses-feature
-27-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:10:5-12:35
-28        android:glEsVersion="0x00020000"
-28-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:11:9-41
-29        android:required="true" />
-29-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:12:9-32
-30    <uses-feature
-30-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:13:5-15:36
-31        android:name="android.hardware.wifi"
-31-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:14:9-45
-32        android:required="false" />
-32-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:15:9-33
-33
-34    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-34-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:18:5-79
-34-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:18:22-76
-35    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-35-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:19:5-76
-35-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:19:22-73
-36
-37    <permission
-37-->[androidx.core:core:1.9.0] /Users/dreamworld/.gradle/caches/transforms-4/15a55b0b512b857256e2c5c5d4e7e10e/transformed/core-1.9.0/AndroidManifest.xml:22:5-24:47
-38        android:name="com.ktm.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-38-->[androidx.core:core:1.9.0] /Users/dreamworld/.gradle/caches/transforms-4/15a55b0b512b857256e2c5c5d4e7e10e/transformed/core-1.9.0/AndroidManifest.xml:23:9-81
-39        android:protectionLevel="signature" />
-39-->[androidx.core:core:1.9.0] /Users/dreamworld/.gradle/caches/transforms-4/15a55b0b512b857256e2c5c5d4e7e10e/transformed/core-1.9.0/AndroidManifest.xml:24:9-44
+18    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+18-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:10:1-73
+18-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:10:18-70
+19
+20    <queries>
+20-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:34:7-40:13
+21        <intent>
+21-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:35:5-39:14
+22            <action android:name="android.intent.action.VIEW" />
+22-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:36:7-59
+22-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:36:15-56
+23            <!-- If you don't know the MIME type in advance, set "mimeType" to "*/*". -->
+24            <data android:mimeType="application/pdf" />
+24-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:38:7-50
+24-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:38:13-47
+25        </intent>
+26    </queries>
+27
+28    <uses-permission android:name="android.permission.WAKE_LOCK" />
+28-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:8:5-68
+28-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:8:22-65
+29    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" /> <!-- Required by older versions of Google Play services to create IID tokens -->
+29-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:9:5-79
+29-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:9:22-76
+30    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
+30-->[com.google.firebase:firebase-messaging:24.0.1] /Users/dreamworld/.gradle/caches/transforms-4/f42e85360ab42719fc6e2a0f00689a8e/transformed/jetified-firebase-messaging-24.0.1/AndroidManifest.xml:26:5-82
+30-->[com.google.firebase:firebase-messaging:24.0.1] /Users/dreamworld/.gradle/caches/transforms-4/f42e85360ab42719fc6e2a0f00689a8e/transformed/jetified-firebase-messaging-24.0.1/AndroidManifest.xml:26:22-79
+31
+32    <uses-feature
+32-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/20c596e9fa9d104c4d479fee3303e422/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:10:5-12:35
+33        android:glEsVersion="0x00020000"
+33-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/20c596e9fa9d104c4d479fee3303e422/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:11:9-41
+34        android:required="true" />
+34-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/20c596e9fa9d104c4d479fee3303e422/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:12:9-32
+35    <uses-feature
+35-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/20c596e9fa9d104c4d479fee3303e422/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:13:5-15:36
+36        android:name="android.hardware.wifi"
+36-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/20c596e9fa9d104c4d479fee3303e422/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:14:9-45
+37        android:required="false" />
+37-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/20c596e9fa9d104c4d479fee3303e422/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:15:9-33
+38
+39    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+39-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/20c596e9fa9d104c4d479fee3303e422/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:19:5-76
+39-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/20c596e9fa9d104c4d479fee3303e422/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:19:22-73
 40
-41    <uses-permission android:name="com.ktm.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
-41-->[androidx.core:core:1.9.0] /Users/dreamworld/.gradle/caches/transforms-4/15a55b0b512b857256e2c5c5d4e7e10e/transformed/core-1.9.0/AndroidManifest.xml:26:5-97
-41-->[androidx.core:core:1.9.0] /Users/dreamworld/.gradle/caches/transforms-4/15a55b0b512b857256e2c5c5d4e7e10e/transformed/core-1.9.0/AndroidManifest.xml:26:22-94
-42
-43    <application
-43-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:11:5-30:19
-44        android:name="com.ktm.MainApplication"
-44-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:12:7-38
-45        android:allowBackup="false"
-45-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:16:7-34
-46        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-46-->[androidx.core:core:1.9.0] /Users/dreamworld/.gradle/caches/transforms-4/15a55b0b512b857256e2c5c5d4e7e10e/transformed/core-1.9.0/AndroidManifest.xml:28:18-86
-47        android:extractNativeLibs="false"
-48        android:icon="@mipmap/ic_launcher"
-48-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:14:7-41
-49        android:label="@string/app_name"
-49-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:13:7-39
-50        android:roundIcon="@mipmap/ic_launcher_round"
-50-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:15:7-52
-51        android:theme="@style/AppTheme" >
-51-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:17:7-38
-52        <activity
-52-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:18:7-29:18
-53            android:name="com.ktm.MainActivity"
-53-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:19:9-37
-54            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
-54-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:21:9-118
-55            android:exported="true"
-55-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:24:9-32
-56            android:label="@string/app_name"
-56-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:20:9-41
-57            android:launchMode="singleTask"
-57-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:22:9-40
-58            android:windowSoftInputMode="adjustPan" >
-58-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:23:9-48
-59            <intent-filter>
-59-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:25:9-28:25
-60                <action android:name="android.intent.action.MAIN" />
-60-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:26:13-65
-60-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:26:21-62
-61
-62                <category android:name="android.intent.category.LAUNCHER" />
-62-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:27:13-73
-62-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:27:23-70
-63            </intent-filter>
-64        </activity>
-65
-66        <provider
-66-->[:react-native-file-viewer] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-file-viewer/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:8:9-16:20
-67            android:name="com.vinzscam.reactnativefileviewer.FileProvider"
-67-->[:react-native-file-viewer] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-file-viewer/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:9:13-75
-68            android:authorities="com.ktm.provider"
-68-->[:react-native-file-viewer] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-file-viewer/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:10:13-60
-69            android:exported="false"
-69-->[:react-native-file-viewer] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-file-viewer/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:11:13-37
-70            android:grantUriPermissions="true" >
-70-->[:react-native-file-viewer] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-file-viewer/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:12:13-47
-71            <meta-data
-71-->[:react-native-file-viewer] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-file-viewer/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:13:13-15:70
-72                android:name="android.support.FILE_PROVIDER_PATHS"
-72-->[:react-native-file-viewer] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-file-viewer/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:14:17-67
-73                android:resource="@xml/file_viewer_provider_paths" />
-73-->[:react-native-file-viewer] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-file-viewer/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:15:17-67
-74        </provider>
-75        <provider
-75-->[:react-native-image-picker] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-image-picker/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:8:9-16:20
-76            android:name="com.imagepicker.ImagePickerProvider"
-76-->[:react-native-image-picker] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-image-picker/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:9:13-63
-77            android:authorities="com.ktm.imagepickerprovider"
-77-->[:react-native-image-picker] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-image-picker/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:10:13-71
-78            android:exported="false"
-78-->[:react-native-image-picker] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-image-picker/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:11:13-37
-79            android:grantUriPermissions="true" >
-79-->[:react-native-image-picker] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-image-picker/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:12:13-47
-80            <meta-data
-80-->[:react-native-file-viewer] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-file-viewer/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:13:13-15:70
-81                android:name="android.support.FILE_PROVIDER_PATHS"
-81-->[:react-native-file-viewer] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-file-viewer/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:14:17-67
-82                android:resource="@xml/imagepicker_provider_paths" />
-82-->[:react-native-file-viewer] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-file-viewer/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:15:17-67
-83        </provider>
-84
-85        <activity
-85-->[com.google.android.gms:play-services-base:18.1.0] /Users/dreamworld/.gradle/caches/transforms-4/7ad13f17ac8553c715ee80bbbbc3bea4/transformed/jetified-play-services-base-18.1.0/AndroidManifest.xml:20:9-22:45
-86            android:name="com.google.android.gms.common.api.GoogleApiActivity"
-86-->[com.google.android.gms:play-services-base:18.1.0] /Users/dreamworld/.gradle/caches/transforms-4/7ad13f17ac8553c715ee80bbbbc3bea4/transformed/jetified-play-services-base-18.1.0/AndroidManifest.xml:20:19-85
-87            android:exported="false"
-87-->[com.google.android.gms:play-services-base:18.1.0] /Users/dreamworld/.gradle/caches/transforms-4/7ad13f17ac8553c715ee80bbbbc3bea4/transformed/jetified-play-services-base-18.1.0/AndroidManifest.xml:22:19-43
-88            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-88-->[com.google.android.gms:play-services-base:18.1.0] /Users/dreamworld/.gradle/caches/transforms-4/7ad13f17ac8553c715ee80bbbbc3bea4/transformed/jetified-play-services-base-18.1.0/AndroidManifest.xml:21:19-78
-89
-90        <meta-data
-90-->[com.google.android.gms:play-services-basement:18.1.0] /Users/dreamworld/.gradle/caches/transforms-4/00150cd70720bdb693c4f4108748c0eb/transformed/jetified-play-services-basement-18.1.0/AndroidManifest.xml:21:9-23:69
-91            android:name="com.google.android.gms.version"
-91-->[com.google.android.gms:play-services-basement:18.1.0] /Users/dreamworld/.gradle/caches/transforms-4/00150cd70720bdb693c4f4108748c0eb/transformed/jetified-play-services-basement-18.1.0/AndroidManifest.xml:22:13-58
-92            android:value="@integer/google_play_services_version" />
-92-->[com.google.android.gms:play-services-basement:18.1.0] /Users/dreamworld/.gradle/caches/transforms-4/00150cd70720bdb693c4f4108748c0eb/transformed/jetified-play-services-basement-18.1.0/AndroidManifest.xml:23:13-66
-93
-94        <provider
-94-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:22:9-30:20
-95            android:name="androidx.startup.InitializationProvider"
-95-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:23:13-67
-96            android:authorities="com.ktm.androidx-startup"
-96-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:24:13-68
-97            android:exported="false" >
-97-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:25:13-37
-98            <meta-data
-98-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:27:13-29:52
-99                android:name="com.mapbox.maps.loader.MapboxMapsInitializer"
-99-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:28:17-76
-100                android:value="androidx.startup" />
-100-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:29:17-49
-101            <!-- This entry makes MapboxSDKCommonInitializer discoverable. -->
-102            <meta-data
-102-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/ba3dfd9488c56fccefe8de0e02ebdcca/transformed/jetified-common-23.10.0/AndroidManifest.xml:21:13-23:52
-103                android:name="com.mapbox.common.MapboxSDKCommonInitializer"
-103-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/ba3dfd9488c56fccefe8de0e02ebdcca/transformed/jetified-common-23.10.0/AndroidManifest.xml:22:17-76
-104                android:value="androidx.startup" />
-104-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/ba3dfd9488c56fccefe8de0e02ebdcca/transformed/jetified-common-23.10.0/AndroidManifest.xml:23:17-49
-105            <meta-data
-105-->[androidx.emoji2:emoji2:1.2.0] /Users/dreamworld/.gradle/caches/transforms-4/9a17036a711f2b06b16694b7040b3d7d/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:29:13-31:52
-106                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-106-->[androidx.emoji2:emoji2:1.2.0] /Users/dreamworld/.gradle/caches/transforms-4/9a17036a711f2b06b16694b7040b3d7d/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:30:17-75
-107                android:value="androidx.startup" />
-107-->[androidx.emoji2:emoji2:1.2.0] /Users/dreamworld/.gradle/caches/transforms-4/9a17036a711f2b06b16694b7040b3d7d/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:31:17-49
+41    <permission
+41-->[androidx.core:core:1.9.0] /Users/dreamworld/.gradle/caches/transforms-4/abbb02ef7b96a439870d6e441d7bc575/transformed/core-1.9.0/AndroidManifest.xml:22:5-24:47
+42        android:name="com.ktm.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+42-->[androidx.core:core:1.9.0] /Users/dreamworld/.gradle/caches/transforms-4/abbb02ef7b96a439870d6e441d7bc575/transformed/core-1.9.0/AndroidManifest.xml:23:9-81
+43        android:protectionLevel="signature" />
+43-->[androidx.core:core:1.9.0] /Users/dreamworld/.gradle/caches/transforms-4/abbb02ef7b96a439870d6e441d7bc575/transformed/core-1.9.0/AndroidManifest.xml:24:9-44
+44
+45    <uses-permission android:name="com.ktm.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+45-->[androidx.core:core:1.9.0] /Users/dreamworld/.gradle/caches/transforms-4/abbb02ef7b96a439870d6e441d7bc575/transformed/core-1.9.0/AndroidManifest.xml:26:5-97
+45-->[androidx.core:core:1.9.0] /Users/dreamworld/.gradle/caches/transforms-4/abbb02ef7b96a439870d6e441d7bc575/transformed/core-1.9.0/AndroidManifest.xml:26:22-94
+46
+47    <application
+47-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:13:5-33:19
+48        android:name="com.ktm.MainApplication"
+48-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:14:7-38
+49        android:allowBackup="false"
+49-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:18:7-34
+50        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+50-->[androidx.core:core:1.9.0] /Users/dreamworld/.gradle/caches/transforms-4/abbb02ef7b96a439870d6e441d7bc575/transformed/core-1.9.0/AndroidManifest.xml:28:18-86
+51        android:extractNativeLibs="false"
+52        android:icon="@mipmap/ic_launcher"
+52-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:16:7-41
+53        android:label="@string/app_name"
+53-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:15:7-39
+54        android:roundIcon="@mipmap/ic_launcher_round"
+54-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:17:7-52
+55        android:theme="@style/AppTheme"
+55-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:20:7-38
+56        android:usesCleartextTraffic="true" >
+56-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:19:7-42
+57        <activity
+57-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:21:7-32:18
+58            android:name="com.ktm.MainActivity"
+58-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:22:9-37
+59            android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
+59-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:24:9-118
+60            android:exported="true"
+60-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:27:9-32
+61            android:label="@string/app_name"
+61-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:23:9-41
+62            android:launchMode="singleTask"
+62-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:25:9-40
+63            android:windowSoftInputMode="adjustPan" >
+63-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:26:9-48
+64            <intent-filter>
+64-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:28:9-31:25
+65                <action android:name="android.intent.action.MAIN" />
+65-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:29:13-65
+65-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:29:21-62
+66
+67                <category android:name="android.intent.category.LAUNCHER" />
+67-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:30:13-73
+67-->/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/android/app/src/main/AndroidManifest.xml:30:23-70
+68            </intent-filter>
+69        </activity>
+70
+71        <service
+71-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:12:9-14:40
+72            android:name="io.invertase.firebase.messaging.ReactNativeFirebaseMessagingHeadlessService"
+72-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:13:13-103
+73            android:exported="false" />
+73-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:14:13-37
+74        <service
+74-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:15:9-21:19
+75            android:name="io.invertase.firebase.messaging.ReactNativeFirebaseMessagingService"
+75-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:16:13-95
+76            android:exported="false" >
+76-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:17:13-37
+77            <intent-filter>
+77-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:18:13-20:29
+78                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+78-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:19:17-78
+78-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:19:25-75
+79            </intent-filter>
+80        </service>
+81
+82        <receiver
+82-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:23:9-30:20
+83            android:name="io.invertase.firebase.messaging.ReactNativeFirebaseMessagingReceiver"
+83-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:24:13-96
+84            android:exported="true"
+84-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:25:13-36
+85            android:permission="com.google.android.c2dm.permission.SEND" >
+85-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:26:13-73
+86            <intent-filter>
+86-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:27:13-29:29
+87                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+87-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:28:17-81
+87-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:28:25-78
+88            </intent-filter>
+89        </receiver>
+90
+91        <meta-data
+91-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:32:9-34:36
+92            android:name="firebase_messaging_auto_init_enabled"
+92-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:33:13-64
+93            android:value="true" />
+93-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:34:13-33
+94        <meta-data
+94-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:35:9-37:32
+95            android:name="com.google.firebase.messaging.default_notification_channel_id"
+95-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:36:13-89
+96            android:value="" />
+96-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:37:13-29
+97        <meta-data
+97-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:38:9-40:47
+98            android:name="com.google.firebase.messaging.default_notification_color"
+98-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:39:13-84
+99            android:resource="@color/white" />
+99-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:40:13-44
+100        <meta-data
+100-->[:react-native-firebase_app] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/app/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:9:9-11:36
+101            android:name="app_data_collection_default_enabled"
+101-->[:react-native-firebase_app] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/app/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:10:13-63
+102            android:value="true" />
+102-->[:react-native-firebase_app] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/app/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:11:13-33
+103
+104        <service
+104-->[:react-native-firebase_app] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/app/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:13:9-21:19
+105            android:name="com.google.firebase.components.ComponentDiscoveryService"
+105-->[:react-native-firebase_app] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/app/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:14:13-84
+106            android:directBootAware="true"
+106-->[:react-native-firebase_app] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/app/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:15:13-43
+107            android:exported="false" >
+107-->[:react-native-firebase_app] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/app/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:16:13-37
 108            <meta-data
-108-->[androidx.lifecycle:lifecycle-process:2.4.1] /Users/dreamworld/.gradle/caches/transforms-4/e791f13b9b476e991923e5cea0bc786f/transformed/jetified-lifecycle-process-2.4.1/AndroidManifest.xml:31:13-33:52
-109                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-109-->[androidx.lifecycle:lifecycle-process:2.4.1] /Users/dreamworld/.gradle/caches/transforms-4/e791f13b9b476e991923e5cea0bc786f/transformed/jetified-lifecycle-process-2.4.1/AndroidManifest.xml:32:17-78
-110                android:value="androidx.startup" />
-110-->[androidx.lifecycle:lifecycle-process:2.4.1] /Users/dreamworld/.gradle/caches/transforms-4/e791f13b9b476e991923e5cea0bc786f/transformed/jetified-lifecycle-process-2.4.1/AndroidManifest.xml:33:17-49
-111        </provider>
-112
-113        <receiver
-113-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/ba3dfd9488c56fccefe8de0e02ebdcca/transformed/jetified-common-23.10.0/AndroidManifest.xml:26:9-33:20
-114            android:name="com.mapbox.common.location.LocationUpdatesReceiver"
-114-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/ba3dfd9488c56fccefe8de0e02ebdcca/transformed/jetified-common-23.10.0/AndroidManifest.xml:27:13-78
-115            android:enabled="true"
-115-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/ba3dfd9488c56fccefe8de0e02ebdcca/transformed/jetified-common-23.10.0/AndroidManifest.xml:28:13-35
-116            android:exported="false" >
-116-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/ba3dfd9488c56fccefe8de0e02ebdcca/transformed/jetified-common-23.10.0/AndroidManifest.xml:29:13-37
-117            <intent-filter>
-117-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/ba3dfd9488c56fccefe8de0e02ebdcca/transformed/jetified-common-23.10.0/AndroidManifest.xml:30:13-32:29
-118                <action android:name="com.mapbox.common.location.LocationUpdatesReceiver.ACTION_PROCESS_LOCATION_UPDATES" />
-118-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/ba3dfd9488c56fccefe8de0e02ebdcca/transformed/jetified-common-23.10.0/AndroidManifest.xml:31:17-125
-118-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/ba3dfd9488c56fccefe8de0e02ebdcca/transformed/jetified-common-23.10.0/AndroidManifest.xml:31:25-122
-119            </intent-filter>
-120        </receiver>
-121
-122        <service
-122-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/ba3dfd9488c56fccefe8de0e02ebdcca/transformed/jetified-common-23.10.0/AndroidManifest.xml:35:9-37:40
-123            android:name="com.mapbox.common.LifecycleService"
-123-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/ba3dfd9488c56fccefe8de0e02ebdcca/transformed/jetified-common-23.10.0/AndroidManifest.xml:36:13-62
-124            android:exported="false" />
-124-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/ba3dfd9488c56fccefe8de0e02ebdcca/transformed/jetified-common-23.10.0/AndroidManifest.xml:37:13-37
-125
-126        <meta-data
-126-->[com.facebook.soloader:soloader:0.10.5] /Users/dreamworld/.gradle/caches/transforms-4/a501bf8407351de6c4593d71924fdd07/transformed/jetified-soloader-0.10.5/AndroidManifest.xml:12:9-14:37
-127            android:name="com.facebook.soloader.enabled"
-127-->[com.facebook.soloader:soloader:0.10.5] /Users/dreamworld/.gradle/caches/transforms-4/a501bf8407351de6c4593d71924fdd07/transformed/jetified-soloader-0.10.5/AndroidManifest.xml:13:13-57
-128            android:value="false" />
-128-->[com.facebook.soloader:soloader:0.10.5] /Users/dreamworld/.gradle/caches/transforms-4/a501bf8407351de6c4593d71924fdd07/transformed/jetified-soloader-0.10.5/AndroidManifest.xml:14:13-34
-129    </application>
-130
-131</manifest>
+108-->[:react-native-firebase_app] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/app/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:18:13-20:85
+109                android:name="com.google.firebase.components:io.invertase.firebase.app.ReactNativeFirebaseAppRegistrar"
+109-->[:react-native-firebase_app] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/app/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:19:17-120
+110                android:value="com.google.firebase.components.ComponentRegistrar" />
+110-->[:react-native-firebase_app] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/app/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:20:17-82
+111            <meta-data
+111-->[com.google.firebase:firebase-messaging:24.0.1] /Users/dreamworld/.gradle/caches/transforms-4/f42e85360ab42719fc6e2a0f00689a8e/transformed/jetified-firebase-messaging-24.0.1/AndroidManifest.xml:57:13-59:85
+112                android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingKtxRegistrar"
+112-->[com.google.firebase:firebase-messaging:24.0.1] /Users/dreamworld/.gradle/caches/transforms-4/f42e85360ab42719fc6e2a0f00689a8e/transformed/jetified-firebase-messaging-24.0.1/AndroidManifest.xml:58:17-122
+113                android:value="com.google.firebase.components.ComponentRegistrar" />
+113-->[com.google.firebase:firebase-messaging:24.0.1] /Users/dreamworld/.gradle/caches/transforms-4/f42e85360ab42719fc6e2a0f00689a8e/transformed/jetified-firebase-messaging-24.0.1/AndroidManifest.xml:59:17-82
+114            <meta-data
+114-->[com.google.firebase:firebase-messaging:24.0.1] /Users/dreamworld/.gradle/caches/transforms-4/f42e85360ab42719fc6e2a0f00689a8e/transformed/jetified-firebase-messaging-24.0.1/AndroidManifest.xml:60:13-62:85
+115                android:name="com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar"
+115-->[com.google.firebase:firebase-messaging:24.0.1] /Users/dreamworld/.gradle/caches/transforms-4/f42e85360ab42719fc6e2a0f00689a8e/transformed/jetified-firebase-messaging-24.0.1/AndroidManifest.xml:61:17-119
+116                android:value="com.google.firebase.components.ComponentRegistrar" />
+116-->[com.google.firebase:firebase-messaging:24.0.1] /Users/dreamworld/.gradle/caches/transforms-4/f42e85360ab42719fc6e2a0f00689a8e/transformed/jetified-firebase-messaging-24.0.1/AndroidManifest.xml:62:17-82
+117            <meta-data
+117-->[com.google.firebase:firebase-installations:18.0.0] /Users/dreamworld/.gradle/caches/transforms-4/733e6dd6d4eae1effe1e09f270ec99d8/transformed/jetified-firebase-installations-18.0.0/AndroidManifest.xml:15:13-17:85
+118                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsKtxRegistrar"
+118-->[com.google.firebase:firebase-installations:18.0.0] /Users/dreamworld/.gradle/caches/transforms-4/733e6dd6d4eae1effe1e09f270ec99d8/transformed/jetified-firebase-installations-18.0.0/AndroidManifest.xml:16:17-130
+119                android:value="com.google.firebase.components.ComponentRegistrar" />
+119-->[com.google.firebase:firebase-installations:18.0.0] /Users/dreamworld/.gradle/caches/transforms-4/733e6dd6d4eae1effe1e09f270ec99d8/transformed/jetified-firebase-installations-18.0.0/AndroidManifest.xml:17:17-82
+120            <meta-data
+120-->[com.google.firebase:firebase-installations:18.0.0] /Users/dreamworld/.gradle/caches/transforms-4/733e6dd6d4eae1effe1e09f270ec99d8/transformed/jetified-firebase-installations-18.0.0/AndroidManifest.xml:18:13-20:85
+121                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar"
+121-->[com.google.firebase:firebase-installations:18.0.0] /Users/dreamworld/.gradle/caches/transforms-4/733e6dd6d4eae1effe1e09f270ec99d8/transformed/jetified-firebase-installations-18.0.0/AndroidManifest.xml:19:17-127
+122                android:value="com.google.firebase.components.ComponentRegistrar" />
+122-->[com.google.firebase:firebase-installations:18.0.0] /Users/dreamworld/.gradle/caches/transforms-4/733e6dd6d4eae1effe1e09f270ec99d8/transformed/jetified-firebase-installations-18.0.0/AndroidManifest.xml:20:17-82
+123            <meta-data
+123-->[com.google.firebase:firebase-common-ktx:21.0.0] /Users/dreamworld/.gradle/caches/transforms-4/180101c2b77cc33c078335b76a4a6395/transformed/jetified-firebase-common-ktx-21.0.0/AndroidManifest.xml:12:13-14:85
+124                android:name="com.google.firebase.components:com.google.firebase.ktx.FirebaseCommonLegacyRegistrar"
+124-->[com.google.firebase:firebase-common-ktx:21.0.0] /Users/dreamworld/.gradle/caches/transforms-4/180101c2b77cc33c078335b76a4a6395/transformed/jetified-firebase-common-ktx-21.0.0/AndroidManifest.xml:13:17-116
+125                android:value="com.google.firebase.components.ComponentRegistrar" />
+125-->[com.google.firebase:firebase-common-ktx:21.0.0] /Users/dreamworld/.gradle/caches/transforms-4/180101c2b77cc33c078335b76a4a6395/transformed/jetified-firebase-common-ktx-21.0.0/AndroidManifest.xml:14:17-82
+126            <meta-data
+126-->[com.google.firebase:firebase-common:21.0.0] /Users/dreamworld/.gradle/caches/transforms-4/4f6c9776fa8c348913ed86dc31fac6f6/transformed/jetified-firebase-common-21.0.0/AndroidManifest.xml:35:13-37:85
+127                android:name="com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar"
+127-->[com.google.firebase:firebase-common:21.0.0] /Users/dreamworld/.gradle/caches/transforms-4/4f6c9776fa8c348913ed86dc31fac6f6/transformed/jetified-firebase-common-21.0.0/AndroidManifest.xml:36:17-109
+128                android:value="com.google.firebase.components.ComponentRegistrar" />
+128-->[com.google.firebase:firebase-common:21.0.0] /Users/dreamworld/.gradle/caches/transforms-4/4f6c9776fa8c348913ed86dc31fac6f6/transformed/jetified-firebase-common-21.0.0/AndroidManifest.xml:37:17-82
+129            <meta-data
+129-->[com.google.firebase:firebase-datatransport:18.2.0] /Users/dreamworld/.gradle/caches/transforms-4/bdff3b9e77973d3e8739e4cf476f4842/transformed/jetified-firebase-datatransport-18.2.0/AndroidManifest.xml:25:13-27:85
+130                android:name="com.google.firebase.components:com.google.firebase.datatransport.TransportRegistrar"
+130-->[com.google.firebase:firebase-datatransport:18.2.0] /Users/dreamworld/.gradle/caches/transforms-4/bdff3b9e77973d3e8739e4cf476f4842/transformed/jetified-firebase-datatransport-18.2.0/AndroidManifest.xml:26:17-115
+131                android:value="com.google.firebase.components.ComponentRegistrar" />
+131-->[com.google.firebase:firebase-datatransport:18.2.0] /Users/dreamworld/.gradle/caches/transforms-4/bdff3b9e77973d3e8739e4cf476f4842/transformed/jetified-firebase-datatransport-18.2.0/AndroidManifest.xml:27:17-82
+132        </service>
+133
+134        <provider
+134-->[:react-native-firebase_app] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/app/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:23:9-27:38
+135            android:name="io.invertase.firebase.app.ReactNativeFirebaseAppInitProvider"
+135-->[:react-native-firebase_app] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/app/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:24:13-88
+136            android:authorities="com.ktm.reactnativefirebaseappinitprovider"
+136-->[:react-native-firebase_app] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/app/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:25:13-86
+137            android:exported="false"
+137-->[:react-native-firebase_app] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/app/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:26:13-37
+138            android:initOrder="99" />
+138-->[:react-native-firebase_app] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/app/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:27:13-35
+139        <provider
+139-->[:react-native-file-viewer] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-file-viewer/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:8:9-16:20
+140            android:name="com.vinzscam.reactnativefileviewer.FileProvider"
+140-->[:react-native-file-viewer] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-file-viewer/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:9:13-75
+141            android:authorities="com.ktm.provider"
+141-->[:react-native-file-viewer] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-file-viewer/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:10:13-60
+142            android:exported="false"
+142-->[:react-native-file-viewer] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-file-viewer/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:11:13-37
+143            android:grantUriPermissions="true" >
+143-->[:react-native-file-viewer] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-file-viewer/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:12:13-47
+144            <meta-data
+144-->[:react-native-file-viewer] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-file-viewer/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:13:13-15:70
+145                android:name="android.support.FILE_PROVIDER_PATHS"
+145-->[:react-native-file-viewer] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-file-viewer/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:14:17-67
+146                android:resource="@xml/file_viewer_provider_paths" />
+146-->[:react-native-file-viewer] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-file-viewer/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:15:17-67
+147        </provider>
+148        <provider
+148-->[:react-native-image-picker] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-image-picker/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:8:9-16:20
+149            android:name="com.imagepicker.ImagePickerProvider"
+149-->[:react-native-image-picker] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-image-picker/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:9:13-63
+150            android:authorities="com.ktm.imagepickerprovider"
+150-->[:react-native-image-picker] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-image-picker/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:10:13-71
+151            android:exported="false"
+151-->[:react-native-image-picker] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-image-picker/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:11:13-37
+152            android:grantUriPermissions="true" >
+152-->[:react-native-image-picker] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-image-picker/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:12:13-47
+153            <meta-data
+153-->[:react-native-file-viewer] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-file-viewer/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:13:13-15:70
+154                android:name="android.support.FILE_PROVIDER_PATHS"
+154-->[:react-native-file-viewer] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-file-viewer/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:14:17-67
+155                android:resource="@xml/imagepicker_provider_paths" />
+155-->[:react-native-file-viewer] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-file-viewer/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:15:17-67
+156        </provider>
+157
+158        <receiver
+158-->[com.google.firebase:firebase-messaging:24.0.1] /Users/dreamworld/.gradle/caches/transforms-4/f42e85360ab42719fc6e2a0f00689a8e/transformed/jetified-firebase-messaging-24.0.1/AndroidManifest.xml:29:9-40:20
+159            android:name="com.google.firebase.iid.FirebaseInstanceIdReceiver"
+159-->[com.google.firebase:firebase-messaging:24.0.1] /Users/dreamworld/.gradle/caches/transforms-4/f42e85360ab42719fc6e2a0f00689a8e/transformed/jetified-firebase-messaging-24.0.1/AndroidManifest.xml:30:13-78
+160            android:exported="true"
+160-->[com.google.firebase:firebase-messaging:24.0.1] /Users/dreamworld/.gradle/caches/transforms-4/f42e85360ab42719fc6e2a0f00689a8e/transformed/jetified-firebase-messaging-24.0.1/AndroidManifest.xml:31:13-36
+161            android:permission="com.google.android.c2dm.permission.SEND" >
+161-->[com.google.firebase:firebase-messaging:24.0.1] /Users/dreamworld/.gradle/caches/transforms-4/f42e85360ab42719fc6e2a0f00689a8e/transformed/jetified-firebase-messaging-24.0.1/AndroidManifest.xml:32:13-73
+162            <intent-filter>
+162-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:27:13-29:29
+163                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+163-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:28:17-81
+163-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:28:25-78
+164            </intent-filter>
+165
+166            <meta-data
+166-->[com.google.firebase:firebase-messaging:24.0.1] /Users/dreamworld/.gradle/caches/transforms-4/f42e85360ab42719fc6e2a0f00689a8e/transformed/jetified-firebase-messaging-24.0.1/AndroidManifest.xml:37:13-39:40
+167                android:name="com.google.android.gms.cloudmessaging.FINISHED_AFTER_HANDLED"
+167-->[com.google.firebase:firebase-messaging:24.0.1] /Users/dreamworld/.gradle/caches/transforms-4/f42e85360ab42719fc6e2a0f00689a8e/transformed/jetified-firebase-messaging-24.0.1/AndroidManifest.xml:38:17-92
+168                android:value="true" />
+168-->[com.google.firebase:firebase-messaging:24.0.1] /Users/dreamworld/.gradle/caches/transforms-4/f42e85360ab42719fc6e2a0f00689a8e/transformed/jetified-firebase-messaging-24.0.1/AndroidManifest.xml:39:17-37
+169        </receiver>
+170        <!--
+171             FirebaseMessagingService performs security checks at runtime,
+172             but set to not exported to explicitly avoid allowing another app to call it.
+173        -->
+174        <service
+174-->[com.google.firebase:firebase-messaging:24.0.1] /Users/dreamworld/.gradle/caches/transforms-4/f42e85360ab42719fc6e2a0f00689a8e/transformed/jetified-firebase-messaging-24.0.1/AndroidManifest.xml:46:9-53:19
+175            android:name="com.google.firebase.messaging.FirebaseMessagingService"
+175-->[com.google.firebase:firebase-messaging:24.0.1] /Users/dreamworld/.gradle/caches/transforms-4/f42e85360ab42719fc6e2a0f00689a8e/transformed/jetified-firebase-messaging-24.0.1/AndroidManifest.xml:47:13-82
+176            android:directBootAware="true"
+176-->[com.google.firebase:firebase-messaging:24.0.1] /Users/dreamworld/.gradle/caches/transforms-4/f42e85360ab42719fc6e2a0f00689a8e/transformed/jetified-firebase-messaging-24.0.1/AndroidManifest.xml:48:13-43
+177            android:exported="false" >
+177-->[com.google.firebase:firebase-messaging:24.0.1] /Users/dreamworld/.gradle/caches/transforms-4/f42e85360ab42719fc6e2a0f00689a8e/transformed/jetified-firebase-messaging-24.0.1/AndroidManifest.xml:49:13-37
+178            <intent-filter android:priority="-500" >
+178-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:18:13-20:29
+179                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+179-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:19:17-78
+179-->[:react-native-firebase_messaging] /Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/@react-native-firebase/messaging/android/build/intermediates/merged_manifest/release/AndroidManifest.xml:19:25-75
+180            </intent-filter>
+181        </service>
+182
+183        <provider
+183-->[com.google.firebase:firebase-common:21.0.0] /Users/dreamworld/.gradle/caches/transforms-4/4f6c9776fa8c348913ed86dc31fac6f6/transformed/jetified-firebase-common-21.0.0/AndroidManifest.xml:23:9-28:39
+184            android:name="com.google.firebase.provider.FirebaseInitProvider"
+184-->[com.google.firebase:firebase-common:21.0.0] /Users/dreamworld/.gradle/caches/transforms-4/4f6c9776fa8c348913ed86dc31fac6f6/transformed/jetified-firebase-common-21.0.0/AndroidManifest.xml:24:13-77
+185            android:authorities="com.ktm.firebaseinitprovider"
+185-->[com.google.firebase:firebase-common:21.0.0] /Users/dreamworld/.gradle/caches/transforms-4/4f6c9776fa8c348913ed86dc31fac6f6/transformed/jetified-firebase-common-21.0.0/AndroidManifest.xml:25:13-72
+186            android:directBootAware="true"
+186-->[com.google.firebase:firebase-common:21.0.0] /Users/dreamworld/.gradle/caches/transforms-4/4f6c9776fa8c348913ed86dc31fac6f6/transformed/jetified-firebase-common-21.0.0/AndroidManifest.xml:26:13-43
+187            android:exported="false"
+187-->[com.google.firebase:firebase-common:21.0.0] /Users/dreamworld/.gradle/caches/transforms-4/4f6c9776fa8c348913ed86dc31fac6f6/transformed/jetified-firebase-common-21.0.0/AndroidManifest.xml:27:13-37
+188            android:initOrder="100" />
+188-->[com.google.firebase:firebase-common:21.0.0] /Users/dreamworld/.gradle/caches/transforms-4/4f6c9776fa8c348913ed86dc31fac6f6/transformed/jetified-firebase-common-21.0.0/AndroidManifest.xml:28:13-36
+189
+190        <activity
+190-->[com.google.android.gms:play-services-auth:21.2.0] /Users/dreamworld/.gradle/caches/transforms-4/e49b1a96c6278cb51112eec56798d9bf/transformed/jetified-play-services-auth-21.2.0/AndroidManifest.xml:23:9-27:75
+191            android:name="com.google.android.gms.auth.api.signin.internal.SignInHubActivity"
+191-->[com.google.android.gms:play-services-auth:21.2.0] /Users/dreamworld/.gradle/caches/transforms-4/e49b1a96c6278cb51112eec56798d9bf/transformed/jetified-play-services-auth-21.2.0/AndroidManifest.xml:24:13-93
+192            android:excludeFromRecents="true"
+192-->[com.google.android.gms:play-services-auth:21.2.0] /Users/dreamworld/.gradle/caches/transforms-4/e49b1a96c6278cb51112eec56798d9bf/transformed/jetified-play-services-auth-21.2.0/AndroidManifest.xml:25:13-46
+193            android:exported="false"
+193-->[com.google.android.gms:play-services-auth:21.2.0] /Users/dreamworld/.gradle/caches/transforms-4/e49b1a96c6278cb51112eec56798d9bf/transformed/jetified-play-services-auth-21.2.0/AndroidManifest.xml:26:13-37
+194            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+194-->[com.google.android.gms:play-services-auth:21.2.0] /Users/dreamworld/.gradle/caches/transforms-4/e49b1a96c6278cb51112eec56798d9bf/transformed/jetified-play-services-auth-21.2.0/AndroidManifest.xml:27:13-72
+195        <!--
+196            Service handling Google Sign-In user revocation. For apps that do not integrate with
+197            Google Sign-In, this service will never be started.
+198        -->
+199        <service
+199-->[com.google.android.gms:play-services-auth:21.2.0] /Users/dreamworld/.gradle/caches/transforms-4/e49b1a96c6278cb51112eec56798d9bf/transformed/jetified-play-services-auth-21.2.0/AndroidManifest.xml:33:9-37:51
+200            android:name="com.google.android.gms.auth.api.signin.RevocationBoundService"
+200-->[com.google.android.gms:play-services-auth:21.2.0] /Users/dreamworld/.gradle/caches/transforms-4/e49b1a96c6278cb51112eec56798d9bf/transformed/jetified-play-services-auth-21.2.0/AndroidManifest.xml:34:13-89
+201            android:exported="true"
+201-->[com.google.android.gms:play-services-auth:21.2.0] /Users/dreamworld/.gradle/caches/transforms-4/e49b1a96c6278cb51112eec56798d9bf/transformed/jetified-play-services-auth-21.2.0/AndroidManifest.xml:35:13-36
+202            android:permission="com.google.android.gms.auth.api.signin.permission.REVOCATION_NOTIFICATION"
+202-->[com.google.android.gms:play-services-auth:21.2.0] /Users/dreamworld/.gradle/caches/transforms-4/e49b1a96c6278cb51112eec56798d9bf/transformed/jetified-play-services-auth-21.2.0/AndroidManifest.xml:36:13-107
+203            android:visibleToInstantApps="true" />
+203-->[com.google.android.gms:play-services-auth:21.2.0] /Users/dreamworld/.gradle/caches/transforms-4/e49b1a96c6278cb51112eec56798d9bf/transformed/jetified-play-services-auth-21.2.0/AndroidManifest.xml:37:13-48
+204
+205        <activity
+205-->[com.google.android.gms:play-services-base:18.3.0] /Users/dreamworld/.gradle/caches/transforms-4/807896deb10ec5a2f4d5a3a623a5ff93/transformed/jetified-play-services-base-18.3.0/AndroidManifest.xml:20:9-22:45
+206            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+206-->[com.google.android.gms:play-services-base:18.3.0] /Users/dreamworld/.gradle/caches/transforms-4/807896deb10ec5a2f4d5a3a623a5ff93/transformed/jetified-play-services-base-18.3.0/AndroidManifest.xml:20:19-85
+207            android:exported="false"
+207-->[com.google.android.gms:play-services-base:18.3.0] /Users/dreamworld/.gradle/caches/transforms-4/807896deb10ec5a2f4d5a3a623a5ff93/transformed/jetified-play-services-base-18.3.0/AndroidManifest.xml:22:19-43
+208            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+208-->[com.google.android.gms:play-services-base:18.3.0] /Users/dreamworld/.gradle/caches/transforms-4/807896deb10ec5a2f4d5a3a623a5ff93/transformed/jetified-play-services-base-18.3.0/AndroidManifest.xml:21:19-78
+209
+210        <meta-data
+210-->[com.google.android.gms:play-services-basement:18.3.0] /Users/dreamworld/.gradle/caches/transforms-4/f5612cc2b157f20bc4c4b9c4138e6270/transformed/jetified-play-services-basement-18.3.0/AndroidManifest.xml:21:9-23:69
+211            android:name="com.google.android.gms.version"
+211-->[com.google.android.gms:play-services-basement:18.3.0] /Users/dreamworld/.gradle/caches/transforms-4/f5612cc2b157f20bc4c4b9c4138e6270/transformed/jetified-play-services-basement-18.3.0/AndroidManifest.xml:22:13-58
+212            android:value="@integer/google_play_services_version" />
+212-->[com.google.android.gms:play-services-basement:18.3.0] /Users/dreamworld/.gradle/caches/transforms-4/f5612cc2b157f20bc4c4b9c4138e6270/transformed/jetified-play-services-basement-18.3.0/AndroidManifest.xml:23:13-66
+213
+214        <provider
+214-->[androidx.emoji2:emoji2:1.2.0] /Users/dreamworld/.gradle/caches/transforms-4/1483ccf593764b01d529ebcd85a5d515/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:24:9-32:20
+215            android:name="androidx.startup.InitializationProvider"
+215-->[androidx.emoji2:emoji2:1.2.0] /Users/dreamworld/.gradle/caches/transforms-4/1483ccf593764b01d529ebcd85a5d515/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:25:13-67
+216            android:authorities="com.ktm.androidx-startup"
+216-->[androidx.emoji2:emoji2:1.2.0] /Users/dreamworld/.gradle/caches/transforms-4/1483ccf593764b01d529ebcd85a5d515/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:26:13-68
+217            android:exported="false" >
+217-->[androidx.emoji2:emoji2:1.2.0] /Users/dreamworld/.gradle/caches/transforms-4/1483ccf593764b01d529ebcd85a5d515/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:27:13-37
+218            <meta-data
+218-->[androidx.emoji2:emoji2:1.2.0] /Users/dreamworld/.gradle/caches/transforms-4/1483ccf593764b01d529ebcd85a5d515/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:29:13-31:52
+219                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+219-->[androidx.emoji2:emoji2:1.2.0] /Users/dreamworld/.gradle/caches/transforms-4/1483ccf593764b01d529ebcd85a5d515/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:30:17-75
+220                android:value="androidx.startup" />
+220-->[androidx.emoji2:emoji2:1.2.0] /Users/dreamworld/.gradle/caches/transforms-4/1483ccf593764b01d529ebcd85a5d515/transformed/jetified-emoji2-1.2.0/AndroidManifest.xml:31:17-49
+221            <meta-data
+221-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/20c596e9fa9d104c4d479fee3303e422/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:27:13-29:52
+222                android:name="com.mapbox.maps.loader.MapboxMapsInitializer"
+222-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/20c596e9fa9d104c4d479fee3303e422/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:28:17-76
+223                android:value="androidx.startup" /> <!-- This entry makes MapboxSDKCommonInitializer discoverable. -->
+223-->[com.mapbox.maps:android-core:10.18.0] /Users/dreamworld/.gradle/caches/transforms-4/20c596e9fa9d104c4d479fee3303e422/transformed/jetified-android-core-10.18.0/AndroidManifest.xml:29:17-49
+224            <meta-data
+224-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/8f48f1b6a3116916746f7bfd27c8cebd/transformed/jetified-common-23.10.0/AndroidManifest.xml:21:13-23:52
+225                android:name="com.mapbox.common.MapboxSDKCommonInitializer"
+225-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/8f48f1b6a3116916746f7bfd27c8cebd/transformed/jetified-common-23.10.0/AndroidManifest.xml:22:17-76
+226                android:value="androidx.startup" />
+226-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/8f48f1b6a3116916746f7bfd27c8cebd/transformed/jetified-common-23.10.0/AndroidManifest.xml:23:17-49
+227            <meta-data
+227-->[androidx.lifecycle:lifecycle-process:2.4.1] /Users/dreamworld/.gradle/caches/transforms-4/cc18c6c79a180858f906af60b6abfbf8/transformed/jetified-lifecycle-process-2.4.1/AndroidManifest.xml:31:13-33:52
+228                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+228-->[androidx.lifecycle:lifecycle-process:2.4.1] /Users/dreamworld/.gradle/caches/transforms-4/cc18c6c79a180858f906af60b6abfbf8/transformed/jetified-lifecycle-process-2.4.1/AndroidManifest.xml:32:17-78
+229                android:value="androidx.startup" />
+229-->[androidx.lifecycle:lifecycle-process:2.4.1] /Users/dreamworld/.gradle/caches/transforms-4/cc18c6c79a180858f906af60b6abfbf8/transformed/jetified-lifecycle-process-2.4.1/AndroidManifest.xml:33:17-49
+230        </provider>
+231
+232        <receiver
+232-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/8f48f1b6a3116916746f7bfd27c8cebd/transformed/jetified-common-23.10.0/AndroidManifest.xml:26:9-33:20
+233            android:name="com.mapbox.common.location.LocationUpdatesReceiver"
+233-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/8f48f1b6a3116916746f7bfd27c8cebd/transformed/jetified-common-23.10.0/AndroidManifest.xml:27:13-78
+234            android:enabled="true"
+234-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/8f48f1b6a3116916746f7bfd27c8cebd/transformed/jetified-common-23.10.0/AndroidManifest.xml:28:13-35
+235            android:exported="false" >
+235-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/8f48f1b6a3116916746f7bfd27c8cebd/transformed/jetified-common-23.10.0/AndroidManifest.xml:29:13-37
+236            <intent-filter>
+236-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/8f48f1b6a3116916746f7bfd27c8cebd/transformed/jetified-common-23.10.0/AndroidManifest.xml:30:13-32:29
+237                <action android:name="com.mapbox.common.location.LocationUpdatesReceiver.ACTION_PROCESS_LOCATION_UPDATES" />
+237-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/8f48f1b6a3116916746f7bfd27c8cebd/transformed/jetified-common-23.10.0/AndroidManifest.xml:31:17-125
+237-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/8f48f1b6a3116916746f7bfd27c8cebd/transformed/jetified-common-23.10.0/AndroidManifest.xml:31:25-122
+238            </intent-filter>
+239        </receiver>
+240
+241        <service
+241-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/8f48f1b6a3116916746f7bfd27c8cebd/transformed/jetified-common-23.10.0/AndroidManifest.xml:35:9-37:40
+242            android:name="com.mapbox.common.LifecycleService"
+242-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/8f48f1b6a3116916746f7bfd27c8cebd/transformed/jetified-common-23.10.0/AndroidManifest.xml:36:13-62
+243            android:exported="false" />
+243-->[com.mapbox.common:common:23.10.0] /Users/dreamworld/.gradle/caches/transforms-4/8f48f1b6a3116916746f7bfd27c8cebd/transformed/jetified-common-23.10.0/AndroidManifest.xml:37:13-37
+244        <service
+244-->[com.google.android.datatransport:transport-backend-cct:3.1.9] /Users/dreamworld/.gradle/caches/transforms-4/3ee28b7c3d338163a7d554de0c6c49a8/transformed/jetified-transport-backend-cct-3.1.9/AndroidManifest.xml:28:9-34:19
+245            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+245-->[com.google.android.datatransport:transport-backend-cct:3.1.9] /Users/dreamworld/.gradle/caches/transforms-4/3ee28b7c3d338163a7d554de0c6c49a8/transformed/jetified-transport-backend-cct-3.1.9/AndroidManifest.xml:29:13-103
+246            android:exported="false" >
+246-->[com.google.android.datatransport:transport-backend-cct:3.1.9] /Users/dreamworld/.gradle/caches/transforms-4/3ee28b7c3d338163a7d554de0c6c49a8/transformed/jetified-transport-backend-cct-3.1.9/AndroidManifest.xml:30:13-37
+247            <meta-data
+247-->[com.google.android.datatransport:transport-backend-cct:3.1.9] /Users/dreamworld/.gradle/caches/transforms-4/3ee28b7c3d338163a7d554de0c6c49a8/transformed/jetified-transport-backend-cct-3.1.9/AndroidManifest.xml:31:13-33:39
+248                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+248-->[com.google.android.datatransport:transport-backend-cct:3.1.9] /Users/dreamworld/.gradle/caches/transforms-4/3ee28b7c3d338163a7d554de0c6c49a8/transformed/jetified-transport-backend-cct-3.1.9/AndroidManifest.xml:32:17-94
+249                android:value="cct" />
+249-->[com.google.android.datatransport:transport-backend-cct:3.1.9] /Users/dreamworld/.gradle/caches/transforms-4/3ee28b7c3d338163a7d554de0c6c49a8/transformed/jetified-transport-backend-cct-3.1.9/AndroidManifest.xml:33:17-36
+250        </service>
+251        <service
+251-->[com.google.android.datatransport:transport-runtime:3.1.9] /Users/dreamworld/.gradle/caches/transforms-4/38c7da9aa2a2184f3c4124e9b054c7ce/transformed/jetified-transport-runtime-3.1.9/AndroidManifest.xml:26:9-30:19
+252            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+252-->[com.google.android.datatransport:transport-runtime:3.1.9] /Users/dreamworld/.gradle/caches/transforms-4/38c7da9aa2a2184f3c4124e9b054c7ce/transformed/jetified-transport-runtime-3.1.9/AndroidManifest.xml:27:13-117
+253            android:exported="false"
+253-->[com.google.android.datatransport:transport-runtime:3.1.9] /Users/dreamworld/.gradle/caches/transforms-4/38c7da9aa2a2184f3c4124e9b054c7ce/transformed/jetified-transport-runtime-3.1.9/AndroidManifest.xml:28:13-37
+254            android:permission="android.permission.BIND_JOB_SERVICE" >
+254-->[com.google.android.datatransport:transport-runtime:3.1.9] /Users/dreamworld/.gradle/caches/transforms-4/38c7da9aa2a2184f3c4124e9b054c7ce/transformed/jetified-transport-runtime-3.1.9/AndroidManifest.xml:29:13-69
+255        </service>
+256
+257        <receiver
+257-->[com.google.android.datatransport:transport-runtime:3.1.9] /Users/dreamworld/.gradle/caches/transforms-4/38c7da9aa2a2184f3c4124e9b054c7ce/transformed/jetified-transport-runtime-3.1.9/AndroidManifest.xml:32:9-34:40
+258            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+258-->[com.google.android.datatransport:transport-runtime:3.1.9] /Users/dreamworld/.gradle/caches/transforms-4/38c7da9aa2a2184f3c4124e9b054c7ce/transformed/jetified-transport-runtime-3.1.9/AndroidManifest.xml:33:13-132
+259            android:exported="false" />
+259-->[com.google.android.datatransport:transport-runtime:3.1.9] /Users/dreamworld/.gradle/caches/transforms-4/38c7da9aa2a2184f3c4124e9b054c7ce/transformed/jetified-transport-runtime-3.1.9/AndroidManifest.xml:34:13-37
+260
+261        <meta-data
+261-->[com.facebook.soloader:soloader:0.10.5] /Users/dreamworld/.gradle/caches/transforms-4/4c11539a542478b1f878de75664fb143/transformed/jetified-soloader-0.10.5/AndroidManifest.xml:12:9-14:37
+262            android:name="com.facebook.soloader.enabled"
+262-->[com.facebook.soloader:soloader:0.10.5] /Users/dreamworld/.gradle/caches/transforms-4/4c11539a542478b1f878de75664fb143/transformed/jetified-soloader-0.10.5/AndroidManifest.xml:13:13-57
+263            android:value="false" />
+263-->[com.facebook.soloader:soloader:0.10.5] /Users/dreamworld/.gradle/caches/transforms-4/4c11539a542478b1f878de75664fb143/transformed/jetified-soloader-0.10.5/AndroidManifest.xml:14:13-34
+264    </application>
+265
+266</manifest>

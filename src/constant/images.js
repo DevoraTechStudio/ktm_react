@@ -113,4 +113,8 @@ export const IMAGES = {
     layer:require('../assets/images/layer.png'),
     satelite:require('../assets/images/satelite.png'),
     nonotification:require('../assets/images/nonotification.png'),
+    steps:require('../assets/images/steps.png'),
+    left:require('../assets/images/left.png'),
+    right1:require('../assets/images/right1.png'),
+    up1:require('../assets/images/up1.png'),
 }

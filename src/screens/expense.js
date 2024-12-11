@@ -238,7 +238,6 @@ const Expense = ({ navigation, route }) => {
       }
     });
   };
-
   const addExpense = () => {
     console.log('hfghgghghghgh');
 
@@ -266,7 +265,6 @@ const Expense = ({ navigation, route }) => {
       alert("Please fill in all required fields.");
     }
   };
-
   // const renderExpenseItem = ({ item }) => (
   //     <View style={{ borderWidth: 1, borderColor: Colors.border, marginTop: 24, borderRadius: 7, padding: 20 }}>
   //         <View style={{ flexDirection: 'row', justifyContent: 'space-between', borderBottomWidth: 1, borderColor: Colors.border, padding: 7 }}>
@@ -357,7 +355,6 @@ const Expense = ({ navigation, route }) => {
       </View>
     </View>
   );
-
   // Conditionally render image if expenses list is empty
   const renderEmptyScreenImage = () => {
     if (expenses.length === 0) {
@@ -398,8 +395,6 @@ const Expense = ({ navigation, route }) => {
     }
     return null;
   };
-
-
   const Handexpence = async () => {
     // setLoding(true);
     const DriverData = await getData("DriverData");

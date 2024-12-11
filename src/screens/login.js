@@ -161,7 +161,7 @@ const Login = ({ navigation }) => {
     // const requestData = new FormData();
     // requestData.append("email", email);
     // requestData.append("password", password);
-    const requestData = { email: email, password: password };
+    const requestData = { email: email, password: password, fcmtoken:token };
     axios({
       method: "post",
       url: apiConstant.login,
@@ -171,14 +171,21 @@ const Login = ({ navigation }) => {
       },
     })
       .then((res) => {
-        console.log("loginnnnn", res.data.success);
+        console.log("loginnnnn", res.data);
    
         if (res.data.success) {
           setloding(false);
-          console.log("successssssss");
-          navigation.navigate("DrawerScreen");
-          storeData("DriverData", res.data.driver);
+          console.log("successssssss",res.data.totleincome);
           // navigation.navigate("DrawerScreen");
+         const DriverData = {
+            ...res.data.driver,
+            "totalincome": res.data.totleincome
+          };
+          // console.log('DriverDataDriverData==',DriverData);
+          
+          storeData("DriverData", DriverData);
+          // storeData("DriverData", res.data.driver);
+          navigation.navigate("DrawerScreen");
         } else {
           console.log("loginfalsennnn");
           setloding(false);

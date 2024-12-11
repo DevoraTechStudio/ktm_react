@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import {
     Alert,
     FlatList,
@@ -23,19 +23,52 @@ import apiConstant from "../api/apiConstant";
 import FileViewer from "react-native-file-viewer";
 import RNFS from "react-native-fs";
 import Loader from "../componets/loder";
+import axios from "axios";
+import { useFocusEffect } from "@react-navigation/native";
 const TruckInfo = () => {
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(true);
     const [visible, setVisible] = React.useState(false);
     const [imagee, setImagee] = React.useState([(url = "")]);
     const [data, setData] = useState("");
     const DriverData = async () => {
+        console.log('====44');
         const DriverData = await getData("DriverData");
-        setData(DriverData.truckinfo);
-        // console.log("dataaaadataaaadataaaadataaaa", DriverData);
+        console.log('====', DriverData);
+
+        const requestData = { token: DriverData.verifytoken, driverid: DriverData._id };
+        axios({
+            method: "post",
+            url: apiConstant.updateapi,
+            data: requestData,
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+            },
+        })
+            .then((res) => {
+                console.log("loginnnnn", res.data.success);
+                if (res.data.success) {
+                    setLoading(false);
+                    console.log("successssssss");
+                    setData(res.data.driver.truckinfo);
+                } else {
+                    console.log("loginfalsennnn");
+                    setLoading(false);
+                    Alert.alert(res.data.message);
+                }
+            })
+            .catch((err) => {
+                setLoading(false);
+                console.log("errorrrrrr", err);
+            });
     };
     useEffect(() => {
         DriverData();
     }, []);
+    useFocusEffect(
+        useCallback(() => {
+            DriverData(); // Fetch data when screen is focused
+        }, []) // Dependencies
+    );
     const truckData = [
         {
             id: "1",

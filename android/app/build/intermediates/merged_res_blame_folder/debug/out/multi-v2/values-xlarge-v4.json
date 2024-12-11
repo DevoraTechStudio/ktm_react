@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.ktm.app-mergeDebugResources-43:/values-xlarge-v4/values-xlarge-v4.xml",
+            "outputFile": "com.ktm.app-mergeDebugResources-47:/values-xlarge-v4/values-xlarge-v4.xml",
             "map": [
                 {
-                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/28c8c3b2c5e8ea7f5e764277adee685f/transformed/appcompat-1.6.1/res/values-xlarge-v4/values-xlarge-v4.xml",
+                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/1914ae9e04e500339ae502b7f81f1b26/transformed/appcompat-1.6.1/res/values-xlarge-v4/values-xlarge-v4.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7",
                         "startColumns": "4,4,4,4,4,4",

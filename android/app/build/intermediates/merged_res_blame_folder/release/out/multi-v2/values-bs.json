@@ -1,44 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.ktm.app-mergeReleaseResources-44:/values-bs/values-bs.xml",
+            "outputFile": "com.ktm.app-mergeReleaseResources-48:/values-bs/values-bs.xml",
             "map": [
                 {
-                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/00150cd70720bdb693c4f4108748c0eb/transformed/jetified-play-services-basement-18.1.0/res/values-bs/values.xml",
-                    "from": {
-                        "startLines": "4",
-                        "startColumns": "0",
-                        "startOffsets": "195",
-                        "endColumns": "136",
-                        "endOffsets": "331"
-                    },
-                    "to": {
-                        "startLines": "50",
-                        "startColumns": "4",
-                        "startOffsets": "4834",
-                        "endColumns": "140",
-                        "endOffsets": "4970"
-                    }
-                },
-                {
-                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/15a55b0b512b857256e2c5c5d4e7e10e/transformed/core-1.9.0/res/values-bs/values-bs.xml",
-                    "from": {
-                        "startLines": "2",
-                        "startColumns": "4",
-                        "startOffsets": "55",
-                        "endColumns": "100",
-                        "endOffsets": "151"
-                    },
-                    "to": {
-                        "startLines": "115",
-                        "startColumns": "4",
-                        "startOffsets": "10360",
-                        "endColumns": "100",
-                        "endOffsets": "10456"
-                    }
-                },
-                {
-                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/51e26a260cf9e4582fddbb267fd2f72a/transformed/material-1.9.0/res/values-bs/values-bs.xml",
+                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/80f55c4d6c559e35e7b542a27e3dcabf/transformed/material-1.9.0/res/values-bs/values-bs.xml",
                     "from": {
                         "startLines": "2,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -57,7 +23,7 @@
                     }
                 },
                 {
-                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/28c8c3b2c5e8ea7f5e764277adee685f/transformed/appcompat-1.6.1/res/values-bs/values-bs.xml",
+                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/1914ae9e04e500339ae502b7f81f1b26/transformed/appcompat-1.6.1/res/values-bs/values-bs.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -74,7 +40,7 @@
                     }
                 },
                 {
-                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/7ad13f17ac8553c715ee80bbbbc3bea4/transformed/jetified-play-services-base-18.1.0/res/values-bs/values.xml",
+                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/807896deb10ec5a2f4d5a3a623a5ff93/transformed/jetified-play-services-base-18.3.0/res/values-bs/values.xml",
                     "from": {
                         "startLines": "4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20",
                         "startColumns": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
@@ -88,6 +54,40 @@
                         "startOffsets": "3842,3948,4108,4234,4344,4494,4620,4732,4975,5129,5236,5397,5524,5674,5820,5888,5950",
                         "endColumns": "105,159,125,109,149,125,111,101,153,106,160,126,149,145,67,61,84",
                         "endOffsets": "3943,4103,4229,4339,4489,4615,4727,4829,5124,5231,5392,5519,5669,5815,5883,5945,6030"
+                    }
+                },
+                {
+                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/f5612cc2b157f20bc4c4b9c4138e6270/transformed/jetified-play-services-basement-18.3.0/res/values-bs/values.xml",
+                    "from": {
+                        "startLines": "4",
+                        "startColumns": "0",
+                        "startOffsets": "195",
+                        "endColumns": "136",
+                        "endOffsets": "331"
+                    },
+                    "to": {
+                        "startLines": "50",
+                        "startColumns": "4",
+                        "startOffsets": "4834",
+                        "endColumns": "140",
+                        "endOffsets": "4970"
+                    }
+                },
+                {
+                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/abbb02ef7b96a439870d6e441d7bc575/transformed/core-1.9.0/res/values-bs/values-bs.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "100",
+                        "endOffsets": "151"
+                    },
+                    "to": {
+                        "startLines": "115",
+                        "startColumns": "4",
+                        "startOffsets": "10360",
+                        "endColumns": "100",
+                        "endOffsets": "10456"
                     }
                 }
             ]

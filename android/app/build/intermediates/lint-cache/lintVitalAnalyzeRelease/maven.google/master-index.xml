@@ -45,6 +45,7 @@
   <androidx.core/>
   <androidx.core.uwb/>
   <androidx.credentials/>
+  <androidx.credentials.registry/>
   <androidx.cursoradapter/>
   <androidx.customview/>
   <androidx.databinding/>
@@ -68,6 +69,7 @@
   <androidx.health.connect/>
   <androidx.heifwriter/>
   <androidx.hilt/>
+  <androidx.ink/>
   <androidx.input/>
   <androidx.interpolator/>
   <androidx.javascriptengine/>
@@ -165,6 +167,11 @@
   <com.android.ndk.thirdparty/>
   <com.android.privacy-sandbox-sdk/>
   <com.android.reporting/>
+  <com.android.security.autorepro/>
+  <com.android.security.autorepro.apptest/>
+  <com.android.security.autorepro.javahosttest/>
+  <com.android.security.autorepro.ndktest/>
+  <com.android.security.autorepro.submission/>
   <com.android.security.lint/>
   <com.android.settings/>
   <com.android.support/>
@@ -204,6 +211,7 @@
   <com.google.ads.interactivemedia.v3/>
   <com.google.ads.mediation/>
   <com.google.ai.client.generativeai/>
+  <com.google.ai.edge.aicore/>
   <com.google.ai.edge.litert/>
   <com.google.ambient.crossdevice/>
   <com.google.android.ads/>
@@ -246,6 +254,7 @@
   <com.google.android.support/>
   <com.google.android.things/>
   <com.google.android.tv/>
+  <com.google.android.tv.tvpanelframework/>
   <com.google.android.ump/>
   <com.google.android.wearable/>
   <com.google.androidbrowserhelper/>

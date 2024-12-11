@@ -44,7 +44,20 @@ const Details = ({ route,navigation }) => {
   const toggleExpand = (id) => {
     setLocations(locations.map(item => item.id === id ? { ...item, expanded: !item.expanded } : item));
   };
-
+  const addLeadingZero = (num) => (num < 10 ? `0${num}` : num);
+  const Timeformate=(date123)=>{
+    const date = new Date(date123);
+    const year = date.getUTCFullYear();
+    const month = addLeadingZero(date.getUTCMonth() + 1); // Months are 0-based
+    const day = addLeadingZero(date.getUTCDate());
+    const hours = addLeadingZero(date.getUTCHours());
+    const minutes = addLeadingZero(date.getUTCMinutes());
+    const seconds = addLeadingZero(date.getUTCSeconds());
+    
+    // Custom format
+    const fullDateTime = `${year}-${month}-${day} ${hours}:${minutes}`; // "2024-11-21 05:38:30"
+    return fullDateTime;
+  }
   const renderItem = ({ item }) => {
     return (
       <View style={styles.locationContainer}>
@@ -73,7 +86,7 @@ const Details = ({ route,navigation }) => {
             </View>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingBottom: 15 }}>
               <Text style={styles.Appointment}>Appointment Time</Text>
-              <Text style={styles.AppointmentTime}>{item.stopdatetime}</Text>
+              <Text style={styles.AppointmentTime}>{item.stopdatetime ? Timeformate(item.stopdatetime) : '-'}</Text>
             </View>
           </View>
         )}
@@ -223,7 +236,7 @@ const styles = StyleSheet.create({
     marginTop: 15,
   },
   contactDetail: {
-    fontSize: 14,
+    fontSize: 13,
     fontFamily: SemiBold,
     color: Colors.black,
     marginTop: 15,
@@ -235,7 +248,7 @@ const styles = StyleSheet.create({
     marginTop: 15,
   },
   tripDetail: {
-    fontSize: 14,
+    fontSize: 13,
     fontFamily: SemiBold,
     color: Colors.black,
     marginTop: 15,
@@ -247,7 +260,7 @@ const styles = StyleSheet.create({
     marginTop: 15,
   },
   AppointmentTime: {
-    fontSize: 14,
+    fontSize: 13,
     fontFamily: SemiBold,
     color: Colors.black,
     marginTop: 15,

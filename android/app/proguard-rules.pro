@@ -8,3 +8,17 @@
 #   http://developer.android.com/guide/developing/tools/proguard.html
 
 # Add any project specific keep options here:
+# Keep WebSocket classes
+-keep class okhttp3.** { *; }
+-keep class okio.** { *; }
+
+# Don't warn about OkHttp or Okio
+-dontwarn okhttp3.**
+-dontwarn okio.**
+
+# Keep annotations
+-keepattributes Signature
+-keepattributes *Annotation*
+
+# Keep WebSocket-related classes if using a library
+-keep class com.facebook.react.modules.network.** { *; }

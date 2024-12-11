@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.ktm.app-mergeReleaseResources-44:/values-h320dp-port-v13/values-h320dp-port-v13.xml",
+            "outputFile": "com.ktm.app-mergeReleaseResources-48:/values-h320dp-port-v13/values-h320dp-port-v13.xml",
             "map": [
                 {
-                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/51e26a260cf9e4582fddbb267fd2f72a/transformed/material-1.9.0/res/values-h320dp-port-v13/values-h320dp-port-v13.xml",
+                    "source": "/Users/dreamworld/.gradle/caches/transforms-4/80f55c4d6c559e35e7b542a27e3dcabf/transformed/material-1.9.0/res/values-h320dp-port-v13/values-h320dp-port-v13.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",

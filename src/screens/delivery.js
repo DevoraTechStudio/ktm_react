@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import {
   Image,
   SafeAreaView,
@@ -32,6 +32,7 @@ import ImageViewer from "react-native-image-zoom-viewer";
 import Modal from "react-native-modal";
 import FileViewer from "react-native-file-viewer";
 import RNFS from "react-native-fs";
+import { useFocusEffect } from "@react-navigation/native";
 // import mime from 'mime-types';  // Import mime-types
 
 const deliveries = [
@@ -113,6 +114,7 @@ const Delivery = ({ navigation }) => {
   const [imagee, setImagee] = React.useState([(url = "")]);
   const [selectdata, setSelectData] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [data, setData] = useState('');
   const [formData, setFormData] = useState({
     checkInDate: "",
     checkOutDate: "",
@@ -421,7 +423,7 @@ const Delivery = ({ navigation }) => {
                   justifyContent: "center",
                   backgroundColor:
                     item.tripstatus == 0
-                      ? "#e7772c1a"
+                      ? "#0000ff1a"
                       : item.tripstatus == 1
                         ? "#e7772c1a"
                         : "#2ab3001a",
@@ -434,7 +436,7 @@ const Delivery = ({ navigation }) => {
                     fontFamily: Regular,
                     color:
                       item.tripstatus == 0
-                        ? "#e7772c"
+                        ? "#0000ff"
                         : item.tripstatus == 1
                           ? "#e7772c"
                           : "#2ab300",
@@ -512,11 +514,11 @@ const Delivery = ({ navigation }) => {
         </View>
         {/* {item.tripstatus == 1 ? ( */}
         <View style={{ paddingHorizontal: 20 }}>
-          <View style={styles.view}>
+          {/* <View style={styles.view}>
             <Text style={styles.txt1}>Invoice No.</Text>
             <Text style={styles.txt}>-- --</Text>
-          </View>
-          <View style={styles.view}>
+          </View> */}
+          {/* <View style={styles.view}>
             <Text style={styles.txt1}>Invoice Submitted</Text>
             <Text
               style={[
@@ -529,7 +531,7 @@ const Delivery = ({ navigation }) => {
             >
               {item.invoiceSubmitted}No
             </Text>
-          </View>
+          </View> */}
           <View style={styles.view}>
             <Text style={styles.txt1}>Tender Confirmation</Text>
             <TouchableOpacity
@@ -538,6 +540,7 @@ const Delivery = ({ navigation }) => {
               onPress={() => {
                 setSelectData(item.tenderimg);
                 setModalVisible1(true);
+                setData("#Ktm" + item.uniquetripid)
                 // setImagee([{ url: `${apiConstant.image}${item.tenderimg[0].tenderimg}` }])
                 // setVisible(true);
               }}
@@ -595,6 +598,7 @@ const Delivery = ({ navigation }) => {
               onPress={() => {
                 setSelectData(item.deliveryproof);
                 setModalVisible2(true);
+                setData("#Ktm" + item.uniquetripid)
                 // setImagee([
                 //   { url: `${apiConstant.image}${item.deliveryproof}` },
                 // ]);
@@ -645,7 +649,7 @@ const Delivery = ({ navigation }) => {
               />
             </TouchableOpacity>
           </View>
-          <View style={styles.view}>
+          {/* <View style={styles.view}>
             <Text style={styles.txt1}>Lumper Fees</Text>
             <View
               style={{
@@ -666,14 +670,14 @@ const Delivery = ({ navigation }) => {
                 {item.lumperFees}Approve
               </Text>
             </View>
-          </View>
+          </View> */}
           <View style={[styles.view, { borderBottomWidth: 0 }]}>
             <Text style={styles.txt1}>Lumper Fees Proof</Text>
             <TouchableOpacity
               disabled={item.lumperfee.length <= 0 && true}
               onPress={() => {
                 // console.log('lumperfee',item.lumperfee.length);
-
+                setData("#Ktm" + item.uniquetripid)
                 setSelectData(item.lumperfee);
                 setModalVisible3(true);
                 // setImagee([
@@ -744,229 +748,8 @@ const Delivery = ({ navigation }) => {
         </View>
       )} */}
       </View>
-      <Modal
-        animationIn={"zoomIn"}
-        animationOut={"zoomOut"}
-        // animationType="slide"
-        transparent={true}
-        visible={modalVisible1}
-      // onRequestClose={() => {
-      //   Alert.alert("Modal has been closed.");
-      //   setModalVisible1(!modalVisible1);
-      // }}
-      >
-        <View style={styles.centeredView}>
-          <View style={styles.modalView}>
-            <View
-              style={{
-                flexDirection: "row",
-                alignItems: "center",
-                justifyContent: "space-between",
-                paddingVertical: 10,
-                paddingHorizontal: 20,
-                borderBottomWidth: 0.8,
-                borderColor: Colors.gray1,
-              }}
-            >
-              <Text style={styles.modalText}>Tender Confirmation</Text>
-              <Pressable
-                style={[styles.button, styles.buttonClose]}
-                onPress={() => setModalVisible1(!modalVisible1)}
-              >
-                <Text style={styles.textStyle}>X</Text>
-              </Pressable>
-            </View>
-            {/* <FlatList data={item.tenderimg} renderItem={({ item, index }) => { */}
-            <FlatList
-              data={selectdata}
-              renderItem={({ item, index }) => {
-                const fileType = item.tenderimg?.endsWith(".pdf")
-                  ? "document"
-                  : "image";
-                return (
-                  <View style={{ paddingHorizontal: 20, marginTop: 15 }}>
-                    <Text style={{ fontFamily: Regular, color: "black" }}>
-                      Tender Confirmation {index + 1}
-                    </Text>
 
-                    <TouchableOpacity
-                      onPress={() =>
-                        handleFileOpen(
-                          `${apiConstant.image}${item.tenderimg}`,
-                        )
-                      }
-                      style={{ alignSelf: "center", marginTop: 10 }}
-                    >
-                      <Image
-                        style={{
-                          resizeMode: "stretch",
-                          height: 60,
-                          width: 60,
-                          borderColor: Colors.gray,
-                          borderWidth: 1,
-                          borderRadius: 6,
-                        }}
-                        defaultSource={IMAGES.doc}
-                        source={{
-                          uri: `${apiConstant.image}${item.tenderimg}`,
-                        }}
-                      />
-                    </TouchableOpacity>
-                  </View>
-                );
-              }}
-            />
-          </View>
-        </View>
-      </Modal>
-      <Modal
-        animationIn={"zoomIn"}
-        animationOut={"zoomOut"}
-        // animationType="slide"
-        transparent={true}
-        visible={modalVisible2}
-      // onRequestClose={() => {
-      //   Alert.alert("Modal has been closed.");
-      //   setModalVisible1(!modalVisible1);
-      // }}
-      >
-        <View style={styles.centeredView}>
-          <View style={styles.modalView}>
-            <View
-              style={{
-                flexDirection: "row",
-                alignItems: "center",
-                justifyContent: "space-between",
-                paddingVertical: 10,
-                paddingHorizontal: 20,
-                borderBottomWidth: 0.8,
-                borderColor: Colors.gray1,
-              }}
-            >
-              <Text style={styles.modalText}>Proof of Delivery</Text>
-              <Pressable
-                style={[styles.button, styles.buttonClose]}
-                onPress={() => setModalVisible2(!modalVisible2)}
-              >
-                <Text style={styles.textStyle}>X</Text>
-              </Pressable>
-            </View>
-            {/* <FlatList data={item.tenderimg} renderItem={({ item, index }) => { */}
-            <FlatList
-              data={selectdata}
-              renderItem={({ item, index }) => {
-                const fileType = item.deliveryproof?.endsWith(".pdf")
-                  ? "document"
-                  : "image";
-                return (
-                  <View style={{ paddingHorizontal: 20, marginTop: 15 }}>
-                    <Text style={{ fontFamily: Regular, color: "black" }}>
-                      Proof of Delivery {index + 1}
-                    </Text>
-
-                    <TouchableOpacity
-                      onPress={() =>
-                        handleFileOpen(
-                          `${apiConstant.image}${item.deliveryproof}`
-                        )
-                      }
-                      style={{ alignSelf: "center", marginTop: 10 }}
-                    >
-                      <Image
-                        style={{
-                          resizeMode: "stretch",
-                          height: 60,
-                          width: 60,
-                          borderColor: Colors.gray,
-                          borderWidth: 1,
-                          borderRadius: 6,
-                        }}
-                        defaultSource={IMAGES.doc}
-                        source={{
-                          uri: `${apiConstant.image}${item.deliveryproof}`,
-                        }}
-                      />
-                    </TouchableOpacity>
-                  </View>
-                );
-              }}
-            />
-          </View>
-        </View>
-      </Modal>
-      <Modal
-        animationIn={"zoomIn"}
-        animationOut={"zoomOut"}
-        // animationType="slide"
-        transparent={true}
-        visible={modalVisible3}
-      // onRequestClose={() => {
-      //   Alert.alert("Modal has been closed.");
-      //   setModalVisible1(!modalVisible1);
-      // }}
-      >
-        <View style={styles.centeredView}>
-          <View style={styles.modalView}>
-            <View
-              style={{
-                flexDirection: "row",
-                alignItems: "center",
-                justifyContent: "space-between",
-                paddingVertical: 10,
-                paddingHorizontal: 20,
-                borderBottomWidth: 0.8,
-                borderColor: Colors.gray1,
-              }}
-            >
-              <Text style={styles.modalText}>Lumper Fees</Text>
-              <Pressable
-                style={[styles.button, styles.buttonClose]}
-                onPress={() => setModalVisible3(!modalVisible3)}
-              >
-                <Text style={styles.textStyle}>X</Text>
-              </Pressable>
-            </View>
-            {/* <FlatList data={item.tenderimg} renderItem={({ item, index }) => { */}
-            <FlatList
-              bounces={false}
-              data={selectdata}
-              renderItem={({ item, index }) => {
-                const fileType = item.lumperfee?.endsWith(".pdf")
-                  ? "document"
-                  : "image";
-                return (
-                  <View style={{ paddingHorizontal: 20, marginTop: 15 }}>
-                    <Text style={{ fontFamily: Regular, color: "black" }}>
-                      Lumper Fees {index + 1}
-                    </Text>
-                    <TouchableOpacity
-                      onPress={() =>
-                        handleFileOpen(`${apiConstant.image}${item.lumperfee}`)
-                      }
-                      style={{ alignSelf: "center", marginTop: 10 }}
-                    >
-                      <Image
-                        style={{
-                          resizeMode: "stretch",
-                          height: 60,
-                          width: 60,
-                          borderColor: Colors.gray,
-                          borderWidth: 1,
-                          borderRadius: 6,
-                        }}
-                        defaultSource={IMAGES.doc}
-                        source={{
-                          uri: `${apiConstant.image}${item.lumperfee}`,
-                        }}
-                      />
-                    </TouchableOpacity>
-                  </View>
-                );
-              }}
-            />
-          </View>
-        </View>
-      </Modal>
+     
     </>
   );
   const renderOption = ({ item }) => (
@@ -1020,7 +803,11 @@ const Delivery = ({ navigation }) => {
   useEffect(() => {
     handlegetdeliveriesApi();
   }, []);
-
+  useFocusEffect(
+    useCallback(() => {
+      handlegetdeliveriesApi(); // Fetch data when screen is focused
+    }, []) // Dependencies
+  );
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
       <Header
@@ -1102,6 +889,226 @@ const Delivery = ({ navigation }) => {
           )}
         />
       </Modal>
+      <Modal
+        isVisible={modalVisible1}
+        onBackdropPress={() => setModalVisible1(!modalVisible1)}
+        style={styles.modal}
+
+      >
+        {/* <View style={styles.centeredView}> */}
+        {/* <View style={styles.modalView}> */}
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+            paddingVertical: 10,
+            paddingHorizontal: 20,
+            borderBottomWidth: 0.8,
+            borderColor: Colors.gray1,
+          }}
+        >
+          <Text style={styles.modalText}>Tender Confirmation<Text style={{color:Colors.primary}}>  {data}</Text></Text>
+          <Pressable
+            style={[styles.button, styles.buttonClose]}
+            onPress={() => setModalVisible1(!modalVisible1)}
+          >
+            <Text style={styles.textStyle}>X</Text>
+          </Pressable>
+        </View>
+        {/* <FlatList data={item.tenderimg} renderItem={({ item, index }) => { */}
+        <FlatList
+       
+          data={selectdata}
+          numColumns={3}
+          contentContainerStyle={{ alignSelf: 'center' }}
+          renderItem={({ item, index }) => {
+            const fileType = item.tenderimg?.endsWith(".pdf")
+              ? "document"
+              : "image";
+            return (
+              <View style={{ paddingHorizontal: 20, marginTop: 15 }}>
+
+
+                <TouchableOpacity
+                  onPress={() =>
+                    handleFileOpen(
+                      `${apiConstant.image}${item.tenderimg}`,
+                    )
+                  }
+                  style={{ alignSelf: "center", marginTop: 10, justifyContent: 'center' }}
+                >
+                  <Image
+                    style={{
+                      resizeMode: "stretch",
+                      height: 60,
+                      width: 60,
+                      borderColor: Colors.gray,
+                      borderWidth: 1,
+                      borderRadius: 6,
+                    }}
+                    defaultSource={IMAGES.doc}
+                    source={{
+                      uri: `${apiConstant.image}${item.tenderimg}`,
+                    }}
+                  />
+                  <Text style={{
+                    fontFamily: Regular, color: "black", alignSelf: 'center', marginTop: 5
+
+                  }}>
+                    {index + 1}
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            );
+          }}
+        />
+        {/* </View> */}
+        {/* </View> */}
+      </Modal>
+      <Modal
+        isVisible={modalVisible2}
+        onBackdropPress={() => setModalVisible2(!modalVisible2)}
+        style={styles.modal}
+      >
+        {/* <View style={styles.centeredView}>
+          <View style={styles.modalView}> */}
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+            paddingVertical: 10,
+            paddingHorizontal: 20,
+            borderBottomWidth: 0.8,
+            borderColor: Colors.gray1,
+          }}
+        >
+          <Text style={styles.modalText}>Proof of Delivery<Text style={{color:Colors.primary}}>  {data}</Text></Text>
+          <Pressable
+            style={[styles.button, styles.buttonClose]}
+            onPress={() => setModalVisible2(!modalVisible2)}
+          >
+            <Text style={styles.textStyle}>X</Text>
+          </Pressable>
+        </View>
+        {/* <FlatList data={item.tenderimg} renderItem={({ item, index }) => { */}
+        <FlatList
+          contentContainerStyle={{ alignSelf: 'center' }}
+          numColumns={3}
+          data={selectdata}
+          renderItem={({ item, index }) => {
+            const fileType = item.deliveryproof?.endsWith(".pdf")
+              ? "document"
+              : "image";
+            return (
+              <View style={{ paddingHorizontal: 20, marginTop: 15 }}>
+
+
+                <TouchableOpacity
+                  onPress={() =>
+                    handleFileOpen(
+                      `${apiConstant.image}${item.deliveryproof}`
+                    )
+                  }
+                  style={{ alignSelf: "center", marginTop: 10 }}
+                >
+                  <Image
+                    style={{
+                      resizeMode: "stretch",
+                      height: 60,
+                      width: 60,
+                      borderColor: Colors.gray,
+                      borderWidth: 1,
+                      borderRadius: 6,
+                    }}
+                    defaultSource={IMAGES.doc}
+                    source={{
+                      uri: `${apiConstant.image}${item.deliveryproof}`,
+                    }}
+                  />
+                  <Text style={{ fontFamily: Regular, color: "black", alignSelf: 'center', marginTop: 5 }}>
+                    {index + 1}
+                  </Text>
+                </TouchableOpacity>
+
+              </View>
+            );
+          }}
+        />
+        {/* </View>
+        </View> */}
+      </Modal>
+      <Modal
+        isVisible={modalVisible3}
+        onBackdropPress={() => setModalVisible3(!modalVisible3)}
+        style={styles.modal}
+      >
+        {/* <View style={styles.centeredView}>
+          <View style={styles.modalView}> */}
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+            paddingVertical: 10,
+            paddingHorizontal: 20,
+            borderBottomWidth: 0.8,
+            borderColor: Colors.gray1,
+          }}
+        >
+          <Text style={styles.modalText}>Lumper Fees<Text style={{color:Colors.primary}}>  {data}</Text></Text>
+          <Pressable
+            style={[styles.button, styles.buttonClose]}
+            onPress={() => setModalVisible3(!modalVisible3)}
+          >
+            <Text style={styles.textStyle}>X</Text>
+          </Pressable>
+        </View>
+        {/* <FlatList data={item.tenderimg} renderItem={({ item, index }) => { */}
+        <FlatList
+          contentContainerStyle={{ alignSelf: 'center' }}
+          numColumns={3}
+          bounces={false}
+          data={selectdata}
+          renderItem={({ item, index }) => {
+            const fileType = item.lumperfee?.endsWith(".pdf")
+              ? "document"
+              : "image";
+            return (
+              <View style={{ paddingHorizontal: 20, marginTop: 15 }}>
+
+                <TouchableOpacity
+                  onPress={() =>
+                    handleFileOpen(`${apiConstant.image}${item.lumperfee}`)
+                  }
+                  style={{ alignSelf: "center", marginTop: 10 }}
+                >
+                  <Image
+                    style={{
+                      resizeMode: "stretch",
+                      height: 60,
+                      width: 60,
+                      borderColor: Colors.gray,
+                      borderWidth: 1,
+                      borderRadius: 6,
+                    }}
+                    defaultSource={IMAGES.doc}
+                    source={{
+                      uri: `${apiConstant.image}${item.lumperfee}`,
+                    }}
+                  />
+                  <Text style={{ fontFamily: Regular, color: "black", alignSelf: 'center', marginTop: 5 }}>
+                    {index + 1}
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            );
+          }}
+        />
+        {/* </View>
+        </View> */}
+      </Modal>
     </SafeAreaView>
   );
 };
@@ -1114,6 +1121,7 @@ const styles = StyleSheet.create({
     fontFamily: Regular,
     color: Colors.black,
   },
+  
   txt1: {
     fontSize: 13,
     fontFamily: Medium,
@@ -1164,7 +1172,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.white,
     width: "100%",
     borderRadius: 10,
-    paddingVertical: 25,
+    paddingVertical: 15,
+    maxHeight: '80%'
   },
   modalContent: {
     // marginHorizontal: 24,

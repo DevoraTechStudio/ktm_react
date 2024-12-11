@@ -224,6 +224,84 @@ const Documents = ({ route }) => {
           numColumns={3}
           showsHorizontalScrollIndicator={false}
         /> */}
+        <KeyboardAvoidingView
+          behavior={Platform.OS === "ios" ? "padding" : "height"}
+          style={{ flex: 1 }}
+        >
+          <Modal
+            isVisible={isModalVisible}
+            // onBackdropPress={toggleModal}
+            onBackButtonPress={toggleModal}
+            style={styles.modal}
+          >
+
+            <View style={styles.modalContent}>
+              <View
+                style={{ flexDirection: "row", justifyContent: "space-between" }}
+              >
+                <Text style={styles.modalTitle}>Add New Expense</Text>
+                <TouchableOpacity
+                  style={styles.closeButton}
+                  onPress={toggleModal}
+                >
+                  <Image source={IMAGES.close} style={styles.closeIcon} />
+                </TouchableOpacity>
+              </View>
+
+              <Input
+                validation={"*"}
+                title={"Category"}
+                placeholder="Type here..."
+                width={wp("87%")}
+                marginHorizontal={1}
+                value={newExpense.expensename}
+                onChangeText={(txt) =>
+                  setNewExpense({ ...newExpense, expensename: txt })
+                }
+              />
+              <View style={styles.priceImageRow}>
+                <Input
+                  iconSource={IMAGES.dollar2}
+                  width={wp("70%")}
+                  value={newExpense.expenseprice}
+                  onChangeText={(txt) =>
+                    setNewExpense({ ...newExpense, expenseprice: txt })
+                  }
+                  validation={"*"}
+                  title={"Price"}
+                  placeholder="Enter Price"
+                  marginHorizontal={1}
+                // keyboardType={"number-pad"}
+                />
+                <TouchableOpacity onPress={OpenGallery}>
+                  <Image
+                    resizeMode="stretch"
+                    source={
+                      newExpense.selectedImage
+                        ? { uri: newExpense.selectedImage }
+                        : IMAGES.image
+                    }
+                    style={[
+                      styles.cameraImage,
+                      { borderRadius: newExpense.selectedImage && 7 },
+                    ]}
+                  />
+                </TouchableOpacity>
+              </View>
+              <Input
+                validation={"*"}
+                title={"Description"}
+                placeholder="Type here..."
+                width={wp("87%")}
+                marginHorizontal={1}
+                onChangeText={(txt) =>
+                  setNewExpense({ ...newExpense, description: txt })
+                }
+              />
+            </View>
+            <CustomButton onPress={addExpense} title={"Submit"} marginTop={15} />
+          </Modal>
+        </KeyboardAvoidingView>
       </View>
     );
   };
@@ -333,82 +411,7 @@ const Documents = ({ route }) => {
         )}
         <View style={{ marginBottom: 20 }} />
       </View>
-      <Modal
-        isVisible={isModalVisible}
-        // onBackdropPress={toggleModal}
-        style={styles.modal}
-      >
-        <KeyboardAvoidingView
-          behavior={Platform.OS === "ios" ? "padding" : "height"}
-          style={{ flex: 1 }}
-        >
-          <View style={styles.modalContent}>
-            <View
-              style={{ flexDirection: "row", justifyContent: "space-between" }}
-            >
-              <Text style={styles.modalTitle}>Add New Expense</Text>
-              <TouchableOpacity
-                style={styles.closeButton}
-                onPress={toggleModal}
-              >
-                <Image source={IMAGES.close} style={styles.closeIcon} />
-              </TouchableOpacity>
-            </View>
 
-            <Input
-              validation={"*"}
-              title={"Category"}
-              placeholder="Type here..."
-              width={wp("87%")}
-              marginHorizontal={1}
-              value={newExpense.expensename}
-              onChangeText={(txt) =>
-                setNewExpense({ ...newExpense, expensename: txt })
-              }
-            />
-            <View style={styles.priceImageRow}>
-              <Input
-                iconSource={IMAGES.dollar2}
-                width={wp("70%")}
-                value={newExpense.expenseprice}
-                onChangeText={(txt) =>
-                  setNewExpense({ ...newExpense, expenseprice: txt })
-                }
-                validation={"*"}
-                title={"Price"}
-                placeholder="Enter Price"
-                marginHorizontal={1}
-              // keyboardType={"number-pad"}
-              />
-              <TouchableOpacity onPress={OpenGallery}>
-                <Image
-                  resizeMode="stretch"
-                  source={
-                    newExpense.selectedImage
-                      ? { uri: newExpense.selectedImage }
-                      : IMAGES.image
-                  }
-                  style={[
-                    styles.cameraImage,
-                    { borderRadius: newExpense.selectedImage && 7 },
-                  ]}
-                />
-              </TouchableOpacity>
-            </View>
-            <Input
-              validation={"*"}
-              title={"Description"}
-              placeholder="Type here..."
-              width={wp("87%")}
-              marginHorizontal={1}
-              onChangeText={(txt) =>
-                setNewExpense({ ...newExpense, description: txt })
-              }
-            />
-          </View>
-        </KeyboardAvoidingView>
-        <CustomButton onPress={addExpense} title={"Submit"} marginTop={15} />
-      </Modal>
     </>
   );
 };
@@ -500,9 +503,9 @@ const styles = StyleSheet.create({
     position: "absolute",
     backgroundColor: Colors.white,
     width: "100%",
-    height: "88%",
+    height: "95%",
     borderRadius: 10,
-    paddingVertical: 35,
+    paddingBottom: 35,
   },
   modalContent: {
     marginHorizontal: 24,
@@ -553,6 +556,7 @@ const styles = StyleSheet.create({
     height: "100%",
     width: "100%",
   },
+  
   // titleText: {
   //   fontSize: 14,
   //   fontFamily: Medium,

@@ -82,16 +82,19 @@ const OdometerMiles = ({ navigation, route }) => {
     if (!odometerMiles) {
       errors.odometerMiles = "Odometer Miles is required";
       valid = false;
-    } else if (!temperature) {
-      errors.temperature = "Shipment Temperature is required";
-      valid = false;
-    } else if (!frontImage) {
-      errors.frontImage = "Image is required";
-      valid = false;
-    } else if (!isSealed && !isPadlocked) {
-      errors.checkboxes = "At least one checkbox must be selected";
-      valid = false;
     }
+    // else if (!temperature) {
+    //   errors.temperature = "Shipment Temperature is required";
+    //   valid = false;
+    // }
+    // else if (!frontImage) {
+    //   errors.frontImage = "Image is required";
+    //   valid = false;
+    // } 
+    // else if (!isSealed && !isPadlocked) {
+    //   errors.checkboxes = "At least one checkbox must be selected";
+    //   valid = false;
+    // }
 
     setErrors(errors);
     return valid;
@@ -117,21 +120,38 @@ const OdometerMiles = ({ navigation, route }) => {
     }
   };
 
+  // const handleSealedChange = () => {
+  //   if (!isSealed) {
+  //     setIsPadlocked(false); // Uncheck Padlocked
+  //   }
+  //   setIsSealed(!isSealed);
+  //   if (!isSealed || isPadlocked) {
+  //     setErrors({ ...errors, checkboxes: "" });
+  //   }
+  // };
+
+  // const handlePadlockedChange = () => {
+  //   if (!isPadlocked) {
+  //     setIsSealed(false); // Uncheck Sealed
+  //   }
+  //   setIsPadlocked(!isPadlocked);
+  //   if (isSealed || !isPadlocked) {
+  //     setErrors({ ...errors, checkboxes: "" });
+  //   }
+  // };
   const handleSealedChange = () => {
-    if (!isSealed) {
-      setIsPadlocked(false); // Uncheck Padlocked
-    }
     setIsSealed(!isSealed);
+
+    // Clear error if at least one checkbox is selected
     if (!isSealed || isPadlocked) {
       setErrors({ ...errors, checkboxes: "" });
     }
   };
 
   const handlePadlockedChange = () => {
-    if (!isPadlocked) {
-      setIsSealed(false); // Uncheck Sealed
-    }
     setIsPadlocked(!isPadlocked);
+
+    // Clear error if at least one checkbox is selected
     if (isSealed || !isPadlocked) {
       setErrors({ ...errors, checkboxes: "" });
     }
@@ -148,15 +168,14 @@ const OdometerMiles = ({ navigation, route }) => {
       token: DriverData.verifytoken,
       tripid: item._id,
       odometer: odometerMiles,
-      tripstarttemperature: temperature,
-      type: typee,
-      odometerimg: `data:image/jpeg;base64,${base}`
-
+      // tripstarttemperature: temperature,
+      // type: typee,
+      odometerimg: base && `data:image/jpeg;base64,${base}`
     };
     try {
       // setLoding(false)
       const res = await api.pretrip(requestData);
-      console.log("@@@@@@@@@@@@", base, res.data);
+      console.log("@@@@@@@@@@@@", res.data, requestData);
       if (res.data.success) {
         setLoding(false);
         console.log("reg");
@@ -165,7 +184,7 @@ const OdometerMiles = ({ navigation, route }) => {
         // navigation.navigate("MapViewScreen",{tripid:tripid});
       } else {
         setLoding(false);
-        // Alert.alert(res.data.message);
+        Alert.alert(res.data.message);
       }
     } catch (err) {
       console.log("error", err);
@@ -220,7 +239,7 @@ const OdometerMiles = ({ navigation, route }) => {
             />
           </TouchableOpacity>
         </View>
-        <View style={{ marginHorizontal: 24 }}>
+        {/* <View style={{ marginHorizontal: 24 }}>
           <Text
             style={{
               fontSize: 14,
@@ -279,7 +298,7 @@ const OdometerMiles = ({ navigation, route }) => {
               </View>
             </View>
 
-            {/* <View
+            <View
               style={{
                 paddingVertical: RFValue(12),
                 backgroundColor: "#E6EFF7",
@@ -296,7 +315,7 @@ const OdometerMiles = ({ navigation, route }) => {
               >
                 Note: Every 3 Hours Update Temperature
               </Text>
-            </View> */}
+            </View>
           </View>
           {errors.temperature ? (
             <Text style={styles.errorText}>{errors.temperature}</Text>
@@ -328,7 +347,7 @@ const OdometerMiles = ({ navigation, route }) => {
               <Text style={styles.errorText}>{errors.checkboxes}</Text>
             ) : null}
           </View>
-        </View>
+        </View> */}
       </KeyboardAwareScrollView>
       <View style={{ position: "absolute", bottom: 20, width: "100%" }}>
         <CustomButton title={"Submit"} onPress={handleSubmit} />

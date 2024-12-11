@@ -20,4 +20,8 @@ module.exports = {
     confirmemail: `${baseURL}confirmemail`,
     createnewpassword: `${baseURL}createnewpassword`,
     notifactionapi: `${baseURL}notifactionapi`,
+    updateapi: `${baseURL}updateapi`,
+    verifyotp: `${baseURL}verifyotp`,
+    driverproofupload: `${baseURL}driverproofupload`,
+    cancelstop: `${baseURL}cancelstop`,
 }

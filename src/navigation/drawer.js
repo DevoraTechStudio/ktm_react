@@ -88,12 +88,17 @@ const CustomDrawerContent = (props) => {
       const res = await axios.post(apiConstant.drivercurrenttrip, requestData);
       // console.log(DriverData, "@@@@@@@@@@@@");
       if (res.data.success) {
+        navigation.navigate("MapViewScreen", { item: res.data.drivertrips[0] })
+        console.log("successsuccesssuccesssuccesssuccess");
+        
         setcurrent(res.data.success);
         setData(res.data.drivertrips)
         // setloding(false);
         // navigation.navigate("DrawerScreen");
         // await storeData("DriverData", res.data.driver);
       } else {
+        console.log("elseelseelseelse");
+        toggleModal1()
       }
     } catch (err) {
       console.log("error", err);
@@ -107,7 +112,7 @@ const CustomDrawerContent = (props) => {
   };
   useEffect(() => {
     getcurentTrip();
-    handlegetcurentTripnApi();
+    // handlegetcurentTripnApi();
   }, []);
 
   return (
@@ -160,9 +165,10 @@ const CustomDrawerContent = (props) => {
       <DrawerItem
         label="Map View"
         onPress={() => {
-          current
-            ? navigation.navigate("MapViewScreen", { item: data[0] })
-            : toggleModal1();
+          handlegetcurentTripnApi();
+          // current
+          //   ? navigation.navigate("MapViewScreen", { item: data[0] })
+          //   : toggleModal1();
         }}
         labelStyle={styles.drawerItemLabel}
         style={styles.drawerItem}

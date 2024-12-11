@@ -37,6 +37,9 @@ import Message from "../screens/message";
 // import ProofDelivery from '../screens/proofdelivery';
 import messaging from '@react-native-firebase/messaging';
 import { Alert } from "react-native";
+import Tracking from "../screens/test";
+import TripDetailsTab from "../screens/tripDetailsTab";
+import PreeMap from "../screens/preeMap";
 const Stack = createNativeStackNavigator();
 
 const screens = () => {
@@ -51,7 +54,7 @@ const screens = () => {
   React.useEffect(() => {
     const unsubscribe = messaging().onMessage(async remoteMessage => {
       console.log('Foreground message received!', remoteMessage);
-      Alert.alert('New FCM Message!', JSON.stringify(remoteMessage));
+      // Alert.alert('New FCM Message!', JSON.stringify(remoteMessage));
     });
 
     return unsubscribe;
@@ -61,11 +64,12 @@ const screens = () => {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <NavigationContainer>
         <Stack.Navigator
-          // initialRouteName="Expense"
+          // initialRouteName="Tracking"
           initialRouteName="Auth"
           screenOptions={{ headerShown: false, }}
         >
           <Stack.Screen name="Splash" component={Splash} />
+          <Stack.Screen name="Tracking" component={Tracking} />
           <Stack.Screen name="Auth" component={Auth} />
           <Stack.Screen name="Started" component={Started} />
           <Stack.Screen name="Login" component={Login} options={{ gestureEnabled: false }} />
@@ -92,9 +96,11 @@ const screens = () => {
           <Stack.Screen name="Comment" component={Comment} />
           {/* <Stack.Screen name="Stop" component={Stop} /> */}
           <Stack.Screen name="Order" component={Order} />
+          <Stack.Screen name="TripDetailsTab" component={TripDetailsTab} />
           <Stack.Screen name="TripDetails" component={TripDetails} />
           <Stack.Screen name="Chat" component={Chat} />
           <Stack.Screen name="Message" component={Message} />
+          <Stack.Screen name="PreeMap" component={PreeMap} />
           {/* <Stack.Screen name="Drivers" component={Drivers} /> */}
           {/* <Stack.Screen name="ProofDelivery" component={ProofDelivery} /> */}
         </Stack.Navigator>

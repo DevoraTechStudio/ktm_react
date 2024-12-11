@@ -46,12 +46,14 @@ const EmailVerification = ({ navigation }) => {
             },
         })
             .then((res) => {
-                console.log("loginnnnn", res.data.success);
+                console.log("loginnnnn", res.data);
                 setloding(false);
                 if (res.data.success) {
-                    console.log("successssssss");
-                    navigation.navigate("Password", { mail: email });
+                    console.log("successssssss", res.data);
+                    navigation.navigate("Otp", { mail: email });
+                    // navigation.navigate("Password", { mail: email });
                 } else {
+                    // navigation.navigate("Otp", { mail: email });
                     console.log("loginfalsennnn");
                     setloding(false);
                     Alert.alert(res.data.message);

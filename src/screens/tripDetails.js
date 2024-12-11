@@ -26,14 +26,13 @@ import ImageViewer from "react-native-image-zoom-viewer";
 import FileViewer from "react-native-file-viewer";
 import Loader from "../componets/loder";
 
-
 const TripDetails = ({ navigation, route }) => {
-
   const [modalVisible1, setModalVisible1] = useState(false);
   const [selectdata, setSelectData] = useState([]);
   const [loading, setLoading] = useState(false);
   const { item } = route.params;
-  // console.log('item',item);
+  const { header } = route.params;
+  console.log("item123", item);
   const getMimeType = (fileName) => {
     const extension = fileName.split(".").pop().toLowerCase();
     const mimeTypes = {
@@ -162,27 +161,28 @@ const TripDetails = ({ navigation, route }) => {
   const deliveries = [
     {
       id: "1",
-      name: item.clientname.clientname,
-      tripId: "#" + item.uniquetripid,
-      locations: item.stops,
+      name: item?.clientname.clientname,
+      tripId: "#" + item?.uniquetripid,
+      locations: item?.stops,
       // locations: [item.stops[0].stopadress, item.stops[1].stopadress,item?.stops[2]?.stopadress],
       invoiceNo: item?.truckinfo?.truckmake,
       invoiceSubmitted: item?.trailerinfo?.trailermake,
-      trailertype: item.temperature ? "refrigerator" : "non-refrigerator",
-      drivername: item.drivername.firstname + item.drivername.lastname,
+      trailertype: item?.temperature ? "refrigerator" : "non-refrigerator",
+      drivername: item?.drivername.firstname + item?.drivername.lastname,
       tenderconfirmation: IMAGES.eye,
       tenderDownload: IMAGES.download,
-      tripStartDate: item.tripstartdate,
-      tripEndDate: item.tripenddate,
-      tenderimg: item.tenderimg,
+      tripStartDate: item?.tripstartdate,
+      tripEndDate: item?.tripenddate,
+      tenderimg: item?.tenderimg,
+      tripstatus: item?.tripstatus,
       route:
-        item.tripstatus == 0
+        item?.tripstatus == 0
           ? "Pending"
-          : item.tripstatus == 1
-            ? "En Route"
-            : item.tripstatus == 2
-              ? "Deliverd"
-              : "",
+          : item?.tripstatus == 1
+          ? "En Route"
+          : item?.tripstatus == 2
+          ? "Deliverd"
+          : "",
     },
   ];
   const toggleModal = () => {
@@ -199,7 +199,8 @@ const TripDetails = ({ navigation, route }) => {
           paddingBottom: 15,
           marginTop: 30,
           overflow: "hidden",
-          marginBottom: item.id === deliveries[deliveries.length - 1].id ? 20 : 0,
+          marginBottom:
+            item.id === deliveries[deliveries.length - 1].id ? 20 : 0,
         }}
       >
         <View
@@ -213,7 +214,7 @@ const TripDetails = ({ navigation, route }) => {
           }}
         >
           {/* <TouchableOpacity onPress={() => navigation.navigate("Order")}> */}
-          <TouchableOpacity >
+          <TouchableOpacity>
             <View
               style={{ flexDirection: "row", justifyContent: "space-between" }}
             >
@@ -232,7 +233,11 @@ const TripDetails = ({ navigation, route }) => {
                   width: 87,
                   justifyContent: "center",
                   backgroundColor:
-                    item.route === "En Route" ? "#FBF2E5" : "#E1EFE5",
+                    item.tripstatus == 0
+                      ? "#0000ff1a"
+                      : item.tripstatus == 1
+                      ? "#e7772c1a"
+                      : "#2ab3001a",
                   borderRadius: 5,
                 }}
               >
@@ -240,7 +245,12 @@ const TripDetails = ({ navigation, route }) => {
                   style={{
                     fontSize: 13,
                     fontFamily: Regular,
-                    color: item.route === "En Route" ? "#e7772c" : "#008000",
+                    color:
+                      item.tripstatus == 0
+                        ? "#0000ff"
+                        : item.tripstatus == 1
+                        ? "#e7772c"
+                        : "#2ab300",
                     alignSelf: "center",
                   }}
                 >
@@ -263,16 +273,37 @@ const TripDetails = ({ navigation, route }) => {
                 <FlatList
                   data={item.locations}
                   renderItem={({ item: dataaa, index: ind }) => {
+                    let statusMessage = "";
+  
+                    if (dataaa?.status == 1) {
+                      statusMessage = "(Completed)";
+                    }
+                  
+                    if (dataaa?.cancle == 1) {
+                      statusMessage = "(Cancel)";
+                    }
                     return (
                       <View style={styles.lcontainer}>
                         <Image
-                                  tintColor={dataaa.stoptype == 'delivery' ? Colors.green : Colors.primary}
-                                  source={IMAGES.round
-                                  }
-                                  style={{ height: 20, width: 20 }}
-                                />
+                          tintColor={
+                            dataaa.stoptype == "delivery"
+                              ? Colors.green
+                              : Colors.primary
+                          }
+                          source={IMAGES.round}
+                          style={{ height: 20, width: 20 }}
+                        />
                         <Text style={styles.littletext}>
                           {dataaa.stopadress}
+                          {"  "}
+                          <Text
+                            style={[
+                              styles.littletext,
+                              { color: Colors.primary },
+                            ]}
+                          >
+                            {statusMessage}
+                          </Text>
                         </Text>
                       </View>
                     );
@@ -302,28 +333,34 @@ const TripDetails = ({ navigation, route }) => {
         <View style={{ paddingHorizontal: 20 }}>
           <View style={styles.view}>
             <Text style={styles.txt1}>Truck Info</Text>
-            <Text style={styles.txt}>{item.invoiceNo ? item.invoiceNo : '--    '}</Text>
+            <Text style={styles.txt}>
+              {item.invoiceNo ? item.invoiceNo : "--    "}
+            </Text>
           </View>
           <View style={styles.view}>
             <Text style={styles.txt1}>Trailer Info</Text>
-            <Text style={styles.txt}>{item.invoiceSubmitted ? item.invoiceSubmitted : '--    '}</Text>
+            <Text style={styles.txt}>
+              {item.invoiceSubmitted ? item.invoiceSubmitted : "--    "}
+            </Text>
           </View>
-          <View style={styles.view}>
+          {/* <View style={styles.view}>
             <Text style={styles.txt1}>Trailer Type</Text>
             <Text style={styles.txt}>{item.trailertype ? item.trailertype : '--    '}</Text>
-          </View>
+          </View> */}
           <View style={styles.view}>
             <Text style={styles.txt1}>Driver Name</Text>
-            <Text style={styles.txt}>{item.drivername ? item.drivername : '--    '}</Text>
+            <Text style={styles.txt}>
+              {item?.drivername ? item?.drivername : "--    "}
+            </Text>
           </View>
           <View style={[styles.view, {}]}>
             <Text style={styles.txt1}>Tender Confirmation</Text>
             <TouchableOpacity
-              disabled={item.tenderimg.length <= 0 && true}
+              disabled={item?.tenderimg.length <= 0 && true}
               onPress={() => {
                 // console.log('item.tenderimg',item);
 
-                setSelectData(item.tenderimg);
+                setSelectData(item?.tenderimg);
                 setModalVisible1(true);
               }}
               style={{
@@ -340,11 +377,11 @@ const TripDetails = ({ navigation, route }) => {
               <Image
                 style={{ height: 16, width: 16, alignSelf: "center" }}
                 tintColor={Colors.black}
-                source={item.tenderconfirmation}
+                source={item?.tenderconfirmation}
               />
             </TouchableOpacity>
             <TouchableOpacity
-              disabled={item.tenderimg.length <= 0 && true}
+              disabled={item?.tenderimg.length <= 0 && true}
               onPress={() => {
                 const tenderImages = item.tenderimg.map(
                   (img) => `${apiConstant.image}${img.tenderimg}`
@@ -359,7 +396,8 @@ const TripDetails = ({ navigation, route }) => {
                 borderRadius: 4,
                 borderColor: Colors.border,
                 justifyContent: "center",
-                backgroundColor: item.tenderimg.length <= 0 ? Colors.gray : Colors.primary,
+                backgroundColor:
+                  item.tenderimg.length <= 0 ? Colors.gray : Colors.primary,
                 marginTop: -10,
               }}
             >
@@ -390,10 +428,10 @@ const TripDetails = ({ navigation, route }) => {
         // animationType="slide"
         transparent={true}
         visible={modalVisible1}
-      // onRequestClose={() => {
-      //   Alert.alert("Modal has been closed.");
-      //   setModalVisible1(!modalVisible1);
-      // }}
+        // onRequestClose={() => {
+        //   Alert.alert("Modal has been closed.");
+        //   setModalVisible1(!modalVisible1);
+        // }}
       >
         <View style={styles.centeredView}>
           <View style={styles.modalView}>
@@ -431,9 +469,7 @@ const TripDetails = ({ navigation, route }) => {
 
                     <TouchableOpacity
                       onPress={() =>
-                        handleFileOpen(
-                          `${apiConstant.image}${item.tenderimg}`,
-                        )
+                        handleFileOpen(`${apiConstant.image}${item.tenderimg}`)
                       }
                       style={{ alignSelf: "center", marginTop: 10 }}
                     >
@@ -464,7 +500,7 @@ const TripDetails = ({ navigation, route }) => {
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
-      <Header back title={"Trip Details"} />
+      {!header && <Header back title={"Trip Details"} />}
       {loading && <Loader />}
       <FlatList
         showsVerticalScrollIndicator={false}

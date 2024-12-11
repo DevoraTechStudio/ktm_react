@@ -24,7 +24,9 @@ const Header = ({
   onPress,
   name,
   onback,
-  onPressss
+  onPressss,
+  onRight,
+  Right
 }) => {
   const navigation = useNavigation();
   const { width } = Dimensions.get("screen");
@@ -53,7 +55,7 @@ const Header = ({
               position: "absolute",
               right: 24,
               // top: -2,
-              zIndex:30
+              zIndex: 30
             }}
           >
             <Text
@@ -119,6 +121,29 @@ const Header = ({
                 height: 30,
                 width: 30,
                 resizeMode: 'stretch'
+              }}
+            />
+          </TouchableOpacity>
+        )}
+           {Right && (
+          <TouchableOpacity
+            onPress={onRight}
+
+            style={{
+              borderWidth: 1,
+              borderRadius: 7,
+              borderColor: Colors.primary,
+              height: 30,
+              width: 30,
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+          >
+            <Image
+              source={IMAGES.filter}
+              style={{
+                height: 18,
+                width: 18,
               }}
             />
           </TouchableOpacity>

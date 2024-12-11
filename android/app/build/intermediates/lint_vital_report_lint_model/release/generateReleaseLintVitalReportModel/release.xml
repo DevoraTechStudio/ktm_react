@@ -32,6 +32,6 @@
       applicationId="com.ktm"
       generatedSourceFolders="build/generated/ap_generated_sources/release/out:build/generated/source/buildConfig/release"
       generatedResourceFolders="build/generated/res/resValues/release"
-      desugaredMethodsFiles="/Users/dreamworld/.gradle/caches/transforms-4/b1f6691f58ffffd8273cc44e6c324537/transformed/D8BackportedDesugaredMethods.txt">
+      desugaredMethodsFiles="/Users/dreamworld/.gradle/caches/transforms-4/4b473a64f4c57798008aadc58e97a8b6/transformed/D8BackportedDesugaredMethods.txt">
   </artifact>
 </variant>

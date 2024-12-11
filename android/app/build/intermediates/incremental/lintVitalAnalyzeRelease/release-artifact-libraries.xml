@@ -1,9 +1,35 @@
 <libraries>
   <library
+      name=":@@:react-native-firebase_messaging::release"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/bf538071d693063a8755ed25c1805599/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/bf538071d693063a8755ed25c1805599/transformed/out/jars/libs/R.jar"
+      resolved="KTM:react-native-firebase_messaging:unspecified"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/bf538071d693063a8755ed25c1805599/transformed/out"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name=":@@:react-native-firebase_app::release"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/2ddc21fa4ea9d0ecab84cd8b0db3b002/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/2ddc21fa4ea9d0ecab84cd8b0db3b002/transformed/out/jars/libs/R.jar"
+      resolved="KTM:react-native-firebase_app:unspecified"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/2ddc21fa4ea9d0ecab84cd8b0db3b002/transformed/out"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
       name=":@@:react-native-pager-view::release"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/589426fb89abd8687b1a030cc76e8d86/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/589426fb89abd8687b1a030cc76e8d86/transformed/out/jars/libs/R.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/6a6fac61b0934d8ed64fa91240c86e10/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/6a6fac61b0934d8ed64fa91240c86e10/transformed/out/jars/libs/R.jar"
       resolved="KTM:react-native-pager-view:unspecified"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/589426fb89abd8687b1a030cc76e8d86/transformed/out"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/6a6fac61b0934d8ed64fa91240c86e10/transformed/out"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -14,9 +40,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.facebook.react:react-android:0.74.2:release@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/a98d7cbf98d00779946d0ddec1d0b47b/transformed/jetified-react-android-0.74.2-release/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/d277463bea4211f0e135fc2f5018a0ac/transformed/jetified-react-android-0.74.2-release/jars/classes.jar"
       resolved="com.facebook.react:react-android:0.74.2"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/a98d7cbf98d00779946d0ddec1d0b47b/transformed/jetified-react-android-0.74.2-release"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/d277463bea4211f0e135fc2f5018a0ac/transformed/jetified-react-android-0.74.2-release"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -27,9 +53,9 @@
       proguardRules="proguard.txt"/>
   <library
       name=":@@:rnmapbox_maps::release"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/2c155296be6e7abbb7423b5a8ebf4e72/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/2c155296be6e7abbb7423b5a8ebf4e72/transformed/out/jars/libs/R.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/db26cf5851c022d39410fcf727e3d5eb/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/db26cf5851c022d39410fcf727e3d5eb/transformed/out/jars/libs/R.jar"
       resolved="KTM:rnmapbox_maps:unspecified"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/2c155296be6e7abbb7423b5a8ebf4e72/transformed/out"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/db26cf5851c022d39410fcf727e3d5eb/transformed/out"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -40,9 +66,9 @@
       proguardRules="proguard.txt"/>
   <library
       name=":@@:react-native-screens::release"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/347f831106ec67778c8accdcf2f83eb3/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/347f831106ec67778c8accdcf2f83eb3/transformed/out/jars/libs/R.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/8cdcad2bd44608e800f8b4544750a6b7/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/8cdcad2bd44608e800f8b4544750a6b7/transformed/out/jars/libs/R.jar"
       resolved="KTM:react-native-screens:unspecified"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/347f831106ec67778c8accdcf2f83eb3/transformed/out"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/8cdcad2bd44608e800f8b4544750a6b7/transformed/out"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -53,9 +79,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.facebook.fresco:imagepipeline-okhttp3:3.1.3@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/4ad547225fc4017ccb8d527b17e68edd/transformed/jetified-imagepipeline-okhttp3-3.1.3/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/8047eefc370cc455083ea213e8840141/transformed/jetified-imagepipeline-okhttp3-3.1.3/jars/classes.jar"
       resolved="com.facebook.fresco:imagepipeline-okhttp3:3.1.3"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/4ad547225fc4017ccb8d527b17e68edd/transformed/jetified-imagepipeline-okhttp3-3.1.3"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/8047eefc370cc455083ea213e8840141/transformed/jetified-imagepipeline-okhttp3-3.1.3"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -78,9 +104,9 @@
       resolved="com.squareup.okio:okio:2.9.0"/>
   <library
       name="androidx.appcompat:appcompat:1.6.1@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/28c8c3b2c5e8ea7f5e764277adee685f/transformed/appcompat-1.6.1/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/1914ae9e04e500339ae502b7f81f1b26/transformed/appcompat-1.6.1/jars/classes.jar"
       resolved="androidx.appcompat:appcompat:1.6.1"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/28c8c3b2c5e8ea7f5e764277adee685f/transformed/appcompat-1.6.1"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/1914ae9e04e500339ae502b7f81f1b26/transformed/appcompat-1.6.1"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -90,10 +116,10 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
-      name="androidx.fragment:fragment:1.3.6@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/9150d48b9b3ebcc5c065cfd215d225be/transformed/fragment-1.3.6/jars/classes.jar"
-      resolved="androidx.fragment:fragment:1.3.6"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/9150d48b9b3ebcc5c065cfd215d225be/transformed/fragment-1.3.6"
+      name="androidx.fragment:fragment:1.5.7@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/9e2621f9962ea659059836a3fb75e760/transformed/fragment-1.5.7/jars/classes.jar"
+      resolved="androidx.fragment:fragment:1.5.7"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/9e2621f9962ea659059836a3fb75e760/transformed/fragment-1.5.7"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -104,9 +130,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.activity:activity:1.6.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/0ca9ce5dd5219412bcb65bf0376f35b1/transformed/jetified-activity-1.6.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/b7fae7adecd35e1a509387640777068b/transformed/jetified-activity-1.6.0/jars/classes.jar"
       resolved="androidx.activity:activity:1.6.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/0ca9ce5dd5219412bcb65bf0376f35b1/transformed/jetified-activity-1.6.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/b7fae7adecd35e1a509387640777068b/transformed/jetified-activity-1.6.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -117,9 +143,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.lifecycle:lifecycle-viewmodel-savedstate:2.5.1@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/025ec0b53ea1b2794ebfbac765d6bf34/transformed/jetified-lifecycle-viewmodel-savedstate-2.5.1/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/1b84d343ce190c1ed87613293f1e9262/transformed/jetified-lifecycle-viewmodel-savedstate-2.5.1/jars/classes.jar"
       resolved="androidx.lifecycle:lifecycle-viewmodel-savedstate:2.5.1"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/025ec0b53ea1b2794ebfbac765d6bf34/transformed/jetified-lifecycle-viewmodel-savedstate-2.5.1"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/1b84d343ce190c1ed87613293f1e9262/transformed/jetified-lifecycle-viewmodel-savedstate-2.5.1"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -130,9 +156,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.savedstate:savedstate:1.2.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/7f07838b8216f4a343927daf385b5db4/transformed/jetified-savedstate-1.2.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/3b2b3f572079264c433b846c42a9541f/transformed/jetified-savedstate-1.2.0/jars/classes.jar"
       resolved="androidx.savedstate:savedstate:1.2.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/7f07838b8216f4a343927daf385b5db4/transformed/jetified-savedstate-1.2.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/3b2b3f572079264c433b846c42a9541f/transformed/jetified-savedstate-1.2.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -143,9 +169,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.facebook.fresco:fresco:3.1.3@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/58f1f61506c7f52a808a3f020984be51/transformed/jetified-fresco-3.1.3/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/e2d55dab14ae1226c0651be70dbd3eb1/transformed/jetified-fresco-3.1.3/jars/classes.jar"
       resolved="com.facebook.fresco:fresco:3.1.3"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/58f1f61506c7f52a808a3f020984be51/transformed/jetified-fresco-3.1.3"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/e2d55dab14ae1226c0651be70dbd3eb1/transformed/jetified-fresco-3.1.3"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -156,9 +182,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.facebook.fresco:middleware:3.1.3@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/1a9593c267fda79103ac3621f6d5eb28/transformed/jetified-middleware-3.1.3/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/8eb7f384f528ae2737809408269b13bf/transformed/jetified-middleware-3.1.3/jars/classes.jar"
       resolved="com.facebook.fresco:middleware:3.1.3"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/1a9593c267fda79103ac3621f6d5eb28/transformed/jetified-middleware-3.1.3"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/8eb7f384f528ae2737809408269b13bf/transformed/jetified-middleware-3.1.3"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -169,9 +195,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.facebook.fresco:ui-common:3.1.3@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/c701b13e20bfabc5c275a7404b377697/transformed/jetified-ui-common-3.1.3/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/3f6a07912bb3048547539f9dff481025/transformed/jetified-ui-common-3.1.3/jars/classes.jar"
       resolved="com.facebook.fresco:ui-common:3.1.3"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/c701b13e20bfabc5c275a7404b377697/transformed/jetified-ui-common-3.1.3"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/3f6a07912bb3048547539f9dff481025/transformed/jetified-ui-common-3.1.3"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -182,9 +208,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.facebook.fresco:fbcore:3.1.3@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/ab57d71f0932f356e8ccc13aad0d1718/transformed/jetified-fbcore-3.1.3/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/8ccf150c72bfce3ce07e3cf6b71cfc66/transformed/jetified-fbcore-3.1.3/jars/classes.jar"
       resolved="com.facebook.fresco:fbcore:3.1.3"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/ab57d71f0932f356e8ccc13aad0d1718/transformed/jetified-fbcore-3.1.3"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/8ccf150c72bfce3ce07e3cf6b71cfc66/transformed/jetified-fbcore-3.1.3"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -195,9 +221,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.mapbox.maps:android:10.18.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/cb9bb183d4aedbb21cf3bcf0809fc082/transformed/jetified-android-10.18.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/baef2494b93ce821205b18d7f4b9dd59/transformed/jetified-android-10.18.0/jars/classes.jar"
       resolved="com.mapbox.maps:android:10.18.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/cb9bb183d4aedbb21cf3bcf0809fc082/transformed/jetified-android-10.18.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/baef2494b93ce821205b18d7f4b9dd59/transformed/jetified-android-10.18.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -208,9 +234,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.mapbox.maps:base:10.18.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/67bfb74fee4810e769d953564e505129/transformed/jetified-base-10.18.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/a95dbd37090e1e1877920ea105ccdac7/transformed/jetified-base-10.18.0/jars/classes.jar"
       resolved="com.mapbox.maps:base:10.18.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/67bfb74fee4810e769d953564e505129/transformed/jetified-base-10.18.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/a95dbd37090e1e1877920ea105ccdac7/transformed/jetified-base-10.18.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -221,9 +247,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.mapbox.plugin:maps-gestures:10.18.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/b375057dff10f170fa1efb4c34e417ce/transformed/jetified-maps-gestures-10.18.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/e226de7683273a9f0cd258135f89d6aa/transformed/jetified-maps-gestures-10.18.0/jars/classes.jar"
       resolved="com.mapbox.plugin:maps-gestures:10.18.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/b375057dff10f170fa1efb4c34e417ce/transformed/jetified-maps-gestures-10.18.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/e226de7683273a9f0cd258135f89d6aa/transformed/jetified-maps-gestures-10.18.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -234,9 +260,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.mapbox.mapboxsdk:mapbox-android-gestures:0.9.1@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/c32e583c08675dc114822060b558108d/transformed/jetified-mapbox-android-gestures-0.9.1/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/af9d198a8e6b0a7910f5399d739208dc/transformed/jetified-mapbox-android-gestures-0.9.1/jars/classes.jar"
       resolved="com.mapbox.mapboxsdk:mapbox-android-gestures:0.9.1"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/c32e583c08675dc114822060b558108d/transformed/jetified-mapbox-android-gestures-0.9.1"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/af9d198a8e6b0a7910f5399d739208dc/transformed/jetified-mapbox-android-gestures-0.9.1"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -247,9 +273,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.mapbox.maps:android-core:10.18.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/20c596e9fa9d104c4d479fee3303e422/transformed/jetified-android-core-10.18.0/jars/classes.jar"
       resolved="com.mapbox.maps:android-core:10.18.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/ec8a3cb2baf042ee226ac8b639a35463/transformed/jetified-android-core-10.18.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/20c596e9fa9d104c4d479fee3303e422/transformed/jetified-android-core-10.18.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -260,9 +286,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.facebook.fresco:imagepipeline:3.1.3@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/39aa9583f8d38b81f443f7988cd56204/transformed/jetified-imagepipeline-3.1.3/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/527ea9c8e4e3f9b100b686d8dad8f205/transformed/jetified-imagepipeline-3.1.3/jars/classes.jar"
       resolved="com.facebook.fresco:imagepipeline:3.1.3"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/39aa9583f8d38b81f443f7988cd56204/transformed/jetified-imagepipeline-3.1.3"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/527ea9c8e4e3f9b100b686d8dad8f205/transformed/jetified-imagepipeline-3.1.3"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -273,9 +299,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.facebook.fresco:imagepipeline-base:3.1.3@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/d3b6e1306036512b2880169b95a0d31c/transformed/jetified-imagepipeline-base-3.1.3/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/cc4bed47051dbc7fabf3a7780f89dfca/transformed/jetified-imagepipeline-base-3.1.3/jars/classes.jar"
       resolved="com.facebook.fresco:imagepipeline-base:3.1.3"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/d3b6e1306036512b2880169b95a0d31c/transformed/jetified-imagepipeline-base-3.1.3"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/cc4bed47051dbc7fabf3a7780f89dfca/transformed/jetified-imagepipeline-base-3.1.3"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -285,14 +311,14 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
-      name="org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.21@jar"
-      jars="/Users/dreamworld/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib-jdk8/1.8.21/67f57e154437cd9e6e9cf368394b95814836ff88/kotlin-stdlib-jdk8-1.8.21.jar"
-      resolved="org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.21"/>
+      name="org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22@jar"
+      jars="/Users/dreamworld/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib-jdk8/1.8.22/b25c86d47d6b962b9cf0f8c3f320c8a10eea3dd1/kotlin-stdlib-jdk8-1.8.22.jar"
+      resolved="org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22"/>
   <library
-      name="androidx.loader:loader:1.0.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/7fa58e16b830c5ac5c74c7a0831cef27/transformed/loader-1.0.0/jars/classes.jar"
-      resolved="androidx.loader:loader:1.0.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/7fa58e16b830c5ac5c74c7a0831cef27/transformed/loader-1.0.0"
+      name="androidx.loader:loader:1.1.0@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/3f36a0b673f6ba209337344138ea7e6f/transformed/loader-1.1.0/jars/classes.jar"
+      resolved="androidx.loader:loader:1.1.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/3f36a0b673f6ba209337344138ea7e6f/transformed/loader-1.1.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -303,9 +329,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.lifecycle:lifecycle-viewmodel:2.5.1@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/fe1f55d5d39e41d79f652af55fe1e182/transformed/lifecycle-viewmodel-2.5.1/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/41628b0238d0437b09c09d48789316d8/transformed/lifecycle-viewmodel-2.5.1/jars/classes.jar"
       resolved="androidx.lifecycle:lifecycle-viewmodel:2.5.1"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/fe1f55d5d39e41d79f652af55fe1e182/transformed/lifecycle-viewmodel-2.5.1"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/41628b0238d0437b09c09d48789316d8/transformed/lifecycle-viewmodel-2.5.1"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -316,9 +342,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.appcompat:appcompat-resources:1.6.1@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/de216f574e8275119713472f30f01c48/transformed/jetified-appcompat-resources-1.6.1/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/064fae78876e31f2e759b553cca35cbb/transformed/jetified-appcompat-resources-1.6.1/jars/classes.jar"
       resolved="androidx.appcompat:appcompat-resources:1.6.1"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/de216f574e8275119713472f30f01c48/transformed/jetified-appcompat-resources-1.6.1"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/064fae78876e31f2e759b553cca35cbb/transformed/jetified-appcompat-resources-1.6.1"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -329,9 +355,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.swiperefreshlayout:swiperefreshlayout:1.1.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/3a96c562f1c3ce9acf9205fe4fcb4bc9/transformed/swiperefreshlayout-1.1.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/87fc40c0fa32abd585b357fc4be7a728/transformed/swiperefreshlayout-1.1.0/jars/classes.jar"
       resolved="androidx.swiperefreshlayout:swiperefreshlayout:1.1.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/3a96c562f1c3ce9acf9205fe4fcb4bc9/transformed/swiperefreshlayout-1.1.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/87fc40c0fa32abd585b357fc4be7a728/transformed/swiperefreshlayout-1.1.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -342,9 +368,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.drawerlayout:drawerlayout:1.1.1@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/345cfe6e18df497b9b56697b20d9bb04/transformed/drawerlayout-1.1.1/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/552f9ce96f9312812bb8f9f276e3392f/transformed/drawerlayout-1.1.1/jars/classes.jar"
       resolved="androidx.drawerlayout:drawerlayout:1.1.1"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/345cfe6e18df497b9b56697b20d9bb04/transformed/drawerlayout-1.1.1"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/552f9ce96f9312812bb8f9f276e3392f/transformed/drawerlayout-1.1.1"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -355,9 +381,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.vectordrawable:vectordrawable-animated:1.1.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/0ef235b1670f6d5fbf20e04da81b33f4/transformed/vectordrawable-animated-1.1.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/41c4fff96e1cc66cd84e7f614eddd458/transformed/vectordrawable-animated-1.1.0/jars/classes.jar"
       resolved="androidx.vectordrawable:vectordrawable-animated:1.1.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/0ef235b1670f6d5fbf20e04da81b33f4/transformed/vectordrawable-animated-1.1.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/41c4fff96e1cc66cd84e7f614eddd458/transformed/vectordrawable-animated-1.1.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -368,9 +394,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.vectordrawable:vectordrawable:1.1.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/35165c48c8abf888193052f37f43e614/transformed/vectordrawable-1.1.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/b3915046e9cda1c9dbeb6ce774d71962/transformed/vectordrawable-1.1.0/jars/classes.jar"
       resolved="androidx.vectordrawable:vectordrawable:1.1.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/35165c48c8abf888193052f37f43e614/transformed/vectordrawable-1.1.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/b3915046e9cda1c9dbeb6ce774d71962/transformed/vectordrawable-1.1.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -381,9 +407,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.viewpager:viewpager:1.0.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/6f830264eaaeb562ff8bda3923a393d5/transformed/viewpager-1.0.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/8f7f8d1e85a51076b947e47cae7f4404/transformed/viewpager-1.0.0/jars/classes.jar"
       resolved="androidx.viewpager:viewpager:1.0.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/6f830264eaaeb562ff8bda3923a393d5/transformed/viewpager-1.0.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/8f7f8d1e85a51076b947e47cae7f4404/transformed/viewpager-1.0.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -394,9 +420,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.customview:customview:1.1.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/024c04c924f43d53fc2acccc8ca597fe/transformed/customview-1.1.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/ba7265ed17a3a4046264c7fc77a771cf/transformed/customview-1.1.0/jars/classes.jar"
       resolved="androidx.customview:customview:1.1.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/024c04c924f43d53fc2acccc8ca597fe/transformed/customview-1.1.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/ba7265ed17a3a4046264c7fc77a771cf/transformed/customview-1.1.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -407,9 +433,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.core:core-ktx:1.9.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/4d8af94ffccba0236030137419c475e8/transformed/jetified-core-ktx-1.9.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/85da239a524841c33aa92e02721e0b31/transformed/jetified-core-ktx-1.9.0/jars/classes.jar"
       resolved="androidx.core:core-ktx:1.9.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/4d8af94ffccba0236030137419c475e8/transformed/jetified-core-ktx-1.9.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/85da239a524841c33aa92e02721e0b31/transformed/jetified-core-ktx-1.9.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -420,9 +446,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.core:core:1.9.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/15a55b0b512b857256e2c5c5d4e7e10e/transformed/core-1.9.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/abbb02ef7b96a439870d6e441d7bc575/transformed/core-1.9.0/jars/classes.jar"
       resolved="androidx.core:core:1.9.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/15a55b0b512b857256e2c5c5d4e7e10e/transformed/core-1.9.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/abbb02ef7b96a439870d6e441d7bc575/transformed/core-1.9.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -433,9 +459,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.cursoradapter:cursoradapter:1.0.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/f5a2ffc38b7f5eb1d503b0054bf241ae/transformed/cursoradapter-1.0.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/a86ced520f93e2fb77aa895b2a885540/transformed/cursoradapter-1.0.0/jars/classes.jar"
       resolved="androidx.cursoradapter:cursoradapter:1.0.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/f5a2ffc38b7f5eb1d503b0054bf241ae/transformed/cursoradapter-1.0.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/a86ced520f93e2fb77aa895b2a885540/transformed/cursoradapter-1.0.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -446,9 +472,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.interpolator:interpolator:1.0.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/8aef6814ddc09d344a8bb2028afc8565/transformed/interpolator-1.0.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/2a2bf6be3d8652f54e08a10603afa2c3/transformed/interpolator-1.0.0/jars/classes.jar"
       resolved="androidx.interpolator:interpolator:1.0.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/8aef6814ddc09d344a8bb2028afc8565/transformed/interpolator-1.0.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/2a2bf6be3d8652f54e08a10603afa2c3/transformed/interpolator-1.0.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -459,9 +485,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.lifecycle:lifecycle-runtime:2.5.1@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/90c90024f5541399cccd8b3a9d65e5c4/transformed/lifecycle-runtime-2.5.1/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/39ac59adfd1b2b9aade424f280f7ef68/transformed/lifecycle-runtime-2.5.1/jars/classes.jar"
       resolved="androidx.lifecycle:lifecycle-runtime:2.5.1"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/90c90024f5541399cccd8b3a9d65e5c4/transformed/lifecycle-runtime-2.5.1"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/39ac59adfd1b2b9aade424f280f7ef68/transformed/lifecycle-runtime-2.5.1"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -472,9 +498,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.versionedparcelable:versionedparcelable:1.1.1@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/bb73d63c27fb0f3918eff547d23309ef/transformed/versionedparcelable-1.1.1/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/55bf540592321d6a8b1dae3de6482c51/transformed/versionedparcelable-1.1.1/jars/classes.jar"
       resolved="androidx.versionedparcelable:versionedparcelable:1.1.1"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/bb73d63c27fb0f3918eff547d23309ef/transformed/versionedparcelable-1.1.1"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/55bf540592321d6a8b1dae3de6482c51/transformed/versionedparcelable-1.1.1"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -488,40 +514,14 @@
       jars="/Users/dreamworld/.gradle/caches/modules-2/files-2.1/androidx.collection/collection/1.1.0/1f27220b47669781457de0d600849a5de0e89909/collection-1.1.0.jar"
       resolved="androidx.collection:collection:1.1.0"/>
   <library
-      name="androidx.lifecycle:lifecycle-livedata:2.0.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/1e47258a35f21539e7e86419d4f4caee/transformed/lifecycle-livedata-2.0.0/jars/classes.jar"
-      resolved="androidx.lifecycle:lifecycle-livedata:2.0.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/1e47258a35f21539e7e86419d4f4caee/transformed/lifecycle-livedata-2.0.0"
-      manifest="AndroidManifest.xml"
-      resFolder="res"
-      assetsFolder="assets"
-      lintJar="lint.jar"
-      publicResources="public.txt"
-      symbolFile="R.txt"
-      externalAnnotations="annotations.zip"
-      proguardRules="proguard.txt"/>
-  <library
-      name="androidx.arch.core:core-runtime:2.1.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/118a931d979c229c47126590d2c419e0/transformed/core-runtime-2.1.0/jars/classes.jar"
-      resolved="androidx.arch.core:core-runtime:2.1.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/118a931d979c229c47126590d2c419e0/transformed/core-runtime-2.1.0"
-      manifest="AndroidManifest.xml"
-      resFolder="res"
-      assetsFolder="assets"
-      lintJar="lint.jar"
-      publicResources="public.txt"
-      symbolFile="R.txt"
-      externalAnnotations="annotations.zip"
-      proguardRules="proguard.txt"/>
-  <library
       name="androidx.arch.core:core-common:2.1.0@jar"
       jars="/Users/dreamworld/.gradle/caches/modules-2/files-2.1/androidx.arch.core/core-common/2.1.0/b3152fc64428c9354344bd89848ecddc09b6f07e/core-common-2.1.0.jar"
       resolved="androidx.arch.core:core-common:2.1.0"/>
   <library
       name="androidx.lifecycle:lifecycle-livedata-core:2.5.1@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/ff8dae7e6214edfd1632f6e745fb8804/transformed/lifecycle-livedata-core-2.5.1/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/9534e07de79fc2a3b59e896fac92b939/transformed/lifecycle-livedata-core-2.5.1/jars/classes.jar"
       resolved="androidx.lifecycle:lifecycle-livedata-core:2.5.1"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/ff8dae7e6214edfd1632f6e745fb8804/transformed/lifecycle-livedata-core-2.5.1"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/9534e07de79fc2a3b59e896fac92b939/transformed/lifecycle-livedata-core-2.5.1"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -540,9 +540,9 @@
       resolved="androidx.annotation:annotation-jvm:1.6.0"/>
   <library
       name="androidx.annotation:annotation-experimental:1.3.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/2869922e8b817ec10874b437415eaf27/transformed/jetified-annotation-experimental-1.3.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/6a58c5f926e755766621de46ee94d3a5/transformed/jetified-annotation-experimental-1.3.0/jars/classes.jar"
       resolved="androidx.annotation:annotation-experimental:1.3.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/2869922e8b817ec10874b437415eaf27/transformed/jetified-annotation-experimental-1.3.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/6a58c5f926e755766621de46ee94d3a5/transformed/jetified-annotation-experimental-1.3.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -573,9 +573,9 @@
       resolved="com.mapbox.mapboxsdk:mapbox-sdk-turf:6.11.0"/>
   <library
       name="com.facebook.react:hermes-android:0.74.2:release@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/3c679e0a341ded195c4b5ee978f2e707/transformed/jetified-hermes-android-0.74.2-release/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/d1a0f284d8275863bc3f7536cee6f2ca/transformed/jetified-hermes-android-0.74.2-release/jars/classes.jar"
       resolved="com.facebook.react:hermes-android:0.74.2"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/3c679e0a341ded195c4b5ee978f2e707/transformed/jetified-hermes-android-0.74.2-release"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/d1a0f284d8275863bc3f7536cee6f2ca/transformed/jetified-hermes-android-0.74.2-release"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -586,9 +586,9 @@
       proguardRules="proguard.txt"/>
   <library
       name=":@@:react-native-async-storage_async-storage::release"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/912dca6524fb5f5741ef012b0cb8b6bf/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/912dca6524fb5f5741ef012b0cb8b6bf/transformed/out/jars/libs/R.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/2fcb1f315a3026ac217fcde8a748767e/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/2fcb1f315a3026ac217fcde8a748767e/transformed/out/jars/libs/R.jar"
       resolved="KTM:react-native-async-storage_async-storage:unspecified"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/912dca6524fb5f5741ef012b0cb8b6bf/transformed/out"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/2fcb1f315a3026ac217fcde8a748767e/transformed/out"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -599,9 +599,9 @@
       proguardRules="proguard.txt"/>
   <library
       name=":@@:react-native-camera-roll_camera-roll::release"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/574a9c45e25d0fbaad512816ffd20460/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/574a9c45e25d0fbaad512816ffd20460/transformed/out/jars/libs/R.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/e65f3fd40c72c20b9961d5cd055c313a/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/e65f3fd40c72c20b9961d5cd055c313a/transformed/out/jars/libs/R.jar"
       resolved="KTM:react-native-camera-roll_camera-roll:unspecified"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/574a9c45e25d0fbaad512816ffd20460/transformed/out"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/e65f3fd40c72c20b9961d5cd055c313a/transformed/out"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -612,9 +612,9 @@
       proguardRules="proguard.txt"/>
   <library
       name=":@@:react-native-community_geolocation::release"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/9d4c2e78d7e7147d5c00597301d99e87/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/9d4c2e78d7e7147d5c00597301d99e87/transformed/out/jars/libs/R.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/49b552818f798766a80c2468d7088235/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/49b552818f798766a80c2468d7088235/transformed/out/jars/libs/R.jar"
       resolved="KTM:react-native-community_geolocation:unspecified"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/9d4c2e78d7e7147d5c00597301d99e87/transformed/out"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/49b552818f798766a80c2468d7088235/transformed/out"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -625,9 +625,9 @@
       proguardRules="proguard.txt"/>
   <library
       name=":@@:react-native-date-picker::release"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/a1560087beac4a0e891f5d6421954930/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/a1560087beac4a0e891f5d6421954930/transformed/out/jars/libs/R.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/63d5e25d5edeec92cf24a484e5414d22/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/63d5e25d5edeec92cf24a484e5414d22/transformed/out/jars/libs/R.jar"
       resolved="KTM:react-native-date-picker:unspecified"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/a1560087beac4a0e891f5d6421954930/transformed/out"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/63d5e25d5edeec92cf24a484e5414d22/transformed/out"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -638,9 +638,9 @@
       proguardRules="proguard.txt"/>
   <library
       name=":@@:react-native-document-picker::release"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/d54f34f432341269c47f55b53b038f74/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/d54f34f432341269c47f55b53b038f74/transformed/out/jars/libs/R.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/8346ee593ac4275d4a3323dd36196edd/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/8346ee593ac4275d4a3323dd36196edd/transformed/out/jars/libs/R.jar"
       resolved="KTM:react-native-document-picker:unspecified"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/d54f34f432341269c47f55b53b038f74/transformed/out"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/8346ee593ac4275d4a3323dd36196edd/transformed/out"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -651,9 +651,9 @@
       proguardRules="proguard.txt"/>
   <library
       name=":@@:react-native-file-viewer::release"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/42b74e4216aa968fc2b757be20031c36/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/42b74e4216aa968fc2b757be20031c36/transformed/out/jars/libs/R.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/c45ea69f14fe9257e3b0eb29d3c51586/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/c45ea69f14fe9257e3b0eb29d3c51586/transformed/out/jars/libs/R.jar"
       resolved="KTM:react-native-file-viewer:unspecified"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/42b74e4216aa968fc2b757be20031c36/transformed/out"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/c45ea69f14fe9257e3b0eb29d3c51586/transformed/out"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -664,9 +664,9 @@
       proguardRules="proguard.txt"/>
   <library
       name=":@@:react-native-fs::release"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/7decbce590fa781fc88e823a9dd9ea28/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/7decbce590fa781fc88e823a9dd9ea28/transformed/out/jars/libs/R.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/4cbccc48520c557d10ac72f9141c1e36/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/4cbccc48520c557d10ac72f9141c1e36/transformed/out/jars/libs/R.jar"
       resolved="KTM:react-native-fs:unspecified"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/7decbce590fa781fc88e823a9dd9ea28/transformed/out"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/4cbccc48520c557d10ac72f9141c1e36/transformed/out"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -677,9 +677,9 @@
       proguardRules="proguard.txt"/>
   <library
       name=":@@:react-native-gesture-handler::release"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/dfd60e04628a1f4a7faee6487652d774/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/dfd60e04628a1f4a7faee6487652d774/transformed/out/jars/libs/R.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/b8b54a1231e3f9d8e107901e630aa13a/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/b8b54a1231e3f9d8e107901e630aa13a/transformed/out/jars/libs/R.jar"
       resolved="KTM:react-native-gesture-handler:unspecified"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/dfd60e04628a1f4a7faee6487652d774/transformed/out"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/b8b54a1231e3f9d8e107901e630aa13a/transformed/out"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -690,9 +690,9 @@
       proguardRules="proguard.txt"/>
   <library
       name=":@@:react-native-get-random-values::release"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/aec22c040fc44a95854d675ebf0667a2/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/aec22c040fc44a95854d675ebf0667a2/transformed/out/jars/libs/R.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/0c60ba83677ae38bb443c07daf6f9f4f/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/0c60ba83677ae38bb443c07daf6f9f4f/transformed/out/jars/libs/R.jar"
       resolved="KTM:react-native-get-random-values:unspecified"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/aec22c040fc44a95854d675ebf0667a2/transformed/out"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/0c60ba83677ae38bb443c07daf6f9f4f/transformed/out"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -703,9 +703,9 @@
       proguardRules="proguard.txt"/>
   <library
       name=":@@:react-native-image-picker::release"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/c22e1517171c2c0e0fa0c026783fc6c5/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/c22e1517171c2c0e0fa0c026783fc6c5/transformed/out/jars/libs/R.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/0dc15d875f7e010fffc84afc24ff8bfb/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/0dc15d875f7e010fffc84afc24ff8bfb/transformed/out/jars/libs/R.jar"
       resolved="KTM:react-native-image-picker:unspecified"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/c22e1517171c2c0e0fa0c026783fc6c5/transformed/out"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/0dc15d875f7e010fffc84afc24ff8bfb/transformed/out"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -716,9 +716,9 @@
       proguardRules="proguard.txt"/>
   <library
       name=":@@:react-native-loader-kit::release"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/454bcbfdc2f7dc94e88c08a86f8f4fc4/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/454bcbfdc2f7dc94e88c08a86f8f4fc4/transformed/out/jars/libs/R.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/a2b58999d6b252173cd8a6142e6970f0/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/a2b58999d6b252173cd8a6142e6970f0/transformed/out/jars/libs/R.jar"
       resolved="KTM:react-native-loader-kit:unspecified"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/454bcbfdc2f7dc94e88c08a86f8f4fc4/transformed/out"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/a2b58999d6b252173cd8a6142e6970f0/transformed/out"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -729,9 +729,9 @@
       proguardRules="proguard.txt"/>
   <library
       name=":@@:react-native-permissions::release"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/ae0ff480373a9907442bdc44d5f801e5/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/ae0ff480373a9907442bdc44d5f801e5/transformed/out/jars/libs/R.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/f3e8f12bf999788cf962d65d739bed71/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/f3e8f12bf999788cf962d65d739bed71/transformed/out/jars/libs/R.jar"
       resolved="KTM:react-native-permissions:unspecified"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/ae0ff480373a9907442bdc44d5f801e5/transformed/out"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/f3e8f12bf999788cf962d65d739bed71/transformed/out"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -742,9 +742,9 @@
       proguardRules="proguard.txt"/>
   <library
       name=":@@:react-native-reanimated::release"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/f3b0858bf84342b0fd16a782558e24c7/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/f3b0858bf84342b0fd16a782558e24c7/transformed/out/jars/libs/R.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/cbdda05081c3b75dee980a898dc2ac5d/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/cbdda05081c3b75dee980a898dc2ac5d/transformed/out/jars/libs/R.jar"
       resolved="KTM:react-native-reanimated:unspecified"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/f3b0858bf84342b0fd16a782558e24c7/transformed/out"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/cbdda05081c3b75dee980a898dc2ac5d/transformed/out"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -755,9 +755,9 @@
       proguardRules="proguard.txt"/>
   <library
       name=":@@:react-native-safe-area-context::release"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/c3c6bea76354ecb78b546effb3c982d3/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/c3c6bea76354ecb78b546effb3c982d3/transformed/out/jars/libs/R.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/40939f80fe31188f3016b6739e901717/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/40939f80fe31188f3016b6739e901717/transformed/out/jars/libs/R.jar"
       resolved="KTM:react-native-safe-area-context:unspecified"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/c3c6bea76354ecb78b546effb3c982d3/transformed/out"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/40939f80fe31188f3016b6739e901717/transformed/out"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -768,9 +768,9 @@
       proguardRules="proguard.txt"/>
   <library
       name=":@@:react-native-svg::release"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/c83764f9b6f23122db809bc5028c825a/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/c83764f9b6f23122db809bc5028c825a/transformed/out/jars/libs/R.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/f4444e4f736d30d21e9606d85dbebe44/transformed/out/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/f4444e4f736d30d21e9606d85dbebe44/transformed/out/jars/libs/R.jar"
       resolved="KTM:react-native-svg:unspecified"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/c83764f9b6f23122db809bc5028c825a/transformed/out"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/f4444e4f736d30d21e9606d85dbebe44/transformed/out"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -785,9 +785,9 @@
       resolved="org.jetbrains:annotations:23.0.0"/>
   <library
       name="androidx.tracing:tracing:1.1.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/50a5dc892894b3971b2c2a0a96611408/transformed/jetified-tracing-1.1.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/1e0c6fd3112830d0538b2e702810cf08/transformed/jetified-tracing-1.1.0/jars/classes.jar"
       resolved="androidx.tracing:tracing:1.1.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/50a5dc892894b3971b2c2a0a96611408/transformed/jetified-tracing-1.1.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/1e0c6fd3112830d0538b2e702810cf08/transformed/jetified-tracing-1.1.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -798,9 +798,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.autofill:autofill:1.1.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/5e35da837db38a7b26b5bd9c60590157/transformed/jetified-autofill-1.1.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/fef5cd826a445bbf056900896313feac/transformed/jetified-autofill-1.1.0/jars/classes.jar"
       resolved="androidx.autofill:autofill:1.1.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/5e35da837db38a7b26b5bd9c60590157/transformed/jetified-autofill-1.1.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/fef5cd826a445bbf056900896313feac/transformed/jetified-autofill-1.1.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -811,9 +811,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.facebook.fbjni:fbjni:0.6.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/d321338f3583a31c694594418513b879/transformed/jetified-fbjni-0.6.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/7b874ddbdaf76eda85d5596d4a02f8f5/transformed/jetified-fbjni-0.6.0/jars/classes.jar"
       resolved="com.facebook.fbjni:fbjni:0.6.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/d321338f3583a31c694594418513b879/transformed/jetified-fbjni-0.6.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/7b874ddbdaf76eda85d5596d4a02f8f5/transformed/jetified-fbjni-0.6.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -824,9 +824,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.facebook.soloader:soloader:0.10.5@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/a501bf8407351de6c4593d71924fdd07/transformed/jetified-soloader-0.10.5/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/4c11539a542478b1f878de75664fb143/transformed/jetified-soloader-0.10.5/jars/classes.jar"
       resolved="com.facebook.soloader:soloader:0.10.5"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/a501bf8407351de6c4593d71924fdd07/transformed/jetified-soloader-0.10.5"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/4c11539a542478b1f878de75664fb143/transformed/jetified-soloader-0.10.5"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -845,9 +845,9 @@
       resolved="com.facebook.soloader:annotation:0.10.5"/>
   <library
       name="com.facebook.fresco:drawee:3.1.3@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/b21f43408ea3a57ec8c28c1e7aec318c/transformed/jetified-drawee-3.1.3/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/2429136288f4e55acb9acf3839a8e2c1/transformed/jetified-drawee-3.1.3/jars/classes.jar"
       resolved="com.facebook.fresco:drawee:3.1.3"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/b21f43408ea3a57ec8c28c1e7aec318c/transformed/jetified-drawee-3.1.3"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/2429136288f4e55acb9acf3839a8e2c1/transformed/jetified-drawee-3.1.3"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -870,9 +870,9 @@
       resolved="org.jetbrains.kotlin:kotlin-annotations-jvm:1.3.72"/>
   <library
       name="com.facebook.fresco:imagepipeline-native:3.1.3@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/46af1a5c06488858668c76eceba46c7c/transformed/jetified-imagepipeline-native-3.1.3/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/09b170f1d7dcaf33e2e0ed3071151991/transformed/jetified-imagepipeline-native-3.1.3/jars/classes.jar"
       resolved="com.facebook.fresco:imagepipeline-native:3.1.3"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/46af1a5c06488858668c76eceba46c7c/transformed/jetified-imagepipeline-native-3.1.3"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/09b170f1d7dcaf33e2e0ed3071151991/transformed/jetified-imagepipeline-native-3.1.3"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -883,9 +883,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.facebook.fresco:memory-type-ashmem:3.1.3@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/4154fb22af7d16570e00b809e424d82a/transformed/jetified-memory-type-ashmem-3.1.3/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/0338e3317742d8659f599804df120941/transformed/jetified-memory-type-ashmem-3.1.3/jars/classes.jar"
       resolved="com.facebook.fresco:memory-type-ashmem:3.1.3"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/4154fb22af7d16570e00b809e424d82a/transformed/jetified-memory-type-ashmem-3.1.3"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/0338e3317742d8659f599804df120941/transformed/jetified-memory-type-ashmem-3.1.3"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -896,9 +896,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.facebook.fresco:memory-type-native:3.1.3@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/f4316aeacc1db9aa0d78d4978fac374b/transformed/jetified-memory-type-native-3.1.3/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/09a44475c62d2b755c3ee6a24fd0b8c2/transformed/jetified-memory-type-native-3.1.3/jars/classes.jar"
       resolved="com.facebook.fresco:memory-type-native:3.1.3"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/f4316aeacc1db9aa0d78d4978fac374b/transformed/jetified-memory-type-native-3.1.3"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/09a44475c62d2b755c3ee6a24fd0b8c2/transformed/jetified-memory-type-native-3.1.3"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -909,9 +909,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.facebook.fresco:memory-type-java:3.1.3@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/b10283605965110b40fb8a59143cdb2a/transformed/jetified-memory-type-java-3.1.3/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/ec81e3297a71b38269fd1bc26f69e6a5/transformed/jetified-memory-type-java-3.1.3/jars/classes.jar"
       resolved="com.facebook.fresco:memory-type-java:3.1.3"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/b10283605965110b40fb8a59143cdb2a/transformed/jetified-memory-type-java-3.1.3"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/ec81e3297a71b38269fd1bc26f69e6a5/transformed/jetified-memory-type-java-3.1.3"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -922,9 +922,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.facebook.fresco:nativeimagefilters:3.1.3@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/90063a60bf2f7ed2d60c7456cd92d1ca/transformed/jetified-nativeimagefilters-3.1.3/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/82d0441facd430677e07747b721a0bdd/transformed/jetified-nativeimagefilters-3.1.3/jars/classes.jar"
       resolved="com.facebook.fresco:nativeimagefilters:3.1.3"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/90063a60bf2f7ed2d60c7456cd92d1ca/transformed/jetified-nativeimagefilters-3.1.3"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/82d0441facd430677e07747b721a0bdd/transformed/jetified-nativeimagefilters-3.1.3"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -935,9 +935,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.facebook.fresco:nativeimagetranscoder:3.1.3@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/0716ac2e4ce5edb6a0e65c01c7923826/transformed/jetified-nativeimagetranscoder-3.1.3/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/d980bd0d9bf4a7d1735a1de8bb0b8f75/transformed/jetified-nativeimagetranscoder-3.1.3/jars/classes.jar"
       resolved="com.facebook.fresco:nativeimagetranscoder:3.1.3"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/0716ac2e4ce5edb6a0e65c01c7923826/transformed/jetified-nativeimagetranscoder-3.1.3"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/d980bd0d9bf4a7d1735a1de8bb0b8f75/transformed/jetified-nativeimagetranscoder-3.1.3"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -956,9 +956,9 @@
       resolved="javax.inject:javax.inject:1"/>
   <library
       name="com.mapbox.common:okhttp:23.10.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/50e39ca50edff3a158c0fae4188e230d/transformed/jetified-okhttp-23.10.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/ea9ef2cc3cbdcdef70cf239795c1b476/transformed/jetified-okhttp-23.10.0/jars/classes.jar"
       resolved="com.mapbox.common:okhttp:23.10.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/50e39ca50edff3a158c0fae4188e230d/transformed/jetified-okhttp-23.10.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/ea9ef2cc3cbdcdef70cf239795c1b476/transformed/jetified-okhttp-23.10.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -969,9 +969,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.mapbox.common:common:23.10.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/ba3dfd9488c56fccefe8de0e02ebdcca/transformed/jetified-common-23.10.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/8f48f1b6a3116916746f7bfd27c8cebd/transformed/jetified-common-23.10.0/jars/classes.jar"
       resolved="com.mapbox.common:common:23.10.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/ba3dfd9488c56fccefe8de0e02ebdcca/transformed/jetified-common-23.10.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/8f48f1b6a3116916746f7bfd27c8cebd/transformed/jetified-common-23.10.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -982,9 +982,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.mapbox.base:common:0.8.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/8790cbb340a64d04283eb749c5840683/transformed/jetified-common-0.8.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/3b6ef41d6db840db237117752105d86b/transformed/jetified-common-0.8.0/jars/classes.jar"
       resolved="com.mapbox.base:common:0.8.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/8790cbb340a64d04283eb749c5840683/transformed/jetified-common-0.8.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/3b6ef41d6db840db237117752105d86b/transformed/jetified-common-0.8.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1003,9 +1003,9 @@
       resolved="com.google.code.gson:gson:2.8.9"/>
   <library
       name="com.mapbox.plugin:maps-annotation:10.18.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/c7b3bbb43ac3418823e4eec91fafc269/transformed/jetified-maps-annotation-10.18.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/9d932e6a4d21d42275111c71df5d4c19/transformed/jetified-maps-annotation-10.18.0/jars/classes.jar"
       resolved="com.mapbox.plugin:maps-annotation:10.18.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/c7b3bbb43ac3418823e4eec91fafc269/transformed/jetified-maps-annotation-10.18.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/9d932e6a4d21d42275111c71df5d4c19/transformed/jetified-maps-annotation-10.18.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1016,9 +1016,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.mapbox.extension:maps-style:10.18.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/08aa4187e88fcacc5c45041cec1e5faf/transformed/jetified-maps-style-10.18.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/98819f648f5f6f321f4249f6c79d1d6d/transformed/jetified-maps-style-10.18.0/jars/classes.jar"
       resolved="com.mapbox.extension:maps-style:10.18.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/08aa4187e88fcacc5c45041cec1e5faf/transformed/jetified-maps-style-10.18.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/98819f648f5f6f321f4249f6c79d1d6d/transformed/jetified-maps-style-10.18.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1029,9 +1029,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.mapbox.plugin:maps-logo:10.18.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/4d1ae15c3d54e049cab0853bc666f271/transformed/jetified-maps-logo-10.18.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/2a8eeb89d53d3d9fd1d9ca4fbf044e8c/transformed/jetified-maps-logo-10.18.0/jars/classes.jar"
       resolved="com.mapbox.plugin:maps-logo:10.18.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/4d1ae15c3d54e049cab0853bc666f271/transformed/jetified-maps-logo-10.18.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/2a8eeb89d53d3d9fd1d9ca4fbf044e8c/transformed/jetified-maps-logo-10.18.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1042,9 +1042,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.mapbox.plugin:maps-compass:10.18.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/8f5eb8cb66f60e52a4bbe26505462f62/transformed/jetified-maps-compass-10.18.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/7dd974c5cd1b785ead224e18cecd42ac/transformed/jetified-maps-compass-10.18.0/jars/classes.jar"
       resolved="com.mapbox.plugin:maps-compass:10.18.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/8f5eb8cb66f60e52a4bbe26505462f62/transformed/jetified-maps-compass-10.18.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/7dd974c5cd1b785ead224e18cecd42ac/transformed/jetified-maps-compass-10.18.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1055,9 +1055,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.mapbox.plugin:maps-attribution:10.18.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/3d28755005cd3a641be1f0ad8641c358/transformed/jetified-maps-attribution-10.18.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/e7524a37a72a75e8139d0eb445f6e8e1/transformed/jetified-maps-attribution-10.18.0/jars/classes.jar"
       resolved="com.mapbox.plugin:maps-attribution:10.18.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/3d28755005cd3a641be1f0ad8641c358/transformed/jetified-maps-attribution-10.18.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/e7524a37a72a75e8139d0eb445f6e8e1/transformed/jetified-maps-attribution-10.18.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1068,9 +1068,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.mapbox.plugin:maps-locationcomponent:10.18.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/5bafc3b830911bfda45733c4cb86cdff/transformed/jetified-maps-locationcomponent-10.18.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/19293d4abc1a2bf183f66d982e8ab88d/transformed/jetified-maps-locationcomponent-10.18.0/jars/classes.jar"
       resolved="com.mapbox.plugin:maps-locationcomponent:10.18.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/5bafc3b830911bfda45733c4cb86cdff/transformed/jetified-maps-locationcomponent-10.18.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/19293d4abc1a2bf183f66d982e8ab88d/transformed/jetified-maps-locationcomponent-10.18.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1081,9 +1081,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.mapbox.plugin:maps-animation:10.18.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/3cde5d2dec1d02ed5728534b771798b4/transformed/jetified-maps-animation-10.18.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/4942da24805d4bc683610ec2d552ef76/transformed/jetified-maps-animation-10.18.0/jars/classes.jar"
       resolved="com.mapbox.plugin:maps-animation:10.18.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/3cde5d2dec1d02ed5728534b771798b4/transformed/jetified-maps-animation-10.18.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/4942da24805d4bc683610ec2d552ef76/transformed/jetified-maps-animation-10.18.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1094,9 +1094,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.mapbox.plugin:maps-scalebar:10.18.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/1a5ae9b21f25c69aa6385d4aec2367a8/transformed/jetified-maps-scalebar-10.18.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/c324f967e6e4f181cc3ae237555a4f9b/transformed/jetified-maps-scalebar-10.18.0/jars/classes.jar"
       resolved="com.mapbox.plugin:maps-scalebar:10.18.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/1a5ae9b21f25c69aa6385d4aec2367a8/transformed/jetified-maps-scalebar-10.18.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/c324f967e6e4f181cc3ae237555a4f9b/transformed/jetified-maps-scalebar-10.18.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1107,9 +1107,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.mapbox.plugin:maps-overlay:10.18.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/6f716c5b57e4845c1e731c569519085d/transformed/jetified-maps-overlay-10.18.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/c6d544d1fbd3d0207532310db7c8c1a9/transformed/jetified-maps-overlay-10.18.0/jars/classes.jar"
       resolved="com.mapbox.plugin:maps-overlay:10.18.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/6f716c5b57e4845c1e731c569519085d/transformed/jetified-maps-overlay-10.18.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/c6d544d1fbd3d0207532310db7c8c1a9/transformed/jetified-maps-overlay-10.18.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1120,9 +1120,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.mapbox.extension:maps-localization:10.18.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/b764105b64519c5ba4d09bef8430e3ba/transformed/jetified-maps-localization-10.18.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/6f5b77274bc0317c584de987b7bb315e/transformed/jetified-maps-localization-10.18.0/jars/classes.jar"
       resolved="com.mapbox.extension:maps-localization:10.18.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/b764105b64519c5ba4d09bef8430e3ba/transformed/jetified-maps-localization-10.18.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/6f5b77274bc0317c584de987b7bb315e/transformed/jetified-maps-localization-10.18.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1133,9 +1133,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.mapbox.plugin:maps-lifecycle:10.18.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/349aef5f5f0beaa39ecfa164a5920721/transformed/jetified-maps-lifecycle-10.18.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/bd0ca647d2d6a2e20a1f78901592408a/transformed/jetified-maps-lifecycle-10.18.0/jars/classes.jar"
       resolved="com.mapbox.plugin:maps-lifecycle:10.18.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/349aef5f5f0beaa39ecfa164a5920721/transformed/jetified-maps-lifecycle-10.18.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/bd0ca647d2d6a2e20a1f78901592408a/transformed/jetified-maps-lifecycle-10.18.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1146,9 +1146,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.mapbox.plugin:maps-viewport:10.18.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/fc63f10bfafa064b5593e20e2847b0bf/transformed/jetified-maps-viewport-10.18.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/326aa6f7549368b6db2515608911cdd6/transformed/jetified-maps-viewport-10.18.0/jars/classes.jar"
       resolved="com.mapbox.plugin:maps-viewport:10.18.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/fc63f10bfafa064b5593e20e2847b0bf/transformed/jetified-maps-viewport-10.18.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/326aa6f7549368b6db2515608911cdd6/transformed/jetified-maps-viewport-10.18.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1159,9 +1159,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="io.github.maitrungduc1410:AVLoadingIndicatorView:2.1.4@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/e08cdf4558aa5683ccfb558295c2826c/transformed/jetified-AVLoadingIndicatorView-2.1.4/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/8eb46e1029aa7701b9d7c6da0b6504d4/transformed/jetified-AVLoadingIndicatorView-2.1.4/jars/classes.jar"
       resolved="io.github.maitrungduc1410:AVLoadingIndicatorView:2.1.4"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/e08cdf4558aa5683ccfb558295c2826c/transformed/jetified-AVLoadingIndicatorView-2.1.4"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/8eb46e1029aa7701b9d7c6da0b6504d4/transformed/jetified-AVLoadingIndicatorView-2.1.4"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1172,9 +1172,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.google.android.material:material:1.9.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/51e26a260cf9e4582fddbb267fd2f72a/transformed/material-1.9.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/80f55c4d6c559e35e7b542a27e3dcabf/transformed/material-1.9.0/jars/classes.jar"
       resolved="com.google.android.material:material:1.9.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/51e26a260cf9e4582fddbb267fd2f72a/transformed/material-1.9.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/80f55c4d6c559e35e7b542a27e3dcabf/transformed/material-1.9.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1185,9 +1185,78 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.constraintlayout:constraintlayout:2.0.1@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/bab2c5c3ab896710d759bce30c83101b/transformed/constraintlayout-2.0.1/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/f050233b8a2cfd611ce1dbb11e3c0cda/transformed/constraintlayout-2.0.1/jars/classes.jar"
       resolved="androidx.constraintlayout:constraintlayout:2.0.1"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/bab2c5c3ab896710d759bce30c83101b/transformed/constraintlayout-2.0.1"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/f050233b8a2cfd611ce1dbb11e3c0cda/transformed/constraintlayout-2.0.1"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.firebase:firebase-messaging:24.0.1@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/f42e85360ab42719fc6e2a0f00689a8e/transformed/jetified-firebase-messaging-24.0.1/jars/classes.jar"
+      resolved="com.google.firebase:firebase-messaging:24.0.1"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/f42e85360ab42719fc6e2a0f00689a8e/transformed/jetified-firebase-messaging-24.0.1"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.firebase:firebase-installations:18.0.0@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/733e6dd6d4eae1effe1e09f270ec99d8/transformed/jetified-firebase-installations-18.0.0/jars/classes.jar"
+      resolved="com.google.firebase:firebase-installations:18.0.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/733e6dd6d4eae1effe1e09f270ec99d8/transformed/jetified-firebase-installations-18.0.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.firebase:firebase-common-ktx:21.0.0@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/180101c2b77cc33c078335b76a4a6395/transformed/jetified-firebase-common-ktx-21.0.0/jars/classes.jar"
+      resolved="com.google.firebase:firebase-common-ktx:21.0.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/180101c2b77cc33c078335b76a4a6395/transformed/jetified-firebase-common-ktx-21.0.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.firebase:firebase-common:21.0.0@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/4f6c9776fa8c348913ed86dc31fac6f6/transformed/jetified-firebase-common-21.0.0/jars/classes.jar"
+      resolved="com.google.firebase:firebase-common:21.0.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/4f6c9776fa8c348913ed86dc31fac6f6/transformed/jetified-firebase-common-21.0.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.8.0@jar"
+      jars="/Users/dreamworld/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlinx/kotlinx-coroutines-play-services/1.8.0/ebdce55873a91b132fd11bf9c8315a8d7f10de75/kotlinx-coroutines-play-services-1.8.0.jar"
+      resolved="org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.8.0"/>
+  <library
+      name="com.google.android.gms:play-services-auth:21.2.0@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/e49b1a96c6278cb51112eec56798d9bf/transformed/jetified-play-services-auth-21.2.0/jars/classes.jar"
+      resolved="com.google.android.gms:play-services-auth:21.2.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/e49b1a96c6278cb51112eec56798d9bf/transformed/jetified-play-services-auth-21.2.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1198,9 +1267,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.viewpager2:viewpager2:1.0.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/d37e0c7a429b4c7e9cbac0785694fddb/transformed/jetified-viewpager2-1.0.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/29bc7a1f6a28cc1346a6278fa9a9a4c0/transformed/jetified-viewpager2-1.0.0/jars/classes.jar"
       resolved="androidx.viewpager2:viewpager2:1.0.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/d37e0c7a429b4c7e9cbac0785694fddb/transformed/jetified-viewpager2-1.0.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/29bc7a1f6a28cc1346a6278fa9a9a4c0/transformed/jetified-viewpager2-1.0.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1211,9 +1280,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.google.android.gms:play-services-location:21.0.1@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/26a59c2e1de2073c67f43ee5037ba912/transformed/jetified-play-services-location-21.0.1/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/7c13a0ebe205a88b4e09f9dcf3c96d14/transformed/jetified-play-services-location-21.0.1/jars/classes.jar"
       resolved="com.google.android.gms:play-services-location:21.0.1"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/26a59c2e1de2073c67f43ee5037ba912/transformed/jetified-play-services-location-21.0.1"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/7c13a0ebe205a88b4e09f9dcf3c96d14/transformed/jetified-play-services-location-21.0.1"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1223,10 +1292,10 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
-      name="com.google.android.gms:play-services-base:18.1.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/7ad13f17ac8553c715ee80bbbbc3bea4/transformed/jetified-play-services-base-18.1.0/jars/classes.jar"
-      resolved="com.google.android.gms:play-services-base:18.1.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/7ad13f17ac8553c715ee80bbbbc3bea4/transformed/jetified-play-services-base-18.1.0"
+      name="com.google.android.gms:play-services-auth-api-phone:18.0.2@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/a723d5069ce130135907d6b7599a6f1c/transformed/jetified-play-services-auth-api-phone-18.0.2/jars/classes.jar"
+      resolved="com.google.android.gms:play-services-auth-api-phone:18.0.2"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/a723d5069ce130135907d6b7599a6f1c/transformed/jetified-play-services-auth-api-phone-18.0.2"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1236,10 +1305,10 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
-      name="com.google.android.gms:play-services-tasks:18.0.2@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/22757c2251628ac93418362e6e204073/transformed/jetified-play-services-tasks-18.0.2/jars/classes.jar"
-      resolved="com.google.android.gms:play-services-tasks:18.0.2"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/22757c2251628ac93418362e6e204073/transformed/jetified-play-services-tasks-18.0.2"
+      name="com.google.android.gms:play-services-auth-base:18.0.10@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/64a71717f611f57935f98ccf03cf4162/transformed/jetified-play-services-auth-base-18.0.10/jars/classes.jar"
+      resolved="com.google.android.gms:play-services-auth-base:18.0.10"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/64a71717f611f57935f98ccf03cf4162/transformed/jetified-play-services-auth-base-18.0.10"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1249,10 +1318,114 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
-      name="com.google.android.gms:play-services-basement:18.1.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/00150cd70720bdb693c4f4108748c0eb/transformed/jetified-play-services-basement-18.1.0/jars/classes.jar"
-      resolved="com.google.android.gms:play-services-basement:18.1.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/00150cd70720bdb693c4f4108748c0eb/transformed/jetified-play-services-basement-18.1.0"
+      name="com.google.android.gms:play-services-fido:20.0.1@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/82aa6793c384da7ee5ac884c0fa939a1/transformed/jetified-play-services-fido-20.0.1/jars/classes.jar"
+      resolved="com.google.android.gms:play-services-fido:20.0.1"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/82aa6793c384da7ee5ac884c0fa939a1/transformed/jetified-play-services-fido-20.0.1"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.android.gms:play-services-base:18.3.0@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/807896deb10ec5a2f4d5a3a623a5ff93/transformed/jetified-play-services-base-18.3.0/jars/classes.jar"
+      resolved="com.google.android.gms:play-services-base:18.3.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/807896deb10ec5a2f4d5a3a623a5ff93/transformed/jetified-play-services-base-18.3.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.firebase:firebase-iid-interop:17.1.0@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/688b151e9a2849f4364c6a3b00f94ad1/transformed/jetified-firebase-iid-interop-17.1.0/jars/classes.jar"
+      resolved="com.google.firebase:firebase-iid-interop:17.1.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/688b151e9a2849f4364c6a3b00f94ad1/transformed/jetified-firebase-iid-interop-17.1.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.android.gms:play-services-cloud-messaging:17.2.0@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/885abfac2667d0f2ec58050bf9374c18/transformed/jetified-play-services-cloud-messaging-17.2.0/jars/classes.jar"
+      resolved="com.google.android.gms:play-services-cloud-messaging:17.2.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/885abfac2667d0f2ec58050bf9374c18/transformed/jetified-play-services-cloud-messaging-17.2.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.firebase:firebase-installations-interop:17.1.1@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/67c38a62926bab927da99000ed754913/transformed/jetified-firebase-installations-interop-17.1.1/jars/classes.jar"
+      resolved="com.google.firebase:firebase-installations-interop:17.1.1"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/67c38a62926bab927da99000ed754913/transformed/jetified-firebase-installations-interop-17.1.1"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.android.gms:play-services-tasks:18.1.0@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/204caa78a1a94aaa361e8c854a8bba95/transformed/jetified-play-services-tasks-18.1.0/jars/classes.jar"
+      resolved="com.google.android.gms:play-services-tasks:18.1.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/204caa78a1a94aaa361e8c854a8bba95/transformed/jetified-play-services-tasks-18.1.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.firebase:firebase-measurement-connector:19.0.0@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/54d9d1a661bda5ad28613aa333a600a7/transformed/jetified-firebase-measurement-connector-19.0.0/jars/classes.jar"
+      resolved="com.google.firebase:firebase-measurement-connector:19.0.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/54d9d1a661bda5ad28613aa333a600a7/transformed/jetified-firebase-measurement-connector-19.0.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.android.gms:play-services-stats:17.0.2@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/b1800ba7211e82856848e8bf7b802499/transformed/jetified-play-services-stats-17.0.2/jars/classes.jar"
+      resolved="com.google.android.gms:play-services-stats:17.0.2"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/b1800ba7211e82856848e8bf7b802499/transformed/jetified-play-services-stats-17.0.2"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.android.gms:play-services-basement:18.3.0@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/f5612cc2b157f20bc4c4b9c4138e6270/transformed/jetified-play-services-basement-18.3.0/jars/classes.jar"
+      resolved="com.google.android.gms:play-services-basement:18.3.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/f5612cc2b157f20bc4c4b9c4138e6270/transformed/jetified-play-services-basement-18.3.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1263,9 +1436,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.dynamicanimation:dynamicanimation:1.0.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/3fa469574ead57fa2d6b11d8da1d1f3a/transformed/dynamicanimation-1.0.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/1b45cf2798c0cb03e8ae8709494dc227/transformed/dynamicanimation-1.0.0/jars/classes.jar"
       resolved="androidx.dynamicanimation:dynamicanimation:1.0.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/3fa469574ead57fa2d6b11d8da1d1f3a/transformed/dynamicanimation-1.0.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/1b45cf2798c0cb03e8ae8709494dc227/transformed/dynamicanimation-1.0.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1276,35 +1449,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.legacy:legacy-support-core-utils:1.0.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/cbbb21d5434f34e38b9100383ad2cf75/transformed/legacy-support-core-utils-1.0.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/3d32ef78c0f598cbd61ce8128d3bd2be/transformed/legacy-support-core-utils-1.0.0/jars/classes.jar"
       resolved="androidx.legacy:legacy-support-core-utils:1.0.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/cbbb21d5434f34e38b9100383ad2cf75/transformed/legacy-support-core-utils-1.0.0"
-      manifest="AndroidManifest.xml"
-      resFolder="res"
-      assetsFolder="assets"
-      lintJar="lint.jar"
-      publicResources="public.txt"
-      symbolFile="R.txt"
-      externalAnnotations="annotations.zip"
-      proguardRules="proguard.txt"/>
-  <library
-      name="com.facebook.fresco:soloader:3.1.3@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/b27f702c19689817ae04a6361d6d4964/transformed/jetified-soloader-3.1.3/jars/classes.jar"
-      resolved="com.facebook.fresco:soloader:3.1.3"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/b27f702c19689817ae04a6361d6d4964/transformed/jetified-soloader-3.1.3"
-      manifest="AndroidManifest.xml"
-      resFolder="res"
-      assetsFolder="assets"
-      lintJar="lint.jar"
-      publicResources="public.txt"
-      symbolFile="R.txt"
-      externalAnnotations="annotations.zip"
-      proguardRules="proguard.txt"/>
-  <library
-      name="com.mapbox.module:maps-telemetry:10.18.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/3533026ddd2053e8f731d11c96b03696/transformed/jetified-maps-telemetry-10.18.0/jars/classes.jar"
-      resolved="com.mapbox.module:maps-telemetry:10.18.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/3533026ddd2053e8f731d11c96b03696/transformed/jetified-maps-telemetry-10.18.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/3d32ef78c0f598cbd61ce8128d3bd2be/transformed/legacy-support-core-utils-1.0.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1315,9 +1462,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.emoji2:emoji2-views-helper:1.2.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/7d7dd2cdb74d54947843433acb91282a/transformed/jetified-emoji2-views-helper-1.2.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/e76236366b17d3816ec8bdd66a491f65/transformed/jetified-emoji2-views-helper-1.2.0/jars/classes.jar"
       resolved="androidx.emoji2:emoji2-views-helper:1.2.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/7d7dd2cdb74d54947843433acb91282a/transformed/jetified-emoji2-views-helper-1.2.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/e76236366b17d3816ec8bdd66a491f65/transformed/jetified-emoji2-views-helper-1.2.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1328,9 +1475,22 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.emoji2:emoji2:1.2.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/9a17036a711f2b06b16694b7040b3d7d/transformed/jetified-emoji2-1.2.0/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/9a17036a711f2b06b16694b7040b3d7d/transformed/jetified-emoji2-1.2.0/jars/libs/repackaged.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/1483ccf593764b01d529ebcd85a5d515/transformed/jetified-emoji2-1.2.0/jars/classes.jar:/Users/dreamworld/.gradle/caches/transforms-4/1483ccf593764b01d529ebcd85a5d515/transformed/jetified-emoji2-1.2.0/jars/libs/repackaged.jar"
       resolved="androidx.emoji2:emoji2:1.2.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/9a17036a711f2b06b16694b7040b3d7d/transformed/jetified-emoji2-1.2.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/1483ccf593764b01d529ebcd85a5d515/transformed/jetified-emoji2-1.2.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.mapbox.module:maps-telemetry:10.18.0@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/d3814e0434a44835979c4a5a06922ff0/transformed/jetified-maps-telemetry-10.18.0/jars/classes.jar"
+      resolved="com.mapbox.module:maps-telemetry:10.18.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/d3814e0434a44835979c4a5a06922ff0/transformed/jetified-maps-telemetry-10.18.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1341,9 +1501,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.lifecycle:lifecycle-process:2.4.1@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/e791f13b9b476e991923e5cea0bc786f/transformed/jetified-lifecycle-process-2.4.1/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/cc18c6c79a180858f906af60b6abfbf8/transformed/jetified-lifecycle-process-2.4.1/jars/classes.jar"
       resolved="androidx.lifecycle:lifecycle-process:2.4.1"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/e791f13b9b476e991923e5cea0bc786f/transformed/jetified-lifecycle-process-2.4.1"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/cc18c6c79a180858f906af60b6abfbf8/transformed/jetified-lifecycle-process-2.4.1"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1354,9 +1514,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.startup:startup-runtime:1.1.1@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/b7cb7785f5325d096b6cad4bdaad1dcf/transformed/jetified-startup-runtime-1.1.1/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/25ae5f900591e8e2d7f55e9b02220003/transformed/jetified-startup-runtime-1.1.1/jars/classes.jar"
       resolved="androidx.startup:startup-runtime:1.1.1"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/b7cb7785f5325d096b6cad4bdaad1dcf/transformed/jetified-startup-runtime-1.1.1"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/25ae5f900591e8e2d7f55e9b02220003/transformed/jetified-startup-runtime-1.1.1"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1367,9 +1527,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.mapbox.common:logger:0.8.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/1de9d0f7b685219e56c31c550c723ea8/transformed/jetified-logger-0.8.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/6528348a70f73150e4d7d8a46330738e/transformed/jetified-logger-0.8.0/jars/classes.jar"
       resolved="com.mapbox.common:logger:0.8.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/1de9d0f7b685219e56c31c550c723ea8/transformed/jetified-logger-0.8.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/6528348a70f73150e4d7d8a46330738e/transformed/jetified-logger-0.8.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1380,9 +1540,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="com.mapbox.common:loader:0.8.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/4d5e6a6c9269b0b1e361a94b5c145880/transformed/jetified-loader-0.8.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/352eed491716edd3dcd399ea4625d54c/transformed/jetified-loader-0.8.0/jars/classes.jar"
       resolved="com.mapbox.common:loader:0.8.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/4d5e6a6c9269b0b1e361a94b5c145880/transformed/jetified-loader-0.8.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/352eed491716edd3dcd399ea4625d54c/transformed/jetified-loader-0.8.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1397,9 +1557,9 @@
       resolved="com.mapbox.base:annotations:0.8.0"/>
   <library
       name="androidx.asynclayoutinflater:asynclayoutinflater:1.0.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/69c2ba7370aedebd2d3044babad18264/transformed/asynclayoutinflater-1.0.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/7f197d2dc950893c3ae521799d5adec2/transformed/asynclayoutinflater-1.0.0/jars/classes.jar"
       resolved="androidx.asynclayoutinflater:asynclayoutinflater:1.0.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/69c2ba7370aedebd2d3044babad18264/transformed/asynclayoutinflater-1.0.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/7f197d2dc950893c3ae521799d5adec2/transformed/asynclayoutinflater-1.0.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1410,9 +1570,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.exifinterface:exifinterface:1.3.3@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/7f91b4588c8221fe8042e0baaa5a6fb3/transformed/exifinterface-1.3.3/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/4b4e9e675d2d8b475c8c73fe8aab4250/transformed/exifinterface-1.3.3/jars/classes.jar"
       resolved="androidx.exifinterface:exifinterface:1.3.3"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/7f91b4588c8221fe8042e0baaa5a6fb3/transformed/exifinterface-1.3.3"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/4b4e9e675d2d8b475c8c73fe8aab4250/transformed/exifinterface-1.3.3"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1423,9 +1583,22 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.coordinatorlayout:coordinatorlayout:1.2.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/c824cb7407a06aac162df7f7f2c29229/transformed/coordinatorlayout-1.2.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/98b1932a1e7805ad6341f173149852cf/transformed/coordinatorlayout-1.2.0/jars/classes.jar"
       resolved="androidx.coordinatorlayout:coordinatorlayout:1.2.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/c824cb7407a06aac162df7f7f2c29229/transformed/coordinatorlayout-1.2.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/98b1932a1e7805ad6341f173149852cf/transformed/coordinatorlayout-1.2.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.facebook.fresco:soloader:3.1.3@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/91f273d30223fe9c2af761f031122e22/transformed/jetified-soloader-3.1.3/jars/classes.jar"
+      resolved="com.facebook.fresco:soloader:3.1.3"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/91f273d30223fe9c2af761f031122e22/transformed/jetified-soloader-3.1.3"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1436,9 +1609,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.recyclerview:recyclerview:1.1.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/2ad73f24b1b282d95ab6b4b972af0e35/transformed/recyclerview-1.1.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/45bd6e85386b6932f9bfc37bf966a7a7/transformed/recyclerview-1.1.0/jars/classes.jar"
       resolved="androidx.recyclerview:recyclerview:1.1.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/2ad73f24b1b282d95ab6b4b972af0e35/transformed/recyclerview-1.1.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/45bd6e85386b6932f9bfc37bf966a7a7/transformed/recyclerview-1.1.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1449,9 +1622,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.transition:transition:1.2.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/c078ca69b43261dafbf654dc67348946/transformed/transition-1.2.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/da0bd269a009d3c17a7c8acdfe2f5777/transformed/transition-1.2.0/jars/classes.jar"
       resolved="androidx.transition:transition:1.2.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/c078ca69b43261dafbf654dc67348946/transformed/transition-1.2.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/da0bd269a009d3c17a7c8acdfe2f5777/transformed/transition-1.2.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1465,14 +1638,113 @@
       jars="/Users/dreamworld/.gradle/caches/modules-2/files-2.1/androidx.resourceinspection/resourceinspection-annotation/1.0.1/8c21f8ff5d96d5d52c948707f7e4d6ca6773feef/resourceinspection-annotation-1.0.1.jar"
       resolved="androidx.resourceinspection:resourceinspection-annotation:1.0.1"/>
   <library
-      name="androidx.concurrent:concurrent-futures:1.0.0@jar"
-      jars="/Users/dreamworld/.gradle/caches/modules-2/files-2.1/androidx.concurrent/concurrent-futures/1.0.0/c1e77e3ee6f4643b77496a1ddf7a2eef1aefdaa1/concurrent-futures-1.0.0.jar"
-      resolved="androidx.concurrent:concurrent-futures:1.0.0"/>
+      name="androidx.arch.core:core-runtime:2.1.0@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/f67d579ada61a9211264dca08adaa5dc/transformed/core-runtime-2.1.0/jars/classes.jar"
+      resolved="androidx.arch.core:core-runtime:2.1.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/f67d579ada61a9211264dca08adaa5dc/transformed/core-runtime-2.1.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.firebase:firebase-components:18.0.0@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/4f19a4b0ad07106dc04d51b65971765a/transformed/jetified-firebase-components-18.0.0/jars/classes.jar"
+      resolved="com.google.firebase:firebase-components:18.0.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/4f19a4b0ad07106dc04d51b65971765a/transformed/jetified-firebase-components-18.0.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.firebase:firebase-datatransport:18.2.0@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/bdff3b9e77973d3e8739e4cf476f4842/transformed/jetified-firebase-datatransport-18.2.0/jars/classes.jar"
+      resolved="com.google.firebase:firebase-datatransport:18.2.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/bdff3b9e77973d3e8739e4cf476f4842/transformed/jetified-firebase-datatransport-18.2.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.android.datatransport:transport-backend-cct:3.1.9@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/3ee28b7c3d338163a7d554de0c6c49a8/transformed/jetified-transport-backend-cct-3.1.9/jars/classes.jar"
+      resolved="com.google.android.datatransport:transport-backend-cct:3.1.9"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/3ee28b7c3d338163a7d554de0c6c49a8/transformed/jetified-transport-backend-cct-3.1.9"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.firebase:firebase-encoders-json:18.0.0@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/f9cb5f075558a562a0f5c97b7e27b68a/transformed/jetified-firebase-encoders-json-18.0.0/jars/classes.jar"
+      resolved="com.google.firebase:firebase-encoders-json:18.0.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/f9cb5f075558a562a0f5c97b7e27b68a/transformed/jetified-firebase-encoders-json-18.0.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.android.datatransport:transport-runtime:3.1.9@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/38c7da9aa2a2184f3c4124e9b054c7ce/transformed/jetified-transport-runtime-3.1.9/jars/classes.jar"
+      resolved="com.google.android.datatransport:transport-runtime:3.1.9"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/38c7da9aa2a2184f3c4124e9b054c7ce/transformed/jetified-transport-runtime-3.1.9"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.firebase:firebase-encoders-proto:16.0.0@jar"
+      jars="/Users/dreamworld/.gradle/caches/modules-2/files-2.1/com.google.firebase/firebase-encoders-proto/16.0.0/a42d5fd83b96ae7b73a8617d29c94703e18c9992/firebase-encoders-proto-16.0.0.jar"
+      resolved="com.google.firebase:firebase-encoders-proto:16.0.0"/>
+  <library
+      name="com.google.android.datatransport:transport-api:3.1.0@aar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/915b7435c65b4ab3622c3e444726cef6/transformed/jetified-transport-api-3.1.0/jars/classes.jar"
+      resolved="com.google.android.datatransport:transport-api:3.1.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/915b7435c65b4ab3622c3e444726cef6/transformed/jetified-transport-api-3.1.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.firebase:firebase-encoders:17.0.0@jar"
+      jars="/Users/dreamworld/.gradle/caches/modules-2/files-2.1/com.google.firebase/firebase-encoders/17.0.0/26f52dc549c42575b155f8c720e84059ee600a85/firebase-encoders-17.0.0.jar"
+      resolved="com.google.firebase:firebase-encoders:17.0.0"/>
+  <library
+      name="androidx.concurrent:concurrent-futures:1.1.0@jar"
+      jars="/Users/dreamworld/.gradle/caches/modules-2/files-2.1/androidx.concurrent/concurrent-futures/1.1.0/50b7fb98350d5f42a4e49704b03278542293ba48/concurrent-futures-1.1.0.jar"
+      resolved="androidx.concurrent:concurrent-futures:1.1.0"/>
   <library
       name="androidx.cardview:cardview:1.0.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/304830fd2e85e3cc4cde45757153e0af/transformed/cardview-1.0.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/317215fa31c18b5aa03bd6a95b0b0e14/transformed/cardview-1.0.0/jars/classes.jar"
       resolved="androidx.cardview:cardview:1.0.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/304830fd2e85e3cc4cde45757153e0af/transformed/cardview-1.0.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/317215fa31c18b5aa03bd6a95b0b0e14/transformed/cardview-1.0.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1483,9 +1755,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.documentfile:documentfile:1.0.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/07899e2cdf3454dc08d04eee76f19acc/transformed/documentfile-1.0.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/38f271f3e37ea37f5c919e119c5f4a0b/transformed/documentfile-1.0.0/jars/classes.jar"
       resolved="androidx.documentfile:documentfile:1.0.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/07899e2cdf3454dc08d04eee76f19acc/transformed/documentfile-1.0.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/38f271f3e37ea37f5c919e119c5f4a0b/transformed/documentfile-1.0.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1496,9 +1768,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.localbroadcastmanager:localbroadcastmanager:1.0.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/e385ca34b434aa3268a76ce25c2c3ee1/transformed/localbroadcastmanager-1.0.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/5ab6c0b150ebbcb657504b1a81c72802/transformed/localbroadcastmanager-1.0.0/jars/classes.jar"
       resolved="androidx.localbroadcastmanager:localbroadcastmanager:1.0.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/e385ca34b434aa3268a76ce25c2c3ee1/transformed/localbroadcastmanager-1.0.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/5ab6c0b150ebbcb657504b1a81c72802/transformed/localbroadcastmanager-1.0.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1509,9 +1781,9 @@
       proguardRules="proguard.txt"/>
   <library
       name="androidx.print:print:1.0.0@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/fd1e3b9924d09ac34af566c3ce458505/transformed/print-1.0.0/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/22ef055f58c974065482f8b81aa758ab/transformed/print-1.0.0/jars/classes.jar"
       resolved="androidx.print:print:1.0.0"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/fd1e3b9924d09ac34af566c3ce458505/transformed/print-1.0.0"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/22ef055f58c974065482f8b81aa758ab/transformed/print-1.0.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1521,14 +1793,18 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
+      name="com.google.firebase:firebase-annotations:16.2.0@jar"
+      jars="/Users/dreamworld/.gradle/caches/modules-2/files-2.1/com.google.firebase/firebase-annotations/16.2.0/ba0806703ca285d03fa9c888b5868f101134a501/firebase-annotations-16.2.0.jar"
+      resolved="com.google.firebase:firebase-annotations:16.2.0"/>
+  <library
       name="org.apache.commons:commons-lang3:3.8@jar"
       jars="/Users/dreamworld/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-lang3/3.8/222fc4cf714a63f27cbdafdbd863efd0d30c8a1e/commons-lang3-3.8.jar"
       resolved="org.apache.commons:commons-lang3:3.8"/>
   <library
       name="net.time4j:time4j-android:4.8-2021a@aar"
-      jars="/Users/dreamworld/.gradle/caches/transforms-4/8ebcf946c5b4f8dd6338b915780359a4/transformed/jetified-time4j-android-4.8-2021a/jars/classes.jar"
+      jars="/Users/dreamworld/.gradle/caches/transforms-4/02c19bdb9b8223ebc9f42b1c690cfa0c/transformed/jetified-time4j-android-4.8-2021a/jars/classes.jar"
       resolved="net.time4j:time4j-android:4.8-2021a"
-      folder="/Users/dreamworld/.gradle/caches/transforms-4/8ebcf946c5b4f8dd6338b915780359a4/transformed/jetified-time4j-android-4.8-2021a"
+      folder="/Users/dreamworld/.gradle/caches/transforms-4/02c19bdb9b8223ebc9f42b1c690cfa0c/transformed/jetified-time4j-android-4.8-2021a"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -1542,9 +1818,9 @@
       jars="/Users/dreamworld/.gradle/caches/modules-2/files-2.1/com.parse.bolts/bolts-tasks/1.4.0/d85884acf6810a3bbbecb587f239005cbc846dc4/bolts-tasks-1.4.0.jar"
       resolved="com.parse.bolts:bolts-tasks:1.4.0"/>
   <library
-      name="com.google.errorprone:error_prone_annotations:2.15.0@jar"
-      jars="/Users/dreamworld/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.15.0/38c8485a652f808c8c149150da4e5c2b0bd17f9a/error_prone_annotations-2.15.0.jar"
-      resolved="com.google.errorprone:error_prone_annotations:2.15.0"/>
+      name="com.google.errorprone:error_prone_annotations:2.26.0@jar"
+      jars="/Users/dreamworld/.gradle/caches/modules-2/files-2.1/com.google.errorprone/error_prone_annotations/2.26.0/c513866fd91bb46587500440a80fa943e95d12d9/error_prone_annotations-2.26.0.jar"
+      resolved="com.google.errorprone:error_prone_annotations:2.26.0"/>
   <library
       name="com.google.guava:listenablefuture:1.0@jar"
       jars="/Users/dreamworld/.gradle/caches/modules-2/files-2.1/com.google.guava/listenablefuture/1.0/c949a840a6acbc5268d088e47b04177bf90b3cad/listenablefuture-1.0.jar"

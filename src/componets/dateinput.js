@@ -20,7 +20,8 @@ const DateInput = ({
   iconSource,
   marginHorizontal,
   borderColor,
-  error
+  error,
+  flex
 }) => {
   const [open, setOpen] = useState(false);
   const [date, setDate] = useState(null);
@@ -35,8 +36,8 @@ const DateInput = ({
   };
 
   return (
-    <View style={{ flex: 1 }}>
-      <View style={[styles.container]}>
+    <View style={{ flex:flex?0:1}}>
+      <View style={[styles.container,{  flex:flex?0:1}]}>
         <View style={{ flexDirection: "row" }}>
           <Text style={[styles.title]}>{title}</Text>
           <Text style={{ color: Colors.red, fontFamily: Medium, marginTop: 3 }}>
@@ -89,7 +90,7 @@ export default DateInput;
 const styles = StyleSheet.create({
   container: {
     marginHorizontal: 24,
-    flex: 1,
+   
   },
   title: {
     fontSize: 13,

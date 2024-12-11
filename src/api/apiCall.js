@@ -40,6 +40,8 @@ const api = {
     financial: (requestData) => apiClient.post(apiConstant.financial, requestData),
     createnewpassword: (requestData) => apiClient.post(apiConstant.createnewpassword, requestData),
     confirmemail: (requestData) => apiClient.post(apiConstant.confirmemail, requestData),
+    driverproofupload: (requestData) => apiClient.post(apiConstant.driverproofupload, requestData),
+    cancelstop: (requestData) => apiClient.post(apiConstant.cancelstop, requestData),
 
 };
 

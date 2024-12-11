@@ -320,7 +320,6 @@ const Message = ({ route, navigation }) => {
     // } catch (err) {
     //   console.error("Error sending message:", err);
     // }
-
     // Update the local state
     setMessages((previousMessages) =>
       GiftedChat.append(previousMessages, imageMessage)

@@ -210,7 +210,7 @@ const DeliveryInfo = ({ navigation, route }) => {
                 <MapboxGL.LineLayer
                   id="routeLine"
                   style={{
-                    lineColor: Colors.primary, // Changed line color to red
+                    lineColor: Colors.gray, // Changed line color to red
                     lineWidth: 5,
                   }}
                 />

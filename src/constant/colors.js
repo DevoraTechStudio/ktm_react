@@ -29,5 +29,6 @@ export const Colors={
     litegray:'#FAFBFE',
     locationgreen:'#32CD32',
     pgreen:'#EAF7E5',
+    redp:'#FF3E3E20',
 
 }

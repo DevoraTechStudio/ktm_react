@@ -37,6 +37,8 @@ const Input = ({
   contextMenuHidden,
   autoFocus,
   autoCapitalize,
+  multiline,
+  textAlignVertical,
   ...rest
 }) => {
   const [isFocused, setIsFocused] = useState(false);
@@ -81,8 +83,9 @@ const Input = ({
           placeholder={placeholder}
           style={[
             styles.input,
-            { height: height ? height : heightPercentageToDP(6), flex: 1 },
+            { height: height ? height : heightPercentageToDP(6), flex: 1, textAlignVertical:textAlignVertical },
           ]}
+          multiline={multiline}
           onFocus={handleFocus}
           onBlur={handleBlur}
           keyboardType={keyboardType}

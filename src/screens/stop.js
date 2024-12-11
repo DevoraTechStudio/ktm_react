@@ -100,11 +100,30 @@ const Stop = ({ navigation, route }) => {
       Alert.alert('Oops...!', 'somthing went wrong');
     }
   };
-  const renderDelivery = ({ item, index }) => (
+
+  const addLeadingZero = (num) => (num < 10 ? `0${num}` : num);
+  const Timeformate=(date123)=>{
+    const date = new Date(date123);
+    const year = date.getUTCFullYear();
+    const month = addLeadingZero(date.getUTCMonth() + 1); // Months are 0-based
+    const day = addLeadingZero(date.getUTCDate());
+    const hours = addLeadingZero(date.getUTCHours());
+    const minutes = addLeadingZero(date.getUTCMinutes());
+    const seconds = addLeadingZero(date.getUTCSeconds());
+    
+    // Custom format
+    const fullDateTime = `${year}-${month}-${day} ${hours}:${minutes}`; // "2024-11-21 05:38:30"
+    return fullDateTime;
+  }
+// 12-hour format
+
+  const renderDelivery = ({ item, index }) =>{
+    
+    return (
     <>
       <View style={{ marginTop: 21, flexDirection: 'row', marginHorizontal: 24 }}>
         <Image style={{ height: 24, width: 24 }} source={IMAGES.flag} />
-        <Text style={{ fontFamily: Medium, fontSize: 15, color: Colors.black, paddingLeft: 15 }}>Delivery-{index + 1}</Text>
+        <Text style={{ fontFamily: Medium, fontSize: 15, color: Colors.black, paddingLeft: 15 }}>{item.stoptype}-{index + 1}</Text>
       </View>
       <View
         style={{
@@ -210,22 +229,22 @@ const Stop = ({ navigation, route }) => {
               <Image style={{ height: 16, width: 16, alignSelf: 'center' }} tintColor={Colors.white} source={IMAGES.download} />
             </TouchableOpacity>
           </View>
-          <View style={styles.view}>
+          {/* <View style={styles.view}>
             <Text style={styles.txt1}>Appointment Time</Text>
             <Text style={styles.txt}>{item.appointmenttime}</Text>
-          </View>
+          </View> */}
           <View style={styles.view}>
             <Text style={styles.txt1}>Check In Date & Time</Text>
-            <Text style={styles.txt}>{item.checkintime ? item.checkintime : '-'}  {item.chekindate ? item.chekindate : '-'}</Text>
+            <Text style={styles.txt}>{item.chekindate ? Timeformate(item.chekindate) : '-'}</Text>
           </View>
           <View style={[styles.view, { borderBottomWidth: 0 }]}>
             <Text style={styles.txt1}>Check Out Date & Time</Text>
-            <Text style={styles.txt}>{item.checkouttime ? item.checkouttime : '-'}  {item.checkoutdate ? item.checkoutdate : '-'}</Text>
+            <Text style={styles.txt}>{item.checkoutdate ? Timeformate(item.checkoutdate) : '-'}</Text>
           </View>
         </View>
       </View>
     </>
-  );
+  )};
 
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
