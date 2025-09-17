@@ -31,9 +31,7 @@ const TruckInfo = () => {
     const [imagee, setImagee] = React.useState([(url = "")]);
     const [data, setData] = useState("");
     const DriverData = async () => {
-        console.log('====44');
         const DriverData = await getData("DriverData");
-        console.log('====', DriverData);
 
         const requestData = { token: DriverData.verifytoken, driverid: DriverData._id };
         axios({

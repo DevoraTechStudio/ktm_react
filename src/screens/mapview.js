@@ -608,7 +608,7 @@ const Mapview = ({ navigation, route }) => {
                 }
 
                 if (dataaa?.cancle == 1) {
-                  statusMessage = "(Cancel)";
+                  statusMessage = "(Cancelled)";
                 }
                 return (
                   <View style={styles.lcontainer}>

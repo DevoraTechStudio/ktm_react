@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.ktm.app-mergeReleaseResources-48:/values-en-rAU/values-en-rAU.xml",
+            "outputFile": "com.ktm.app-mergeReleaseResources-47:/values-en-rAU/values-en-rAU.xml",
             "map": [
                 {
                     "source": "/Users/dreamworld/.gradle/caches/transforms-4/abbb02ef7b96a439870d6e441d7bc575/transformed/core-1.9.0/res/values-en-rAU/values-en-rAU.xml",

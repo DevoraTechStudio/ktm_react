@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.ktm.app-mergeReleaseResources-48:/values-he/values-he.xml",
+            "outputFile": "com.ktm.app-mergeReleaseResources-47:/values-he/values-he.xml",
             "map": [
                 {
                     "source": "/Users/dreamworld/Documents/Rajvi_Projects/Ktm_App/ktm_react/node_modules/react-native-date-picker/android/build/intermediates/packaged_res/release/values-he/values-he.xml",

@@ -51,16 +51,16 @@ const ProofDelivery = ({ navigation, route }) => {
     price1: "",
     price2: "",
     notes: "",
-    selectedImage: null,
-    selectedImage2: null,
-    selectedImage3: null,
-    base: null,
-    base2: null,
-    base3: null,
+    selectedImage: [],
+    selectedImage2: [],
+    selectedImage3: [],
+    base: [],
+    base2: [],
+    base3: [],
     selectedImageType: null,
-    mimeType: null,
-    mimeType2: null,
-    mimeType3: null,
+    mimeType: [],
+    mimeType2: [],
+    mimeType3: [],
     reason: "",
   });
   const [errors, setErrors] = useState({});
@@ -132,26 +132,31 @@ const ProofDelivery = ({ navigation, route }) => {
       mediaType: "photo",
       quality: 0.5,
       includeBase64: true,
+      selectionLimit: 5, // Allow selecting up to 5 images
     };
 
     launchImageLibrary(options, (response) => {
       if (!response.didCancel && response.assets) {
-        const { uri, base64, type } = response.assets[0];
+        const newImages = response.assets.map((asset) => ({
+          uri: asset.uri,
+          base64: asset.base64,
+          mimeType: asset.type,
+        }));
         setFormData((prevData) => ({
           ...prevData,
-          [imageKey]: uri,
-          [baseKey]: base64,
-          [mimeTypeKey]: type,
+          [imageKey]: [
+            ...prevData[imageKey],
+            ...newImages.map((img) => img.uri),
+          ],
+          [baseKey]: [
+            ...prevData[baseKey],
+            ...newImages.map((img) => img.base64),
+          ],
+          [mimeTypeKey]: [
+            ...prevData[mimeTypeKey],
+            ...newImages.map((img) => img.mimeType),
+          ],
         }));
-        setModalVisible1(false);
-        setModalVisible2(false);
-        setModalVisible3(false);
-        // setFormData({ ...formData, [imageKey]: response.assets[0].uri });
-        setErrors({ ...errors, [imageKey]: "" });
-        const base64String = response.assets[0].base64;
-        // console.log('base64String',base64String);
-        // setBase(base64String);
-        // setFormData((prevData) => ({ ...prevData, [baseKey]: base64String }));
       }
     });
   };
@@ -207,39 +212,59 @@ const ProofDelivery = ({ navigation, route }) => {
     }
   };
 
-  const validate = () => {
-    const newErrors = {};
+//   const validate = () => {
+//     const newErrors = {};
 
-    if (!selectedItem) {
-      setadderror(" Select Delivery Address is required");
-    }
-    //  else if (!formData.price) {
-    //   newErrors.price = "Description is required";
-    // }
-    // else if (!formData.contactName) {
-    //   newErrors.contactName = "Contact Name is required";
-    // } else if (!formData.contactPhone) {
-    //   newErrors.contactPhone = "Contact Phone is required";
-    // } else if (!formData.contactEmail) {
-    //   newErrors.contactEmail = "Contact Email is required";
-    // }
-    // else if (!formData.price1) {
-    //   newErrors.price1 = "Description is required";
-    // }
-    else if (!formData.price2) {
-      newErrors.price2 = "Description is required";
-    } else if (!formData.selectedImage) {
-      newErrors.selectedImage = "Trailer Open Photo is required";
-    } else if (!formData.selectedImage2) {
-      newErrors.selectedImage2 = "Bill of Lading or Photo is required";
-    } else if (!formData.selectedImage3) {
-      newErrors.selectedImage3 = "Lumper Fee Photo is required";
-    }
-    // else if (!formData.appointmentTime) {
-    //   newErrors.appointmentTime = "Appointment Time is required";
-    // }
-    else if (!formData.checkInDate) {
-      // console.log(">>>>>>>>>>",formData.checkInDate);
+//     if (!selectedItem) {
+//       setadderror(" Select Delivery Address is required");
+//     }
+//     //  else if (!formData.price) {
+//     //   newErrors.price = "Description is required";
+//     // }
+//     // else if (!formData.contactName) {
+//     //   newErrors.contactName = "Contact Name is required";
+//     // } else if (!formData.contactPhone) {
+//     //   newErrors.contactPhone = "Contact Phone is required";
+//     // } else if (!formData.contactEmail) {
+//     //   newErrors.contactEmail = "Contact Email is required";
+//     // }
+//     // else if (!formData.price1) {
+//     //   newErrors.price1 = "Description is required";
+//     // }
+//  { stopType == "pickup" && ( else if (!formData.price2) {
+//       newErrors.price2 = "Description is required";
+//     }
+//      else if (formData.selectedImage3.length > 0) {
+//        newErrors.selectedImage3 = "Lumper Fee Photo is required";
+//      })}
+//     //  else if (formData.selectedImage.length === 0) {
+//     //   newErrors.selectedImage = "Trailer Open Photo is required";
+//     // } else if (formData.selectedImage2.length > 0) {
+//     //   newErrors.selectedImage2 = "Bill of Lading or Photo is required";
+//     // }
+//     // else if (!formData.appointmentTime) {
+//     //   newErrors.appointmentTime = "Appointment Time is required";
+//     // }
+
+//     else if (!formData.checkInDate) {
+//       newErrors.checkInDate = "Check In Date is required";
+//     } else if (!formData.checkInTime) {
+//       newErrors.checkInTime = "Check In Time is required";
+//     } else if (!formData.checkOutDate) {
+//       newErrors.checkOutDate = "Check Out Date is required";
+//     } else if (!formData.checkOutTime) {
+//       newErrors.checkOutTime = "Check Out Time is required";
+//     }
+//     return newErrors;
+//   };
+
+const validate = () => {
+  const newErrors = {};
+
+  if (!selectedItem) {
+    setadderror("Select Delivery Address is required");
+  } else {
+    if (!formData.checkInDate) {
       newErrors.checkInDate = "Check In Date is required";
     } else if (!formData.checkInTime) {
       newErrors.checkInTime = "Check In Time is required";
@@ -247,9 +272,27 @@ const ProofDelivery = ({ navigation, route }) => {
       newErrors.checkOutDate = "Check Out Date is required";
     } else if (!formData.checkOutTime) {
       newErrors.checkOutTime = "Check Out Time is required";
+    }else if (formData.selectedImage.length == 0) {
+      newErrors.selectedImage = "Trailer Open Photo is required";
+    } else if (formData.selectedImage2.length==0 ) {
+      newErrors.selectedImage2 = "Bill of Lading Photo is required";
     }
-    return newErrors;
-  };
+
+    if (stopType != "pickup") {
+      if (!formData.price2) {
+        newErrors.price2 = "Description is required";
+      }
+      if (formData.selectedImage3.length === 0) {
+        newErrors.selectedImage3 = "Lumper Fee Photo is required";
+      }
+    }
+  }
+
+  return newErrors;
+};
+
+
+
   const validateStop = () => {
     const newErrors = {};
 
@@ -292,19 +335,18 @@ const ProofDelivery = ({ navigation, route }) => {
       token: DriverData.verifytoken,
       tripid: item._id,
       deliveryaddressid: id,
-      // appointmenttime: formData.appointmentTime,
       chekindate: formData.checkInDate,
       checkintime: formData.checkInTime,
       checkoutdate: formData.checkOutDate,
       checkouttime: formData.checkOutTime,
-      // contactname: formData.contactName,
-      // conatctphone: formData.contactPhone,
-      // contactemail: formData.contactEmail,
-      traileropenphoto: `data:${formData.mimeType};base64,${formData.base}`,
       traileropenphotodes: formData.price,
-      lumperfeephoto: `data:${formData.mimeType2};base64,${formData.base2}`,
+      // traileropenphoto: `data:${formData.mimeType};base64,${formData.base}`,
+      // lumperfeephoto: `data:${formData.mimeType2};base64,${formData.base2}`,
+      // billandingphoto: `data:${formData.mimeType3};base64,${formData.base3}`,
+      traileropenphoto: formData.base.map((base64, index) => `data:${formData.mimeType[index]};base64,${base64}`),
+      billandingphoto: formData.base2.map((base64, index) => `data:${formData.mimeType2[index]};base64,${base64}`),
+      lumperfeephoto: formData.base3.map((base64, index) => `data:${formData.mimeType3[index]};base64,${base64}`),
       lumperfeedes: formData.price2,
-      billandingphoto: `data:${formData.mimeType3};base64,${formData.base3}`,
       billandingdes: formData.price1,
       tripstarttemperature: temperature,
       type: typee,
@@ -312,9 +354,7 @@ const ProofDelivery = ({ navigation, route }) => {
     console.log("requestData", requestData);
 
     try {
-      // setLoding(false);
       const res = await api.proofofdelivery(requestData);
-      // console.log("@@@@@@@@@@@@", requestData);
       console.log("@@@@@@@@@@@@", res.data);
       if (res.data.success) {
         navigation.navigate("Home");
@@ -348,7 +388,6 @@ const ProofDelivery = ({ navigation, route }) => {
       tripid: item._id,
       deliveryaddressid: id,
       canclereason: formData.reason,
-
     };
     console.log("requestData", requestData);
 
@@ -367,15 +406,24 @@ const ProofDelivery = ({ navigation, route }) => {
       setLoding(false);
     }
   };
+  const handleDelete = (imageKey, baseKey, mimeTypeKey, indexToRemove) => {
+    setFormData((prevData) => ({
+      ...prevData,
+      [imageKey]: prevData[imageKey].filter((_, index) => index !== indexToRemove),
+      [baseKey]: prevData[baseKey].filter((_, index) => index !== indexToRemove),
+      [mimeTypeKey]: prevData[mimeTypeKey].filter((_, index) => index !== indexToRemove),
+    }));
+  };
+
   return (
     <SafeAreaView style={styles.container}>
+      {loading && <Loader />}
       <Header back title={"Complete Stop"} />
       <ScrollView
         bounces={false}
         contentContainerStyle={styles.scrollView}
         showsVerticalScrollIndicator={false}
       >
-        {loading && <Loader />}
         <View style={styles.formContainer}>
           <View style={{ marginHorizontal: 24 }}>
             <Text style={styles.title}>
@@ -386,8 +434,9 @@ const ProofDelivery = ({ navigation, route }) => {
             } */}
             <SelectDropdown
               // data={item.stops.filter((stop) => stop.status == 0)}
-              data={item.stops.filter((stop) => stop.status == 0 && stop.cancle != 1)}
-
+              data={item.stops.filter(
+                (stop) => stop.status == 0 && stop.cancle != 1
+              )}
               // data={item.stops}
               onSelect={handleSelect}
               renderButton={(item, isOpened) => (
@@ -442,8 +491,12 @@ const ProofDelivery = ({ navigation, route }) => {
             {adderror && <Text style={styles.error}>{adderror}</Text>}
           </View>
           <Modal
-            onBackdropPress={() => { setCancel(false), toggleModal() }}
-            onBackButtonPress={() => { setCancel(false), toggleModal() }}
+            onBackdropPress={() => {
+              setCancel(false), toggleModal();
+            }}
+            onBackButtonPress={() => {
+              setCancel(false), toggleModal();
+            }}
             animationIn={"zoomIn"}
             animationOut={"zoomOut"}
             isVisible={isModalVisible}
@@ -464,18 +517,31 @@ const ProofDelivery = ({ navigation, route }) => {
               <View style={styles.modalContent}>
                 {/* <Image source={IMAGES.logout1} style={styles.modalImage} /> */}
                 <Text style={styles.modalTitle}>
-
-                  Are you sure you want to
-                  Cancel stop {'\n'} <Text style={[styles.modalTitle, { color: Colors.primary, fontFamily: Regular }]}>{selectedItem?.stopadress} ?</Text>
+                  Are you sure you want to Cancel stop {"\n"}{" "}
+                  <Text
+                    style={[
+                      styles.modalTitle,
+                      { color: Colors.primary, fontFamily: Regular },
+                    ]}
+                  >
+                    {selectedItem?.stopadress} ?
+                  </Text>
                 </Text>
 
                 <View style={styles.modalActions}>
-                  <TouchableOpacity style={styles.button} onPress={() => { setCancel(false), toggleModal() }}>
+                  <TouchableOpacity
+                    style={styles.button}
+                    onPress={() => {
+                      setCancel(false), toggleModal();
+                    }}
+                  >
                     <Text style={styles.buttonText}>Cancel</Text>
                   </TouchableOpacity>
                   <TouchableOpacity
                     style={[styles.button, styles.confirmButton]}
-                    onPress={() => { setCancel(true), toggleModal() }}
+                    onPress={() => {
+                      setCancel(true), toggleModal();
+                    }}
                   >
                     <Text style={[styles.buttonText, styles.confirmButtonText]}>
                       Yes
@@ -485,15 +551,12 @@ const ProofDelivery = ({ navigation, route }) => {
               </View>
             </View>
           </Modal>
-          {selectedItem &&
+          {selectedItem && (
             <>
               <TouchableOpacity
                 onPress={() => {
-                  console.log('===='),
-                    toggleModal();
-
-                }
-                }
+                  console.log("===="), toggleModal();
+                }}
                 style={{
                   backgroundColor: Colors.redp,
                   height: 40,
@@ -504,30 +567,32 @@ const ProofDelivery = ({ navigation, route }) => {
                   paddingHorizontal: 20,
                 }}
               >
-                <Text style={{ color: Colors.red, fontFamily: Medium }}>Cancel Stop</Text>
+                <Text style={{ color: Colors.red, fontFamily: Medium }}>
+                  Cancel Stop
+                </Text>
               </TouchableOpacity>
 
-              {cancel && <Input
-                // width={wp("100%")}
-                value={formData.reason}
-                onChangeText={(txt) => handleChange("reason", txt)}
-                validation={"*"}
-                title={"Reason"}
-                placeholder="Enter Reasone"
-                marginHorizontal={24}
-                error={errors.reason}
-                // iconSource={IMAGES.person}
-                // keyboardType={"number-pad"}
-                multiline={true}
-                height={heightPercentageToDP(10)}
-                textAlignVertical={'top'}
-
-              />}
+              {cancel && (
+                <Input
+                  // width={wp("100%")}
+                  value={formData.reason}
+                  onChangeText={(txt) => handleChange("reason", txt)}
+                  validation={"*"}
+                  title={"Reason"}
+                  placeholder="Enter Reasone"
+                  marginHorizontal={24}
+                  error={errors.reason}
+                  // iconSource={IMAGES.person}
+                  // keyboardType={"number-pad"}
+                  multiline={true}
+                  height={heightPercentageToDP(10)}
+                  textAlignVertical={"top"}
+                />
+              )}
             </>
-          }
+          )}
 
-
-          {!cancel &&
+          {!cancel && (
             <>
               {stopType == "pickup" && (
                 <View style={{ marginHorizontal: 24 }}>
@@ -594,7 +659,6 @@ const ProofDelivery = ({ navigation, route }) => {
                   </View>
 
                   <View style={{ marginTop: 10 }}>
-                   
                     <View style={styles.checkboxContainer}>
                       <CheckBox
                         style={styles.checkbox}
@@ -629,21 +693,19 @@ const ProofDelivery = ({ navigation, route }) => {
                   value={formData.price}
                   onChangeText={(txt) => handleChange("price", txt)}
                   validation={"*"}
-                  title={"Upload Trailer Open Photo"}
-                  placeholder="Description"
+                  title={"Trailer Open Photo"}
+                  placeholder="TOP"
                   marginHorizontal={24}
                   error={errors.price}
                 />
 
                 <TouchableOpacity
-                  onPress={() => openGallery("selectedImage", "base", "mimeType")}
+                  onPress={() =>
+                    openGallery("selectedImage", "base", "mimeType")
+                  }
                 >
                   <Image
-                    source={
-                      formData.selectedImage
-                        ? { uri: formData.selectedImage }
-                        : IMAGES.image
-                    }
+                    source={IMAGES.image} // Replace with your placeholder image
                     style={[
                       styles.cameraImage,
                       {
@@ -654,57 +716,46 @@ const ProofDelivery = ({ navigation, route }) => {
                       },
                     ]}
                   />
-                  {/* Display document icon if not an image */}
-                  {formData.selectedImage &&
-                    !formData.selectedImage.startsWith("file:///") && (
-                      <Image
-                        source={IMAGES.doc} // Use a document icon here
-                        style={{ height: 40, width: 40 }} // Add styles for the document icon
-                      />
-                    )}
                 </TouchableOpacity>
               </View>
+              <FlatList
+                data={formData.selectedImage}
+                keyExtractor={(item, index) => index.toString()}
+                renderItem={({ item, index }) => (
+                  <>
+                    <Image source={{ uri: item }} style={[styles.img, { marginRight: index === formData.selectedImage.length - 1 ? 50 : 10 }]} />
+                    <TouchableOpacity
+                      style={styles.delete}
+                      onPress={() => handleDelete("selectedImage", "base", "mimeType", index)} // Trigger the delete function
+                    >
+                      <Image source={IMAGES.delete1} style={{ height: 30, width: 30 }} />
+                    </TouchableOpacity>
+                  </>
+                )}
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={styles.imageList}
+              />
               <View style={styles.priceImageRow}>
                 <Input
                   width={wp("70%")}
                   value={formData.price1}
                   onChangeText={(txt) => handleChange("price1", txt)}
                   validation={"*"}
-                  title={"Bill of Lading or Photo Upload"}
-                  placeholder="Description"
+                  title={"Bill of Lading"}
+                  placeholder="BOL"
+                  // placeholder="Description"
                   marginHorizontal={24}
                   error={errors.price1}
                 />
-                {/* <TouchableOpacity onPress={() => openGallery("selectedImage2")}> */}
-                {/* <TouchableOpacity onPress={toggleModal2}>
-              <Image
-                source={
-                  formData.selectedImage2
-                    ? { uri: formData.selectedImage2 }
-                    : IMAGES.image
-                }
-                style={[
-                  styles.cameraImage,
-                  {
-                    borderColor: errors.selectedImage2
-                      ? Colors.red
-                      : Colors.gray1,
-                    borderWidth: 1,
-                  },
-                ]}
-              />
-            </TouchableOpacity> */}
+
                 <TouchableOpacity
                   onPress={() =>
                     openGallery("selectedImage2", "base2", "mimeType2")
                   }
                 >
                   <Image
-                    source={
-                      formData.selectedImage2
-                        ? { uri: formData.selectedImage2 }
-                        : IMAGES.image
-                    }
+                    source={IMAGES.image}
                     style={[
                       styles.cameraImage,
                       {
@@ -715,22 +766,32 @@ const ProofDelivery = ({ navigation, route }) => {
                       },
                     ]}
                   />
-                  {/* Display document icon if not an image */}
-                  {formData.selectedImage2 &&
-                    !formData.selectedImage2.startsWith("file:///") && (
-                      <Image
-                        source={IMAGES.doc} // Use a document icon here
-                        style={{ height: 40, width: 40 }} // Add styles for the document icon
-                      />
-                    )}
                 </TouchableOpacity>
               </View>
+              <FlatList
+                data={formData.selectedImage2}
+                keyExtractor={(item, index) => index.toString()}
+                renderItem={({ item, index }) => (
+                  <>
+                    <Image source={{ uri: item }} style={[styles.img, { marginRight: index === formData.selectedImage2.length - 1 ? 50 : 10 }]} />
+                    <TouchableOpacity
+                      style={styles.delete}
+                      onPress={() => handleDelete("selectedImage2", "base2", "mimeType2", index)} // Trigger the delete function
+                    >
+                      <Image source={IMAGES.delete1} style={{ height: 30, width: 30 }} />
+                    </TouchableOpacity>
+                  </>
+                )}
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={styles.imageList}
+              />
               <View style={styles.priceImageRow}>
                 <Input
                   width={wp("70%")}
                   value={formData.price2}
                   onChangeText={(txt) => handleChange("price2", txt)}
-                  validation={"*"}
+                  validation={stopType != "pickup"&&"*"}
                   title={"Lumper Fee"}
                   placeholder="Enter Lumper Fee"
                   marginHorizontal={24}
@@ -745,11 +806,7 @@ const ProofDelivery = ({ navigation, route }) => {
                   }
                 >
                   <Image
-                    source={
-                      formData.selectedImage3
-                        ? { uri: formData.selectedImage3 }
-                        : IMAGES.image
-                    }
+                    source={IMAGES.image}
                     style={[
                       styles.cameraImage,
                       {
@@ -760,17 +817,26 @@ const ProofDelivery = ({ navigation, route }) => {
                       },
                     ]}
                   />
-                  {/* Display document icon if not an image */}
-                  {formData.selectedImage3 &&
-                    !formData.selectedImage3.startsWith("file:///") && (
-                      <Image
-                        source={IMAGES.doc} // Use a document icon here
-                        style={{ height: 40, width: 40 }} // Add styles for the document icon
-                      />
-                    )}
                 </TouchableOpacity>
               </View>
-
+              <FlatList
+                data={formData.selectedImage3}
+                keyExtractor={(item, index) => index.toString()}
+                renderItem={({ item, index }) => (
+                  <>
+                    <Image source={{ uri: item }} style={[styles.img, { marginRight: index === formData.selectedImage3.length - 1 ? 50 : 10 }]} />
+                    <TouchableOpacity
+                      style={styles.delete}
+                      onPress={() => handleDelete("selectedImage3", "base3", "mimeType3", index)} // Trigger the delete function
+                    >
+                      <Image source={IMAGES.delete1} style={{ height: 30, width: 30 }} />
+                    </TouchableOpacity>
+                  </>
+                )}
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={styles.imageList}
+              />
               <View style={styles.dateTimeRow}>
                 <DateInput
                   title="Check In Date"
@@ -810,171 +876,23 @@ const ProofDelivery = ({ navigation, route }) => {
                   error={errors.checkOutTime}
                 />
               </View>
-
             </>
-          }
+          )}
           <View style={{ marginTop: 30 }}>
             <CustomButton
               // onPress={HandlePod}
               onPress={() => {
                 if (cancel) {
-
-                  handleSubmitStop()
+                  handleSubmitStop();
                 } else {
-                  handleSubmit()
+                  handleSubmit();
                 }
-              }
-              }
+              }}
               title={"Submit"}
               marginHorizontal={24}
             />
           </View>
         </View>
-        <Modal
-          isVisible={isModalVisible1}
-          onBackdropPress={toggleModal1}
-          style={styles.modal}
-        >
-          <View style={styles.modalContent}>
-            <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>More Option</Text>
-              <TouchableOpacity
-                style={styles.closeButton}
-                onPress={toggleModal1}
-              >
-                <Image source={IMAGES.close} style={styles.closeIcon} />
-              </TouchableOpacity>
-            </View>
-
-            <View style={styles.modalDivider}>
-              <View style={styles.modalContent2}>
-                <TouchableOpacity
-                  style={styles.row}
-                  onPress={() =>
-                    handleDocumentSelection("selectedImage", "base", "mimeType")
-                  }
-                >
-                  <Image
-                    style={styles.icon}
-                    tintColor={Colors.primary}
-                    source={IMAGES.document}
-                  />
-                  <Text style={styles.modalAction2}>Document</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-            <View style={styles.modalContent2}>
-              <TouchableOpacity
-                style={styles.row}
-                onPress={() => openGallery("selectedImage", "base", "mimeType")}
-              >
-                <Image style={styles.icon} source={IMAGES.gallary} />
-                <Text style={styles.modalAction2}>Gallery</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        </Modal>
-        <Modal
-          isVisible={isModalVisible2}
-          onBackdropPress={toggleModal2}
-          style={styles.modal}
-        >
-          <View style={styles.modalContent}>
-            <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>More Option</Text>
-              <TouchableOpacity
-                style={styles.closeButton}
-                onPress={toggleModal2}
-              >
-                <Image source={IMAGES.close} style={styles.closeIcon} />
-              </TouchableOpacity>
-            </View>
-
-            <View style={styles.modalDivider}>
-              <View style={styles.modalContent2}>
-                <TouchableOpacity
-                  style={styles.row}
-                  onPress={() =>
-                    handleDocumentSelection(
-                      "selectedImage2",
-                      "base2",
-                      "mimeType2"
-                    )
-                  }
-                >
-                  <Image
-                    style={styles.icon}
-                    tintColor={Colors.primary}
-                    source={IMAGES.document}
-                  />
-                  <Text style={styles.modalAction2}>Document</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-
-            <View style={styles.modalContent2}>
-              <TouchableOpacity
-                style={styles.row}
-                onPress={() =>
-                  openGallery("selectedImage2", "base2", "mimeType2")
-                }
-              >
-                <Image style={styles.icon} source={IMAGES.gallary} />
-                <Text style={styles.modalAction2}>Gallery</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        </Modal>
-        <Modal
-          isVisible={isModalVisible3}
-          onBackdropPress={toggleModal3}
-          style={styles.modal}
-        >
-          <View style={styles.modalContent}>
-            <View style={styles.modalHeader}>
-              <Text style={styles.modalTitle}>More Option</Text>
-              <TouchableOpacity
-                style={styles.closeButton}
-                onPress={toggleModal3}
-              >
-                <Image source={IMAGES.close} style={styles.closeIcon} />
-              </TouchableOpacity>
-            </View>
-            <View style={styles.modalDivider}>
-              <View style={styles.modalContent2}>
-                <TouchableOpacity
-                  style={styles.row}
-                  onPress={() =>
-                    handleDocumentSelection(
-                      "selectedImage3",
-                      "base3",
-                      "mimeType3"
-                    )
-                  }
-                >
-                  <Image
-                    style={styles.icon}
-                    tintColor={Colors.primary}
-                    source={IMAGES.document}
-                  />
-                  <Text style={styles.modalAction2}>Document</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-
-            <View style={styles.modalContent2}>
-              <TouchableOpacity
-                style={styles.row}
-                onPress={() =>
-                  openGallery("selectedImage3", "base3", "mimeType3")
-                }
-              >
-                <Image style={styles.icon} source={IMAGES.gallary} />
-                <Text style={styles.modalAction2}>Gallery</Text>
-              </TouchableOpacity>
-            </View>
-          </View>
-        </Modal>
       </ScrollView>
     </SafeAreaView>
   );
@@ -1159,7 +1077,8 @@ const styles = StyleSheet.create({
   modalActions: {
     flexDirection: "row",
     justifyContent: "space-between",
-    width: "100%", marginTop: 15
+    width: "100%",
+    marginTop: 15,
   },
   button: {
     paddingVertical: 10,
@@ -1183,6 +1102,26 @@ const styles = StyleSheet.create({
   confirmButtonText: {
     color: Colors.red,
   },
+  imageList: {
+    marginHorizontal: 24,
+    marginBottom: 10,
+  },
+  img: {
+    height: 70,
+    width: 70,
+    borderRadius: 8,
+    marginRight: 5,
+    borderWidth: 1,
+    borderColor: Colors.gray1,
+  }, delete: {
+    position: "absolute",
+    height: 30,
+    width: 30,
+    alignSelf: "center",
+    justifyContent: "center",
+    alignItems: "center",
+    left: 20,
+  }
 });
 
 export default ProofDelivery;

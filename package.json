@@ -36,7 +36,6 @@
     "react-native-image-picker": "^7.1.2",
     "react-native-image-zoom-viewer": "^3.0.1",
     "react-native-keyboard-aware-scroll-view": "^0.9.5",
-    "react-native-loader-kit": "^2.0.8",
     "react-native-modal": "^13.0.1",
     "react-native-otp-textinput": "^1.1.6",
     "react-native-pager-view": "^6.3.3",

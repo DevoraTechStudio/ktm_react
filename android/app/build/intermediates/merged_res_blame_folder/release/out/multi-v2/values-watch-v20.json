@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.ktm.app-mergeReleaseResources-48:/values-watch-v20/values-watch-v20.xml",
+            "outputFile": "com.ktm.app-mergeReleaseResources-47:/values-watch-v20/values-watch-v20.xml",
             "map": [
                 {
                     "source": "/Users/dreamworld/.gradle/caches/transforms-4/1914ae9e04e500339ae502b7f81f1b26/transformed/appcompat-1.6.1/res/values-watch-v20/values-watch-v20.xml",

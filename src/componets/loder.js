@@ -1,6 +1,6 @@
 import { ActivityIndicator, View } from "react-native";
 import React from "react";
-import LoaderKit from "react-native-loader-kit";
+// import LoaderKit from "react-native-loader-kit";
 import { Colors } from "../constant/colors";
 
 const Loader = ({ color,backgroundColor }) => {
@@ -20,16 +20,16 @@ const Loader = ({ color,backgroundColor }) => {
         // flex:1
       }}
     >
-      {/* <ActivityIndicator
+      <ActivityIndicator
         animating={true}
         size={'large'}
         color={color? color : Colors.primary}
-      /> */}
-      <LoaderKit
+      />
+      {/* <LoaderKit
         style={{ width: 100, height: 100 }}
         name={"BallScaleMultiple"} // Optional: see list of animations below
         color={color ? color : Colors.primary} // Optional: color can be: 'red', 'green',... or '#ddd', '#ffffff',...
-      />
+      /> */}
     </View>
   );
 };

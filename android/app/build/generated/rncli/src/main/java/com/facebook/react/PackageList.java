@@ -37,8 +37,6 @@ import com.swmansion.gesturehandler.RNGestureHandlerPackage;
 import org.linusu.RNGetRandomValuesPackage;
 // react-native-image-picker
 import com.imagepicker.ImagePickerPackage;
-// react-native-loader-kit
-import com.reactnativeloaderkit.LoaderKitPackage;
 // react-native-pager-view
 import com.reactnativepagerview.PagerViewPackage;
 // react-native-permissions
@@ -109,7 +107,6 @@ public class PackageList {
       new RNGestureHandlerPackage(),
       new RNGetRandomValuesPackage(),
       new ImagePickerPackage(),
-      new LoaderKitPackage(),
       new PagerViewPackage(),
       new RNPermissionsPackage(),
       new ReanimatedPackage(),

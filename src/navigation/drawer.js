@@ -71,11 +71,38 @@ const CustomDrawerContent = (props) => {
     // toggleModal();
   };
   const getcurentTrip = async () => {
-    const dataaaa = await getData("CURRENTTRIPDATA");
-    const DriverData = await getData("DriverData");
-    setDataaa(DriverData)
+    // const dataaaa = await getData("CURRENTTRIPDATA");
+    // const DriverData = await getData("DriverData");
+    // setDataaa(DriverData)
     // setcurrent(dataaaa);
     // console.log("dataaaadataaaadataaaadataaaa", dataaaa);
+    const DriverData = await getData("DriverData");
+
+    const requestData = { token: DriverData.verifytoken, driverid: DriverData._id };
+    axios({
+        method: "post",
+        url: apiConstant.updateapi,
+        data: requestData,
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+        },
+    })
+        .then((res) => {
+            console.log("loginnnnn", res.data.success);
+            if (res.data.success) {
+                // setLoading(false);
+                console.log("successssssss");
+                setDataaa(res.data.driver);
+            } else {
+                console.log("loginfalsennnn");
+                // setLoading(false);
+                Alert.alert(res.data.message);
+            }
+        })
+        .catch((err) => {
+            setLoading(false);
+            console.log("errorrrrrr", err);
+        });
   };
   const handlegetcurentTripnApi = async () => {
     const DriverData = await getData("DriverData");

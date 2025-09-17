@@ -24,6 +24,7 @@
   <androidx.bluetooth/>
   <androidx.browser/>
   <androidx.camera/>
+  <androidx.camera.media3/>
   <androidx.camera.viewfinder/>
   <androidx.car/>
   <androidx.car.app/>
@@ -92,6 +93,7 @@
   <androidx.palette/>
   <androidx.pdf/>
   <androidx.percentlayout/>
+  <androidx.performance/>
   <androidx.preference/>
   <androidx.print/>
   <androidx.privacysandbox.activity/>
@@ -141,6 +143,11 @@
   <androidx.window/>
   <androidx.window.extensions.core/>
   <androidx.work/>
+  <androidx.xr.arcore/>
+  <androidx.xr.compose/>
+  <androidx.xr.compose.material3/>
+  <androidx.xr.runtime/>
+  <androidx.xr.scenecore/>
   <com.android/>
   <com.android.ai-pack/>
   <com.android.application/>
@@ -213,6 +220,7 @@
   <com.google.ai.client.generativeai/>
   <com.google.ai.edge.aicore/>
   <com.google.ai.edge.litert/>
+  <com.google.ai.edge.localagents/>
   <com.google.ambient.crossdevice/>
   <com.google.android.ads/>
   <com.google.android.ads.consent/>
@@ -288,6 +296,7 @@
   <io.fabric.sdk.android/>
   <org.chromium.net/>
   <org.jetbrains.kotlin/>
+  <org.multipaz/>
   <tools.base.build-system.debug/>
   <zipflinger/>
 </metadata>

@@ -6,6 +6,7 @@ import { IMAGES } from "../constant/images";
 import { Medium, Regular, SemiBold } from "../constant/styles";
 import { RFValue } from "react-native-responsive-fontsize";
 import {
+  Alert,
   Dimensions,
   FlatList,
   Image,
@@ -23,6 +24,7 @@ import { launchImageLibrary } from "react-native-image-picker";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { clearAllData, getData } from "../utils/storeData";
 import apiConstant from "../api/apiConstant";
+import axios from "axios";
 
 // const DATA = [
 //   { title: "First Name", dis: "Josh", icon: IMAGES.user4 },
@@ -68,10 +70,35 @@ const Profile = ({ navigation }) => {
     setModalVisible(!isModalVisible);
   };
   const getcurentTrip = async () => {
+    // const DriverData = await getData("DriverData");
+    // setdData(DriverData);
     const DriverData = await getData("DriverData");
-    setdData(DriverData);
-    // setcurrent(dataaaa);
-    // console.log("dataaaadataaaadataaaadataaaa", dataaaa);
+
+    const requestData = { token: DriverData.verifytoken, driverid: DriverData._id };
+    axios({
+        method: "post",
+        url: apiConstant.updateapi,
+        data: requestData,
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
+        },
+    })
+        .then((res) => {
+            console.log("loginnnnn", res.data.success);
+            if (res.data.success) {
+                // setLoading(false);
+                console.log("successssssss");
+                setdData(res.data.driver);
+            } else {
+                console.log("loginfalsennnn");
+                // setLoading(false);
+                Alert.alert(res.data.message);
+            }
+        })
+        .catch((err) => {
+            setLoading(false);
+            console.log("errorrrrrr", err);
+        });
   };
   const handleAction = () => {
     // if (modalType === "logout") {

@@ -749,7 +749,7 @@ const Delivery = ({ navigation }) => {
       )} */}
       </View>
 
-     
+
     </>
   );
   const renderOption = ({ item }) => (
@@ -808,6 +808,7 @@ const Delivery = ({ navigation }) => {
       handlegetdeliveriesApi(); // Fetch data when screen is focused
     }, []) // Dependencies
   );
+
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: Colors.white }}>
       <Header
@@ -893,7 +894,6 @@ const Delivery = ({ navigation }) => {
         isVisible={modalVisible1}
         onBackdropPress={() => setModalVisible1(!modalVisible1)}
         style={styles.modal}
-
       >
         {/* <View style={styles.centeredView}> */}
         {/* <View style={styles.modalView}> */}
@@ -908,7 +908,7 @@ const Delivery = ({ navigation }) => {
             borderColor: Colors.gray1,
           }}
         >
-          <Text style={styles.modalText}>Tender Confirmation<Text style={{color:Colors.primary}}>  {data}</Text></Text>
+          <Text style={styles.modalText}>Tender Confirmation<Text style={{ color: Colors.primary }}>  {data}</Text></Text>
           <Pressable
             style={[styles.button, styles.buttonClose]}
             onPress={() => setModalVisible1(!modalVisible1)}
@@ -918,7 +918,7 @@ const Delivery = ({ navigation }) => {
         </View>
         {/* <FlatList data={item.tenderimg} renderItem={({ item, index }) => { */}
         <FlatList
-       
+
           data={selectdata}
           numColumns={3}
           contentContainerStyle={{ alignSelf: 'center' }}
@@ -984,7 +984,7 @@ const Delivery = ({ navigation }) => {
             borderColor: Colors.gray1,
           }}
         >
-          <Text style={styles.modalText}>Proof of Delivery<Text style={{color:Colors.primary}}>  {data}</Text></Text>
+          <Text style={styles.modalText}>Proof of Delivery<Text style={{ color: Colors.primary }}>  {data}</Text></Text>
           <Pressable
             style={[styles.button, styles.buttonClose]}
             onPress={() => setModalVisible2(!modalVisible2)}
@@ -1057,7 +1057,7 @@ const Delivery = ({ navigation }) => {
             borderColor: Colors.gray1,
           }}
         >
-          <Text style={styles.modalText}>Lumper Fees<Text style={{color:Colors.primary}}>  {data}</Text></Text>
+          <Text style={styles.modalText}>Lumper Fees<Text style={{ color: Colors.primary }}>  {data}</Text></Text>
           <Pressable
             style={[styles.button, styles.buttonClose]}
             onPress={() => setModalVisible3(!modalVisible3)}
@@ -1121,7 +1121,7 @@ const styles = StyleSheet.create({
     fontFamily: Regular,
     color: Colors.black,
   },
-  
+
   txt1: {
     fontSize: 13,
     fontFamily: Medium,

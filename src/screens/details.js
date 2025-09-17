@@ -36,16 +36,16 @@ const locationsData = [
   },
 ];
 
-const Details = ({ route,navigation }) => {
+const Details = ({ route, navigation }) => {
   const { data } = route.params;
   const [locations, setLocations] = useState(data.stops);
   console.log('data', data);
 
   const toggleExpand = (id) => {
-    setLocations(locations.map(item => item.id === id ? { ...item, expanded: !item.expanded } : item));
+    setLocations(locations.map(item => item._id === id ? { ...item, expanded: !item.expanded } : item));
   };
   const addLeadingZero = (num) => (num < 10 ? `0${num}` : num);
-  const Timeformate=(date123)=>{
+  const Timeformate = (date123) => {
     const date = new Date(date123);
     const year = date.getUTCFullYear();
     const month = addLeadingZero(date.getUTCMonth() + 1); // Months are 0-based
@@ -53,15 +53,15 @@ const Details = ({ route,navigation }) => {
     const hours = addLeadingZero(date.getUTCHours());
     const minutes = addLeadingZero(date.getUTCMinutes());
     const seconds = addLeadingZero(date.getUTCSeconds());
-    
+
     // Custom format
     const fullDateTime = `${year}-${month}-${day} ${hours}:${minutes}`; // "2024-11-21 05:38:30"
     return fullDateTime;
-  }
+  };
   const renderItem = ({ item }) => {
     return (
       <View style={styles.locationContainer}>
-        <TouchableOpacity onPress={() => toggleExpand(item.id)} style={styles.locationHeader}>
+        <TouchableOpacity onPress={() => toggleExpand(item._id)} style={styles.locationHeader}>
           <View style={{ borderBottomWidth: 0, paddingBottom: 15, borderBottomColor: Colors.border }}>
             <Text style={styles.locationTitle}>{item.customername}</Text>
             <Text style={styles.locationSubtitle}>{item.stopadress}</Text>
@@ -86,7 +86,8 @@ const Details = ({ route,navigation }) => {
             </View>
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingBottom: 15 }}>
               <Text style={styles.Appointment}>Appointment Time</Text>
-              <Text style={styles.AppointmentTime}>{item.stopdatetime ? Timeformate(item.stopdatetime) : '-'}</Text>
+              <Text style={styles.AppointmentTime}>{item?.stopdatetime ? item.stopdatetime : '-'}</Text>
+              {/* <Text style={styles.AppointmentTime}>{item.stopdatetime ? Timeformate(item.stopdatetime) : '-'}</Text> */}
             </View>
           </View>
         )}
@@ -130,8 +131,8 @@ const Details = ({ route,navigation }) => {
           </View>
           <View style={styles.buttonContainer}>
             <TouchableOpacity
-             onPress={() => navigation.navigate("Message", { item: data.manager })}
-            style={styles.messageButton}>
+              onPress={() => navigation.navigate("Message", { item: data.manager })}
+              style={styles.messageButton}>
               <Text style={styles.messageText}>Message</Text>
             </TouchableOpacity>
             <TouchableOpacity
