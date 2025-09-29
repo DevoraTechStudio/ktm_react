@@ -14,16 +14,16 @@ namespace facebook::react {
 static jsi::Value __hostFunction_NativeImagePickerCxxSpecJSI_launchCamera(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
   static_cast<NativeImagePickerCxxSpecJSI *>(&turboModule)->launchCamera(
     rt,
-    args[0].asObject(rt),
-    args[1].asObject(rt).asFunction(rt)
+    count <= 0 ? throw jsi::JSError(rt, "Expected argument in position 0 to be passed") : args[0].asObject(rt),
+    count <= 1 ? throw jsi::JSError(rt, "Expected argument in position 1 to be passed") : args[1].asObject(rt).asFunction(rt)
   );
   return jsi::Value::undefined();
 }
 static jsi::Value __hostFunction_NativeImagePickerCxxSpecJSI_launchImageLibrary(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
   static_cast<NativeImagePickerCxxSpecJSI *>(&turboModule)->launchImageLibrary(
     rt,
-    args[0].asObject(rt),
-    args[1].asObject(rt).asFunction(rt)
+    count <= 0 ? throw jsi::JSError(rt, "Expected argument in position 0 to be passed") : args[0].asObject(rt),
+    count <= 1 ? throw jsi::JSError(rt, "Expected argument in position 1 to be passed") : args[1].asObject(rt).asFunction(rt)
   );
   return jsi::Value::undefined();
 }

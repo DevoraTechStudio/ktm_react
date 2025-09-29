@@ -16,282 +16,22 @@ namespace facebook::react {
 
 
   
-#pragma mark - RNCCameraRollBasePhotoIdentifier
-
-template <typename P0>
-struct [[deprecated("Use RNCCameraRollPhotoIdentifier instead.")]] RNCCameraRollBasePhotoIdentifier {
-  P0 node;
-  bool operator==(const RNCCameraRollBasePhotoIdentifier &other) const {
-    return node == other.node;
-  }
-};
-
-template <typename P0>
-struct [[deprecated("Use RNCCameraRollPhotoIdentifierBridging instead.")]] RNCCameraRollBasePhotoIdentifierBridging {
-  static RNCCameraRollBasePhotoIdentifier<P0> fromJs(
-      jsi::Runtime &rt,
-      const jsi::Object &value,
-      const std::shared_ptr<CallInvoker> &jsInvoker) {
-    RNCCameraRollBasePhotoIdentifier<P0> result{
-      bridging::fromJs<P0>(rt, value.getProperty(rt, "node"), jsInvoker)};
-    return result;
-  }
-
-#ifdef DEBUG
-  static jsi::Object nodeToJs(jsi::Runtime &rt, P0 value) {
-    return bridging::toJs(rt, value);
-  }
-#endif
-
-  static jsi::Object toJs(
-      jsi::Runtime &rt,
-      const RNCCameraRollBasePhotoIdentifier<P0> &value,
-      const std::shared_ptr<CallInvoker> &jsInvoker) {
-    auto result = facebook::jsi::Object(rt);
-    result.setProperty(rt, "node", bridging::toJs(rt, value.node, jsInvoker));
-    return result;
-  }
-};
-
-
-
-#pragma mark - RNCCameraRollBasePhotoIdentifiersPage
-
-template <typename P0, typename P1, typename P2>
-struct [[deprecated("Use RNCCameraRollPhotoIdentifiersPage instead.")]] RNCCameraRollBasePhotoIdentifiersPage {
-  P0 edges;
-  P1 page_info;
-  P2 limited;
-  bool operator==(const RNCCameraRollBasePhotoIdentifiersPage &other) const {
-    return edges == other.edges && page_info == other.page_info && limited == other.limited;
-  }
-};
-
-template <typename P0, typename P1, typename P2>
-struct [[deprecated("Use RNCCameraRollPhotoIdentifiersPageBridging instead.")]] RNCCameraRollBasePhotoIdentifiersPageBridging {
-  static RNCCameraRollBasePhotoIdentifiersPage<P0, P1, P2> fromJs(
-      jsi::Runtime &rt,
-      const jsi::Object &value,
-      const std::shared_ptr<CallInvoker> &jsInvoker) {
-    RNCCameraRollBasePhotoIdentifiersPage<P0, P1, P2> result{
-      bridging::fromJs<P0>(rt, value.getProperty(rt, "edges"), jsInvoker),
-      bridging::fromJs<P1>(rt, value.getProperty(rt, "page_info"), jsInvoker),
-      bridging::fromJs<P2>(rt, value.getProperty(rt, "limited"), jsInvoker)};
-    return result;
-  }
-
-#ifdef DEBUG
-  static jsi::Array edgesToJs(jsi::Runtime &rt, P0 value) {
-    return bridging::toJs(rt, value);
-  }
-
-  static jsi::Object page_infoToJs(jsi::Runtime &rt, P1 value) {
-    return bridging::toJs(rt, value);
-  }
-
-  static bool limitedToJs(jsi::Runtime &rt, P2 value) {
-    return bridging::toJs(rt, value);
-  }
-#endif
-
-  static jsi::Object toJs(
-      jsi::Runtime &rt,
-      const RNCCameraRollBasePhotoIdentifiersPage<P0, P1, P2> &value,
-      const std::shared_ptr<CallInvoker> &jsInvoker) {
-    auto result = facebook::jsi::Object(rt);
-    result.setProperty(rt, "edges", bridging::toJs(rt, value.edges, jsInvoker));
-    result.setProperty(rt, "page_info", bridging::toJs(rt, value.page_info, jsInvoker));
-    if (value.limited) {
-      result.setProperty(rt, "limited", bridging::toJs(rt, value.limited.value(), jsInvoker));
-    }
-    return result;
-  }
-};
-
-
-
-#pragma mark - RNCCameraRollBaseAlbum
+#pragma mark - NativeCameraRollModuleAlbum
 
 template <typename P0, typename P1, typename P2, typename P3, typename P4>
-struct [[deprecated("Use RNCCameraRollAlbum instead.")]] RNCCameraRollBaseAlbum {
+struct NativeCameraRollModuleAlbum {
   P0 id;
   P1 title;
   P2 count;
   P3 type;
   P4 subtype;
-  bool operator==(const RNCCameraRollBaseAlbum &other) const {
-    return id == other.id && title == other.title && count == other.count && type == other.type && subtype == other.subtype;
-  }
-};
-
-template <typename P0, typename P1, typename P2, typename P3, typename P4>
-struct [[deprecated("Use RNCCameraRollAlbumBridging instead.")]] RNCCameraRollBaseAlbumBridging {
-  static RNCCameraRollBaseAlbum<P0, P1, P2, P3, P4> fromJs(
-      jsi::Runtime &rt,
-      const jsi::Object &value,
-      const std::shared_ptr<CallInvoker> &jsInvoker) {
-    RNCCameraRollBaseAlbum<P0, P1, P2, P3, P4> result{
-      bridging::fromJs<P0>(rt, value.getProperty(rt, "id"), jsInvoker),
-      bridging::fromJs<P1>(rt, value.getProperty(rt, "title"), jsInvoker),
-      bridging::fromJs<P2>(rt, value.getProperty(rt, "count"), jsInvoker),
-      bridging::fromJs<P3>(rt, value.getProperty(rt, "type"), jsInvoker),
-      bridging::fromJs<P4>(rt, value.getProperty(rt, "subtype"), jsInvoker)};
-    return result;
-  }
-
-#ifdef DEBUG
-  static jsi::String idToJs(jsi::Runtime &rt, P0 value) {
-    return bridging::toJs(rt, value);
-  }
-
-  static jsi::String titleToJs(jsi::Runtime &rt, P1 value) {
-    return bridging::toJs(rt, value);
-  }
-
-  static double countToJs(jsi::Runtime &rt, P2 value) {
-    return bridging::toJs(rt, value);
-  }
-
-  static jsi::String typeToJs(jsi::Runtime &rt, P3 value) {
-    return bridging::toJs(rt, value);
-  }
-
-  static jsi::String subtypeToJs(jsi::Runtime &rt, P4 value) {
-    return bridging::toJs(rt, value);
-  }
-#endif
-
-  static jsi::Object toJs(
-      jsi::Runtime &rt,
-      const RNCCameraRollBaseAlbum<P0, P1, P2, P3, P4> &value,
-      const std::shared_ptr<CallInvoker> &jsInvoker) {
-    auto result = facebook::jsi::Object(rt);
-    result.setProperty(rt, "id", bridging::toJs(rt, value.id, jsInvoker));
-    result.setProperty(rt, "title", bridging::toJs(rt, value.title, jsInvoker));
-    result.setProperty(rt, "count", bridging::toJs(rt, value.count, jsInvoker));
-    result.setProperty(rt, "type", bridging::toJs(rt, value.type, jsInvoker));
-    if (value.subtype) {
-      result.setProperty(rt, "subtype", bridging::toJs(rt, value.subtype.value(), jsInvoker));
-    }
-    return result;
-  }
-};
-
-
-#pragma mark - RNCCameraRollPhotoIdentifier
-
-template <typename P0>
-struct RNCCameraRollPhotoIdentifier {
-  P0 node;
-  bool operator==(const RNCCameraRollPhotoIdentifier &other) const {
-    return node == other.node;
-  }
-};
-
-template <typename T>
-struct RNCCameraRollPhotoIdentifierBridging {
-  static T types;
-
-  static T fromJs(
-      jsi::Runtime &rt,
-      const jsi::Object &value,
-      const std::shared_ptr<CallInvoker> &jsInvoker) {
-    T result{
-      bridging::fromJs<decltype(types.node)>(rt, value.getProperty(rt, "node"), jsInvoker)};
-    return result;
-  }
-
-#ifdef DEBUG
-  static jsi::Object nodeToJs(jsi::Runtime &rt, decltype(types.node) value) {
-    return bridging::toJs(rt, value);
-  }
-#endif
-
-  static jsi::Object toJs(
-      jsi::Runtime &rt,
-      const T &value,
-      const std::shared_ptr<CallInvoker> &jsInvoker) {
-    auto result = facebook::jsi::Object(rt);
-    result.setProperty(rt, "node", bridging::toJs(rt, value.node, jsInvoker));
-    return result;
-  }
-};
-
-
-
-#pragma mark - RNCCameraRollPhotoIdentifiersPage
-
-template <typename P0, typename P1, typename P2>
-struct RNCCameraRollPhotoIdentifiersPage {
-  P0 edges;
-  P1 page_info;
-  P2 limited;
-  bool operator==(const RNCCameraRollPhotoIdentifiersPage &other) const {
-    return edges == other.edges && page_info == other.page_info && limited == other.limited;
-  }
-};
-
-template <typename T>
-struct RNCCameraRollPhotoIdentifiersPageBridging {
-  static T types;
-
-  static T fromJs(
-      jsi::Runtime &rt,
-      const jsi::Object &value,
-      const std::shared_ptr<CallInvoker> &jsInvoker) {
-    T result{
-      bridging::fromJs<decltype(types.edges)>(rt, value.getProperty(rt, "edges"), jsInvoker),
-      bridging::fromJs<decltype(types.page_info)>(rt, value.getProperty(rt, "page_info"), jsInvoker),
-      bridging::fromJs<decltype(types.limited)>(rt, value.getProperty(rt, "limited"), jsInvoker)};
-    return result;
-  }
-
-#ifdef DEBUG
-  static jsi::Array edgesToJs(jsi::Runtime &rt, decltype(types.edges) value) {
-    return bridging::toJs(rt, value);
-  }
-
-  static jsi::Object page_infoToJs(jsi::Runtime &rt, decltype(types.page_info) value) {
-    return bridging::toJs(rt, value);
-  }
-
-  static bool limitedToJs(jsi::Runtime &rt, decltype(types.limited) value) {
-    return bridging::toJs(rt, value);
-  }
-#endif
-
-  static jsi::Object toJs(
-      jsi::Runtime &rt,
-      const T &value,
-      const std::shared_ptr<CallInvoker> &jsInvoker) {
-    auto result = facebook::jsi::Object(rt);
-    result.setProperty(rt, "edges", bridging::toJs(rt, value.edges, jsInvoker));
-    result.setProperty(rt, "page_info", bridging::toJs(rt, value.page_info, jsInvoker));
-    if (value.limited) {
-      result.setProperty(rt, "limited", bridging::toJs(rt, value.limited.value(), jsInvoker));
-    }
-    return result;
-  }
-};
-
-
-
-#pragma mark - RNCCameraRollAlbum
-
-template <typename P0, typename P1, typename P2, typename P3, typename P4>
-struct RNCCameraRollAlbum {
-  P0 id;
-  P1 title;
-  P2 count;
-  P3 type;
-  P4 subtype;
-  bool operator==(const RNCCameraRollAlbum &other) const {
+  bool operator==(const NativeCameraRollModuleAlbum &other) const {
     return id == other.id && title == other.title && count == other.count && type == other.type && subtype == other.subtype;
   }
 };
 
 template <typename T>
-struct RNCCameraRollAlbumBridging {
+struct NativeCameraRollModuleAlbumBridging {
   static T types;
 
   static T fromJs(
@@ -345,6 +85,104 @@ struct RNCCameraRollAlbumBridging {
   }
 };
 
+
+
+#pragma mark - NativeCameraRollModulePhotoIdentifier
+
+template <typename P0>
+struct NativeCameraRollModulePhotoIdentifier {
+  P0 node;
+  bool operator==(const NativeCameraRollModulePhotoIdentifier &other) const {
+    return node == other.node;
+  }
+};
+
+template <typename T>
+struct NativeCameraRollModulePhotoIdentifierBridging {
+  static T types;
+
+  static T fromJs(
+      jsi::Runtime &rt,
+      const jsi::Object &value,
+      const std::shared_ptr<CallInvoker> &jsInvoker) {
+    T result{
+      bridging::fromJs<decltype(types.node)>(rt, value.getProperty(rt, "node"), jsInvoker)};
+    return result;
+  }
+
+#ifdef DEBUG
+  static jsi::Object nodeToJs(jsi::Runtime &rt, decltype(types.node) value) {
+    return bridging::toJs(rt, value);
+  }
+#endif
+
+  static jsi::Object toJs(
+      jsi::Runtime &rt,
+      const T &value,
+      const std::shared_ptr<CallInvoker> &jsInvoker) {
+    auto result = facebook::jsi::Object(rt);
+    result.setProperty(rt, "node", bridging::toJs(rt, value.node, jsInvoker));
+    return result;
+  }
+};
+
+
+
+#pragma mark - NativeCameraRollModulePhotoIdentifiersPage
+
+template <typename P0, typename P1, typename P2>
+struct NativeCameraRollModulePhotoIdentifiersPage {
+  P0 edges;
+  P1 page_info;
+  P2 limited;
+  bool operator==(const NativeCameraRollModulePhotoIdentifiersPage &other) const {
+    return edges == other.edges && page_info == other.page_info && limited == other.limited;
+  }
+};
+
+template <typename T>
+struct NativeCameraRollModulePhotoIdentifiersPageBridging {
+  static T types;
+
+  static T fromJs(
+      jsi::Runtime &rt,
+      const jsi::Object &value,
+      const std::shared_ptr<CallInvoker> &jsInvoker) {
+    T result{
+      bridging::fromJs<decltype(types.edges)>(rt, value.getProperty(rt, "edges"), jsInvoker),
+      bridging::fromJs<decltype(types.page_info)>(rt, value.getProperty(rt, "page_info"), jsInvoker),
+      bridging::fromJs<decltype(types.limited)>(rt, value.getProperty(rt, "limited"), jsInvoker)};
+    return result;
+  }
+
+#ifdef DEBUG
+  static jsi::Array edgesToJs(jsi::Runtime &rt, decltype(types.edges) value) {
+    return bridging::toJs(rt, value);
+  }
+
+  static jsi::Object page_infoToJs(jsi::Runtime &rt, decltype(types.page_info) value) {
+    return bridging::toJs(rt, value);
+  }
+
+  static bool limitedToJs(jsi::Runtime &rt, decltype(types.limited) value) {
+    return bridging::toJs(rt, value);
+  }
+#endif
+
+  static jsi::Object toJs(
+      jsi::Runtime &rt,
+      const T &value,
+      const std::shared_ptr<CallInvoker> &jsInvoker) {
+    auto result = facebook::jsi::Object(rt);
+    result.setProperty(rt, "edges", bridging::toJs(rt, value.edges, jsInvoker));
+    result.setProperty(rt, "page_info", bridging::toJs(rt, value.page_info, jsInvoker));
+    if (value.limited) {
+      result.setProperty(rt, "limited", bridging::toJs(rt, value.limited.value(), jsInvoker));
+    }
+    return result;
+  }
+};
+
 class JSI_EXPORT NativeCameraRollModuleCxxSpecJSI : public TurboModule {
 protected:
   NativeCameraRollModuleCxxSpecJSI(std::shared_ptr<CallInvoker> jsInvoker);
@@ -364,8 +202,12 @@ public:
 template <typename T>
 class JSI_EXPORT NativeCameraRollModuleCxxSpec : public TurboModule {
 public:
-  jsi::Value get(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
-    return delegate_.get(rt, propName);
+  jsi::Value create(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
+    return delegate_.create(rt, propName);
+  }
+
+  std::vector<jsi::PropNameID> getPropertyNames(jsi::Runtime& runtime) override {
+    return delegate_.getPropertyNames(runtime);
   }
 
   static constexpr std::string_view kModuleName = "RNCCameraRoll";
@@ -375,11 +217,14 @@ protected:
     : TurboModule(std::string{NativeCameraRollModuleCxxSpec::kModuleName}, jsInvoker),
       delegate_(reinterpret_cast<T*>(this), jsInvoker) {}
 
+
 private:
   class Delegate : public NativeCameraRollModuleCxxSpecJSI {
   public:
     Delegate(T *instance, std::shared_ptr<CallInvoker> jsInvoker) :
-      NativeCameraRollModuleCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {}
+      NativeCameraRollModuleCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {
+
+    }
 
     jsi::Value saveToCameraRoll(jsi::Runtime &rt, jsi::String uri, jsi::Object options) override {
       static_assert(
@@ -447,6 +292,7 @@ private:
     }
 
   private:
+    friend class NativeCameraRollModuleCxxSpec;
     T *instance_;
   };
 
@@ -471,8 +317,12 @@ public:
 template <typename T>
 class JSI_EXPORT NativeCameraRollPermissionModuleCxxSpec : public TurboModule {
 public:
-  jsi::Value get(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
-    return delegate_.get(rt, propName);
+  jsi::Value create(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
+    return delegate_.create(rt, propName);
+  }
+
+  std::vector<jsi::PropNameID> getPropertyNames(jsi::Runtime& runtime) override {
+    return delegate_.getPropertyNames(runtime);
   }
 
   static constexpr std::string_view kModuleName = "RNCCameraRollPermission";
@@ -482,11 +332,14 @@ protected:
     : TurboModule(std::string{NativeCameraRollPermissionModuleCxxSpec::kModuleName}, jsInvoker),
       delegate_(reinterpret_cast<T*>(this), jsInvoker) {}
 
+
 private:
   class Delegate : public NativeCameraRollPermissionModuleCxxSpecJSI {
   public:
     Delegate(T *instance, std::shared_ptr<CallInvoker> jsInvoker) :
-      NativeCameraRollPermissionModuleCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {}
+      NativeCameraRollPermissionModuleCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {
+
+    }
 
     jsi::Value checkPermission(jsi::Runtime &rt, jsi::String content) override {
       static_assert(
@@ -538,6 +391,7 @@ private:
     }
 
   private:
+    friend class NativeCameraRollPermissionModuleCxxSpec;
     T *instance_;
   };
 

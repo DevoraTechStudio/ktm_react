@@ -46,7 +46,7 @@
 		</data>
 		<key>Headers/MBMCoordinateBounds.h</key>
 		<data>
-		NJ3OuYi3ceZiGcQdjYuupD/isxk=
+		gekQhVrdJUfawAlHrDMPIzDPbdQ=
 		</data>
 		<key>Headers/MBMCoordinateBoundsZoom.h</key>
 		<data>
@@ -55,6 +55,10 @@
 		<key>Headers/MBMCoordinateInfo.h</key>
 		<data>
 		DIa/X1K4IB21fZiJ713TnxBzwbM=
+		</data>
+		<key>Headers/MBMCumulativeRenderingStatistics.h</key>
+		<data>
+		Isf65L4LzTOMLrB3VTy7FVFag6M=
 		</data>
 		<key>Headers/MBMCustomGeometrySourceOptions.h</key>
 		<data>
@@ -72,9 +76,33 @@
 		<data>
 		CaXLJEoISr3AbeQBOKPmzvKfcrY=
 		</data>
+		<key>Headers/MBMCustomRasterSourceClient.h</key>
+		<data>
+		LwXfG2H6r8xlvqWS3f1B/879wqQ=
+		</data>
 		<key>Headers/MBMCustomRasterSourceOptions.h</key>
 		<data>
-		4bHE9+/bpliIm3TGxdXwNuHvF9o=
+		dM/FgOMaDGLROU10QqwSs1FGZIk=
+		</data>
+		<key>Headers/MBMCustomRasterSourceTileData.h</key>
+		<data>
+		IgrBmZCYbcSlKfHfJTs2u4Niugw=
+		</data>
+		<key>Headers/MBMCustomRasterSourceTileRenderer.h</key>
+		<data>
+		k5/QrqVVmkS1qD2J3enMJim9hUY=
+		</data>
+		<key>Headers/MBMCustomRasterSourceTileStatus.h</key>
+		<data>
+		59c1ydVRSbnlgPPUFvNnL6zsuTw=
+		</data>
+		<key>Headers/MBMCustomRasterSourceTileStatusChangedCallback.h</key>
+		<data>
+		WJkiCuzH8tQrnlYmTt6TGKWs9SI=
+		</data>
+		<key>Headers/MBMDurationStatistics.h</key>
+		<data>
+		ij2oAwPZ6Vgk8cI1Fr0sGVHUh84=
 		</data>
 		<key>Headers/MBMElevationData.h</key>
 		<data>
@@ -106,7 +134,11 @@
 		</data>
 		<key>Headers/MBMGlyphsRasterizationOptions.h</key>
 		<data>
-		V0f/UufXHVR3SwqZydRt5xW9tB0=
+		NPHCbPa3Vwbk+ZAxk0zsnVD9ADQ=
+		</data>
+		<key>Headers/MBMGroupPerformanceStatistics.h</key>
+		<data>
+		ykQyfylxmvP/lbP7kD3HrxorH88=
 		</data>
 		<key>Headers/MBMImageContent.h</key>
 		<data>
@@ -146,7 +178,7 @@
 		</data>
 		<key>Headers/MBMMapLoadingError.h</key>
 		<data>
-		Lx35CdI/p91qxlA1dvq/RjWmMA0=
+		+7dDz4HkPD75HnO8EFNRdGIH5qQ=
 		</data>
 		<key>Headers/MBMMapLoadingErrorCallback.h</key>
 		<data>
@@ -212,21 +244,21 @@
 		<data>
 		imc6npoOiSeWeeM9hoC6iMStxQM=
 		</data>
-		<key>Headers/MBMPerfSamplerOptions.h</key>
+		<key>Headers/MBMPerFrameRenderingStatistics.h</key>
 		<data>
-		lPmU/+QWdXcqxIokjLaozA++kCE=
+		IsWnaQ6uu85PBkMGWUAiMWpbTE0=
 		</data>
-		<key>Headers/MBMPerfStatsCollected.h</key>
+		<key>Headers/MBMPerformanceStatistics.h</key>
 		<data>
-		KXFOntBdJf8ycI+ryk+c1KG0uIo=
+		r3ro+XFWHMv+XY6qTsaRdaL0Gt4=
 		</data>
-		<key>Headers/MBMPerfStatsCollectedCallback.h</key>
+		<key>Headers/MBMPerformanceStatisticsCallback.h</key>
 		<data>
-		73fy/hGi7vHuNRRT83Zhh/vvORs=
+		7Zraxr9LWKJP8IK0a1n1bQ3IQLA=
 		</data>
-		<key>Headers/MBMPerfStatsCollectionOptions.h</key>
+		<key>Headers/MBMPerformanceStatisticsOptions.h</key>
 		<data>
-		HtKTjCi/r3eYCBoKVP0EaePaC7Y=
+		3LDYAKPRRkctmkHsdr8WCthYN+0=
 		</data>
 		<key>Headers/MBMProjectedMeters.h</key>
 		<data>
@@ -234,15 +266,15 @@
 		</data>
 		<key>Headers/MBMQueriedFeature.h</key>
 		<data>
-		9Xwy30Po3k1+gO0EDgBqOwnqpCs=
+		2/Ah5N2Eeuol37kRvZRS40++nT4=
 		</data>
 		<key>Headers/MBMQueriedRenderedFeature.h</key>
 		<data>
-		+tj2ujzlQVTLZvfA8chsIYrCPMI=
+		vTLFoPAQGylOZcyU5Cmp4d/GlQ0=
 		</data>
 		<key>Headers/MBMQueriedSourceFeature.h</key>
 		<data>
-		f7qenBsPTJS3OoAfHH/ME+yxkCc=
+		2j2BwEXkKvagmEwoxNBTsYbaoY0=
 		</data>
 		<key>Headers/MBMRenderFrameFinished.h</key>
 		<data>
@@ -474,7 +506,7 @@
 		</data>
 		<key>Headers/Map.h</key>
 		<data>
-		7L/R8mRwRdp/9RHVF3bYWs+dIMU=
+		nwSN9EHGo6eEIUHGJ4DoLdqPt4U=
 		</data>
 		<key>Headers/MapConstants.h</key>
 		<data>
@@ -486,7 +518,7 @@
 		</data>
 		<key>Headers/MapboxCoreMaps.h</key>
 		<data>
-		zzXhi7/GOl9Bru1QsYlHUZ8TPBM=
+		d4H0cOwTMlDhOWA0E7SnemtbBjw=
 		</data>
 		<key>Headers/MapsResourceOptions.h</key>
 		<data>
@@ -494,7 +526,7 @@
 		</data>
 		<key>Headers/Observable.h</key>
 		<data>
-		EniLnk5ipSwgd0t6DrY7wEhlpE0=
+		YCLPzNKpgvOhmqq2QCcWIqeoxM0=
 		</data>
 		<key>Headers/OfflineManager.h</key>
 		<data>
@@ -504,13 +536,17 @@
 		<data>
 		0MrppwbjLX+2m/Dmp1mtBAgrHmk=
 		</data>
+		<key>Headers/PerformanceStatistics.h</key>
+		<data>
+		DCVTkkYGn/hhrrnzDxYPbLvi43Y=
+		</data>
 		<key>Headers/Projection.h</key>
 		<data>
 		CNNzONy7KMU4o5VGyuDJXUwxuyY=
 		</data>
 		<key>Headers/StyleManager.h</key>
 		<data>
-		9h+aAs3/B2/iWw6nWEuoLoa0kA4=
+		4Qx9pgyJGvSF6NoPjEPx4H11d2Q=
 		</data>
 		<key>Headers/Vectors.h</key>
 		<data>
@@ -522,7 +558,7 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		qDVTUBjVVLWQBbnjWOekA1qSNVI=
+		l0XacCKaU894BbOvkDFVWIsodCc=
 		</data>
 		<key>Modules/module.modulemap</key>
 		<data>
@@ -534,7 +570,7 @@
 		</data>
 		<key>PrivacyInfo.xcprivacy</key>
 		<data>
-		sKyE+8E8R0S1icmhE/2IujRpcZk=
+		LXMhFh19B98ckaNn3anEWvo70Ew=
 		</data>
 		<key>PrivateHeaders/AsyncOperationResultCallback_Internal.h</key>
 		<data>
@@ -547,6 +583,10 @@
 		<key>PrivateHeaders/Image_Internal.h</key>
 		<data>
 		8s/60esoEZPgxa08IArUwAQ/i1Q=
+		</data>
+		<key>PrivateHeaders/Interactions_Internal.h</key>
+		<data>
+		1ErKist6LLhmGDpIBiqjBsoZdCc=
 		</data>
 		<key>PrivateHeaders/MBMAnnotatedFeature_Internal.h</key>
 		<data>
@@ -574,7 +614,7 @@
 		</data>
 		<key>PrivateHeaders/MBMCameraManager_Internal.h</key>
 		<data>
-		I6kw5XoyfktukOlqKJoHZcJG3vs=
+		UrR9gSf5nEXsTdB4Pcd0yjOoy6E=
 		</data>
 		<key>PrivateHeaders/MBMCameraOptions_Internal.h</key>
 		<data>
@@ -584,6 +624,10 @@
 		<data>
 		xaAooixbbCuiw08RYt9VyiaPfU4=
 		</data>
+		<key>PrivateHeaders/MBMCustomRasterSourceTileData_Internal.h</key>
+		<data>
+		DUkkY/k7N4lSY50r38o6jGClOQg=
+		</data>
 		<key>PrivateHeaders/MBMEdgeInsets_Internal.h</key>
 		<data>
 		bqIoTv5lAbMZvGapipQmn/38o5Q=
@@ -592,6 +636,18 @@
 		<data>
 		xqQgLjbiy/98CAXb5P2aqUNxZnc=
 		</data>
+		<key>PrivateHeaders/MBMFeaturesetDescriptor_Internal.h</key>
+		<data>
+		+q7z/pETtrweLPENEHTPwu9R5BI=
+		</data>
+		<key>PrivateHeaders/MBMFeaturesetFeatureId_Internal.h</key>
+		<data>
+		iDy3BFKwR+9uV1ucre0hwfau5OA=
+		</data>
+		<key>PrivateHeaders/MBMFeaturesetQueryTarget_Internal.h</key>
+		<data>
+		Xgi5c2gIsu4aeu5LM9c2QN2syKk=
+		</data>
 		<key>PrivateHeaders/MBMGeoJSONSourceData_Internal.h</key>
 		<data>
 		kh2ikrnKM0xaXNE8z8k/lMCaftU=
@@ -599,6 +655,26 @@
 		<key>PrivateHeaders/MBMImage_Internal.h</key>
 		<data>
 		60BU+j4F5UBumi6IZZq2CuyfvSc=
+		</data>
+		<key>PrivateHeaders/MBMImportPosition_Internal.h</key>
+		<data>
+		0Il0k8jNol4v7fUxXXDN3DrmNTw=
+		</data>
+		<key>PrivateHeaders/MBMInteractionContext_Internal.h</key>
+		<data>
+		Q4fTHFKh6RaZarfLz41lTlox1fw=
+		</data>
+		<key>PrivateHeaders/MBMInteractionHandler_Internal.h</key>
+		<data>
+		tEC7VHqRsaQavOCPyyHyGR1umiw=
+		</data>
+		<key>PrivateHeaders/MBMInteractionType_Internal.h</key>
+		<data>
+		75SI8aKOuTcBqGH3ehJWg6zmN5c=
+		</data>
+		<key>PrivateHeaders/MBMInteraction_Internal.h</key>
+		<data>
+		D6tZYLAGZPRKk5b10ju2DCxMvnE=
 		</data>
 		<key>PrivateHeaders/MBMLayerPosition_Internal.h</key>
 		<data>
@@ -634,7 +710,7 @@
 		</data>
 		<key>PrivateHeaders/MBMMap_Internal.h</key>
 		<data>
-		khva2qJCafNF5hBJoBaeZmM4vLo=
+		0pjNWvZqeO9lc33hbs/x9OHv8z4=
 		</data>
 		<key>PrivateHeaders/MBMMapsResourceOptions_Internal.h</key>
 		<data>
@@ -642,11 +718,11 @@
 		</data>
 		<key>PrivateHeaders/MBMMetalViewProvider.h</key>
 		<data>
-		ASMks31NfZ1hb6Ur3RGzRjw7hFE=
+		Ujoxqlq/SM11ST1TMbwgkWOsMxE=
 		</data>
 		<key>PrivateHeaders/MBMObservable_Internal.h</key>
 		<data>
-		7D9S1GvDfCqsiEoY2Sp0u9pKTfo=
+		OyjGvfxFnQXS5dWK+BJx9Z3OSKQ=
 		</data>
 		<key>PrivateHeaders/MBMOfflineDatabaseMergeCallback_Internal.h</key>
 		<data>
@@ -676,6 +752,22 @@
 		<data>
 		sTi0nDowbjpbGzCBkaKFe+eH7BE=
 		</data>
+		<key>PrivateHeaders/MBMPerformanceSamplerOptions_Internal.h</key>
+		<data>
+		BaIam80CQbiDsCJIWSH0G3J1iCw=
+		</data>
+		<key>PrivateHeaders/MBMPerformanceStatisticsOptions_Internal.h</key>
+		<data>
+		iioyKdsJpQFUn1sjmQyWyDtlWtQ=
+		</data>
+		<key>PrivateHeaders/MBMPlatformEventInfo_Internal.h</key>
+		<data>
+		Jr9lwQf8ZVX0EIGjkwHW6yX6Jjc=
+		</data>
+		<key>PrivateHeaders/MBMPlatformEventType_Internal.h</key>
+		<data>
+		l1/df8y4AshB9KbmrT9wKy7LR6I=
+		</data>
 		<key>PrivateHeaders/MBMPlaybackFinished_Internal.h</key>
 		<data>
 		e/0AizbRGt6fNLDSTwabjkUS1S0=
@@ -683,6 +775,18 @@
 		<key>PrivateHeaders/MBMProjection_Internal.h</key>
 		<data>
 		7Go9NM2UxZRBEzp03ZqF9Oi+0d4=
+		</data>
+		<key>PrivateHeaders/MBMQueriedFeature_Internal.h</key>
+		<data>
+		mdOrV02p2CoH/0KaudPSgaEKoXU=
+		</data>
+		<key>PrivateHeaders/MBMQueriedRenderedFeature_Internal.h</key>
+		<data>
+		99PIRnr4ohVogK8PTyyBWMcQ7/8=
+		</data>
+		<key>PrivateHeaders/MBMQueriedSourceFeature_Internal.h</key>
+		<data>
+		s1LYsnTP9dlx0b/XIfukF9eyBdY=
 		</data>
 		<key>PrivateHeaders/MBMQueryFeatureExtensionCallback_Internal.h</key>
 		<data>
@@ -706,7 +810,7 @@
 		</data>
 		<key>PrivateHeaders/MBMRuntimeStylingOptions_Internal.h</key>
 		<data>
-		0bgwhuhpVfJjL+h1eQ3aOCatPbQ=
+		AjJIJUH6BzqiBlSaYzWBhuxQ0Wo=
 		</data>
 		<key>PrivateHeaders/MBMScreenBox_Internal.h</key>
 		<data>
@@ -724,9 +828,13 @@
 		<data>
 		3Q9rBhHBveq2/ufql1Cod+JkxH4=
 		</data>
+		<key>PrivateHeaders/MBMStyleManagerErrorCallback_Internal.h</key>
+		<data>
+		q4OAJ33/Zl6tYyd4nQ37MCxIeEE=
+		</data>
 		<key>PrivateHeaders/MBMStyleManager_Internal.h</key>
 		<data>
-		X3iJpCYojRx+8yY5u32mh92BkUA=
+		A1jrWF2A4g26RvNyk3lTJeVChg8=
 		</data>
 		<key>PrivateHeaders/MBMStylePackCallback_Internal.h</key>
 		<data>
@@ -770,7 +878,7 @@
 		</data>
 		<key>PrivateHeaders/MBMViewAnnotationOptions_Internal.h</key>
 		<data>
-		mbSyZ3im4Xqty554BNT00FkpYB8=
+		eGtQ4OkxqWFxt43vDyIo9b0UDEk=
 		</data>
 		<key>PrivateHeaders/MBMViewAnnotationPositionDescriptor_Internal.h</key>
 		<data>
@@ -786,11 +894,11 @@
 		</data>
 		<key>PrivateHeaders/Map_Internal.h</key>
 		<data>
-		FfSEopOLUV5WcS/WlYHd30/3Ues=
+		AKeFEbzhpFDQkHvDRaVRy733JF4=
 		</data>
 		<key>PrivateHeaders/MapboxCoreMaps_Internal.h</key>
 		<data>
-		euUvyDW/b/L1UJRR1kCANXoSfP8=
+		1ThXei4L5OK008VqwG8KCl2tjQU=
 		</data>
 		<key>PrivateHeaders/MapsResourceOptions_Internal.h</key>
 		<data>
@@ -808,6 +916,10 @@
 		<data>
 		HwV01AVDY4gz3X8wnVyZSO+FoVg=
 		</data>
+		<key>PrivateHeaders/PerformanceStatistics_Internal.h</key>
+		<data>
+		UNBVaOkHCpjXwagmN07q3jsHYnM=
+		</data>
 		<key>PrivateHeaders/Projection_Internal.h</key>
 		<data>
 		p1pNQDRJAY1mPuPGCD700Jbomno=
@@ -818,7 +930,7 @@
 		</data>
 		<key>PrivateHeaders/StyleManager_Internal.h</key>
 		<data>
-		TZ5eszW4DX1LaEPLfE5DHcvuAkg=
+		TtFBQSR1v4MLzyIb1zzOBQGlaS4=
 		</data>
 		<key>PrivateHeaders/Tracing_Internal.h</key>
 		<data>
@@ -909,7 +1021,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			8+ZuLowfeiqgP21Po8F1CdMOsEscF0IR6bRaMi6CtdI=
+			Pfu+tvNAAmita96xfsJCIxJ091a1UIklKy6skMBUXm0=
 			</data>
 		</dict>
 		<key>Headers/MBMCoordinateBoundsZoom.h</key>
@@ -924,6 +1036,13 @@
 			<key>hash2</key>
 			<data>
 			fMCZ2bZs6Az6NL2CfIwVhUX6G+hAOj+rAcuH4LM1jhA=
+			</data>
+		</dict>
+		<key>Headers/MBMCumulativeRenderingStatistics.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Pasa2EhH3Q35iw72Slnd9YFXrfCMzTrpK6qAwoFu5Ks=
 			</data>
 		</dict>
 		<key>Headers/MBMCustomGeometrySourceOptions.h</key>
@@ -954,11 +1073,53 @@
 			aAU8evrL4CAruUnVWPTXGrzj2krJWHWscif68d5SCZk=
 			</data>
 		</dict>
+		<key>Headers/MBMCustomRasterSourceClient.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			JJe1CcoXa+aQKG15lueNTdFo8dy1r7xTH1hzuOue9Ck=
+			</data>
+		</dict>
 		<key>Headers/MBMCustomRasterSourceOptions.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			F3TgEpUX3ZC4LR/Ewkq/Mvr3s1KfvNTA9PaQWPr+87o=
+			4UokTBuIo/Xj+OXaANFbsOmFoXWsx/a35E8kYRk2fvk=
+			</data>
+		</dict>
+		<key>Headers/MBMCustomRasterSourceTileData.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			fe8ITMvmELEqGbrSvTOE5zmBtuc+jiUoMDtkpFgG6P0=
+			</data>
+		</dict>
+		<key>Headers/MBMCustomRasterSourceTileRenderer.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Ha1/8uve8aTm1W6p9mt13rv0gVPzau9Zd9VXCqk55LI=
+			</data>
+		</dict>
+		<key>Headers/MBMCustomRasterSourceTileStatus.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			q+H4c4Fe+BCP1434KcFbzuOc4+fYh6M+VjvJqwxjPEc=
+			</data>
+		</dict>
+		<key>Headers/MBMCustomRasterSourceTileStatusChangedCallback.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			645aOyWFeBNMpaK5iakep+t9g51AbSk7YNRCrNJY7Aw=
+			</data>
+		</dict>
+		<key>Headers/MBMDurationStatistics.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			kic7/WiIuqmwf0NGyIYLY4q16FhITsAtlzg/BO0RcJc=
 			</data>
 		</dict>
 		<key>Headers/MBMElevationData.h</key>
@@ -1014,7 +1175,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			1gBF+LJ3iZBtNl3iew4hpmmzDYDS8UQrAV31x+zu8ps=
+			vX+K+gZjffeBgrbEqVJzKzzInccwEhj52TdWwrCLdD4=
+			</data>
+		</dict>
+		<key>Headers/MBMGroupPerformanceStatistics.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			PyxznmCqY2DvkdGukX9ZT+yytc3NX8nzd97w1bhAoEI=
 			</data>
 		</dict>
 		<key>Headers/MBMImageContent.h</key>
@@ -1084,7 +1252,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			4NvJWF7p8oFOUIP5wjEZJmPxzLKDwF3ZFcNW9ezLiDo=
+			eE5LaCNUt0pbKWm4HmOcTXt+tdMxaMsrlo96RndQQsQ=
 			</data>
 		</dict>
 		<key>Headers/MBMMapLoadingErrorCallback.h</key>
@@ -1199,32 +1367,32 @@
 			Fu1DdxCGLWb43CnYlrlKRfV9l9+jzPrkCKNsJyepQ08=
 			</data>
 		</dict>
-		<key>Headers/MBMPerfSamplerOptions.h</key>
+		<key>Headers/MBMPerFrameRenderingStatistics.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			kvB6zOTITSoj2YzkqV0C3cS7HBnVoeBDCtOUDbGEc38=
+			RECaxf946RaOmpkhOxNSgieWi2B95sfTC5RShUSpLlI=
 			</data>
 		</dict>
-		<key>Headers/MBMPerfStatsCollected.h</key>
+		<key>Headers/MBMPerformanceStatistics.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			OlGMTvpLGTOD5PERxC+QqR9tFsMQ7y28WJ28hWS/+LY=
+			3vU6YGgwY4pdC8Myh7HZsQgyabZFE7++Zq8lPOzELUs=
 			</data>
 		</dict>
-		<key>Headers/MBMPerfStatsCollectedCallback.h</key>
+		<key>Headers/MBMPerformanceStatisticsCallback.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			EB8ujiEjjQ+PzD1h6AVYtA9w+TKqeqcXq9KWEKnEzqY=
+			zm1BetN+nO2kkr8FRmZVc2HXzcGIdi5Rdc4CjsmqkCg=
 			</data>
 		</dict>
-		<key>Headers/MBMPerfStatsCollectionOptions.h</key>
+		<key>Headers/MBMPerformanceStatisticsOptions.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			kg5s9OYfmzgWTCfKIHH10fZyZPw/Ey6q4jq77U5I/YM=
+			J1HGbhQ/2wQTbP79E5ZD/Og8Ji3ZqNuiO9i9C0qNX+o=
 			</data>
 		</dict>
 		<key>Headers/MBMProjectedMeters.h</key>
@@ -1238,21 +1406,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			Q+4fzKF+v9y17YYjIC6RDGYWoD7y9qRTmxLz6X3YHCE=
+			l5kTLolcUIRE5KoyZ5fl66Qu8TQHgQA0cxk0YUswiE8=
 			</data>
 		</dict>
 		<key>Headers/MBMQueriedRenderedFeature.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			kcFDz5sU2jxg2CkWOBZCZnm7YZkfPL8K5Zi+qIlByKA=
+			6YJ9vRl7gLAE62m+VnosCEKXCWZ+DMFNSJDSmAjAfPg=
 			</data>
 		</dict>
 		<key>Headers/MBMQueriedSourceFeature.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			FIbtUBxkZjVmOpL+Ytxl85OkWVHwBo4Hu4/gRTXebps=
+			2N/gcTImJruzQ37ODtKO2CO3vVnttBEv0prKedjgvxE=
 			</data>
 		</dict>
 		<key>Headers/MBMRenderFrameFinished.h</key>
@@ -1658,7 +1826,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			OFlgPO0UaoZ1GbYeuWxIVe+M8Q2NoZIkY9pWGxzQDZs=
+			bYg8+j81GgthIo59eY1w6K68esqqijYtggpYB+0jzdY=
 			</data>
 		</dict>
 		<key>Headers/MapConstants.h</key>
@@ -1679,7 +1847,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			JhlR4Og0+XDdgzHzRwu7AneBWWLtXDwOaJ03guSX3ps=
+			A/k4KcMztf9ciMltdHpKXRDH+gX+zXQmnGMoyYH97Sg=
 			</data>
 		</dict>
 		<key>Headers/MapsResourceOptions.h</key>
@@ -1693,7 +1861,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			drlBX0bziDMiUT8w7B0CKOzKTrr7r3RQ5/Zx3/Mtd90=
+			57QBuejuX0h8lG8r4yxfr9OQubRJZyp7lgh9/xmy4Fw=
 			</data>
 		</dict>
 		<key>Headers/OfflineManager.h</key>
@@ -1710,6 +1878,13 @@
 			RRkvzj1wKy1DT27JDMuOGeqwETNfJGXA7worcThzwe4=
 			</data>
 		</dict>
+		<key>Headers/PerformanceStatistics.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Elh5WS3vRbY2EHDT0RAWUolTBj97lTkvY18Ep9v1Dlg=
+			</data>
+		</dict>
 		<key>Headers/Projection.h</key>
 		<dict>
 			<key>hash2</key>
@@ -1721,7 +1896,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			rK6+G8VrTymCr9vXAnAZz1NTdqSuyyXlyYZr1UYDTMo=
+			mIsGI8S7eUtbOTdVLf4hfpppnHq0vb3hThsb0hPhrQM=
 			</data>
 		</dict>
 		<key>Headers/Vectors.h</key>
@@ -1756,7 +1931,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			VLSwqZJBscKBDU0PnoBW92RnwG8nSRjc5IZ+8w9AvCY=
+			V8i7Q9D6u2+k0bRpbR4CqqZ1oOkRFL2EEqxTHbc2gyg=
 			</data>
 		</dict>
 		<key>PrivateHeaders/AsyncOperationResultCallback_Internal.h</key>
@@ -1778,6 +1953,13 @@
 			<key>hash2</key>
 			<data>
 			6V3JlHZlm/kJMHEinHF0KxfKO/lzlgItR8MRdvAMIEY=
+			</data>
+		</dict>
+		<key>PrivateHeaders/Interactions_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			U6Zs7TboU3Evy4zCd+F8bzwk7RVintNhxupLW1o16hk=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBMAnnotatedFeature_Internal.h</key>
@@ -1826,7 +2008,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			/3UhugbIjJhkNDZ1MSAemHoLwUQSjTbeIVGUJ3zsT+w=
+			ff8LGdPsI8F15ToJGB76GCWWFjnSV3Xu4G+udgDcdfk=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBMCameraOptions_Internal.h</key>
@@ -1843,6 +2025,13 @@
 			x/pRKQaccKb6xMqPjgdiTHDHT5eiEJi9pRa6OkIqazc=
 			</data>
 		</dict>
+		<key>PrivateHeaders/MBMCustomRasterSourceTileData_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			gRbqeqkw8ZrFAyZ538yh0ZTzH8/Q6t2aW3L2Qg25jvs=
+			</data>
+		</dict>
 		<key>PrivateHeaders/MBMEdgeInsets_Internal.h</key>
 		<dict>
 			<key>hash2</key>
@@ -1857,6 +2046,27 @@
 			Yxkn3bKw+C8zp6MYW6UapjNAaelo87luJnuVHmDDtq8=
 			</data>
 		</dict>
+		<key>PrivateHeaders/MBMFeaturesetDescriptor_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			g53QGPEo3OcT6mGWQU/f1csKOzFYoWh77adm4MOeC2M=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBMFeaturesetFeatureId_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ZpKNP7O6FNWRRVj7iFz9R5FxUD+voyLRmUDwnAj9TiI=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBMFeaturesetQueryTarget_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			p00oipAN3cOcltWNKceoxI95fWeldkWCab/QPFKiV48=
+			</data>
+		</dict>
 		<key>PrivateHeaders/MBMGeoJSONSourceData_Internal.h</key>
 		<dict>
 			<key>hash2</key>
@@ -1869,6 +2079,41 @@
 			<key>hash2</key>
 			<data>
 			laWmR7ywOnX1s7D5KGrLLhfQ9Sv7V1hgn8llsQK6+zg=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBMImportPosition_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			FoJU6DEq5OCaAp8T5d3/qY9khZZgOb9nrcbvsE9wTO0=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBMInteractionContext_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			k9sjbs+oOajulayuB1baO8tn5X5aeU76n7AdBW77UhQ=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBMInteractionHandler_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			hGMptqX1tUvF4TviIgL9T9wuAhgeHlbWg9D5h+jZQmE=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBMInteractionType_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			3P9dZialU/DLvh+Pahd98e16vg/msA6IRI1DKO8fcq0=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBMInteraction_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			E4/n7f3sNnRLlVQVeD6VncZEy2UiAEn4O2SpP/FhThU=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBMLayerPosition_Internal.h</key>
@@ -1931,7 +2176,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			dOQOyT3NAmi1g4s5UUUQYtb+LXeBoB34qU8WLVYWJBg=
+			Q7ohIwqtKTkg6j68rGYPP8v4ECpV2fOPcKtj/8KGqj0=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBMMapsResourceOptions_Internal.h</key>
@@ -1945,14 +2190,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			6+2YM7VNWZZ8vR3Lv2Gdhvq07tvIhMzy2ba0So5ylhU=
+			/JPtSBjTEPkiCwr7asJBALAjXYnGLqO7usv8eefuLpU=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBMObservable_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			+hRb+0OJma7lpG6TibkjmdvdxHSPkwMBAruMm+XHtv4=
+			MyEt0UGpd/FugACgAKtBQN6qbiAovXb6gO69gBu6rXg=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBMOfflineDatabaseMergeCallback_Internal.h</key>
@@ -2004,6 +2249,34 @@
 			WUVDw8ts/j/r8fNdM7ryEsdYcvg9JIij59v2ng6UaEE=
 			</data>
 		</dict>
+		<key>PrivateHeaders/MBMPerformanceSamplerOptions_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			ZLATEfNDfyt8WFgdCnY9/ALT9MDaIM9vI3NXclsWFXo=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBMPerformanceStatisticsOptions_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			p8gFjwqZf4cym9KgQBqhXnkCn0cpw7rPBk0rdW32Wwc=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBMPlatformEventInfo_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			yqNOBEsnnzhepXrd/pqrU4z+B23lbhJO22D71HlWcuY=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBMPlatformEventType_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			l3hCDkw/ZRfsHnv4d87209eNH85/KyMcn7lkuesLpqo=
+			</data>
+		</dict>
 		<key>PrivateHeaders/MBMPlaybackFinished_Internal.h</key>
 		<dict>
 			<key>hash2</key>
@@ -2016,6 +2289,27 @@
 			<key>hash2</key>
 			<data>
 			246lL8yOcf+qSkaJe4UfA7xkXI797ANwzgyhJAkE6FQ=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBMQueriedFeature_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			AyUuEIenYy2uLvts518v0h8N6RoBC9W9L0PPruJacaE=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBMQueriedRenderedFeature_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			XVCaI5R8/AvKqf4zxcSTL7O5ffgAj2cYmIau9BR6ZjI=
+			</data>
+		</dict>
+		<key>PrivateHeaders/MBMQueriedSourceFeature_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			i0772L/nX7W4ecvNpu8QAoNdP7zzcwJhsLMa0a4IIEc=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBMQueryFeatureExtensionCallback_Internal.h</key>
@@ -2057,7 +2351,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			GCu2yzs7ovWQo5n7a+aKvsdtYGllNe7qNov49QCJCug=
+			Nt90vul+mhZ8iW5mRxWtriBMovvQfXp8JdAH07fmSC0=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBMScreenBox_Internal.h</key>
@@ -2088,11 +2382,18 @@
 			L7+xSArR8fKrO2p6M3/sw5p8sci0sTCQuzkcxe8il4M=
 			</data>
 		</dict>
+		<key>PrivateHeaders/MBMStyleManagerErrorCallback_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			AQIqnzzl/g3jIb5J4XoGTsaRIZHrLbA2jo3nPSSgPL4=
+			</data>
+		</dict>
 		<key>PrivateHeaders/MBMStyleManager_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			8RH2vRNyFXvEaAX4hbehFrF+kosThvABnCWBbMo5Lu0=
+			A/RYZdV3YaM3tAlrlcnSqmf/6f9ugfMj2qv2QHO8dUg=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBMStylePackCallback_Internal.h</key>
@@ -2169,7 +2470,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			V29wEkZhdwsR7i5XDwuFb/7t/h1DoM13pzsSXYVcvug=
+			ps9Um/x7qqLkonKV8TPibh9st7jBNiDdmN0YdWEfS1A=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MBMViewAnnotationPositionDescriptor_Internal.h</key>
@@ -2197,14 +2498,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			kMHDIJ1QkS25pgZm/qUsyAHJOlcIYfhWoK1unVvpS30=
+			T0WEm26iw6in1J17vgXqVvSXm+efdrzU7oBkrzliyiM=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MapboxCoreMaps_Internal.h</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			EjyxCRN2hvUrpSKTFaVKoL2+CTivk+n50EliZ1pnVbo=
+			MKU0hOYqBX1lkpKRY2JlA7s3wC08HCi5heqhkmmrGqQ=
 			</data>
 		</dict>
 		<key>PrivateHeaders/MapsResourceOptions_Internal.h</key>
@@ -2235,6 +2536,13 @@
 			4gY6meYKoPymnMYbvVGPcQV6elikcX+IkBKsHaSHzL8=
 			</data>
 		</dict>
+		<key>PrivateHeaders/PerformanceStatistics_Internal.h</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			rn7jvIIrxVJ7J0qjEoX4hALCDZ2FZQHYdzO+T8H9llM=
+			</data>
+		</dict>
 		<key>PrivateHeaders/Projection_Internal.h</key>
 		<dict>
 			<key>hash2</key>
@@ -2253,7 +2561,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			AXzyI4sxv++d/PbVlnMIcafcoPYXsDXSETUfzFeF9Xc=
+			1JdYquAMCsA8qM47YZUc1Ff5IrV2iRkupeb8T76CNlE=
 			</data>
 		</dict>
 		<key>PrivateHeaders/Tracing_Internal.h</key>

@@ -1,8 +1,8 @@
 import Foundation
 
 /// Enum representing the latest version of the Mapbox styles (as of publication). In addition,
-/// you can provide a custom URL or earlier version of a Mapbox style by using the `.custom` case.
-public struct StyleURI: Hashable, RawRepresentable {
+/// you can provide a custom URL or earlier version of a Mapbox style by using `init?(url: URL)`.
+public struct StyleURI: Hashable, RawRepresentable, Sendable {
     public typealias RawValue = String
 
     public let rawValue: String
@@ -16,6 +16,11 @@ public struct StyleURI: Hashable, RawRepresentable {
         guard let url = URL(string: rawValue), url.scheme != nil else {
             return nil
         }
+
+        guard url.isFileURL || url.host != nil else {
+            return nil
+        }
+
         self.rawValue = rawValue
     }
 
@@ -46,7 +51,4 @@ public struct StyleURI: Hashable, RawRepresentable {
     /// The Mapbox Satellite Streets style combines the high-resolution satellite and aerial imagery
     /// of Mapbox Satellite with unobtrusive labels and translucent roads from Mapbox Streets.
     public static let satelliteStreets = StyleURI(rawValue: "mapbox://styles/mapbox/satellite-streets-v12")!
-
-    /// Mapbox Standard is a general-purpose style with 3D visualization.
-    public static let standard = StyleURI(rawValue: "mapbox://styles/mapbox/standard")!
 }

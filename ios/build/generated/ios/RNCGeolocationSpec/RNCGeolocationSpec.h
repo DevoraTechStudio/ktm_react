@@ -14,6 +14,11 @@
 #ifndef __cplusplus
 #error This file must be compiled as Obj-C++. If you are importing it, you must change your file extension to .mm.
 #endif
+
+// Avoid multiple includes of RNCGeolocationSpec symbols
+#ifndef RNCGeolocationSpec_H
+#define RNCGeolocationSpec_H
+
 #import <Foundation/Foundation.h>
 #import <RCTRequired/RCTRequired.h>
 #import <RCTTypeSafety/RCTConvertHelpers.h>
@@ -25,6 +30,8 @@
 #import <optional>
 #import <vector>
 
+
+NS_ASSUME_NONNULL_BEGIN
 namespace JS {
   namespace NativeRNCGeolocation {
     struct SpecSetConfigurationConfig {
@@ -77,6 +84,16 @@ namespace JS {
 - (void)removeListeners:(double)count;
 
 @end
+
+@interface NativeRNCGeolocationSpecBase : NSObject {
+@protected
+facebook::react::EventEmitterCallback _eventEmitterCallback;
+}
+- (void)setEventEmitterCallback:(EventEmitterCallbackWrapper *)eventEmitterCallbackWrapper;
+
+
+@end
+
 namespace facebook::react {
   /**
    * ObjC++ class for module 'NativeRNCGeolocation'
@@ -136,3 +153,5 @@ inline std::optional<double> JS::NativeRNCGeolocation::GeolocationOptions::faste
   id const p = _v[@"fastestInterval"];
   return RCTBridgingToOptionalDouble(p);
 }
+NS_ASSUME_NONNULL_END
+#endif // RNCGeolocationSpec_H

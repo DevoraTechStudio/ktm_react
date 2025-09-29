@@ -9,7 +9,7 @@ if linkage
   use_frameworks! :linkage => linkage.to_sym
 end
 # Define the Mapbox Maps version
-$RNMapboxMapsVersion = '= 11.0.0'
+$RNMapboxMapsVersion = '= 11.8.0'
 
 target 'KTM' do
   config = use_native_modules!
@@ -23,10 +23,6 @@ target 'KTM' do
     :app_path => "#{Pod::Config.instance.installation_root}/.."
   )
 
-  target 'KTMTests' do
-    inherit! :complete
-    # Pods for testing
-  end
 
   # Ensure the correct access token is set for Mapbox
   ENV['MAPBOX_DOWNLOADS_TOKEN'] = 'sk.eyJ1IjoiYWtpYmx1ZTEyMyIsImEiOiJjbHhjdHdxY3UzcnU2Mm1zZG0xbmw5b245In0.3krR9dmAbr3kGoXQsHcywA'

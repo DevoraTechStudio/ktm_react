@@ -9,15 +9,15 @@ public enum PuckType: Equatable {
     case puck3D(Puck3DConfiguration)
 }
 
-public struct Puck2DConfiguration: Equatable {
+public struct Puck2DConfiguration: Equatable, Sendable {
 
     /// The configuration parameters for sonar-like pulsing circle animation shown around the 2D puck.
-    public struct Pulsing: Equatable {
+    public struct Pulsing: Equatable, Sendable {
         public static let `default` = Pulsing()
 
         // swiftlint:disable nesting
         /// Circle radius configuration for the pulsing circle animation.
-        public enum Radius: Equatable {
+        public enum Radius: Equatable, Sendable {
             /// Pulsing circle should animate with the constant radius.
             case constant(Double)
             /// Pulsing circle animates with the `horizontalAccuracy` form the latest puck location.
@@ -61,7 +61,7 @@ public struct Puck2DConfiguration: Equatable {
     /// The size of the images, as a scale factor applied to the size of the specified image.
     public var scale: Value<Double>?
 
-    // Location puck pulsing configuration is pulsing on the map.
+    /// Location puck pulsing configuration is pulsing on the map.
     public var pulsing: Pulsing?
 
     /// Flag determining if the horizontal accuracy ring should be shown arround the `Puck`. default value is false
@@ -73,21 +73,32 @@ public struct Puck2DConfiguration: Equatable {
     /// The color of the accuracy ring border.
     public var accuracyRingBorderColor: UIColor
 
+    /// The ``Slot`` where to put puck layers.
+    ///
+    /// If specified, and a slot with that name exists, it will be placed at that position in the layer order.
+    public var slot: Slot?
+
+    /// Defines relative position of the puck layer.
+    public var layerPosition: LayerPosition?
+
     /// Initialize a `Puck2D` object with a top image, bearing image, shadow image, scale, opacity and accuracy ring visibility.
     /// - Parameters:
     ///   - topImage: The image to use as the top layer for the location indicator.
     ///   - bearingImage: The image used as the middle of the location indicator.
     ///   - shadowImage: The image that acts as a background of the location indicator.
     ///   - scale: The size of the images, as a scale factor applied to the size of the specified image.
+    ///   - pulsing: The configuration parameters for sonar-like pulsing circle animation shown around the 2D puck.
     ///   - showsAccuracyRing: Indicates whether the location accurary ring should be shown.
     ///   - opacity: The opacity of the entire location indicator.
-    public init(topImage: UIImage? = nil,
-                bearingImage: UIImage? = nil,
-                shadowImage: UIImage? = nil,
-                scale: Value<Double>? = nil,
-                pulsing: Pulsing? = nil,
-                showsAccuracyRing: Bool = false,
-                opacity: Double = 1) {
+    public init(
+        topImage: UIImage? = nil,
+        bearingImage: UIImage? = nil,
+        shadowImage: UIImage? = nil,
+        scale: Value<Double>? = nil,
+        pulsing: Pulsing? = nil,
+        showsAccuracyRing: Bool = false,
+        opacity: Double = 1
+    ) {
         self.topImage = topImage
         self.bearingImage = bearingImage
         self.shadowImage = shadowImage
@@ -109,14 +120,18 @@ public struct Puck2DConfiguration: Equatable {
     ///   - accuracyRingColor:The color of the accuracy ring.
     ///   - accuracyRingBorderColor: The color of the accuracy ring border.
     ///   - opacity: The opacity of the entire location indicator.
-    public init(topImage: UIImage? = nil,
-                bearingImage: UIImage? = nil,
-                shadowImage: UIImage? = nil,
-                scale: Value<Double>? = nil,
-                showsAccuracyRing: Bool = false,
-                accuracyRingColor: UIColor = UIColor(red: 0.537, green: 0.812, blue: 0.941, alpha: 0.3),
-                accuracyRingBorderColor: UIColor = UIColor(red: 0.537, green: 0.812, blue: 0.941, alpha: 0.3),
-                opacity: Double = 1) {
+    ///   - layerPosition: Specifies the position at which a layer will be added.
+    public init(
+        topImage: UIImage? = nil,
+        bearingImage: UIImage? = nil,
+        shadowImage: UIImage? = nil,
+        scale: Value<Double>? = nil,
+        showsAccuracyRing: Bool = false,
+        accuracyRingColor: UIColor = UIColor(red: 0.537, green: 0.812, blue: 0.941, alpha: 0.3),
+        accuracyRingBorderColor: UIColor = UIColor(red: 0.537, green: 0.812, blue: 0.941, alpha: 0.3),
+        opacity: Double = 1,
+        layerPosition: LayerPosition? = nil
+    ) {
         self.topImage = topImage
         self.bearingImage = bearingImage
         self.shadowImage = shadowImage
@@ -125,6 +140,7 @@ public struct Puck2DConfiguration: Equatable {
         self.accuracyRingColor = accuracyRingColor
         self.accuracyRingBorderColor = accuracyRingBorderColor
         self.opacity = opacity
+        self.layerPosition = layerPosition
     }
 
     /// Create a Puck2DConfiguration instance with or without an arrow bearing image. Default without the arrow bearing image.
@@ -136,7 +152,7 @@ public struct Puck2DConfiguration: Equatable {
     }
 }
 
-public struct Puck3DConfiguration: Equatable {
+public struct Puck3DConfiguration: Equatable, Sendable {
 
     /// The model to use as the locaiton puck
     public var model: Model
@@ -151,21 +167,17 @@ public struct Puck3DConfiguration: Equatable {
     public var modelOpacity: Value<Double>?
 
     /// Enable/disable shadow casting for the puck model
-#if swift(>=5.8)
+    ///
+    ///  - Note: Shadows may impose extra performance costs and lead to extra rendering.
     @_documentation(visibility: public)
-#endif
     @_spi(Experimental) public var modelCastShadows: Value<Bool>?
 
     /// Enable/disable shadow receiving for the puck model
-#if swift(>=5.8)
     @_documentation(visibility: public)
-#endif
     @_spi(Experimental) public var modelReceiveShadows: Value<Bool>?
 
     /// Defines scaling mode. Only applies to location-indicator type layers. Default to ``ModelScaleMode/viewport``.
-#if swift(>=5.8)
     @_documentation(visibility: public)
-#endif
     @_spi(Experimental) public var modelScaleMode: Value<ModelScaleMode>?
 
     /// Strength of the emission.
@@ -173,10 +185,15 @@ public struct Puck3DConfiguration: Equatable {
     /// There is no emission for value 0. For value 1.0, only emissive component (no shading) is displayed and values above 1.0 produce light contribution to surrounding area, for some of the parts (e.g. windows).
     ///
     /// Default value is 1.
-#if swift(>=5.8)
-    @_documentation(visibility: public)
-#endif
     public var modelEmissiveStrength: Value<Double>?
+
+    /// The ``Slot`` where to put puck layers.
+    ///
+    /// If specified, and a slot with that name exists, it will be placed at that position in the layer order.
+    public var slot: Slot?
+
+    /// Defines relative position of the puck layer.
+    public var layerPosition: LayerPosition?
 
     /// Initialize a `Puck3DConfiguration` with a model, scale and rotation.
     /// - Parameters:
@@ -184,18 +201,21 @@ public struct Puck3DConfiguration: Equatable {
     ///   - modelScale: The amount to scale the model by.
     ///   - modelRotation: The rotation of the model in euler angles `[lon, lat, z]`.
     ///   - modelOpacity: The opacity of the model used as the location puck
+    ///   - layerPosition: Defines relative position of the puck layer.
     public init(
         model: Model,
         modelScale: Value<[Double]>? = nil,
         modelRotation: Value<[Double]>? = nil,
-        modelOpacity: Value<Double>? = nil
+        modelOpacity: Value<Double>? = nil,
+        layerPosition: LayerPosition? = nil
     ) {
         self.init(
             model: model,
             modelScale: modelScale,
             modelRotation: modelRotation,
             modelOpacity: modelOpacity,
-            modelCastShadows: nil)
+            modelCastShadows: nil,
+            layerPosition: layerPosition)
     }
 
     /// Initialize a `Puck3DConfiguration` with a model, scale, rotation and an parameter to control shadow casting.
@@ -206,18 +226,21 @@ public struct Puck3DConfiguration: Equatable {
     ///   - modelOpacity: The opacity of the model used as the location puck
     ///   - modelCastShadows: Enable/disable shadow casting for the puck model
     ///   - modelReceiveShadows: Enable/disable shadow receiving for the puck model
+    ///   - modelScaleMode: Defines scaling mode. Only applies to location-indicator type layers.
     ///   - modelEmissiveStrength: Strength of the light emission.
-#if swift(>=5.8)
+    ///   - layerPosition: Defines relative position of the puck layer.
     @_documentation(visibility: public)
-#endif
-    @_spi(Experimental) public init(model: Model,
-                                    modelScale: Value<[Double]>? = nil,
-                                    modelRotation: Value<[Double]>? = nil,
-                                    modelOpacity: Value<Double>? = nil,
-                                    modelCastShadows: Value<Bool>? = nil,
-                                    modelReceiveShadows: Value<Bool>? = nil,
-                                    modelScaleMode: Value<ModelScaleMode>? = nil,
-                                    modelEmissiveStrength: Value<Double> = .constant(1)) {
+    @_spi(Experimental) public init(
+        model: Model,
+        modelScale: Value<[Double]>? = nil,
+        modelRotation: Value<[Double]>? = nil,
+        modelOpacity: Value<Double>? = nil,
+        modelCastShadows: Value<Bool>? = nil,
+        modelReceiveShadows: Value<Bool>? = nil,
+        modelScaleMode: Value<ModelScaleMode>? = nil,
+        modelEmissiveStrength: Value<Double> = .constant(1),
+        layerPosition: LayerPosition? = nil
+    ) {
         self.model = model
         self.modelScale = modelScale
         self.modelRotation = modelRotation
@@ -226,10 +249,11 @@ public struct Puck3DConfiguration: Equatable {
         self.modelReceiveShadows = modelReceiveShadows
         self.modelScaleMode = modelScaleMode ?? .constant(.viewport)
         self.modelEmissiveStrength = modelEmissiveStrength
+        self.layerPosition = layerPosition
     }
 }
 
-extension UIImage {
+private extension UIImage {
     static let bearingImage = Ref {
         makeBearingImage(size: CGSize(width: 22, height: 22))
     }.weaklyCached()

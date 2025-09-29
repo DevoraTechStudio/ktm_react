@@ -10,26 +10,9 @@
 
 #ifdef ANDROID
 #include <folly/dynamic.h>
-#include <react/renderer/mapbuffer/MapBuffer.h>
-#include <react/renderer/mapbuffer/MapBufferBuilder.h>
 #endif
 
 namespace facebook::react {
-
-class LEGACY_RNCViewPagerState {
-public:
-  LEGACY_RNCViewPagerState() = default;
-
-#ifdef ANDROID
-  LEGACY_RNCViewPagerState(LEGACY_RNCViewPagerState const &previousState, folly::dynamic data){};
-  folly::dynamic getDynamic() const {
-    return {};
-  };
-  MapBuffer getMapBuffer() const {
-    return MapBufferBuilder::EMPTY();
-  };
-#endif
-};
 
 class RNCViewPagerState {
 public:
@@ -39,9 +22,6 @@ public:
   RNCViewPagerState(RNCViewPagerState const &previousState, folly::dynamic data){};
   folly::dynamic getDynamic() const {
     return {};
-  };
-  MapBuffer getMapBuffer() const {
-    return MapBufferBuilder::EMPTY();
   };
 #endif
 };

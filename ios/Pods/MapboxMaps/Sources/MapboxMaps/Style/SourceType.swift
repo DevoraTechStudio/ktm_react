@@ -2,7 +2,7 @@ import Foundation
 
 /// Struct of supported Source Types
 /// Docs : https://docs.mapbox.com/mapbox-gl-js/style-spec/sources/
-public struct SourceType: ExpressibleByStringLiteral, RawRepresentable, Codable, Hashable {
+public struct SourceType: ExpressibleByStringLiteral, RawRepresentable, Codable, Hashable, Sendable {
 
     /// The raw value of the source type.
     public let rawValue: String
@@ -24,6 +24,17 @@ public struct SourceType: ExpressibleByStringLiteral, RawRepresentable, Codable,
 
     /// A model source.
     public static let model: SourceType = "model"
+
+    /// A raster array tile source.
+    @_spi(Experimental)
+    public static let rasterArray: SourceType = "raster-array"
+
+    /// A custom geometry source.
+    public static let customGeometry: SourceType = "custom-geometry"
+
+    /// A custom raster source.
+    @_spi(Experimental)
+    public static let customRaster: SourceType = "custom-raster"
 
     public init(stringLiteral type: String) {
         self.rawValue = type
@@ -48,6 +59,10 @@ public struct SourceType: ExpressibleByStringLiteral, RawRepresentable, Codable,
             return ImageSource.self
         case .model:
             return ModelSource.self
+        case .customGeometry:
+            return CustomGeometrySource.self
+        case .customRaster:
+            return CustomRasterSource.self
         default:
             return nil
         }

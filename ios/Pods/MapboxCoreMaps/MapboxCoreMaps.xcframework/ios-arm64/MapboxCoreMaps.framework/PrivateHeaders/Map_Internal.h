@@ -2,6 +2,7 @@
 
 #import "MBMScreenCoordinate_Internal.h"
 #import "MBMScreenBox_Internal.h"
+#import "MBMFeaturesetQueryTarget_Internal.h"
 #import "MBMLayerPosition_Internal.h"
 #import "MBMAnnotatedLayerFeature_Internal.h"
 #import "MBMViewAnnotationOptions_Internal.h"
@@ -15,3 +16,6 @@
 #import "MBMFeatureStateOperationCallback_Internal.h"
 #import "MBMRenderedQueryGeometry_Internal.h"
 #import "MBMAnnotatedFeature_Internal.h"
+#import "MBMQueriedFeature_Internal.h"
+#import "MBMQueriedRenderedFeature_Internal.h"
+#import "MBMQueriedSourceFeature_Internal.h"

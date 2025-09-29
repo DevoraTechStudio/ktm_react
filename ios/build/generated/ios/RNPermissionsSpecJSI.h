@@ -16,64 +16,19 @@ namespace facebook::react {
 
 
   
-#pragma mark - RNPermissionsBaseNotificationsResponse
+#pragma mark - NativeRNPermissionsNotificationsResponse
 
 template <typename P0, typename P1>
-struct [[deprecated("Use RNPermissionsNotificationsResponse instead.")]] RNPermissionsBaseNotificationsResponse {
+struct NativeRNPermissionsNotificationsResponse {
   P0 status;
   P1 settings;
-  bool operator==(const RNPermissionsBaseNotificationsResponse &other) const {
-    return status == other.status && settings == other.settings;
-  }
-};
-
-template <typename P0, typename P1>
-struct [[deprecated("Use RNPermissionsNotificationsResponseBridging instead.")]] RNPermissionsBaseNotificationsResponseBridging {
-  static RNPermissionsBaseNotificationsResponse<P0, P1> fromJs(
-      jsi::Runtime &rt,
-      const jsi::Object &value,
-      const std::shared_ptr<CallInvoker> &jsInvoker) {
-    RNPermissionsBaseNotificationsResponse<P0, P1> result{
-      bridging::fromJs<P0>(rt, value.getProperty(rt, "status"), jsInvoker),
-      bridging::fromJs<P1>(rt, value.getProperty(rt, "settings"), jsInvoker)};
-    return result;
-  }
-
-#ifdef DEBUG
-  static jsi::Object statusToJs(jsi::Runtime &rt, P0 value) {
-    return bridging::toJs(rt, value);
-  }
-
-  static jsi::Object settingsToJs(jsi::Runtime &rt, P1 value) {
-    return bridging::toJs(rt, value);
-  }
-#endif
-
-  static jsi::Object toJs(
-      jsi::Runtime &rt,
-      const RNPermissionsBaseNotificationsResponse<P0, P1> &value,
-      const std::shared_ptr<CallInvoker> &jsInvoker) {
-    auto result = facebook::jsi::Object(rt);
-    result.setProperty(rt, "status", bridging::toJs(rt, value.status, jsInvoker));
-    result.setProperty(rt, "settings", bridging::toJs(rt, value.settings, jsInvoker));
-    return result;
-  }
-};
-
-
-#pragma mark - RNPermissionsNotificationsResponse
-
-template <typename P0, typename P1>
-struct RNPermissionsNotificationsResponse {
-  P0 status;
-  P1 settings;
-  bool operator==(const RNPermissionsNotificationsResponse &other) const {
+  bool operator==(const NativeRNPermissionsNotificationsResponse &other) const {
     return status == other.status && settings == other.settings;
   }
 };
 
 template <typename T>
-struct RNPermissionsNotificationsResponseBridging {
+struct NativeRNPermissionsNotificationsResponseBridging {
   static T types;
 
   static T fromJs(
@@ -130,8 +85,12 @@ public:
 template <typename T>
 class JSI_EXPORT NativeRNPermissionsCxxSpec : public TurboModule {
 public:
-  jsi::Value get(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
-    return delegate_.get(rt, propName);
+  jsi::Value create(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
+    return delegate_.create(rt, propName);
+  }
+
+  std::vector<jsi::PropNameID> getPropertyNames(jsi::Runtime& runtime) override {
+    return delegate_.getPropertyNames(runtime);
   }
 
   static constexpr std::string_view kModuleName = "RNPermissions";
@@ -141,11 +100,14 @@ protected:
     : TurboModule(std::string{NativeRNPermissionsCxxSpec::kModuleName}, jsInvoker),
       delegate_(reinterpret_cast<T*>(this), jsInvoker) {}
 
+
 private:
   class Delegate : public NativeRNPermissionsCxxSpecJSI {
   public:
     Delegate(T *instance, std::shared_ptr<CallInvoker> jsInvoker) :
-      NativeRNPermissionsCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {}
+      NativeRNPermissionsCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {
+
+    }
 
     jsi::Object getConstants(jsi::Runtime &rt) override {
       static_assert(
@@ -245,6 +207,7 @@ private:
     }
 
   private:
+    friend class NativeRNPermissionsCxxSpec;
     T *instance_;
   };
 

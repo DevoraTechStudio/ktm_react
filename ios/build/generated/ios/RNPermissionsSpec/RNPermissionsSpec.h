@@ -14,6 +14,11 @@
 #ifndef __cplusplus
 #error This file must be compiled as Obj-C++. If you are importing it, you must change your file extension to .mm.
 #endif
+
+// Avoid multiple includes of RNPermissionsSpec symbols
+#ifndef RNPermissionsSpec_H
+#define RNPermissionsSpec_H
+
 #import <Foundation/Foundation.h>
 #import <RCTRequired/RCTRequired.h>
 #import <RCTTypeSafety/RCTConvertHelpers.h>
@@ -25,6 +30,8 @@
 #import <optional>
 #import <vector>
 
+
+NS_ASSUME_NONNULL_BEGIN
 namespace JS {
   namespace NativeRNPermissions {
     struct Constants {
@@ -87,6 +94,16 @@ namespace JS {
 - (facebook::react::ModuleConstants<JS::NativeRNPermissions::Constants::Builder>)getConstants;
 
 @end
+
+@interface NativeRNPermissionsSpecBase : NSObject {
+@protected
+facebook::react::EventEmitterCallback _eventEmitterCallback;
+}
+- (void)setEventEmitterCallback:(EventEmitterCallbackWrapper *)eventEmitterCallbackWrapper;
+
+
+@end
+
 namespace facebook::react {
   /**
    * ObjC++ class for module 'NativeRNPermissions'
@@ -105,3 +122,5 @@ inline JS::NativeRNPermissions::Constants::Builder::Builder(const Input i) : _fa
 inline JS::NativeRNPermissions::Constants::Builder::Builder(Constants i) : _factory(^{
   return i.unsafeRawValue();
 }) {}
+NS_ASSUME_NONNULL_END
+#endif // RNPermissionsSpec_H

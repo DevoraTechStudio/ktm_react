@@ -16,112 +16,38 @@ namespace facebook::react {
 
 
   
-#pragma mark - RNDocumentPickerBaseDocumentPickerResponse
-
-template <typename P0, typename P1, typename P2, typename P3, typename P4, typename P5>
-struct [[deprecated("Use RNDocumentPickerDocumentPickerResponse instead.")]] RNDocumentPickerBaseDocumentPickerResponse {
-  P0 uri;
-  P1 name;
-  P2 copyError;
-  P3 fileCopyUri;
-  P4 type;
-  P5 size;
-  bool operator==(const RNDocumentPickerBaseDocumentPickerResponse &other) const {
-    return uri == other.uri && name == other.name && copyError == other.copyError && fileCopyUri == other.fileCopyUri && type == other.type && size == other.size;
-  }
-};
-
-template <typename P0, typename P1, typename P2, typename P3, typename P4, typename P5>
-struct [[deprecated("Use RNDocumentPickerDocumentPickerResponseBridging instead.")]] RNDocumentPickerBaseDocumentPickerResponseBridging {
-  static RNDocumentPickerBaseDocumentPickerResponse<P0, P1, P2, P3, P4, P5> fromJs(
-      jsi::Runtime &rt,
-      const jsi::Object &value,
-      const std::shared_ptr<CallInvoker> &jsInvoker) {
-    RNDocumentPickerBaseDocumentPickerResponse<P0, P1, P2, P3, P4, P5> result{
-      bridging::fromJs<P0>(rt, value.getProperty(rt, "uri"), jsInvoker),
-      bridging::fromJs<P1>(rt, value.getProperty(rt, "name"), jsInvoker),
-      bridging::fromJs<P2>(rt, value.getProperty(rt, "copyError"), jsInvoker),
-      bridging::fromJs<P3>(rt, value.getProperty(rt, "fileCopyUri"), jsInvoker),
-      bridging::fromJs<P4>(rt, value.getProperty(rt, "type"), jsInvoker),
-      bridging::fromJs<P5>(rt, value.getProperty(rt, "size"), jsInvoker)};
-    return result;
-  }
-
-#ifdef DEBUG
-  static jsi::String uriToJs(jsi::Runtime &rt, P0 value) {
-    return bridging::toJs(rt, value);
-  }
-
-  static jsi::String nameToJs(jsi::Runtime &rt, P1 value) {
-    return bridging::toJs(rt, value);
-  }
-
-  static jsi::String copyErrorToJs(jsi::Runtime &rt, P2 value) {
-    return bridging::toJs(rt, value);
-  }
-
-  static std::optional<jsi::String> fileCopyUriToJs(jsi::Runtime &rt, P3 value) {
-    return bridging::toJs(rt, value);
-  }
-
-  static std::optional<jsi::String> typeToJs(jsi::Runtime &rt, P4 value) {
-    return bridging::toJs(rt, value);
-  }
-
-  static std::optional<double> sizeToJs(jsi::Runtime &rt, P5 value) {
-    return bridging::toJs(rt, value);
-  }
-#endif
-
-  static jsi::Object toJs(
-      jsi::Runtime &rt,
-      const RNDocumentPickerBaseDocumentPickerResponse<P0, P1, P2, P3, P4, P5> &value,
-      const std::shared_ptr<CallInvoker> &jsInvoker) {
-    auto result = facebook::jsi::Object(rt);
-    result.setProperty(rt, "uri", bridging::toJs(rt, value.uri, jsInvoker));
-    result.setProperty(rt, "name", bridging::toJs(rt, value.name, jsInvoker));
-    if (value.copyError) {
-      result.setProperty(rt, "copyError", bridging::toJs(rt, value.copyError.value(), jsInvoker));
-    }
-    result.setProperty(rt, "fileCopyUri", bridging::toJs(rt, value.fileCopyUri, jsInvoker));
-    result.setProperty(rt, "type", bridging::toJs(rt, value.type, jsInvoker));
-    result.setProperty(rt, "size", bridging::toJs(rt, value.size, jsInvoker));
-    return result;
-  }
-};
-
-
-
-#pragma mark - RNDocumentPickerBaseDirectoryPickerResponse
+#pragma mark - NativeDocumentPickerDirectoryPickerResponse
 
 template <typename P0>
-struct [[deprecated("Use RNDocumentPickerDirectoryPickerResponse instead.")]] RNDocumentPickerBaseDirectoryPickerResponse {
+struct NativeDocumentPickerDirectoryPickerResponse {
   P0 uri;
-  bool operator==(const RNDocumentPickerBaseDirectoryPickerResponse &other) const {
+  bool operator==(const NativeDocumentPickerDirectoryPickerResponse &other) const {
     return uri == other.uri;
   }
 };
 
-template <typename P0>
-struct [[deprecated("Use RNDocumentPickerDirectoryPickerResponseBridging instead.")]] RNDocumentPickerBaseDirectoryPickerResponseBridging {
-  static RNDocumentPickerBaseDirectoryPickerResponse<P0> fromJs(
+template <typename T>
+struct NativeDocumentPickerDirectoryPickerResponseBridging {
+  static T types;
+
+  static T fromJs(
       jsi::Runtime &rt,
       const jsi::Object &value,
       const std::shared_ptr<CallInvoker> &jsInvoker) {
-    RNDocumentPickerBaseDirectoryPickerResponse<P0> result{
-      bridging::fromJs<P0>(rt, value.getProperty(rt, "uri"), jsInvoker)};
+    T result{
+      bridging::fromJs<decltype(types.uri)>(rt, value.getProperty(rt, "uri"), jsInvoker)};
     return result;
   }
 
 #ifdef DEBUG
-  static jsi::String uriToJs(jsi::Runtime &rt, P0 value) {
+  static jsi::String uriToJs(jsi::Runtime &rt, decltype(types.uri) value) {
     return bridging::toJs(rt, value);
   }
 #endif
 
   static jsi::Object toJs(
       jsi::Runtime &rt,
-      const RNDocumentPickerBaseDirectoryPickerResponse<P0> &value,
+      const T &value,
       const std::shared_ptr<CallInvoker> &jsInvoker) {
     auto result = facebook::jsi::Object(rt);
     result.setProperty(rt, "uri", bridging::toJs(rt, value.uri, jsInvoker));
@@ -130,23 +56,24 @@ struct [[deprecated("Use RNDocumentPickerDirectoryPickerResponseBridging instead
 };
 
 
-#pragma mark - RNDocumentPickerDocumentPickerResponse
+
+#pragma mark - NativeDocumentPickerDocumentPickerResponse
 
 template <typename P0, typename P1, typename P2, typename P3, typename P4, typename P5>
-struct RNDocumentPickerDocumentPickerResponse {
+struct NativeDocumentPickerDocumentPickerResponse {
   P0 uri;
   P1 name;
   P2 copyError;
   P3 fileCopyUri;
   P4 type;
   P5 size;
-  bool operator==(const RNDocumentPickerDocumentPickerResponse &other) const {
+  bool operator==(const NativeDocumentPickerDocumentPickerResponse &other) const {
     return uri == other.uri && name == other.name && copyError == other.copyError && fileCopyUri == other.fileCopyUri && type == other.type && size == other.size;
   }
 };
 
 template <typename T>
-struct RNDocumentPickerDocumentPickerResponseBridging {
+struct NativeDocumentPickerDocumentPickerResponseBridging {
   static T types;
 
   static T fromJs(
@@ -206,47 +133,6 @@ struct RNDocumentPickerDocumentPickerResponseBridging {
   }
 };
 
-
-
-#pragma mark - RNDocumentPickerDirectoryPickerResponse
-
-template <typename P0>
-struct RNDocumentPickerDirectoryPickerResponse {
-  P0 uri;
-  bool operator==(const RNDocumentPickerDirectoryPickerResponse &other) const {
-    return uri == other.uri;
-  }
-};
-
-template <typename T>
-struct RNDocumentPickerDirectoryPickerResponseBridging {
-  static T types;
-
-  static T fromJs(
-      jsi::Runtime &rt,
-      const jsi::Object &value,
-      const std::shared_ptr<CallInvoker> &jsInvoker) {
-    T result{
-      bridging::fromJs<decltype(types.uri)>(rt, value.getProperty(rt, "uri"), jsInvoker)};
-    return result;
-  }
-
-#ifdef DEBUG
-  static jsi::String uriToJs(jsi::Runtime &rt, decltype(types.uri) value) {
-    return bridging::toJs(rt, value);
-  }
-#endif
-
-  static jsi::Object toJs(
-      jsi::Runtime &rt,
-      const T &value,
-      const std::shared_ptr<CallInvoker> &jsInvoker) {
-    auto result = facebook::jsi::Object(rt);
-    result.setProperty(rt, "uri", bridging::toJs(rt, value.uri, jsInvoker));
-    return result;
-  }
-};
-
 class JSI_EXPORT NativeDocumentPickerCxxSpecJSI : public TurboModule {
 protected:
   NativeDocumentPickerCxxSpecJSI(std::shared_ptr<CallInvoker> jsInvoker);
@@ -262,8 +148,12 @@ public:
 template <typename T>
 class JSI_EXPORT NativeDocumentPickerCxxSpec : public TurboModule {
 public:
-  jsi::Value get(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
-    return delegate_.get(rt, propName);
+  jsi::Value create(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
+    return delegate_.create(rt, propName);
+  }
+
+  std::vector<jsi::PropNameID> getPropertyNames(jsi::Runtime& runtime) override {
+    return delegate_.getPropertyNames(runtime);
   }
 
   static constexpr std::string_view kModuleName = "RNDocumentPicker";
@@ -273,11 +163,14 @@ protected:
     : TurboModule(std::string{NativeDocumentPickerCxxSpec::kModuleName}, jsInvoker),
       delegate_(reinterpret_cast<T*>(this), jsInvoker) {}
 
+
 private:
   class Delegate : public NativeDocumentPickerCxxSpecJSI {
   public:
     Delegate(T *instance, std::shared_ptr<CallInvoker> jsInvoker) :
-      NativeDocumentPickerCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {}
+      NativeDocumentPickerCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {
+
+    }
 
     jsi::Object getConstants(jsi::Runtime &rt) override {
       static_assert(
@@ -313,6 +206,7 @@ private:
     }
 
   private:
+    friend class NativeDocumentPickerCxxSpec;
     T *instance_;
   };
 

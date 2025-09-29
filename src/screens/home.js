@@ -68,14 +68,16 @@ const Home = ({ }) => {
     return true;
   }, []);
 
-  useFocusEffect(
-    useCallback(() => {
-      BackHandler.addEventListener("hardwareBackPress", handleBackPress);
-      return () => {
-        BackHandler.removeEventListener("hardwareBackPress", handleBackPress);
-      };
-    }, [handleBackPress])
-  );
+useFocusEffect(
+  useCallback(() => {
+    const subscription = BackHandler.addEventListener(
+      "hardwareBackPress",
+      handleBackPress
+    );
+
+    return () => subscription.remove(); // ✅ correct cleanup
+  }, [handleBackPress])
+);
 
   const handleSnapToItem = (index) => {
     setActiveIndex(index);

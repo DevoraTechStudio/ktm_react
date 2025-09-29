@@ -1,5 +1,6 @@
 // swiftlint:disable file_length
 import UIKit
+import MapboxCoreMaps
 @_implementationOnly import MapboxCommon_Private
 import Turf
 
@@ -11,7 +12,7 @@ protocol MapboxMapProtocol: AnyObject {
     var options: MapOptions { get }
     func setCamera(to cameraOptions: CameraOptions)
     func setCameraBounds(with options: CameraBoundsOptions) throws
-    func setNorthOrientation(northOrientation: NorthOrientation)
+    func setNorthOrientation(_ northOrientation: NorthOrientation)
     func setConstrainMode(_ constrainMode: ConstrainMode)
     func setViewportMode(_ viewportMode: ViewportMode)
     func dragCameraOptions(from: CGPoint, to: CGPoint) -> CameraOptions
@@ -21,6 +22,8 @@ protocol MapboxMapProtocol: AnyObject {
     func endGesture()
     @discardableResult
     func queryRenderedFeatures(with point: CGPoint, options: RenderedQueryOptions?, completion: @escaping (Result<[QueriedRenderedFeature], Error>) -> Void) -> Cancelable
+    func collectPerformanceStatistics(_ options: PerformanceStatisticsOptions, callback: @escaping (PerformanceStatistics) -> Void) -> AnyCancelable
+
     // View annotation management
     func setViewAnnotationPositionsUpdateCallback(_ callback: ViewAnnotationPositionsUpdateCallback?)
     func addViewAnnotation(withId id: String, options: ViewAnnotationOptions) throws
@@ -30,7 +33,7 @@ protocol MapboxMapProtocol: AnyObject {
     func pointIsAboveHorizon(_ point: CGPoint) -> Bool
     // swiftlint:disable:next function_parameter_count
     func camera(for coordinateBounds: CoordinateBounds,
-                padding: UIEdgeInsets,
+                padding: UIEdgeInsets?,
                 bearing: Double?,
                 pitch: Double?,
                 maxZoom: Double?,
@@ -57,6 +60,23 @@ protocol MapboxMapProtocol: AnyObject {
     var onRenderFrameStarted: Signal<RenderFrameStarted> { get }
     var onRenderFrameFinished: Signal<RenderFrameFinished> { get }
     var onResourceRequest: Signal<ResourceRequest> { get }
+
+    func dispatch(event: CorePlatformEventInfo)
+    @discardableResult func addInteraction(_ interaction: some Interaction) -> Cancelable
+    @discardableResult func addInteraction(_ interaction: InteractionImpl) -> Cancelable
+    @discardableResult func addInteraction(_ interaction: CoreInteraction) -> Cancelable
+    @discardableResult func setFeatureState<T: FeaturesetFeatureType>(
+        featureset: FeaturesetDescriptor<T>,
+        featureId: FeaturesetFeatureId,
+        state: T.State,
+        callback: ((Error?) -> Void)?
+    ) -> Cancelable
+    @discardableResult func removeFeatureState<T: FeaturesetFeatureType>(
+        featureset: FeaturesetDescriptor<T>,
+        featureId: FeaturesetFeatureId,
+        stateKey: T.StateKey?,
+        callback: ((Error?) -> Void)?
+    ) -> Cancelable
 }
 
 // swiftlint:disable type_body_length
@@ -179,24 +199,14 @@ public final class MapboxMap: StyleManager {
         __map.destroyRenderer()
     }
 
-    internal init(map: CoreMap, events: MapEvents, styleSourceManager: StyleSourceManagerProtocol) {
+    init(map: CoreMap, events: MapEvents) {
         self.__map = map
         self.events = events
 
-        super.init(with: map, sourceManager: styleSourceManager)
+        super.init(with: map, sourceManager: StyleSourceManager(styleManager: map))
 
         __map.createRenderer()
         _isDefaultCameraInitialized.proxied = onCameraChanged.map { _ in true }
-    }
-
-    internal convenience init(mapClient: CoreMapClient, mapInitOptions: MapInitOptions, styleSourceManager: StyleSourceManagerProtocol? = nil) {
-        let map = CoreMap(
-            client: mapClient,
-            mapOptions: mapInitOptions.mapOptions)
-        self.init(
-            map: map,
-            events: MapEvents(observable: map),
-            styleSourceManager: styleSourceManager ?? StyleSourceManager(styleManager: map))
     }
 
     // MARK: - Render loop
@@ -291,9 +301,13 @@ public final class MapboxMap: StyleManager {
         }
     }
 
-    /// Reduces memory use. Useful to call when the application gets paused or
+    /// Reduces memory use. This is called automatically when the application gets paused or
     /// sent to background.
-    internal func reduceMemoryUse() {
+    ///
+    /// Calling this might have lead to temporary increased CPU load, as in-memory caches of tiles, images, textures etc.
+    /// will be cleared. This will cause the map to fetch the required resources anew.
+    /// For example, the map tiles will be re-created for the currently displayed portion of the map.
+    public func reduceMemoryUse() {
         __map.reduceMemoryUse()
     }
 
@@ -305,9 +319,25 @@ public final class MapboxMap: StyleManager {
     /// If tile cache budget in megabytes is set, the engine will try to use ETC1 texture compression
     /// for raster layers, therefore, raster images with alpha channel will be rendered incorrectly.
     ///
+    /// If null is set, the tile cache budget size in tile units will be dynamically calculated based on
+    /// the current viewport size.
+    /// - Parameter size: The tile cache budget size to be used by the Map.
+    public func setTileCacheBudget(size: TileCacheBudgetSize?) {
+        __map.__setTileCacheBudgetFor(size?.coreTileCacheBudget)
+    }
+
+    /// The MapboxCoreMaps tile cache budget hint to be used by the map.
+    ///
+    /// The budget can be given in tile units or in megabytes. A Map will do the best effort to keep memory
+    /// allocations for a non essential resources within the budget.
+    ///
+    /// If tile cache budget in megabytes is set, the engine will try to use ETC1 texture compression
+    /// for raster layers, therefore, raster images with alpha channel will be rendered incorrectly.
+    ///
     /// If null is set, the tile cache budget in tile units will be dynamically calculated based on
     /// the current viewport size.
-    /// - Parameter tileCacheBudget: The tile cache budget hint to be used by the Map.
+    /// - Parameter tileCacheBudget: The MapboxCoreMaps tile cache budget hint to be used by the Map.
+    @available(*, deprecated, message: "Use .setTileCacheBudget(size: TileCacheBudgetSize?) instead.")
     public func setTileCacheBudget(_ tileCacheBudget: TileCacheBudget?) {
         __map.__setTileCacheBudgetFor(tileCacheBudget)
     }
@@ -334,6 +364,17 @@ public final class MapboxMap: StyleManager {
     ///     exaggeration, or empty if elevation for the coordinate is not available.
     public func elevation(at coordinate: CLLocationCoordinate2D) -> Double? {
         return __map.getElevationFor(coordinate)?.doubleValue
+    }
+
+    /// The URL that points to the glyphs used by the style for rendering text labels on the map.
+    ///
+    /// This property allows setting a custom glyph URL at runtime, making it easier to
+    /// apply custom fonts to the map without modifying the base style.
+    @_spi(Experimental)
+    @_documentation(visibility: public)
+    public var styleGlyphURL: String {
+        get { __map.getStyleGlyphURL() }
+        set { __map.setStyleGlyphURLForUrl(newValue) }
     }
 
     // MARK: - Camera Fitting
@@ -405,22 +446,47 @@ public final class MapboxMap: StyleManager {
     /// Set the map north orientation
     ///
     /// - Parameter northOrientation: The map north orientation to set
-    func setNorthOrientation(northOrientation: NorthOrientation) {
+    public func setNorthOrientation(_ northOrientation: NorthOrientation) {
         __map.setNorthOrientationFor(northOrientation)
     }
 
     /// Set the map constrain mode
     ///
     /// - Parameter constrainMode: The map constraint mode to set
-    func setConstrainMode(_ constrainMode: ConstrainMode) {
+    public func setConstrainMode(_ constrainMode: ConstrainMode) {
         __map.setConstrainModeFor(constrainMode)
     }
 
     /// Set the map viewport mode
     ///
     /// - Parameter viewportMode: The map viewport mode to set
-    func setViewportMode(_ viewportMode: ViewportMode) {
+    public func setViewportMode(_ viewportMode: ViewportMode) {
         __map.setViewportModeFor(viewportMode)
+    }
+
+    /// Collects CPU and GPU resource usage, as well as timings of layers and rendering groups, over a user-configurable sampling duration.
+    /// Use the collected information to identify layers or rendering groups that may be performing poorly.
+    ///
+    /// Use ``PerformanceStatisticsOptions`` to configure the following collection behaviours:
+    ///     - Which types of sampling to perform, whether cumulative, per-frame, or both.
+    ///     - Duration of sampling in milliseconds. A value of 0 forces the collection of performance statistics every frame.
+    ///
+    /// The statistics collection can be canceled using the ``AnyCancelable`` object returned by this function, note that if the token goes out of the scope it's deinitialized and thus canceled. Canceling collection will prevent the
+    /// callback from being called. Collection can be restarted by calling ``MapboxMap/collectPerformanceStatistics(_:callback:)`` again to obtain a new ``AnyCancelable`` object.
+    ///
+    /// The callback function will be called every time the configured sampling duration ``PerformanceStatisticsOptions/samplingDurationMillis`` has elapsed.
+    ///
+    /// - Parameters:
+    ///   - options The statistics collection options to collect.
+    ///   - callback The callback to be invoked when performance statistics are available.
+    /// - Returns:  The ``AnyCancelable`` object that can be used to cancel performance statistics collection.
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func collectPerformanceStatistics(_ options: PerformanceStatisticsOptions, callback: @escaping (PerformanceStatistics) -> Void) -> AnyCancelable {
+        __map.startPerformanceStatisticsCollection(for: options, callback: callback)
+        return BlockCancelable { [weak self] in
+            self?.__map.stopPerformanceStatisticsCollection()
+        }.erased
     }
 
     /// Calculates a `CameraOptions` to fit a `CoordinateBounds`
@@ -429,14 +495,48 @@ public final class MapboxMap: StyleManager {
     ///
     /// - Parameters:
     ///   - coordinateBounds: The coordinate bounds that will be displayed within the viewport.
-    ///   - padding: The amount of padding to add to the given bounds when calculating the camera, in points. This is differnt from camera padding.
+    ///   - padding: The amount of padding in screen points to add to the given `coordinates`.
+    ///              This padding is not applied to the map but to the coordinates provided.
+    ///              If you want to apply padding to the map use `camera` parameter on ``camera(for:camera:coordinatesPadding:maxZoom:offset:)``
     ///   - bearing: The new bearing to be used by the camera, in degrees (0°, 360°) clockwise from true north.
     ///   - pitch: The new pitch to be used by the camera, in degrees (0°, 85°) with 0° being a top-down view.
     ///   - maxZoom: The maximum zoom level to allow when the camera would transition to the specified bounds.
     ///   - offset: The center of the given bounds relative to the map's center, measured in points.
     /// - Returns: A `CameraOptions` that fits the provided constraints
+    /// - Important:
+    ///  The equivalent of the following deprecated call, where `point1` and `point2` are the most southwestern and northeastern points:
+    ///  ```swift
+    ///     let coordinatesPadding = UIEdgeInsets(allEdges: 4)
+    ///
+    ///     mapView.mapboxMap.camera(
+    ///         for: CoordinateBounds(southwest: point1, northeast: point2),
+    ///         padding: coordinatesPadding,
+    ///         bearing: 10,
+    ///         pitch: 8
+    ///     )
+    ///  ```
+    ///  Would be the following call that allows you to properly set map padding using initial camera options.
+    ///  Where `point1` and `point2` are part of the polygon defined by points 1-4 and are are the most southwestern and northeastern points of this polygon.
+    ///  ```swift
+    ///     let coordinatesPadding = UIEdgeInsets(allEdges: 4)
+    ///
+    ///     let initialCameraOptions = CameraOptions(
+    ///         padding: .zero,
+    ///         bearing: 10,
+    ///         pitch: 8
+    ///     )
+    ///
+    ///    mapView.mapboxMap.camera(
+    ///         for: [point1, point2, point3, point4],
+    ///         camera: initialCameraOptions,
+    ///         coordinatesPadding: coordinatesPadding,
+    ///         maxZoom: nil,
+    ///         offset: nil
+    ///    )
+    ///  ```
+    @available(*, deprecated, renamed: "camera(for:camera:coordinatesPadding:maxZoom:offset:)", message: "Use camera(for:camera:coordinatesPadding:maxZoom:offset:) instead.")
     public func camera(for coordinateBounds: CoordinateBounds, // swiftlint:disable:this function_parameter_count
-                       padding: UIEdgeInsets,
+                       padding: UIEdgeInsets?,
                        bearing: Double?,
                        pitch: Double?,
                        maxZoom: Double?,
@@ -444,7 +544,7 @@ public final class MapboxMap: StyleManager {
         return CameraOptions(
             __map.cameraForCoordinateBounds(
                 for: coordinateBounds,
-                padding: padding.toMBXEdgeInsetsValue(),
+                padding: padding?.toMBXEdgeInsetsValue(),
                 bearing: bearing?.NSNumber,
                 pitch: pitch?.NSNumber,
                 maxZoom: maxZoom?.NSNumber,
@@ -457,10 +557,43 @@ public final class MapboxMap: StyleManager {
     ///
     /// - Parameters:
     ///   - coordinates: Array of coordinates that should fit within the new viewport.
-    ///   - padding: The amount of padding to add to the given bounds when calculating the camera, in points. This is differnt from camera padding.
+    ///   - padding: The amount of padding in screen points to add to the given `coordinates`.
+    ///              This padding is not applied to the map but to the coordinates provided.
+    ///              If you want to apply padding to the map use `camera` parameter on ``camera(for:camera:coordinatesPadding:maxZoom:offset:)``
     ///   - bearing: The new bearing to be used by the camera, in degrees (0°, 360°) clockwise from true north.
     ///   - pitch: The new pitch to be used by the camera, in degrees (0°, 85°) with 0° being a top-down view.
     /// - Returns: A `CameraOptions` that fits the provided constraints
+    /// - Important:
+    ///  The equivalent of the following deprecated call:
+    ///  ```swift
+    ///     let coordinatesPadding = UIEdgeInsets(allEdges: 4)
+    ///
+    ///     mapView.mapboxMap.camera(
+    ///         for: coordinates,
+    ///         padding: coordinatesPadding,
+    ///         bearing: 10,
+    ///         pitch: 8
+    ///     )
+    ///  ```
+    ///  Would be the following call that allows you to properly set map padding using initial camera options.
+    ///  ```swift
+    ///     let coordinatesPadding = UIEdgeInsets(allEdges: 4)
+    ///
+    ///     let initialCameraOptions = CameraOptions(
+    ///         padding: .zero,
+    ///         bearing: 10,
+    ///         pitch: 8
+    ///     )
+    ///
+    ///    mapView.mapboxMap.camera(
+    ///         for: coordinates,
+    ///         camera: initialCameraOptions,
+    ///         coordinatesPadding: coordinatesPadding,
+    ///         maxZoom: nil,
+    ///         offset: nil
+    ///    )
+    ///  ```
+    @available(*, deprecated, renamed: "camera(for:camera:coordinatesPadding:maxZoom:offset:)", message: "Use camera(for:camera:coordinatesPadding:maxZoom:offset:) instead.")
     public func camera(for coordinates: [CLLocationCoordinate2D],
                        padding: UIEdgeInsets?,
                        bearing: Double?,
@@ -542,11 +675,39 @@ public final class MapboxMap: StyleManager {
     /// This API isn't supported by Globe projection.
     ///
     /// - Parameters:
-    ///   - geometry: The geoemtry that will be displayed within the viewport.
+    ///   - geometry: The geometry that will be displayed within the viewport.
     ///   - padding: The new padding to be used by the camera.
     ///   - bearing: The new bearing to be used by the camera.
     ///   - pitch: The new pitch to be used by the camera.
     /// - Returns: A `CameraOptions` that fits the provided constraints
+    ///
+    /// - Important:
+    ///  The equivalent of the following deprecated call:
+    ///  ```swift
+    ///     mapView.mapboxMap.camera(
+    ///         for: .polygon(Polygon([..])),
+    ///         padding: coordinatesPadding,
+    ///         bearing: 10,
+    ///         pitch: 8
+    ///     )
+    ///  ```
+    ///  Would be the following call that allows you to properly set map padding using initial camera options.
+    ///  ```swift
+    ///     let initialCameraOptions = CameraOptions(
+    ///         padding: .zero,
+    ///         bearing: 10,
+    ///         pitch: 8
+    ///     )
+    ///
+    ///    mapView.mapboxMap.camera(
+    ///         for: Polygon([..]).coordinates.flatMap { $0 },
+    ///         camera: initialCameraOptions,
+    ///         coordinatesPadding: coordinatesPadding,
+    ///         maxZoom: nil,
+    ///         offset: nil
+    ///    )
+    ///  ```
+    @available(*, deprecated, renamed: "camera(for:camera:coordinatesPadding:maxZoom:offset:)", message: "Use camera(for:camera:coordinatesPadding:maxZoom:offset:) method instead.")
     public func camera(for geometry: Geometry,
                        padding: UIEdgeInsets,
                        bearing: CGFloat?,
@@ -652,7 +813,7 @@ public final class MapboxMap: StyleManager {
     ///
     /// This API isn't supported by Globe projection.
     ///
-    /// - Parameter point: The point to convert. Must exist in the coordinate space
+    /// - Parameter points: The points to convert. Must exist in the coordinate space
     ///     of the `MapView`
     /// - Returns: A `CLLocationCoordinate` that represents the geographic location
     ///     of the point.
@@ -672,7 +833,7 @@ public final class MapboxMap: StyleManager {
     ///     of the `MapView`.
     ///
     /// - Returns: A `CoordinateInfo` record containing information about the geographical coordinate corresponding to the given point, including whether it is on the map surface.
-    func coordinateInfo(for point: CGPoint) -> CoordinateInfo {
+    public func coordinateInfo(for point: CGPoint) -> CoordinateInfo {
         return __map.coordinateInfoForPixel(forPixel: point.screenCoordinate)
     }
 
@@ -686,7 +847,7 @@ public final class MapboxMap: StyleManager {
     ///     of the `MapView`.
     ///
     /// - Returns: An array of `CoordinateInfo` records containing information about the geographical coordinates corresponding to the given points, including whether they are on the map surface.
-    func coordinatesInfo(for points: [CGPoint]) -> [CoordinateInfo] {
+    public func coordinatesInfo(for points: [CGPoint]) -> [CoordinateInfo] {
         return __map.coordinatesInfoForPixels(forPixels: points.map(\.screenCoordinate))
     }
 
@@ -757,11 +918,11 @@ public final class MapboxMap: StyleManager {
     // MARK: - Drag API
 
     /// Calculates target point where camera should move after drag. The method
-    /// should be called after `dragStart` and before `dragEnd`.
+    /// should be called after `beginGesture` and before `endGesture`.
     ///
     /// - Parameters:
-    ///   - fromPoint: The point from which the map is dragged.
-    ///   - toPoint: The point to which the map is dragged.
+    ///   - from: The point from which the map is dragged.
+    ///   - to: The point to which the map is dragged.
     ///
     /// - Returns:
     ///     The camera options object showing end point.
@@ -786,10 +947,18 @@ public final class MapboxMap: StyleManager {
 
     // MARK: - Gesture and Animation Flags
 
+    /// Returns `true` if an animation is currently in progress.
+    public var isAnimationInProgress: Bool { __map.isUserAnimationInProgress() }
+
     private var animationCount = 0
 
     /// If implementing a custom animation mechanism, call this method when the animation begins.
-    /// Must always be paired with a corresponding call to `endAnimation()`
+    ///
+    /// Tells the map rendering engine that the animation is currently performed by the
+    /// user (e.g. with a `setCamera` calls series). It adjusts the engine for the animation use case.
+    /// In particular, it brings more stability to symbol placement and rendering.
+    ///
+    /// - Note: Must always be paired with a corresponding call to `endAnimation()`.
     public func beginAnimation() {
         animationCount += 1
         if animationCount == 1 {
@@ -798,7 +967,8 @@ public final class MapboxMap: StyleManager {
     }
 
     /// If implementing a custom animation mechanism, call this method when the animation ends.
-    /// Must always be paired with a corresponding call to `beginAnimation()`
+    ///
+    /// - Note: Must always be paired with a corresponding call to `beginAnimation()`.
     public func endAnimation() {
         assert(animationCount > 0)
         animationCount -= 1
@@ -807,27 +977,58 @@ public final class MapboxMap: StyleManager {
         }
     }
 
-    private var gestureCount = 0
-
-    /// If implementing a custom gesture, call this method when the gesture begins.
-    /// Must always be paired with a corresponding call to `endGesture()`
-    public func beginGesture() {
-        gestureCount += 1
-        if gestureCount == 1 {
-            __map.setGestureInProgressForInProgress(true)
-            __map.setCenterAltitudeModeFor(.sea)
+    /// Get/set the map centerAltitudeMode that defines how the map center point should react to terrain elevation changes.
+    /// See ``MapCenterAltitudeMode`` for options.
+    public var centerAltitudeMode: MapCenterAltitudeMode {
+        get { __map.getCenterAltitudeMode() }
+        set {
+            __map.setCenterAltitudeModeFor(newValue)
+            gestureState.intrinsicMode = newValue
         }
     }
 
+    private struct GestureState {
+        var count: Int
+        var intrinsicMode: MapCenterAltitudeMode
+    }
+
+    private lazy var gestureState = GestureState(count: 0, intrinsicMode: centerAltitudeMode)
+
+    /// Returns `true` if a gesture is currently in progress.
+    public var isGestureInProgress: Bool { __map.isGestureInProgress() }
+
+    /// If implementing a custom gesture, call this method when the gesture begins.
+    ///
+    /// Tells the map rendering engine that there is currently a gesture in progress. This
+    /// affects how the map renders labels, as it will use different texture filters if a gesture
+    /// is ongoing.
+    ///
+    /// - Note: Must always be paired with a corresponding call to `endGesture()`
+    public func beginGesture() {
+        gestureState.count += 1
+        if gestureState.count == 1 { __map.setGestureInProgressForInProgress(true) }
+
+        /// We should set the center altitude mode to ``MapCenterAltitudeMode.sea`` during gestures to avoid bumpiness when the terrain is enabled.
+        /// It's not necessary to update ``MapCenterAltitudeMode`` if the user explicitly changed altitude to ``MapCenterAltitudeMode.sea`` before the gesture starts.
+        if centerAltitudeMode != .sea { __map.setCenterAltitudeModeFor(.sea) }
+    }
+
     /// If implementing a custom gesture, call this method when the gesture ends.
-    /// Must always be paired with a corresponding call to `beginGesture()`
+    ///
+    /// - Note: Must always be paired with a corresponding call to `beginGesture()`.
     public func endGesture() {
-        assert(gestureCount > 0)
-        gestureCount -= 1
-        if gestureCount == 0 {
+        assert(gestureState.count > 0)
+        gestureState.count -= 1
+        if gestureState.count == 0 {
             __map.setGestureInProgressForInProgress(false)
-            __map.setCenterAltitudeModeFor(.terrain)
+
+            /// After the gesture end we must ensure to set the ``centerAltitudeMode`` expected be the user.
+            __map.setCenterAltitudeModeFor(gestureState.intrinsicMode)
         }
+    }
+
+    func dispatch(event: CorePlatformEventInfo) {
+        __map.dispatch(for: event)
     }
 }
 
@@ -841,47 +1042,101 @@ extension MapboxMap: MapFeatureQueryable {
 
     /// Queries the map for rendered features.
     ///
-    /// - Parameters:
-    ///   - shape: Screen point coordinates (point, line string or box) to query
-    ///         for rendered features.
-    ///   - options: Options for querying rendered features.
-    ///   - completion: Callback called when the query completes.
-    @discardableResult
-    public func queryRenderedFeatures(with shape: [CGPoint], options: RenderedQueryOptions? = nil, completion: @escaping (Result<[QueriedRenderedFeature], Error>) -> Void) -> Cancelable {
-        return __map.__queryRenderedFeatures(for: .fromNSArray(shape.map {$0.screenCoordinate}),
-                                       options: options ?? RenderedQueryOptions(layerIds: nil, filter: nil),
-                                       callback: coreAPIClosureAdapter(for: completion,
-                                                                       type: NSArray.self,
-                                                                       concreteErrorType: MapError.self))
-    }
-
-    /// Queries the map for rendered features.
+    /// The feature must be visible on screen to be queried. The `geometry` defines a portion of the screen that should be queried. Thus, it must be a screen coordinate.
+    ///
+    /// If the `geometry` parameter is CGPoint, only that point is queried. When it's a `CGRect` or an array of `CGPoint`, the shape is queried.
+    ///
+    /// - Important: If you need to handle basic gestures on map content, please prefer to use Interactions API (see ``MapboxMap/addInteraction(_:)``). If you need to query a featureset from an imported style, use ``queryRenderedFeatures(with:targets:completion:)`` instead.
     ///
     /// - Parameters:
-    ///   - rect: Screen rect to query for rendered features.
+    ///   - geometry: A screen geometry to query. Can be a `CGPoint`, `CGRect`, or an array of `CGPoint`.
     ///   - options: Options for querying rendered features.
     ///   - completion: Callback called when the query completes.
     @discardableResult
-    public func queryRenderedFeatures(with rect: CGRect, options: RenderedQueryOptions? = nil, completion: @escaping (Result<[QueriedRenderedFeature], Error>) -> Void) -> Cancelable {
-        return __map.__queryRenderedFeatures(for: .fromScreenBox(.init(rect)),
-                                       options: options ?? RenderedQueryOptions(layerIds: nil, filter: nil),
-                                       callback: coreAPIClosureAdapter(for: completion,
-                                                                       type: NSArray.self,
-                                                                       concreteErrorType: MapError.self))
-    }
-    /// Queries the map for rendered features.
-    ///
-    /// - Parameters:
-    ///   - point: Screen point at which to query for rendered features.
-    ///   - options: Options for querying rendered features.
-    ///   - completion: Callback called when the query completes.
-    @discardableResult
-    public func queryRenderedFeatures(with point: CGPoint, options: RenderedQueryOptions? = nil, completion: @escaping (Result<[QueriedRenderedFeature], Error>) -> Void) -> Cancelable {
-        return __map.__queryRenderedFeatures(for: .fromScreenCoordinate(point.screenCoordinate),
+    public func queryRenderedFeatures(with geometry: some RenderedQueryGeometryConvertible, options: RenderedQueryOptions? = nil, completion: @escaping (Result<[QueriedRenderedFeature], Error>) -> Void) -> Cancelable {
+        return __map.__queryRenderedFeatures(for: geometry.geometry.core,
                                              options: options ?? RenderedQueryOptions(layerIds: nil, filter: nil),
                                              callback: coreAPIClosureAdapter(for: completion,
                                                                              type: NSArray.self,
                                                                              concreteErrorType: MapError.self))
+    }
+
+    private func queryRenderedFeatures(with geometry: some RenderedQueryGeometryConvertible,
+                                       targets: [CoreFeaturesetQueryTarget],
+                                       completion: @escaping (Result<[QueriedRenderedFeature], Error>) -> Void) -> Cancelable {
+        return __map.__queryRenderedFeatures(for: geometry.geometry.core,
+                                             targets: targets,
+                                             callback: coreAPIClosureAdapter(for: completion,
+                                                                             type: NSArray.self,
+                                                                             concreteErrorType: MapError.self))
+    }
+
+    /// Queries the map for rendered features with one typed featureset.
+    ///
+    /// The results array will contain features of the type specified by this featureset.
+    ///
+    ///```swift
+    /// mapView.mapboxMap.queryRenderedFeatures(
+    ///   with: CGPoint(x: 0, y: 0),
+    ///   featureset: .standardBuildings) { result in
+    ///     // handle buildings in result
+    /// }
+    /// ```
+    ///
+    /// - Important: If you need to handle basic gestures on map content, please prefer to use Interactions API, see ``MapboxMap/addInteraction(_:)``.
+    ///
+    /// - Parameters:
+    ///   - geometry: A screen geometry to query. Can be a `CGPoint`, `CGRect`, or an array of `CGPoint`.
+    ///   - featureset: A typed featureset to query with.
+    ///   - filter: An additional filter for features.
+    ///   - completion: Callback called when the query completes.
+    @_spi(Experimental)
+    @_documentation(visibility: public)
+    @discardableResult
+    public func queryRenderedFeatures<G: RenderedQueryGeometryConvertible, T: FeaturesetFeatureType>(
+        with geometry: G,
+        featureset: FeaturesetDescriptor<T>,
+        filter: Exp? = nil,
+        completion: @escaping (Result<[T], Error>) -> Void
+    ) -> Cancelable {
+            queryRenderedFeatures(
+                with: geometry,
+                targets: [
+                    CoreFeaturesetQueryTarget(featureset: featureset.core, filter: filter?.asCore, id: nil)
+                ]) { result in
+                    completion(result.map({ features in
+                        features.compactMap {
+                            T.init(from: FeaturesetFeature(
+                              queriedFeature: $0.queriedFeature,
+                              featureset: featureset.converted()))
+                        }
+                    }))
+                }
+    }
+
+    /// Queries all rendered features in current viewport, using one typed featureset.
+    ///
+    /// This is same as ``MapboxMap/queryRenderedFeatures(with:featureset:filter:completion:)`` called with geometry matching the current viewport.
+    ///
+    /// - Important: If you need to handle basic gestures on map content, please prefer to use Interactions API, see ``MapboxMap/addInteraction(_:)``.
+    ///
+    /// - Parameters:
+    ///   - featureset: A typed featureset to query with.
+    ///   - filter: An additional filter for features.
+    ///   - completion: Callback called when the query completes.
+    @_spi(Experimental)
+    @_documentation(visibility: public)
+    @discardableResult
+    public func queryRenderedFeatures<T: FeaturesetFeatureType>(
+        featureset: FeaturesetDescriptor<T>,
+        filter: Exp? = nil,
+        completion: @escaping (Result<[T], Error>) -> Void
+    ) -> Cancelable {
+        queryRenderedFeatures(
+            with: CGRect(origin: .zero, size: size),
+            featureset: featureset,
+            filter: filter,
+            completion: completion)
     }
 
     /// Queries the map for source features.
@@ -994,7 +1249,7 @@ extension MapboxMap {
     public var onStyleLoaded: Signal<StyleLoaded> { events.signal(for: \.onStyleLoaded) }
 
         /// The requested style data has been loaded. The `type` property defines what kind of style data has been loaded.
-        /// Event may be emitted synchronously, for example, when ``MapboxMap/loadStyle(_:transition:completion:)-2jmep`` is used to load style.
+        /// Event may be emitted synchronously, for example, when ``MapboxMap/loadStyle(_:transition:completion:)-1ilz1`` is used to load style.
         ///
         /// Based on an event data `type` property value, following use-cases may be implemented:
         /// - `style`: Style is parsed, style layer properties could be read and modified, style layers and sources could be
@@ -1061,9 +1316,7 @@ extension MapboxMap {
 
     /// Returns a ``Signal`` that allows to subscribe to the event with specified string name.
     /// This method is reserved for the future use.
-#if swift(>=5.8)
     @_documentation(visibility: public)
-#endif
     @_spi(Experimental)
     public subscript(eventName: String) -> Signal<GenericEvent> {
         events[eventName]
@@ -1079,7 +1332,7 @@ extension MapboxMap {
     /// the returned `Cancelable` object.
     ///
     /// - Parameters:
-    ///   - eventType: The event type to listen to.
+    ///   - event: The event type to listen to.
     ///   - handler: The closure to execute when the event occurs.
     ///
     /// - Returns: A `Cancelable` object that you can use to stop listening for
@@ -1094,7 +1347,7 @@ extension MapboxMap {
     /// Listen to multiple occurrences of a Map event.
     ///
     /// - Parameters:
-    ///   - eventType: The event type to listen to.
+    ///   - event: The event type to listen to.
     ///   - handler: The closure to execute when the event occurs.
     ///
     /// - Returns: A `Cancelable` object that you can use to stop listening for
@@ -1129,13 +1382,14 @@ extension MapboxMap {
 // MARK: - Attribution
 
 extension MapboxMap: AttributionDataSource {
-    internal func loadAttributions(completion: @escaping ([Attribution]) -> Void) {
+    func loadAttributions(completion: @escaping ([Attribution]) -> Void) {
         Attribution.parse(__map.getAttributions(), completion: completion)
     }
 }
 
 // MARK: - Feature State
 
+@_documentation(visibility: public)
 extension MapboxMap {
 
     /// Update the state map of a feature within a style source.
@@ -1161,6 +1415,64 @@ extension MapboxMap {
                                                                                   concreteErrorType: MapError.self))
     }
 
+    /// Update the state map of a feature within a featureset.
+    /// Update entries in the state map of a given feature within a style source. Only entries listed in the state map
+    /// will be updated. An entry in the feature state map that is not listed in `state` will retain its previous value.
+    ///
+    /// - Parameters:
+    ///   - featureset: The featureset to look the feature in.
+    ///   - featureId: Identifier of the feature whose state should be updated.
+    ///   - state: Map of entries to update with their respective new values
+    ///   - callback: The `feature state operation callback` called when the operation completes or ends.
+    ///
+    /// - Returns: A `Cancelable` object  that could be used to cancel the pending operation.
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    @discardableResult
+    public func setFeatureState<T: FeaturesetFeatureType>(
+        featureset: FeaturesetDescriptor<T>,
+        featureId: FeaturesetFeatureId,
+        state: T.State,
+        callback: ((Error?) -> Void)? = nil
+    ) -> Cancelable {
+        guard let json = encodeState(state) else {
+            callback?(MapError(coreError: "Failed to encode feature state"))
+            return AnyCancelable.empty
+        }
+        return __map.__setFeatureStateForFeatureset(featureset.core,
+                                                    featureId: featureId.core,
+                                                    state: json,
+                                                    callback: coreAPIClosureAdapter(for: simplifyNSNullResult(callback),
+                                                                                    type: NSNull.self,
+                                                                                    concreteErrorType: MapError.self))
+    }
+
+    /// Update the state map of an individual feature.
+    ///
+    ///  The feature should have a non-nil ``FeaturesetFeatureType/id``. Otherwise,
+    ///  the operation will be no-op and callback will receive an error.
+    ///
+    /// - Parameters:
+    ///   - feature: The feature to update.
+    ///   - state: Map of entries to update with their respective new values
+    ///   - callback: The `feature state operation callback` called when the operation completes or ends.
+    ///
+    /// - Returns: A `Cancelable` object  that could be used to cancel the pending operation.
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    @discardableResult
+    public func setFeatureState<T: FeaturesetFeatureType>(
+        _ feature: T,
+        state: T.State,
+        callback: ((Error?) -> Void)? = nil
+    ) -> Cancelable {
+        guard let id = feature.id else {
+            callback?(MapError(coreError: "Feature id is not specified"))
+            return AnyCancelable.empty
+        }
+        return setFeatureState(featureset: feature.featureset, featureId: id, state: state, callback: callback)
+    }
+
     /// Get the state map of a feature within a style source.
     ///
     /// - Parameters:
@@ -1178,6 +1490,55 @@ extension MapboxMap {
                               callback: coreAPIClosureAdapter(for: callback,
                                                               type: AnyObject.self,
                                                               concreteErrorType: MapError.self))
+    }
+
+    /// Get the state map of a feature within a style source.
+    ///
+    /// - Parameters:
+    ///   - featureset: A featureset the feature belongs to.
+    ///   - featureId: Identifier of the feature whose state should be queried.
+    ///   - callback: Feature's state map or an empty map if the feature could not be found.
+    ///
+    /// - Returns: A `Cancelable` object that could be used to cancel the pending query.
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    @discardableResult
+    public func getFeatureState<T: FeaturesetFeatureType>(
+        featureset: FeaturesetDescriptor<T>,
+        featureId: FeaturesetFeatureId,
+        callback: @escaping (Result<T.State, Error>) -> Void
+    ) -> Cancelable {
+        __map.__getFeatureState(
+            forFeatureset: featureset.core,
+            featureId: featureId.core,
+            callback: coreAPIClosureAdapter(for: { result in
+                callback(result.mapWithError {
+                    try decodeState(json: JSONObject(turfRawValue: $0) ?? [:])
+                })
+            },
+                                            type: AnyObject.self,
+                                            concreteErrorType: MapError.self))
+    }
+
+    /// Get the state map of a feature within a style source.
+    ///
+    /// - Parameters:
+    ///   - feature: An interactive feature to query the state from.
+    ///   - callback: Feature's state map or an empty map if the feature could not be found.
+    ///
+    /// - Returns: A `Cancelable` object that could be used to cancel the pending query.
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    @discardableResult
+    public func getFeatureState<F: FeaturesetFeatureType>(
+        _ feature: F,
+        callback: @escaping (Result<F.State, Error>) -> Void
+    ) -> Cancelable {
+        guard let id = feature.id else {
+            callback(.failure(MapError(coreError: "Feature id is not specified")))
+            return AnyCancelable.empty
+        }
+        return getFeatureState(featureset: feature.featureset, featureId: id, callback: callback)
     }
 
     /// Removes entries from a feature state object.
@@ -1202,6 +1563,60 @@ extension MapboxMap {
                                                                   concreteErrorType: MapError.self))
     }
 
+    /// Removes entries from a feature state object of a feature in the specified featureset.
+    /// Remove a specified property or all property from a feature's state object, depending on the value of `stateKey`.
+    ///
+    /// - Parameters:
+    ///   - featureset: A featureset the feature belongs to.
+    ///   - featureId: Identifier of the feature whose state should be queried.
+    ///   - stateKey: The key of the property to remove. If `nil`, all feature's state object properties are removed. Defaults to `nil`.
+    ///   - callback: The `feature state operation callback` called when the operation completes or ends.
+    /// - Returns: A `Cancelable` object that could be used to cancel the pending operation.
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    @discardableResult
+    public func removeFeatureState<T: FeaturesetFeatureType>(
+        featureset: FeaturesetDescriptor<T>,
+        featureId: FeaturesetFeatureId,
+        stateKey: T.StateKey?,
+        callback: ((Error?) -> Void)? = nil
+    ) -> Cancelable {
+        return __map.__removeFeatureState(
+            forFeatureset: featureset.core,
+            featureId: featureId.core,
+            stateKey: stateKey?.description,
+            callback: coreAPIClosureAdapter(for: simplifyNSNullResult(callback),
+                                            type: NSNull.self,
+                                            concreteErrorType: MapError.self))
+    }
+
+    /// Removes entries from a specified Feature.
+    /// Remove a specified property or all property from a feature's state object, depending on the value of `stateKey`.
+    ///
+    /// - Parameters:
+    ///   - feature: An interactive feature to update.
+    ///   - stateKey: The key of the property to remove. If `nil`, all feature's state object properties are removed. Defaults to `nil`.
+    ///   - callback: The `feature state operation callback` called when the operation completes or ends.
+    /// - Returns: A `Cancelable` object that could be used to cancel the pending operation.
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    @discardableResult
+    public func removeFeatureState<F: FeaturesetFeatureType>(
+        _ feature: F,
+        stateKey: F.StateKey?,
+        callback: ((Error?) -> Void)? = nil
+    ) -> Cancelable {
+        guard let id = feature.id else {
+            callback?(MapError(coreError: "Feature id is not specified"))
+            return AnyCancelable.empty
+        }
+        return removeFeatureState(
+            featureset: feature.featureset,
+            featureId: id,
+            stateKey: stateKey,
+            callback: callback)
+    }
+
     /// Reset all the feature states within a style source.
     /// Remove all feature state entries from the specified style source or source layer.
     /// Note that updates to feature state are asynchronous, so changes made by this method might not be
@@ -1220,6 +1635,31 @@ extension MapboxMap {
                                           callback: coreAPIClosureAdapter(for: callback,
                                                                           type: NSNull.self,
                                                                           concreteErrorType: MapError.self))
+    }
+
+    /// Reset all the feature states within a featureset.
+    ///
+    /// Note that updates to feature state are asynchronous, so changes made by this method might not be
+    /// immediately visible using ``MapboxMap/getFeatureState(_:callback:)``.
+    ///
+    /// - Parameters:
+    ///   - featureset: A featureset descriptor
+    ///   - callback: The `feature state operation callback` called when the operation completes or ends.
+    ///
+    /// - Returns: A `cancelable` object that could be used to cancel the pending operation.
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    @discardableResult
+    public func resetFeatureStates<T: FeaturesetFeatureType>(
+        featureset: FeaturesetDescriptor<T>,
+        callback: ((Error?) -> Void)?
+    ) -> Cancelable {
+        return __map.__resetFeatureStates(
+            forFeatureset: featureset.core,
+            callback: coreAPIClosureAdapter(for: simplifyNSNullResult(callback),
+                                            type: NSNull.self,
+                                            concreteErrorType: MapError.self))
+
     }
 }
 
@@ -1263,7 +1703,6 @@ extension MapboxMap {
         }
         return ViewAnnotationOptions(options)
     }
-
 }
 
 // MARK: - TileCover
@@ -1274,9 +1713,7 @@ extension MapboxMap {
     ///
     /// - Parameters:
     ///   - options: Options for the tile cover method.
-#if swift(>=5.8)
     @_documentation(visibility: public)
-#endif
     @_spi(Experimental)
     public func tileCover(for options: TileCoverOptions) -> [CanonicalTileID] {
         __map.__tileCover(
@@ -1289,9 +1726,46 @@ extension MapboxMap {
 
 extension MapboxMap {
 
-    /// Create a ``MapRecorder`` to record the current MapboxMap
+    /// Create a ``MapRecorder-4soa`` to record the current MapboxMap
     @_spi(Experimental) public final func makeRecorder() throws -> MapRecorder {
         try MapRecorder(mapView: __map)
+    }
+}
+
+// MARK: - Interactions
+
+extension MapboxMap {
+    func addInteraction(_ interaction: CoreInteraction) -> Cancelable {
+        __map.addInteraction(for: interaction)
+    }
+
+    /// Adds interaction to the map.
+    ///
+    /// Use this method to add ``TapInteraction`` or ``LongPressInteraction`` to the map.
+    ///
+    /// ```swift
+    /// map.addInteraction(TapInteraction(.layer("my-layer") { feature, context in
+    ///     // Handle tap on the feature
+    ///     return true // Stops propagation to features below or the map.
+    /// })
+    ///
+    /// map.addInteraction(TapInteraction{ context in
+    ///     // Handle tap on the map itself
+    ///     return true
+    /// })
+    /// ```
+    ///
+    /// - Parameters:
+    ///     - interaction: An instance of interaction
+    /// - Returns: A cancelable token that cancels (removes) the interaction.
+    @_spi(Experimental)
+    @_documentation(visibility: public)
+    @discardableResult public func addInteraction(_ interaction: some Interaction) -> Cancelable {
+        addInteraction(interaction.impl)
+    }
+
+    @discardableResult func addInteraction(_ interaction: InteractionImpl) -> Cancelable {
+        addInteraction(CoreInteraction(impl: interaction))
     }
 }
 
@@ -1321,5 +1795,17 @@ extension CGPoint {
         }
 
         return CGPoint(x: -1, y: -1)
+    }
+}
+
+func simplifyNSNullResult(_ callback: ((Error?) -> Void)?) -> (Result<NSNull, Error>) -> Void {
+    guard let callback else { return { _ in } }
+    return { result in
+        switch result {
+        case .success:
+            callback(nil)
+        case .failure(let error):
+            callback(error)
+        }
     }
 }

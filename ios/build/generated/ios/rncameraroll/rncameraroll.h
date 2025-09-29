@@ -14,6 +14,11 @@
 #ifndef __cplusplus
 #error This file must be compiled as Obj-C++. If you are importing it, you must change your file extension to .mm.
 #endif
+
+// Avoid multiple includes of rncameraroll symbols
+#ifndef rncameraroll_H
+#define rncameraroll_H
+
 #import <Foundation/Foundation.h>
 #import <RCTRequired/RCTRequired.h>
 #import <RCTTypeSafety/RCTConvertHelpers.h>
@@ -25,6 +30,8 @@
 #import <optional>
 #import <vector>
 
+
+NS_ASSUME_NONNULL_BEGIN
 
 @protocol NativeCameraRollModuleSpec <RCTBridgeModule, RCTTurboModule>
 
@@ -53,6 +60,16 @@
 - (void)removeListeners:(double)count;
 
 @end
+
+@interface NativeCameraRollModuleSpecBase : NSObject {
+@protected
+facebook::react::EventEmitterCallback _eventEmitterCallback;
+}
+- (void)setEventEmitterCallback:(EventEmitterCallbackWrapper *)eventEmitterCallbackWrapper;
+
+
+@end
+
 namespace facebook::react {
   /**
    * ObjC++ class for module 'NativeCameraRollModule'
@@ -78,6 +95,16 @@ namespace facebook::react {
 - (void)removeListeners:(double)count;
 
 @end
+
+@interface NativeCameraRollPermissionModuleSpecBase : NSObject {
+@protected
+facebook::react::EventEmitterCallback _eventEmitterCallback;
+}
+- (void)setEventEmitterCallback:(EventEmitterCallbackWrapper *)eventEmitterCallbackWrapper;
+
+
+@end
+
 namespace facebook::react {
   /**
    * ObjC++ class for module 'NativeCameraRollPermissionModule'
@@ -89,3 +116,5 @@ namespace facebook::react {
 } // namespace facebook::react
 
 
+NS_ASSUME_NONNULL_END
+#endif // rncameraroll_H

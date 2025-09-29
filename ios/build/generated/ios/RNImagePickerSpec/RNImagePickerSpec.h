@@ -14,6 +14,11 @@
 #ifndef __cplusplus
 #error This file must be compiled as Obj-C++. If you are importing it, you must change your file extension to .mm.
 #endif
+
+// Avoid multiple includes of RNImagePickerSpec symbols
+#ifndef RNImagePickerSpec_H
+#define RNImagePickerSpec_H
+
 #import <Foundation/Foundation.h>
 #import <RCTRequired/RCTRequired.h>
 #import <RCTTypeSafety/RCTConvertHelpers.h>
@@ -26,6 +31,8 @@
 #import <vector>
 
 
+NS_ASSUME_NONNULL_BEGIN
+
 @protocol NativeImagePickerSpec <RCTBridgeModule, RCTTurboModule>
 
 - (void)launchCamera:(NSDictionary *)options
@@ -34,6 +41,16 @@
                   callback:(RCTResponseSenderBlock)callback;
 
 @end
+
+@interface NativeImagePickerSpecBase : NSObject {
+@protected
+facebook::react::EventEmitterCallback _eventEmitterCallback;
+}
+- (void)setEventEmitterCallback:(EventEmitterCallbackWrapper *)eventEmitterCallbackWrapper;
+
+
+@end
+
 namespace facebook::react {
   /**
    * ObjC++ class for module 'NativeImagePicker'
@@ -44,3 +61,5 @@ namespace facebook::react {
   };
 } // namespace facebook::react
 
+NS_ASSUME_NONNULL_END
+#endif // RNImagePickerSpec_H

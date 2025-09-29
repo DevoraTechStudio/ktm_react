@@ -3,7 +3,7 @@ import Foundation
 /**
  A [feature identifier](https://datatracker.ietf.org/doc/html/rfc7946#section-3.2) identifies a `Feature` object.
  */
-public enum FeatureIdentifier: Hashable {
+public enum FeatureIdentifier: Hashable, Sendable {
     /// A string.
     case string(_ string: String)
     
@@ -55,6 +55,24 @@ extension FeatureIdentifier: RawRepresentable {
         case let .number(value):
             return value
         }
+    }
+}
+
+extension FeatureIdentifier {
+    /// A string.
+    public var string: String? {
+        if case let .string(value) = self {
+            return value
+        }
+        return nil
+    }
+    
+    /// A floating-point number.
+    public var number: Double? {
+        if case let .number(value) = self {
+            return value
+        }
+        return nil
     }
 }
 

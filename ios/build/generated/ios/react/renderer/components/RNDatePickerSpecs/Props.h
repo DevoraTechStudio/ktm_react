@@ -72,9 +72,9 @@ class RNDatePickerProps final : public ViewProps {
 #pragma mark - Props
 
   std::string locale{};
-  double date{0.0};
-  double maximumDate{0.0};
-  double minimumDate{0.0};
+  std::string date{};
+  std::string maximumDate{};
+  std::string minimumDate{};
   int minuteInterval{0};
   RNDatePickerMode mode{RNDatePickerMode::Datetime};
   std::string timeZoneOffsetInMinutes{};

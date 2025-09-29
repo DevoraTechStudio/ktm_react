@@ -5,7 +5,9 @@ import os
 import MetalKit
 
 // swiftlint:disable:next type_body_length
-open class MapView: UIView {
+open class MapView: UIView, SizeTrackingLayerDelegate {
+
+    open override class var layerClass: AnyClass { SizeTrackingLayer.self }
 
     // `mapboxMap` depends on `MapInitOptions`, which is not available until
     // awakeFromNib() when instantiating MapView from a xib or storyboard.
@@ -56,14 +58,28 @@ open class MapView: UIView {
     /// If, however, the `MapView` is overlaid with a `UIKit` element which must
     /// be pinned to a particular lat-long, then setting this to `true` will
     /// result in better synchronization and less jitter.
+    @available(*, deprecated, message: "Use presentationTransactionMode instead")
     public var presentsWithTransaction: Bool {
-        get {
-            return metalView?.presentsWithTransaction ?? false
-        }
-        set {
-            metalView?.presentsWithTransaction = newValue
-        }
+        get { mapPresentation.presentsWithTransaction }
+        set { mapPresentation.presentsWithTransaction = newValue }
     }
+
+    /// Defines the map presentation mode.
+    ///
+    /// This setting determines whether the underlying `CAMetalLayer` presents its content using a CoreAnimation transaction, controlling `CAMetalLayer.presentsWithTransaction` property.
+    ///
+    /// By default, the value is ``PresentationTransactionMode/automatic``,  meaning the mode will be switched between async and sync depending on the map content, such as view annotations.
+    ///
+    /// If you use a custom View displayed on top of the map that should appear at specific map coordinates, set presentation mode to ``PresentationTransactionMode/sync`` to avoid jitter.
+    /// However, setting ``PresentationTransactionMode/async`` mode can result in faster rendering in some cases.
+    ///
+    /// For more information please refer to `CAMetalLayer.presentsWithTransaction` and ``PresentationTransactionMode``.
+    public var presentationTransactionMode: PresentationTransactionMode {
+        get { mapPresentation.mode }
+        set { mapPresentation.mode = newValue }
+    }
+
+    private let mapPresentation = MapPresentation()
 
     open override var isOpaque: Bool {
         didSet {
@@ -73,7 +89,7 @@ open class MapView: UIView {
     }
 
     /// The underlying metal view that is used to render the map
-    internal private(set) var metalView: MTKView?
+    private(set) var metalView: MetalView?
 
     private let cameraViewContainerView = UIView()
 
@@ -292,45 +308,22 @@ open class MapView: UIView {
     private func commonInit(mapInitOptions: MapInitOptions, overridingStyleURI: URL?) {
         checkForMetalSupport()
 
-        let resolvedMapInitOptions: MapInitOptions
-        if mapInitOptions.mapOptions.size == nil {
-            // Update using the view's size
-            let original = mapInitOptions.mapOptions
-            let resolvedMapOptions = MapOptions(
-                __contextMode: original.__contextMode,
-                constrainMode: original.__constrainMode,
-                viewportMode: original.__viewportMode,
-                orientation: original.__orientation,
-                crossSourceCollisions: original.__crossSourceCollisions,
-                size: Size(width: Float(bounds.width), height: Float(bounds.height)),
-                pixelRatio: original.pixelRatio,
-                glyphsRasterizationOptions: original.glyphsRasterizationOptions)
-
-            // Use the overriding style URI if provided (currently from IB)
-            let resolvedStyleURI = overridingStyleURI.map { StyleURI(url: $0) } ?? mapInitOptions.styleURI
-
-            resolvedMapInitOptions = MapInitOptions(
-                mapOptions: resolvedMapOptions,
-                cameraOptions: mapInitOptions.cameraOptions,
-                styleURI: resolvedStyleURI,
-                styleJSON: mapInitOptions.styleJSON)
-        } else {
-            resolvedMapInitOptions = mapInitOptions
-        }
+        let resolvedMapInitOptions = mapInitOptions.resolved(
+            in: bounds,
+            overridingStyleURI: overridingStyleURI
+        )
 
         self.pixelRatio = CGFloat(resolvedMapInitOptions.mapOptions.pixelRatio)
 
-        let mapClient = DelegatingMapClient()
-        mapClient.delegate = self
-        mapboxMap = MapboxMap(
-            mapClient: mapClient,
-            mapInitOptions: resolvedMapInitOptions)
+        mapboxMap = makeMapboxMap(resolvedMapInitOptions: resolvedMapInitOptions)
 
         subscribeToLifecycleNotifications()
-        notificationCenter.addObserver(self,
-                                       selector: #selector(didReceiveMemoryWarning),
-                                       name: UIApplication.didReceiveMemoryWarningNotification,
-                                       object: nil)
+        notificationCenter.addObserver(
+            self,
+            selector: #selector(didReceiveMemoryWarning),
+            name: UIApplication.didReceiveMemoryWarningNotification,
+            object: nil
+        )
 
         if let initialStyleJSON = resolvedMapInitOptions.styleJSON {
             mapboxMap.mapStyle = MapStyle(json: initialStyleJSON)
@@ -347,7 +340,6 @@ open class MapView: UIView {
         }
 
         addConstrained(child: viewAnnotationContainerView, add: false)
-
         cameraViewContainerView.isHidden = true
         addSubview(cameraViewContainerView)
 
@@ -355,6 +347,14 @@ open class MapView: UIView {
 
         // Set up managers
         setupManagers()
+    }
+
+    private func makeMapboxMap(resolvedMapInitOptions: MapInitOptions) -> MapboxMap {
+        let mapClient = DelegatingMapClient()
+        mapClient.delegate = self
+        let map = CoreMap(client: mapClient, mapOptions: resolvedMapInitOptions.mapOptions)
+
+        return MapboxMap(map: map, events: MapEvents(observable: map))
     }
 
     internal func sendInitialTelemetryEvents() {
@@ -374,23 +374,13 @@ open class MapView: UIView {
             cameraAnimatorsRunner: cameraAnimatorsRunner)
         camera = CameraAnimationsManager(impl: internalCamera)
 
-        let annotationsImpl = dependencyProvider.makeAnnotationOrchestratorImpl(
-            in: self,
-            mapboxMap: mapboxMap,
-            mapFeatureQueryable: mapboxMap,
-            style: mapboxMap,
-            displayLink: displayLinkSignalSubject.signal
-        )
         annotations = AnnotationOrchestrator(
-            impl: annotationsImpl
-        )
+            deps: .from(mapboxMap: mapboxMap, displayLink: displayLinkSignalSubject.signal))
 
         // Initialize/Configure gesture manager
         gestures = dependencyProvider.makeGestureManager(
             view: self,
             mapboxMap: mapboxMap,
-            mapFeatureQueryable: mapboxMap,
-            annotations: annotationsImpl,
             cameraAnimationsManager: internalCamera)
 
         // Initialize the attribution manager
@@ -423,6 +413,7 @@ open class MapView: UIView {
             containerView: viewAnnotationContainerView,
             mapboxMap: mapboxMap,
             displayLink: displayLinkSignalSubject.signal)
+        mapPresentation.displaysAnnotations = viewAnnotations.displaysAnnotations.signal
 
         let safeAreaSignal = safeAreaSignalSubject.signal.skipRepeats()
 
@@ -562,13 +553,35 @@ open class MapView: UIView {
     open override func layoutSubviews() {
         super.layoutSubviews()
 
-        // metal view is created by invoking `MapboxMap.createRenderer()`
-        // which is currently invoked in the init of the `MapboxMap`
-        // making metal view always available here
-        if let metalView = metalView {
-            mapboxMap.size = metalView.bounds.size
-        }
+        metalView?.center = CGPoint(x: bounds.midX, y: bounds.midY)
         safeAreaSignalSubject.value = self.safeAreaInsets
+    }
+
+    /// Synchronize size updates with GL-Native and UIKit
+    ///
+    /// To provide nice custom resizing behavior SDK rely on custom `drawableSize` updates
+    /// That values is measured in pixels (not points) and has impact on the framebufferSize in GL-Native context.
+    /// The method would make a convertion to pixels based on the `pixelRatio` parameter
+    ///
+    /// - Important: Size argument can be bigger than MapView bounds. That might happen when we are increase map size and
+    /// to have a smooth transition we need to draw map in final sizes before animation begins.
+    /// - Parameter size: new size in points (as reported by `bounds.size`)
+    func updateDrawableSize(to size: CGSize) {
+        guard let metalView, !metalView.autoResizeDrawable else { return }
+
+        metalView.bounds.size = size
+        mapboxMap.size = size
+
+        metalView.drawableSize = CGSize(width: size.width * pixelRatio, height: size.height * pixelRatio)
+        if metalView.contentScaleFactor != pixelRatio {
+            // DrawableSize setter will recalculate `contentScaleFactor` if the new drawableSize doesn't fit into
+            // the current bounds.size and scale.
+            Log.error(forMessage: "MetalView content scale factor \(metalView.contentScaleFactor) is not equal to pixel ratio \(pixelRatio)")
+        }
+
+        // GL-Native will trigger update on `mapboxMap.size` update but it will come in the next frame.
+        // To reduce glitches we can schedule repaint in the next frame to resize map texture.
+        scheduleRepaint()
     }
 
     @_spi(Metrics) public var metricsReporter: MapViewMetricsReporter?
@@ -601,9 +614,9 @@ open class MapView: UIView {
             defer {
                 drawTrace?.end()
             }
-            metricsReporter?.beforeMetalViewDrawCallback(metalView: metalView)
+            metricsReporter?.beforeMetalViewDrawCallback()
             metalView?.draw()
-            metricsReporter?.afterMetalViewDrawCallback(metalView: metalView)
+            metricsReporter?.afterMetalViewDrawCallback()
         }
     }
 
@@ -623,6 +636,8 @@ open class MapView: UIView {
         }
     }
 
+    private(set) var didMoveToCarPlayWindow = false
+
     open override func didMoveToWindow() {
         super.didMoveToWindow()
 
@@ -632,6 +647,11 @@ open class MapView: UIView {
         guard let window = window else {
             cameraAnimatorsRunner.isEnabled = false
             return
+        }
+
+        if window.isCarPlay, !didMoveToCarPlayWindow {
+            didMoveToCarPlayWindow = true
+            sendTelemetry(\.carPlay)
         }
 
         displayLink = dependencyProvider.makeDisplayLink(
@@ -670,6 +690,16 @@ open class MapView: UIView {
 
         return false
     }
+
+    // MARK: SizeTrackingLayerDelegate
+
+    func sizeTrackingLayer(layer: SizeTrackingLayer, willAnimateResizingFrom from: CGSize, to: CGSize) {
+        updateDrawableSize(to: CGSize(width: max(from.width, to.width),
+                                  height: max(from.height, to.height)))
+    }
+    func sizeTrackingLayer(layer: SizeTrackingLayer, completeResizingFrom: CGSize, to: CGSize) {
+        updateDrawableSize(to: to)
+    }
 }
 
 extension MapView: DelegatingMapClientDelegate {
@@ -682,43 +712,21 @@ extension MapView: DelegatingMapClientDelegate {
         OSLog.platform.signpostEvent("Set needs redraw")
     }
 
-    internal func getMetalView(for metalDevice: MTLDevice?) -> MTKView? {
+    func getMetalView(for metalDevice: MTLDevice?) -> MetalView? {
         let minSize = CGRect(x: 0, y: 0, width: 1, height: 1)
         let metalView = dependencyProvider.makeMetalView(frame: minSize.union(bounds), device: metalDevice)
 
         metalView.translatesAutoresizingMaskIntoConstraints = false
-        metalView.autoResizeDrawable = true
         metalView.contentScaleFactor = pixelRatio
         metalView.contentMode = .center
         metalView.isOpaque = isOpaque
         metalView.layer.isOpaque = isOpaque
-        metalView.isPaused = true
-        metalView.enableSetNeedsDisplay = false
-        metalView.presentsWithTransaction = false
         metalView.sampleCount = antialiasingSampleCount
+        mapPresentation.metalView = metalView
 
+        // MapView should clip bounds to hide MTKView oversizing during the expand resizing animations
+        clipsToBounds = true
         insertSubview(metalView, at: 0)
-
-        let sameHeightConstraint = metalView.heightAnchor.constraint(equalTo: heightAnchor)
-        sameHeightConstraint.priority = .defaultHigh
-
-        let minHeightConstraint = metalView.heightAnchor.constraint(greaterThanOrEqualToConstant: minSize.height)
-        minHeightConstraint.priority = .required
-
-        let sameWidthConstraint = metalView.widthAnchor.constraint(equalTo: widthAnchor)
-        sameWidthConstraint.priority = .defaultHigh
-
-        let minWidthConstraint = metalView.widthAnchor.constraint(greaterThanOrEqualToConstant: minSize.width)
-        minWidthConstraint.priority = .required
-
-        NSLayoutConstraint.activate([
-            metalView.topAnchor.constraint(equalTo: topAnchor),
-            sameHeightConstraint,
-            minHeightConstraint,
-            metalView.leftAnchor.constraint(equalTo: leftAnchor),
-            sameWidthConstraint,
-            minWidthConstraint
-        ])
 
         self.metalView = metalView
 

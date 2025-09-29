@@ -95,13 +95,13 @@ class RNMBXImagesEventEmitter : public ViewEventEmitter {
  public:
   using ViewEventEmitter::ViewEventEmitter;
 
-  struct OnImageMissingPayload {
+  struct OnImageMissingPayloadRenamed {
       std::string imageKey;
     };
 
   struct OnImageMissing {
       std::string type;
-    OnImageMissingPayload payload;
+    OnImageMissingPayloadRenamed payloadRenamed;
     };
   void onImageMissing(OnImageMissing value) const;
 };

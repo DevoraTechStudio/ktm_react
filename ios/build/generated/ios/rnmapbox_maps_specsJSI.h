@@ -33,14 +33,21 @@ public:
   virtual jsi::Value setHandledMapChangedEvents(jsi::Runtime &rt, std::optional<int> viewRef, jsi::Array events) = 0;
   virtual jsi::Value clearData(jsi::Runtime &rt, std::optional<int> viewRef) = 0;
   virtual jsi::Value querySourceFeatures(jsi::Runtime &rt, std::optional<int> viewRef, jsi::String sourceId, jsi::Array withFilter, jsi::Array withSourceLayerIDs) = 0;
+  virtual jsi::Value setFeatureState(jsi::Runtime &rt, std::optional<int> viewRef, jsi::String featureId, jsi::Object state, jsi::String sourceId, std::optional<jsi::String> sourceLayerId) = 0;
+  virtual jsi::Value getFeatureState(jsi::Runtime &rt, std::optional<int> viewRef, jsi::String featureId, jsi::String sourceId, std::optional<jsi::String> sourceLayerId) = 0;
+  virtual jsi::Value removeFeatureState(jsi::Runtime &rt, std::optional<int> viewRef, jsi::String featureId, std::optional<jsi::String> stateKey, jsi::String sourceId, std::optional<jsi::String> sourceLayerId) = 0;
 
 };
 
 template <typename T>
 class JSI_EXPORT NativeMapViewModuleCxxSpec : public TurboModule {
 public:
-  jsi::Value get(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
-    return delegate_.get(rt, propName);
+  jsi::Value create(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
+    return delegate_.create(rt, propName);
+  }
+
+  std::vector<jsi::PropNameID> getPropertyNames(jsi::Runtime& runtime) override {
+    return delegate_.getPropertyNames(runtime);
   }
 
   static constexpr std::string_view kModuleName = "RNMBXMapViewModule";
@@ -50,11 +57,14 @@ protected:
     : TurboModule(std::string{NativeMapViewModuleCxxSpec::kModuleName}, jsInvoker),
       delegate_(reinterpret_cast<T*>(this), jsInvoker) {}
 
+
 private:
   class Delegate : public NativeMapViewModuleCxxSpecJSI {
   public:
     Delegate(T *instance, std::shared_ptr<CallInvoker> jsInvoker) :
-      NativeMapViewModuleCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {}
+      NativeMapViewModuleCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {
+
+    }
 
     jsi::Value takeSnap(jsi::Runtime &rt, std::optional<int> viewRef, bool writeToDisk) override {
       static_assert(
@@ -160,8 +170,33 @@ private:
       return bridging::callFromJs<jsi::Value>(
           rt, &T::querySourceFeatures, jsInvoker_, instance_, std::move(viewRef), std::move(sourceId), std::move(withFilter), std::move(withSourceLayerIDs));
     }
+    jsi::Value setFeatureState(jsi::Runtime &rt, std::optional<int> viewRef, jsi::String featureId, jsi::Object state, jsi::String sourceId, std::optional<jsi::String> sourceLayerId) override {
+      static_assert(
+          bridging::getParameterCount(&T::setFeatureState) == 6,
+          "Expected setFeatureState(...) to have 6 parameters");
+
+      return bridging::callFromJs<jsi::Value>(
+          rt, &T::setFeatureState, jsInvoker_, instance_, std::move(viewRef), std::move(featureId), std::move(state), std::move(sourceId), std::move(sourceLayerId));
+    }
+    jsi::Value getFeatureState(jsi::Runtime &rt, std::optional<int> viewRef, jsi::String featureId, jsi::String sourceId, std::optional<jsi::String> sourceLayerId) override {
+      static_assert(
+          bridging::getParameterCount(&T::getFeatureState) == 5,
+          "Expected getFeatureState(...) to have 5 parameters");
+
+      return bridging::callFromJs<jsi::Value>(
+          rt, &T::getFeatureState, jsInvoker_, instance_, std::move(viewRef), std::move(featureId), std::move(sourceId), std::move(sourceLayerId));
+    }
+    jsi::Value removeFeatureState(jsi::Runtime &rt, std::optional<int> viewRef, jsi::String featureId, std::optional<jsi::String> stateKey, jsi::String sourceId, std::optional<jsi::String> sourceLayerId) override {
+      static_assert(
+          bridging::getParameterCount(&T::removeFeatureState) == 6,
+          "Expected removeFeatureState(...) to have 6 parameters");
+
+      return bridging::callFromJs<jsi::Value>(
+          rt, &T::removeFeatureState, jsInvoker_, instance_, std::move(viewRef), std::move(featureId), std::move(stateKey), std::move(sourceId), std::move(sourceLayerId));
+    }
 
   private:
+    friend class NativeMapViewModuleCxxSpec;
     T *instance_;
   };
 
@@ -175,14 +210,20 @@ protected:
 
 public:
   virtual jsi::Value updateCameraStop(jsi::Runtime &rt, std::optional<int> viewRef, jsi::Object stop) = 0;
+  virtual jsi::Value moveBy(jsi::Runtime &rt, std::optional<int> viewRef, double x, double y, double animationMode, double animationDuration) = 0;
+  virtual jsi::Value scaleBy(jsi::Runtime &rt, std::optional<int> viewRef, double x, double y, double animationMode, double animationDuration, double scaleFactor) = 0;
 
 };
 
 template <typename T>
 class JSI_EXPORT NativeRNMBXCameraModuleCxxSpec : public TurboModule {
 public:
-  jsi::Value get(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
-    return delegate_.get(rt, propName);
+  jsi::Value create(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
+    return delegate_.create(rt, propName);
+  }
+
+  std::vector<jsi::PropNameID> getPropertyNames(jsi::Runtime& runtime) override {
+    return delegate_.getPropertyNames(runtime);
   }
 
   static constexpr std::string_view kModuleName = "RNMBXCameraModule";
@@ -192,11 +233,14 @@ protected:
     : TurboModule(std::string{NativeRNMBXCameraModuleCxxSpec::kModuleName}, jsInvoker),
       delegate_(reinterpret_cast<T*>(this), jsInvoker) {}
 
+
 private:
   class Delegate : public NativeRNMBXCameraModuleCxxSpecJSI {
   public:
     Delegate(T *instance, std::shared_ptr<CallInvoker> jsInvoker) :
-      NativeRNMBXCameraModuleCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {}
+      NativeRNMBXCameraModuleCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {
+
+    }
 
     jsi::Value updateCameraStop(jsi::Runtime &rt, std::optional<int> viewRef, jsi::Object stop) override {
       static_assert(
@@ -206,8 +250,25 @@ private:
       return bridging::callFromJs<jsi::Value>(
           rt, &T::updateCameraStop, jsInvoker_, instance_, std::move(viewRef), std::move(stop));
     }
+    jsi::Value moveBy(jsi::Runtime &rt, std::optional<int> viewRef, double x, double y, double animationMode, double animationDuration) override {
+      static_assert(
+          bridging::getParameterCount(&T::moveBy) == 6,
+          "Expected moveBy(...) to have 6 parameters");
+
+      return bridging::callFromJs<jsi::Value>(
+          rt, &T::moveBy, jsInvoker_, instance_, std::move(viewRef), std::move(x), std::move(y), std::move(animationMode), std::move(animationDuration));
+    }
+    jsi::Value scaleBy(jsi::Runtime &rt, std::optional<int> viewRef, double x, double y, double animationMode, double animationDuration, double scaleFactor) override {
+      static_assert(
+          bridging::getParameterCount(&T::scaleBy) == 7,
+          "Expected scaleBy(...) to have 7 parameters");
+
+      return bridging::callFromJs<jsi::Value>(
+          rt, &T::scaleBy, jsInvoker_, instance_, std::move(viewRef), std::move(x), std::move(y), std::move(animationMode), std::move(animationDuration), std::move(scaleFactor));
+    }
 
   private:
+    friend class NativeRNMBXCameraModuleCxxSpec;
     T *instance_;
   };
 
@@ -220,7 +281,7 @@ protected:
   NativeRNMBXChangeLineOffsetsShapeAnimatorModuleCxxSpecJSI(std::shared_ptr<CallInvoker> jsInvoker);
 
 public:
-  virtual jsi::Value create(jsi::Runtime &rt, int tag, jsi::Array coordinates, double startOffset, double endOffset) = 0;
+  virtual jsi::Value generate(jsi::Runtime &rt, int tag, jsi::Array coordinates, double startOffset, double endOffset) = 0;
   virtual jsi::Value setLineString(jsi::Runtime &rt, int tag, jsi::Array coordinates, double startOffset, double endOffset) = 0;
   virtual jsi::Value setStartOffset(jsi::Runtime &rt, int tag, double offset, double duration) = 0;
   virtual jsi::Value setEndOffset(jsi::Runtime &rt, int tag, double offset, double duration) = 0;
@@ -230,8 +291,12 @@ public:
 template <typename T>
 class JSI_EXPORT NativeRNMBXChangeLineOffsetsShapeAnimatorModuleCxxSpec : public TurboModule {
 public:
-  jsi::Value get(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
-    return delegate_.get(rt, propName);
+  jsi::Value create(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
+    return delegate_.create(rt, propName);
+  }
+
+  std::vector<jsi::PropNameID> getPropertyNames(jsi::Runtime& runtime) override {
+    return delegate_.getPropertyNames(runtime);
   }
 
   static constexpr std::string_view kModuleName = "RNMBXChangeLineOffsetsShapeAnimatorModule";
@@ -241,19 +306,22 @@ protected:
     : TurboModule(std::string{NativeRNMBXChangeLineOffsetsShapeAnimatorModuleCxxSpec::kModuleName}, jsInvoker),
       delegate_(reinterpret_cast<T*>(this), jsInvoker) {}
 
+
 private:
   class Delegate : public NativeRNMBXChangeLineOffsetsShapeAnimatorModuleCxxSpecJSI {
   public:
     Delegate(T *instance, std::shared_ptr<CallInvoker> jsInvoker) :
-      NativeRNMBXChangeLineOffsetsShapeAnimatorModuleCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {}
+      NativeRNMBXChangeLineOffsetsShapeAnimatorModuleCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {
 
-    jsi::Value create(jsi::Runtime &rt, int tag, jsi::Array coordinates, double startOffset, double endOffset) override {
+    }
+
+    jsi::Value generate(jsi::Runtime &rt, int tag, jsi::Array coordinates, double startOffset, double endOffset) override {
       static_assert(
-          bridging::getParameterCount(&T::create) == 5,
-          "Expected create(...) to have 5 parameters");
+          bridging::getParameterCount(&T::generate) == 5,
+          "Expected generate(...) to have 5 parameters");
 
       return bridging::callFromJs<jsi::Value>(
-          rt, &T::create, jsInvoker_, instance_, std::move(tag), std::move(coordinates), std::move(startOffset), std::move(endOffset));
+          rt, &T::generate, jsInvoker_, instance_, std::move(tag), std::move(coordinates), std::move(startOffset), std::move(endOffset));
     }
     jsi::Value setLineString(jsi::Runtime &rt, int tag, jsi::Array coordinates, double startOffset, double endOffset) override {
       static_assert(
@@ -281,6 +349,7 @@ private:
     }
 
   private:
+    friend class NativeRNMBXChangeLineOffsetsShapeAnimatorModuleCxxSpec;
     T *instance_;
   };
 
@@ -300,8 +369,12 @@ public:
 template <typename T>
 class JSI_EXPORT NativeRNMBXImageModuleCxxSpec : public TurboModule {
 public:
-  jsi::Value get(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
-    return delegate_.get(rt, propName);
+  jsi::Value create(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
+    return delegate_.create(rt, propName);
+  }
+
+  std::vector<jsi::PropNameID> getPropertyNames(jsi::Runtime& runtime) override {
+    return delegate_.getPropertyNames(runtime);
   }
 
   static constexpr std::string_view kModuleName = "RNMBXImageModule";
@@ -311,11 +384,14 @@ protected:
     : TurboModule(std::string{NativeRNMBXImageModuleCxxSpec::kModuleName}, jsInvoker),
       delegate_(reinterpret_cast<T*>(this), jsInvoker) {}
 
+
 private:
   class Delegate : public NativeRNMBXImageModuleCxxSpecJSI {
   public:
     Delegate(T *instance, std::shared_ptr<CallInvoker> jsInvoker) :
-      NativeRNMBXImageModuleCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {}
+      NativeRNMBXImageModuleCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {
+
+    }
 
     jsi::Value refresh(jsi::Runtime &rt, std::optional<int> viewRef) override {
       static_assert(
@@ -327,6 +403,168 @@ private:
     }
 
   private:
+    friend class NativeRNMBXImageModuleCxxSpec;
+    T *instance_;
+  };
+
+  Delegate delegate_;
+};
+
+
+  
+#pragma mark - NativeRNMBXLocationModuleLocationEvent
+
+template <typename P0, typename P1>
+struct NativeRNMBXLocationModuleLocationEvent {
+  P0 type;
+  P1 payload;
+  bool operator==(const NativeRNMBXLocationModuleLocationEvent &other) const {
+    return type == other.type && payload == other.payload;
+  }
+};
+
+template <typename T>
+struct NativeRNMBXLocationModuleLocationEventBridging {
+  static T types;
+
+  static T fromJs(
+      jsi::Runtime &rt,
+      const jsi::Object &value,
+      const std::shared_ptr<CallInvoker> &jsInvoker) {
+    T result{
+      bridging::fromJs<decltype(types.type)>(rt, value.getProperty(rt, "type"), jsInvoker),
+      bridging::fromJs<decltype(types.payload)>(rt, value.getProperty(rt, "payload"), jsInvoker)};
+    return result;
+  }
+
+#ifdef DEBUG
+  static jsi::String typeToJs(jsi::Runtime &rt, decltype(types.type) value) {
+    return bridging::toJs(rt, value);
+  }
+
+  static jsi::Object payloadToJs(jsi::Runtime &rt, decltype(types.payload) value) {
+    return bridging::toJs(rt, value);
+  }
+#endif
+
+  static jsi::Object toJs(
+      jsi::Runtime &rt,
+      const T &value,
+      const std::shared_ptr<CallInvoker> &jsInvoker) {
+    auto result = facebook::jsi::Object(rt);
+    result.setProperty(rt, "type", bridging::toJs(rt, value.type, jsInvoker));
+    result.setProperty(rt, "payload", bridging::toJs(rt, value.payload, jsInvoker));
+    return result;
+  }
+};
+
+class JSI_EXPORT NativeRNMBXLocationModuleCxxSpecJSI : public TurboModule {
+protected:
+  NativeRNMBXLocationModuleCxxSpecJSI(std::shared_ptr<CallInvoker> jsInvoker);
+
+public:
+  virtual void start(jsi::Runtime &rt, double minDisplacement) = 0;
+  virtual void stop(jsi::Runtime &rt) = 0;
+  virtual void setRequestsAlwaysUse(jsi::Runtime &rt, bool requestsAlwaysUse) = 0;
+  virtual void setMinDisplacement(jsi::Runtime &rt, double minDisplacement) = 0;
+  virtual jsi::Value getLastKnownLocation(jsi::Runtime &rt) = 0;
+  virtual void simulateHeading(jsi::Runtime &rt, double changesPerSecond, double increment) = 0;
+  virtual void setLocationEventThrottle(jsi::Runtime &rt, double throttle) = 0;
+
+};
+
+template <typename T>
+class JSI_EXPORT NativeRNMBXLocationModuleCxxSpec : public TurboModule {
+public:
+  jsi::Value create(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
+    return delegate_.create(rt, propName);
+  }
+
+  std::vector<jsi::PropNameID> getPropertyNames(jsi::Runtime& runtime) override {
+    return delegate_.getPropertyNames(runtime);
+  }
+
+  static constexpr std::string_view kModuleName = "RNMBXLocationModule";
+
+protected:
+  NativeRNMBXLocationModuleCxxSpec(std::shared_ptr<CallInvoker> jsInvoker)
+    : TurboModule(std::string{NativeRNMBXLocationModuleCxxSpec::kModuleName}, jsInvoker),
+      delegate_(reinterpret_cast<T*>(this), jsInvoker) {}
+
+  template <typename OnLocationUpdateType> void emitOnLocationUpdate(OnLocationUpdateType value) {
+    static_assert(bridging::supportsFromJs<OnLocationUpdateType, jsi::Object>, "value cannnot be converted to jsi::Object");
+    static_cast<AsyncEventEmitter<jsi::Value>&>(*delegate_.eventEmitterMap_["onLocationUpdate"]).emit([jsInvoker = jsInvoker_, eventValue = value](jsi::Runtime& rt) -> jsi::Value {
+      return bridging::toJs(rt, eventValue, jsInvoker);
+    });
+  }
+
+private:
+  class Delegate : public NativeRNMBXLocationModuleCxxSpecJSI {
+  public:
+    Delegate(T *instance, std::shared_ptr<CallInvoker> jsInvoker) :
+      NativeRNMBXLocationModuleCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {
+      eventEmitterMap_["onLocationUpdate"] = std::make_shared<AsyncEventEmitter<jsi::Value>>();
+    }
+
+    void start(jsi::Runtime &rt, double minDisplacement) override {
+      static_assert(
+          bridging::getParameterCount(&T::start) == 2,
+          "Expected start(...) to have 2 parameters");
+
+      return bridging::callFromJs<void>(
+          rt, &T::start, jsInvoker_, instance_, std::move(minDisplacement));
+    }
+    void stop(jsi::Runtime &rt) override {
+      static_assert(
+          bridging::getParameterCount(&T::stop) == 1,
+          "Expected stop(...) to have 1 parameters");
+
+      return bridging::callFromJs<void>(
+          rt, &T::stop, jsInvoker_, instance_);
+    }
+    void setRequestsAlwaysUse(jsi::Runtime &rt, bool requestsAlwaysUse) override {
+      static_assert(
+          bridging::getParameterCount(&T::setRequestsAlwaysUse) == 2,
+          "Expected setRequestsAlwaysUse(...) to have 2 parameters");
+
+      return bridging::callFromJs<void>(
+          rt, &T::setRequestsAlwaysUse, jsInvoker_, instance_, std::move(requestsAlwaysUse));
+    }
+    void setMinDisplacement(jsi::Runtime &rt, double minDisplacement) override {
+      static_assert(
+          bridging::getParameterCount(&T::setMinDisplacement) == 2,
+          "Expected setMinDisplacement(...) to have 2 parameters");
+
+      return bridging::callFromJs<void>(
+          rt, &T::setMinDisplacement, jsInvoker_, instance_, std::move(minDisplacement));
+    }
+    jsi::Value getLastKnownLocation(jsi::Runtime &rt) override {
+      static_assert(
+          bridging::getParameterCount(&T::getLastKnownLocation) == 1,
+          "Expected getLastKnownLocation(...) to have 1 parameters");
+
+      return bridging::callFromJs<jsi::Value>(
+          rt, &T::getLastKnownLocation, jsInvoker_, instance_);
+    }
+    void simulateHeading(jsi::Runtime &rt, double changesPerSecond, double increment) override {
+      static_assert(
+          bridging::getParameterCount(&T::simulateHeading) == 3,
+          "Expected simulateHeading(...) to have 3 parameters");
+
+      return bridging::callFromJs<void>(
+          rt, &T::simulateHeading, jsInvoker_, instance_, std::move(changesPerSecond), std::move(increment));
+    }
+    void setLocationEventThrottle(jsi::Runtime &rt, double throttle) override {
+      static_assert(
+          bridging::getParameterCount(&T::setLocationEventThrottle) == 2,
+          "Expected setLocationEventThrottle(...) to have 2 parameters");
+
+      return bridging::callFromJs<void>(
+          rt, &T::setLocationEventThrottle, jsInvoker_, instance_, std::move(throttle));
+    }
+
+  private:
+    friend class NativeRNMBXLocationModuleCxxSpec;
     T *instance_;
   };
 
@@ -339,7 +577,7 @@ protected:
   NativeRNMBXMovePointShapeAnimatorModuleCxxSpecJSI(std::shared_ptr<CallInvoker> jsInvoker);
 
 public:
-  virtual jsi::Value create(jsi::Runtime &rt, int tag, jsi::Array coordinate) = 0;
+  virtual jsi::Value generate(jsi::Runtime &rt, int tag, jsi::Array coordinate) = 0;
   virtual jsi::Value moveTo(jsi::Runtime &rt, int tag, jsi::Array coordinate, double duration) = 0;
 
 };
@@ -347,8 +585,12 @@ public:
 template <typename T>
 class JSI_EXPORT NativeRNMBXMovePointShapeAnimatorModuleCxxSpec : public TurboModule {
 public:
-  jsi::Value get(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
-    return delegate_.get(rt, propName);
+  jsi::Value create(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
+    return delegate_.create(rt, propName);
+  }
+
+  std::vector<jsi::PropNameID> getPropertyNames(jsi::Runtime& runtime) override {
+    return delegate_.getPropertyNames(runtime);
   }
 
   static constexpr std::string_view kModuleName = "RNMBXMovePointShapeAnimatorModule";
@@ -358,19 +600,22 @@ protected:
     : TurboModule(std::string{NativeRNMBXMovePointShapeAnimatorModuleCxxSpec::kModuleName}, jsInvoker),
       delegate_(reinterpret_cast<T*>(this), jsInvoker) {}
 
+
 private:
   class Delegate : public NativeRNMBXMovePointShapeAnimatorModuleCxxSpecJSI {
   public:
     Delegate(T *instance, std::shared_ptr<CallInvoker> jsInvoker) :
-      NativeRNMBXMovePointShapeAnimatorModuleCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {}
+      NativeRNMBXMovePointShapeAnimatorModuleCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {
 
-    jsi::Value create(jsi::Runtime &rt, int tag, jsi::Array coordinate) override {
+    }
+
+    jsi::Value generate(jsi::Runtime &rt, int tag, jsi::Array coordinate) override {
       static_assert(
-          bridging::getParameterCount(&T::create) == 3,
-          "Expected create(...) to have 3 parameters");
+          bridging::getParameterCount(&T::generate) == 3,
+          "Expected generate(...) to have 3 parameters");
 
       return bridging::callFromJs<jsi::Value>(
-          rt, &T::create, jsInvoker_, instance_, std::move(tag), std::move(coordinate));
+          rt, &T::generate, jsInvoker_, instance_, std::move(tag), std::move(coordinate));
     }
     jsi::Value moveTo(jsi::Runtime &rt, int tag, jsi::Array coordinate, double duration) override {
       static_assert(
@@ -382,6 +627,7 @@ private:
     }
 
   private:
+    friend class NativeRNMBXMovePointShapeAnimatorModuleCxxSpec;
     T *instance_;
   };
 
@@ -401,8 +647,12 @@ public:
 template <typename T>
 class JSI_EXPORT NativeRNMBXPointAnnotationModuleCxxSpec : public TurboModule {
 public:
-  jsi::Value get(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
-    return delegate_.get(rt, propName);
+  jsi::Value create(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
+    return delegate_.create(rt, propName);
+  }
+
+  std::vector<jsi::PropNameID> getPropertyNames(jsi::Runtime& runtime) override {
+    return delegate_.getPropertyNames(runtime);
   }
 
   static constexpr std::string_view kModuleName = "RNMBXPointAnnotationModule";
@@ -412,11 +662,14 @@ protected:
     : TurboModule(std::string{NativeRNMBXPointAnnotationModuleCxxSpec::kModuleName}, jsInvoker),
       delegate_(reinterpret_cast<T*>(this), jsInvoker) {}
 
+
 private:
   class Delegate : public NativeRNMBXPointAnnotationModuleCxxSpecJSI {
   public:
     Delegate(T *instance, std::shared_ptr<CallInvoker> jsInvoker) :
-      NativeRNMBXPointAnnotationModuleCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {}
+      NativeRNMBXPointAnnotationModuleCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {
+
+    }
 
     jsi::Value refresh(jsi::Runtime &rt, std::optional<int> viewRef) override {
       static_assert(
@@ -428,6 +681,7 @@ private:
     }
 
   private:
+    friend class NativeRNMBXPointAnnotationModuleCxxSpec;
     T *instance_;
   };
 
@@ -449,8 +703,12 @@ public:
 template <typename T>
 class JSI_EXPORT NativeRNMBXShapeSourceModuleCxxSpec : public TurboModule {
 public:
-  jsi::Value get(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
-    return delegate_.get(rt, propName);
+  jsi::Value create(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
+    return delegate_.create(rt, propName);
+  }
+
+  std::vector<jsi::PropNameID> getPropertyNames(jsi::Runtime& runtime) override {
+    return delegate_.getPropertyNames(runtime);
   }
 
   static constexpr std::string_view kModuleName = "RNMBXShapeSourceModule";
@@ -460,11 +718,14 @@ protected:
     : TurboModule(std::string{NativeRNMBXShapeSourceModuleCxxSpec::kModuleName}, jsInvoker),
       delegate_(reinterpret_cast<T*>(this), jsInvoker) {}
 
+
 private:
   class Delegate : public NativeRNMBXShapeSourceModuleCxxSpecJSI {
   public:
     Delegate(T *instance, std::shared_ptr<CallInvoker> jsInvoker) :
-      NativeRNMBXShapeSourceModuleCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {}
+      NativeRNMBXShapeSourceModuleCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {
+
+    }
 
     jsi::Value getClusterExpansionZoom(jsi::Runtime &rt, std::optional<int> viewRef, jsi::String featureJSON) override {
       static_assert(
@@ -492,6 +753,7 @@ private:
     }
 
   private:
+    friend class NativeRNMBXShapeSourceModuleCxxSpec;
     T *instance_;
   };
 
@@ -512,8 +774,12 @@ public:
 template <typename T>
 class JSI_EXPORT NativeRNMBXTileStoreModuleCxxSpec : public TurboModule {
 public:
-  jsi::Value get(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
-    return delegate_.get(rt, propName);
+  jsi::Value create(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
+    return delegate_.create(rt, propName);
+  }
+
+  std::vector<jsi::PropNameID> getPropertyNames(jsi::Runtime& runtime) override {
+    return delegate_.getPropertyNames(runtime);
   }
 
   static constexpr std::string_view kModuleName = "RNMBXTileStoreModule";
@@ -523,11 +789,14 @@ protected:
     : TurboModule(std::string{NativeRNMBXTileStoreModuleCxxSpec::kModuleName}, jsInvoker),
       delegate_(reinterpret_cast<T*>(this), jsInvoker) {}
 
+
 private:
   class Delegate : public NativeRNMBXTileStoreModuleCxxSpecJSI {
   public:
     Delegate(T *instance, std::shared_ptr<CallInvoker> jsInvoker) :
-      NativeRNMBXTileStoreModuleCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {}
+      NativeRNMBXTileStoreModuleCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {
+
+    }
 
     jsi::Value shared(jsi::Runtime &rt, std::optional<jsi::String> path) override {
       static_assert(
@@ -547,6 +816,7 @@ private:
     }
 
   private:
+    friend class NativeRNMBXTileStoreModuleCxxSpec;
     T *instance_;
   };
 
@@ -568,8 +838,12 @@ public:
 template <typename T>
 class JSI_EXPORT NativeRNMBXViewportModuleCxxSpec : public TurboModule {
 public:
-  jsi::Value get(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
-    return delegate_.get(rt, propName);
+  jsi::Value create(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
+    return delegate_.create(rt, propName);
+  }
+
+  std::vector<jsi::PropNameID> getPropertyNames(jsi::Runtime& runtime) override {
+    return delegate_.getPropertyNames(runtime);
   }
 
   static constexpr std::string_view kModuleName = "RNMBXViewportModule";
@@ -579,11 +853,14 @@ protected:
     : TurboModule(std::string{NativeRNMBXViewportModuleCxxSpec::kModuleName}, jsInvoker),
       delegate_(reinterpret_cast<T*>(this), jsInvoker) {}
 
+
 private:
   class Delegate : public NativeRNMBXViewportModuleCxxSpecJSI {
   public:
     Delegate(T *instance, std::shared_ptr<CallInvoker> jsInvoker) :
-      NativeRNMBXViewportModuleCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {}
+      NativeRNMBXViewportModuleCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {
+
+    }
 
     jsi::Value getState(jsi::Runtime &rt, std::optional<int> viewRef) override {
       static_assert(
@@ -611,6 +888,7 @@ private:
     }
 
   private:
+    friend class NativeRNMBXViewportModuleCxxSpec;
     T *instance_;
   };
 

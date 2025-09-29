@@ -20,9 +20,9 @@ RNDatePickerProps::RNDatePickerProps(
     const RawProps &rawProps): ViewProps(context, sourceProps, rawProps),
 
     locale(convertRawProp(context, rawProps, "locale", sourceProps.locale, {})),
-    date(convertRawProp(context, rawProps, "date", sourceProps.date, {0.0})),
-    maximumDate(convertRawProp(context, rawProps, "maximumDate", sourceProps.maximumDate, {0.0})),
-    minimumDate(convertRawProp(context, rawProps, "minimumDate", sourceProps.minimumDate, {0.0})),
+    date(convertRawProp(context, rawProps, "date", sourceProps.date, {})),
+    maximumDate(convertRawProp(context, rawProps, "maximumDate", sourceProps.maximumDate, {})),
+    minimumDate(convertRawProp(context, rawProps, "minimumDate", sourceProps.minimumDate, {})),
     minuteInterval(convertRawProp(context, rawProps, "minuteInterval", sourceProps.minuteInterval, {0})),
     mode(convertRawProp(context, rawProps, "mode", sourceProps.mode, {RNDatePickerMode::Datetime})),
     timeZoneOffsetInMinutes(convertRawProp(context, rawProps, "timeZoneOffsetInMinutes", sourceProps.timeZoneOffsetInMinutes, {})),

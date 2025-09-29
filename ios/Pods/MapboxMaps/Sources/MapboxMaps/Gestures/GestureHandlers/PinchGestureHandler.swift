@@ -92,15 +92,22 @@ extension PinchGestureHandler: UIGestureRecognizerDelegate {
     func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool {
         return self.gestureRecognizer === gestureRecognizer && zoomEnabled
     }
-    internal func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
-                                    shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool {
+
+    func gestureRecognizer(
+        _ gestureRecognizer: UIGestureRecognizer,
+        shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer
+    ) -> Bool {
         guard gestureRecognizer === self.gestureRecognizer else { return true }
+
+        guard gestureRecognizer.attachedToSameView(as: otherGestureRecognizer) else { return true }
 
         switch otherGestureRecognizer {
         case is UIRotationGestureRecognizer:
             return simultaneousRotateAndPinchZoomEnabled
+#if !(swift(>=5.9) && os(visionOS))
         case is UIScreenEdgePanGestureRecognizer:
             return false
+#endif
         case let pan as UIPanGestureRecognizer where pan.maximumNumberOfTouches == 1:
             return true
         default:

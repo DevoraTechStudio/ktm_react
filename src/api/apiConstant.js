@@ -1,5 +1,7 @@
-const baseURL = 'https://ktm-logistics.com/'
-const baseURLforImage = 'https://ktm-logistics.com/uploads/'
+const baseURL = 'https://admin.ktm-logistics.com/'
+const baseURLforImage = 'https://admin.ktm-logistics.com/uploads/'
+// const baseURL = 'https://ktm-logistics.com/'
+// const baseURLforImage = 'https://ktm-logistics.com/uploads/'
 module.exports = {
     image: baseURLforImage,
     login: `${baseURL}driverlogin`,

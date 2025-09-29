@@ -22,7 +22,7 @@ extension MapOptions {
                             crossSourceCollisions: Bool = true,
                             optimizeForTerrain: Bool = true,
                             size: CGSize? = nil,
-                            pixelRatio: CGFloat = UIScreen.main.nativeScale,
+                            pixelRatio: CGFloat? = nil,
                             glyphsRasterizationOptions: GlyphsRasterizationOptions = GlyphsRasterizationOptions(fontFamilies: [])) {
         fatalError()
     }
@@ -46,7 +46,7 @@ extension MapOptions {
                             orientation: NorthOrientation = .upwards,
                             crossSourceCollisions: Bool = true,
                             size: CGSize? = nil,
-                            pixelRatio: CGFloat = UIScreen.main.nativeScale,
+                            pixelRatio: CGFloat? = nil,
                             glyphsRasterizationOptions: GlyphsRasterizationOptions = GlyphsRasterizationOptions(fontFamilies: [])) {
 
         let mbmSize: Size?
@@ -63,24 +63,24 @@ extension MapOptions {
                   orientation: orientation.NSNumber,
                   crossSourceCollisions: crossSourceCollisions.NSNumber,
                   size: mbmSize,
-                  pixelRatio: Float(pixelRatio),
+                  pixelRatio: Float(pixelRatio ?? ScreenShim.nativeScale),
                   glyphsRasterizationOptions: glyphsRasterizationOptions)
     }
 
     /// The map constrain mode. This can be used to limit the map to wrap around
     /// the globe horizontally. Default is `.heightOnly`.
-    var constrainMode: ConstrainMode {
+    public var constrainMode: ConstrainMode {
         return __constrainMode?.intValueAsRawRepresentable() ?? .heightOnly
     }
 
     /// The viewport mode. This can be used to flip the vertical orientation of
     /// the map as some devices may use inverted orientation.
-    var viewportMode: ViewportMode? {
+    public var viewportMode: ViewportMode? {
         return __viewportMode?.intValueAsRawRepresentable()
     }
 
     /// The orientation of the Map. Default is `.upwards`.
-    var orientation: NorthOrientation {
+    public var orientation: NorthOrientation {
         return __orientation?.intValueAsRawRepresentable() ?? .upwards
     }
 

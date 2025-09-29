@@ -1,9 +1,9 @@
 import MetalKit
 
-internal protocol MapViewDependencyProviderProtocol: AnyObject {
+protocol MapViewDependencyProviderProtocol: AnyObject {
     var notificationCenter: NotificationCenterProtocol { get }
     var bundle: BundleProtocol { get }
-    func makeMetalView(frame: CGRect, device: MTLDevice?) -> MTKView
+    func makeMetalView(frame: CGRect, device: MTLDevice?) -> MetalView
     func makeDisplayLink(window: UIWindow, target: Any, selector: Selector) -> DisplayLinkProtocol?
     func makeCameraAnimatorsRunner(mapboxMap: MapboxMapProtocol) -> CameraAnimatorsRunnerProtocol
     func makeCameraAnimationsManagerImpl(cameraViewContainerView: UIView,
@@ -11,8 +11,6 @@ internal protocol MapViewDependencyProviderProtocol: AnyObject {
                                          cameraAnimatorsRunner: CameraAnimatorsRunnerProtocol) -> CameraAnimationsManagerProtocol
     func makeGestureManager(view: UIView,
                             mapboxMap: MapboxMapProtocol,
-                            mapFeatureQueryable: MapFeatureQueryable,
-                            annotations: AnnotationOrchestratorImplProtocol,
                             cameraAnimationsManager: CameraAnimationsManagerProtocol) -> GestureManager
     // swiftlint:disable:next function_parameter_count
     func makeViewportManagerImpl(mapboxMap: MapboxMapProtocol,
@@ -22,28 +20,27 @@ internal protocol MapViewDependencyProviderProtocol: AnyObject {
                                  anyTouchGestureRecognizer: UIGestureRecognizer,
                                  doubleTapGestureRecognizer: UIGestureRecognizer,
                                  doubleTouchGestureRecognizer: UIGestureRecognizer) -> ViewportManagerImplProtocol
-    func makeAnnotationOrchestratorImpl(in view: UIView,
-                                        mapboxMap: MapboxMapProtocol,
-                                        mapFeatureQueryable: MapFeatureQueryable,
-                                        style: StyleProtocol,
-                                        displayLink: Signal<Void>) -> AnnotationOrchestratorImplProtocol
 
     func makeEventsManager() -> EventsManagerProtocol
 }
 
-internal final class MapViewDependencyProvider: MapViewDependencyProviderProtocol {
+final class MapViewDependencyProvider: MapViewDependencyProviderProtocol {
     internal let notificationCenter: NotificationCenterProtocol = NotificationCenter.default
 
     internal let bundle: BundleProtocol = Bundle.main
 
     private let mainQueue: MainQueueProtocol = MainQueueWrapper()
 
-    internal func makeMetalView(frame: CGRect, device: MTLDevice?) -> MTKView {
-        MTKView(frame: frame, device: device)
+    internal func makeMetalView(frame: CGRect, device: MTLDevice?) -> MetalView {
+        MetalView(frame: frame, device: device)
     }
 
     internal func makeDisplayLink(window: UIWindow, target: Any, selector: Selector) -> DisplayLinkProtocol? {
+#if swift(>=5.9) && os(visionOS)
+        return CADisplayLink(target: target, selector: selector)
+#else
         window.screen.displayLink(withTarget: target, selector: selector)
+#endif
     }
 
     internal func makeCameraAnimatorsRunner(mapboxMap: MapboxMapProtocol) -> CameraAnimatorsRunnerProtocol {
@@ -79,171 +76,76 @@ internal final class MapViewDependencyProvider: MapViewDependencyProviderProtoco
             runner: cameraAnimatorsRunner)
     }
 
-    private func makePanGestureHandler(view: UIView,
-                                       mapboxMap: MapboxMapProtocol,
-                                       cameraAnimationsManager: CameraAnimationsManagerProtocol) -> PanGestureHandlerProtocol {
-        let gestureRecognizer = UIPanGestureRecognizer()
-        view.addGestureRecognizer(gestureRecognizer)
-        return PanGestureHandler(
-            gestureRecognizer: gestureRecognizer,
+    // swiftlint:disable:next function_body_length
+    func makeGestureManager(
+        view: UIView,
+        mapboxMap: MapboxMapProtocol,
+        cameraAnimationsManager: CameraAnimationsManagerProtocol
+    ) -> GestureManager {
+        let singleTap = SingleTapGestureHandler(
+            gestureRecognizer: UITapGestureRecognizer(),
+            map: mapboxMap,
+            cameraAnimationsManager: cameraAnimationsManager)
+
+        let longPress = LongPressGestureHandler(
+            gestureRecognizer: UILongPressGestureRecognizer(),
+            map: mapboxMap)
+
+        let pan = PanGestureHandler(
+            gestureRecognizer: UIPanGestureRecognizer(),
             mapboxMap: mapboxMap,
             cameraAnimationsManager: cameraAnimationsManager,
             dateProvider: DefaultDateProvider())
-    }
 
-    private func makePinchGestureHandler(view: UIView,
-                                         mapboxMap: MapboxMapProtocol) -> PinchGestureHandlerProtocol {
-        let gestureRecognizer = UIPinchGestureRecognizer()
-        view.addGestureRecognizer(gestureRecognizer)
-        return PinchGestureHandler(gestureRecognizer: gestureRecognizer, mapboxMap: mapboxMap)
-    }
+        let pinch = PinchGestureHandler(gestureRecognizer: UIPinchGestureRecognizer(), mapboxMap: mapboxMap)
+        let rotate = RotateGestureHandler(gestureRecognizer: UIRotationGestureRecognizer(), mapboxMap: mapboxMap)
+        let pitch =  PitchGestureHandler(gestureRecognizer: UIPanGestureRecognizer(), mapboxMap: mapboxMap)
 
-    private func makeRotateGestureHandler(view: UIView, mapboxMap: MapboxMapProtocol) -> RotateGestureHandler {
-        let gestureRecognizer = UIRotationGestureRecognizer()
-        view.addGestureRecognizer(gestureRecognizer)
-        return RotateGestureHandler(gestureRecognizer: gestureRecognizer, mapboxMap: mapboxMap)
-    }
-
-    private func makePitchGestureHandler(view: UIView,
-                                         mapboxMap: MapboxMapProtocol) -> GestureHandler {
-        let gestureRecognizer = UIPanGestureRecognizer()
-        view.addGestureRecognizer(gestureRecognizer)
-        return PitchGestureHandler(
-            gestureRecognizer: gestureRecognizer,
-            mapboxMap: mapboxMap)
-    }
-
-    private func makeDoubleTapToZoomInGestureHandler(view: UIView,
-                                                     mapboxMap: MapboxMapProtocol,
-                                                     cameraAnimationsManager: CameraAnimationsManagerProtocol) -> FocusableGestureHandlerProtocol {
-        let gestureRecognizer = UITapGestureRecognizer()
-        view.addGestureRecognizer(gestureRecognizer)
-        return DoubleTapToZoomInGestureHandler(
-            gestureRecognizer: gestureRecognizer,
+        let doubleTouchToZoomIn =  DoubleTapToZoomInGestureHandler(
+            gestureRecognizer: UITapGestureRecognizer(),
             mapboxMap: mapboxMap,
             cameraAnimationsManager: cameraAnimationsManager)
-    }
 
-    private func makeDoubleTouchToZoomOutGestureHandler(view: UIView,
-                                                        mapboxMap: MapboxMapProtocol,
-                                                        cameraAnimationsManager: CameraAnimationsManagerProtocol) -> FocusableGestureHandlerProtocol {
-        let gestureRecognizer = UITapGestureRecognizer()
-        view.addGestureRecognizer(gestureRecognizer)
-        return DoubleTouchToZoomOutGestureHandler(
-            gestureRecognizer: gestureRecognizer,
+        let doubleTouchToZoomOut = DoubleTouchToZoomOutGestureHandler(
+            gestureRecognizer: UITapGestureRecognizer(),
             mapboxMap: mapboxMap,
             cameraAnimationsManager: cameraAnimationsManager)
-    }
 
-    private func makeQuickZoomGestureHandler(view: UIView,
-                                             mapboxMap: MapboxMapProtocol) -> FocusableGestureHandlerProtocol {
-        let gestureRecognizer = UILongPressGestureRecognizer()
-        view.addGestureRecognizer(gestureRecognizer)
-        return QuickZoomGestureHandler(
-            gestureRecognizer: gestureRecognizer,
+        let quickZoom = QuickZoomGestureHandler(
+            gestureRecognizer: UILongPressGestureRecognizer(),
             mapboxMap: mapboxMap)
-    }
 
-    private func makeSingleTapGestureHandler(view: UIView,
-                                             cameraAnimationsManager: CameraAnimationsManagerProtocol) -> SingleTapGestureHandler {
-        let gestureRecognizer = UITapGestureRecognizer()
-        view.addGestureRecognizer(gestureRecognizer)
-        return SingleTapGestureHandler(
-            gestureRecognizer: gestureRecognizer,
-            cameraAnimationsManager: cameraAnimationsManager)
-    }
-
-    private func makeAnyTouchGestureHandler(
-        view: UIView,
-        cameraAnimationsManager: CameraAnimationsManagerProtocol) -> GestureHandler {
         // Cancel animations and idle viewport when pan gesture begins.
-        let gestureRecognizer = UIPanGestureRecognizer()
-        view.addGestureRecognizer(gestureRecognizer)
-        return AnyTouchGestureHandler(
-            gestureRecognizer: gestureRecognizer,
-            cameraAnimationsManager: cameraAnimationsManager)
-    }
-
-    private func makeInterruptDecelerationGestureHandler(view: UIView,
-                                                         cameraAnimationsManager: CameraAnimationsManagerProtocol) -> GestureHandler {
-        let gestureRecognizer = TouchBeganGestureRecognizer()
-        gestureRecognizer.cancelsTouchesInView = false
-        gestureRecognizer.delaysTouchesEnded = false
-        view.addGestureRecognizer(gestureRecognizer)
-
-        return InterruptDecelerationGestureHandler(gestureRecognizer: gestureRecognizer,
-                                                   cameraAnimationsManager: cameraAnimationsManager)
-    }
-
-    internal func makeGestureManager(view: UIView,
-                                     mapboxMap: MapboxMapProtocol,
-                                     mapFeatureQueryable: MapFeatureQueryable,
-                                     annotations: AnnotationOrchestratorImplProtocol,
-                                     cameraAnimationsManager: CameraAnimationsManagerProtocol) -> GestureManager {
-        let singleTap = makeSingleTapGestureHandler(
-            view: view,
+        let anyTouch =  AnyTouchGestureHandler(
+            gestureRecognizer: UIPanGestureRecognizer(),
             cameraAnimationsManager: cameraAnimationsManager)
 
-        let longPress = LongPressGestureHandler()
-        view.addGestureRecognizer(longPress.recognizer)
+        let interruptDeceleration = InterruptDecelerationGestureHandler(
+            gestureRecognizer: {
+                let gesture = TouchBeganGestureRecognizer()
+                gesture.cancelsTouchesInView = false
+                gesture.delaysTouchesEnded = false
+                return gesture
+            }(),
+            cameraAnimationsManager: cameraAnimationsManager)
 
-        let mapContentGestureManager = MapContentGestureManager(
-            annotations: annotations,
-            mapboxMap: mapboxMap,
-            mapFeatureQueryable: mapFeatureQueryable,
-            onTap: singleTap.onTap,
-            onLongPress: longPress.signal.retaining(longPress))
+        for gestureHandler in [singleTap, longPress, pan, pinch, rotate, pitch, doubleTouchToZoomIn, doubleTouchToZoomOut, quickZoom, anyTouch, interruptDeceleration] {
+            view.addGestureRecognizer(gestureHandler.gestureRecognizer)
+        }
 
         return GestureManager(
-            panGestureHandler: makePanGestureHandler(
-                view: view,
-                mapboxMap: mapboxMap,
-                cameraAnimationsManager: cameraAnimationsManager),
-            pinchGestureHandler: makePinchGestureHandler(
-                view: view,
-                mapboxMap: mapboxMap),
-            rotateGestureHandler: makeRotateGestureHandler(view: view, mapboxMap: mapboxMap),
-            pitchGestureHandler: makePitchGestureHandler(
-                view: view,
-                mapboxMap: mapboxMap),
-            doubleTapToZoomInGestureHandler: makeDoubleTapToZoomInGestureHandler(
-                view: view,
-                mapboxMap: mapboxMap,
-                cameraAnimationsManager: cameraAnimationsManager),
-            doubleTouchToZoomOutGestureHandler: makeDoubleTouchToZoomOutGestureHandler(
-                view: view,
-                mapboxMap: mapboxMap,
-                cameraAnimationsManager: cameraAnimationsManager),
-            quickZoomGestureHandler: makeQuickZoomGestureHandler(
-                view: view,
-                mapboxMap: mapboxMap),
+            panGestureHandler: pan,
+            pinchGestureHandler: pinch,
+            rotateGestureHandler: rotate,
+            pitchGestureHandler: pitch,
+            doubleTapToZoomInGestureHandler: doubleTouchToZoomIn,
+            doubleTouchToZoomOutGestureHandler: doubleTouchToZoomOut,
+            quickZoomGestureHandler: quickZoom,
             singleTapGestureHandler: singleTap,
-            anyTouchGestureHandler: makeAnyTouchGestureHandler(view: view,
-                                                               cameraAnimationsManager: cameraAnimationsManager),
-            interruptDecelerationGestureHandler: makeInterruptDecelerationGestureHandler(
-                view: view,
-                cameraAnimationsManager: cameraAnimationsManager),
-            mapboxMap: mapboxMap,
-            mapContentGestureManager: mapContentGestureManager)
-    }
-
-    internal func makeAnnotationOrchestratorImpl(in view: UIView,
-                                                 mapboxMap: MapboxMapProtocol,
-                                                 mapFeatureQueryable: MapFeatureQueryable,
-                                                 style: StyleProtocol,
-                                                 displayLink: Signal<Void>) -> AnnotationOrchestratorImplProtocol {
-        let offsetPointCalculator = OffsetPointCalculator(mapboxMap: mapboxMap)
-        let offsetLineStringCalculator = OffsetLineStringCalculator(mapboxMap: mapboxMap)
-        let offsetPolygonCalculator = OffsetPolygonCalculator(mapboxMap: mapboxMap)
-        let factory = AnnotationManagerFactory(
-            style: style,
-            displayLink: displayLink,
-            offsetPointCalculator: offsetPointCalculator,
-            offsetPolygonCalculator: offsetPolygonCalculator,
-            offsetLineStringCalculator: offsetLineStringCalculator)
-        return AnnotationOrchestratorImpl(
-            mapFeatureQueryable: mapFeatureQueryable,
-            factory: factory)
+            longPressGestureHandler: longPress,
+            anyTouchGestureHandler: anyTouch,
+            interruptDecelerationGestureHandler: interruptDeceleration,
+            mapboxMap: mapboxMap)
     }
 
     // swiftlint:disable:next function_parameter_count

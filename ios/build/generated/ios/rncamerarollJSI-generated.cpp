@@ -14,53 +14,53 @@ namespace facebook::react {
 static jsi::Value __hostFunction_NativeCameraRollModuleCxxSpecJSI_saveToCameraRoll(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
   return static_cast<NativeCameraRollModuleCxxSpecJSI *>(&turboModule)->saveToCameraRoll(
     rt,
-    args[0].asString(rt),
-    args[1].asObject(rt)
+    count <= 0 ? throw jsi::JSError(rt, "Expected argument in position 0 to be passed") : args[0].asString(rt),
+    count <= 1 ? throw jsi::JSError(rt, "Expected argument in position 1 to be passed") : args[1].asObject(rt)
   );
 }
 static jsi::Value __hostFunction_NativeCameraRollModuleCxxSpecJSI_getPhotos(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
   return static_cast<NativeCameraRollModuleCxxSpecJSI *>(&turboModule)->getPhotos(
     rt,
-    args[0].asObject(rt)
+    count <= 0 ? throw jsi::JSError(rt, "Expected argument in position 0 to be passed") : args[0].asObject(rt)
   );
 }
 static jsi::Value __hostFunction_NativeCameraRollModuleCxxSpecJSI_getAlbums(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
   return static_cast<NativeCameraRollModuleCxxSpecJSI *>(&turboModule)->getAlbums(
     rt,
-    args[0].asObject(rt)
+    count <= 0 ? throw jsi::JSError(rt, "Expected argument in position 0 to be passed") : args[0].asObject(rt)
   );
 }
 static jsi::Value __hostFunction_NativeCameraRollModuleCxxSpecJSI_deletePhotos(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
   return static_cast<NativeCameraRollModuleCxxSpecJSI *>(&turboModule)->deletePhotos(
     rt,
-    args[0].asObject(rt).asArray(rt)
+    count <= 0 ? throw jsi::JSError(rt, "Expected argument in position 0 to be passed") : args[0].asObject(rt).asArray(rt)
   );
 }
 static jsi::Value __hostFunction_NativeCameraRollModuleCxxSpecJSI_getPhotoByInternalID(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
   return static_cast<NativeCameraRollModuleCxxSpecJSI *>(&turboModule)->getPhotoByInternalID(
     rt,
-    args[0].asString(rt),
-    args[1].asObject(rt)
+    count <= 0 ? throw jsi::JSError(rt, "Expected argument in position 0 to be passed") : args[0].asString(rt),
+    count <= 1 ? throw jsi::JSError(rt, "Expected argument in position 1 to be passed") : args[1].asObject(rt)
   );
 }
 static jsi::Value __hostFunction_NativeCameraRollModuleCxxSpecJSI_getPhotoThumbnail(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
   return static_cast<NativeCameraRollModuleCxxSpecJSI *>(&turboModule)->getPhotoThumbnail(
     rt,
-    args[0].asString(rt),
-    args[1].asObject(rt)
+    count <= 0 ? throw jsi::JSError(rt, "Expected argument in position 0 to be passed") : args[0].asString(rt),
+    count <= 1 ? throw jsi::JSError(rt, "Expected argument in position 1 to be passed") : args[1].asObject(rt)
   );
 }
 static jsi::Value __hostFunction_NativeCameraRollModuleCxxSpecJSI_addListener(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
   static_cast<NativeCameraRollModuleCxxSpecJSI *>(&turboModule)->addListener(
     rt,
-    args[0].asString(rt)
+    count <= 0 ? throw jsi::JSError(rt, "Expected argument in position 0 to be passed") : args[0].asString(rt)
   );
   return jsi::Value::undefined();
 }
 static jsi::Value __hostFunction_NativeCameraRollModuleCxxSpecJSI_removeListeners(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
   static_cast<NativeCameraRollModuleCxxSpecJSI *>(&turboModule)->removeListeners(
     rt,
-    args[0].asNumber()
+    count <= 0 ? throw jsi::JSError(rt, "Expected argument in position 0 to be passed") : args[0].asNumber()
   );
   return jsi::Value::undefined();
 }
@@ -79,7 +79,7 @@ NativeCameraRollModuleCxxSpecJSI::NativeCameraRollModuleCxxSpecJSI(std::shared_p
 static jsi::Value __hostFunction_NativeCameraRollPermissionModuleCxxSpecJSI_checkPermission(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
   return static_cast<NativeCameraRollPermissionModuleCxxSpecJSI *>(&turboModule)->checkPermission(
     rt,
-    args[0].asString(rt)
+    count <= 0 ? throw jsi::JSError(rt, "Expected argument in position 0 to be passed") : args[0].asString(rt)
   );
 }
 static jsi::Value __hostFunction_NativeCameraRollPermissionModuleCxxSpecJSI_requestReadWritePermission(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
@@ -100,14 +100,14 @@ static jsi::Value __hostFunction_NativeCameraRollPermissionModuleCxxSpecJSI_refr
 static jsi::Value __hostFunction_NativeCameraRollPermissionModuleCxxSpecJSI_addListener(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
   static_cast<NativeCameraRollPermissionModuleCxxSpecJSI *>(&turboModule)->addListener(
     rt,
-    args[0].asString(rt)
+    count <= 0 ? throw jsi::JSError(rt, "Expected argument in position 0 to be passed") : args[0].asString(rt)
   );
   return jsi::Value::undefined();
 }
 static jsi::Value __hostFunction_NativeCameraRollPermissionModuleCxxSpecJSI_removeListeners(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
   static_cast<NativeCameraRollPermissionModuleCxxSpecJSI *>(&turboModule)->removeListeners(
     rt,
-    args[0].asNumber()
+    count <= 0 ? throw jsi::JSError(rt, "Expected argument in position 0 to be passed") : args[0].asNumber()
   );
   return jsi::Value::undefined();
 }

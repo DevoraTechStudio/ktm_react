@@ -53,9 +53,12 @@ public struct LocationOptions: Equatable {
 }
 
 /// Controls how the puck is oriented
-public enum PuckBearing: Equatable {
+public enum PuckBearing: Equatable, Sendable {
     /// The puck should set its bearing using `heading: CLHeading`. Bearing will mimic user's
     /// spatial orientation.
+    ///
+    /// - Note: On visionOS, the heading-based puck bearing is not supported by default.
+    /// You can supply your custom data via the ``HeadingProvider`` in ``LocationManager`` to make it work.
     case heading
 
     /// The puck should set its bearing using `course: CLLocationDirection`. Bearing will mimic

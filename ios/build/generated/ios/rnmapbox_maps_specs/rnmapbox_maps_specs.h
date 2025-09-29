@@ -14,6 +14,11 @@
 #ifndef __cplusplus
 #error This file must be compiled as Obj-C++. If you are importing it, you must change your file extension to .mm.
 #endif
+
+// Avoid multiple includes of rnmapbox_maps_specs symbols
+#ifndef rnmapbox_maps_specs_H
+#define rnmapbox_maps_specs_H
+
 #import <Foundation/Foundation.h>
 #import <RCTRequired/RCTRequired.h>
 #import <RCTTypeSafety/RCTConvertHelpers.h>
@@ -25,6 +30,8 @@
 #import <optional>
 #import <vector>
 
+
+NS_ASSUME_NONNULL_BEGIN
 
 @protocol NativeMapViewModuleSpec <RCTBridgeModule, RCTTurboModule>
 
@@ -84,8 +91,38 @@
          withSourceLayerIDs:(NSArray *)withSourceLayerIDs
                     resolve:(RCTPromiseResolveBlock)resolve
                      reject:(RCTPromiseRejectBlock)reject;
+- (void)setFeatureState:(NSNumber *)viewRef
+              featureId:(NSString *)featureId
+                  state:(NSDictionary *)state
+               sourceId:(NSString *)sourceId
+          sourceLayerId:(NSString * _Nullable)sourceLayerId
+                resolve:(RCTPromiseResolveBlock)resolve
+                 reject:(RCTPromiseRejectBlock)reject;
+- (void)getFeatureState:(NSNumber *)viewRef
+              featureId:(NSString *)featureId
+               sourceId:(NSString *)sourceId
+          sourceLayerId:(NSString * _Nullable)sourceLayerId
+                resolve:(RCTPromiseResolveBlock)resolve
+                 reject:(RCTPromiseRejectBlock)reject;
+- (void)removeFeatureState:(NSNumber *)viewRef
+                 featureId:(NSString *)featureId
+                  stateKey:(NSString * _Nullable)stateKey
+                  sourceId:(NSString *)sourceId
+             sourceLayerId:(NSString * _Nullable)sourceLayerId
+                   resolve:(RCTPromiseResolveBlock)resolve
+                    reject:(RCTPromiseRejectBlock)reject;
 
 @end
+
+@interface NativeMapViewModuleSpecBase : NSObject {
+@protected
+facebook::react::EventEmitterCallback _eventEmitterCallback;
+}
+- (void)setEventEmitterCallback:(EventEmitterCallbackWrapper *)eventEmitterCallbackWrapper;
+
+
+@end
+
 namespace facebook::react {
   /**
    * ObjC++ class for module 'NativeMapViewModule'
@@ -102,8 +139,33 @@ namespace facebook::react {
                     stop:(NSDictionary *)stop
                  resolve:(RCTPromiseResolveBlock)resolve
                   reject:(RCTPromiseRejectBlock)reject;
+- (void)moveBy:(NSNumber *)viewRef
+             x:(double)x
+             y:(double)y
+ animationMode:(double)animationMode
+animationDuration:(double)animationDuration
+       resolve:(RCTPromiseResolveBlock)resolve
+        reject:(RCTPromiseRejectBlock)reject;
+- (void)scaleBy:(NSNumber *)viewRef
+              x:(double)x
+              y:(double)y
+  animationMode:(double)animationMode
+animationDuration:(double)animationDuration
+    scaleFactor:(double)scaleFactor
+        resolve:(RCTPromiseResolveBlock)resolve
+         reject:(RCTPromiseRejectBlock)reject;
 
 @end
+
+@interface NativeRNMBXCameraModuleSpecBase : NSObject {
+@protected
+facebook::react::EventEmitterCallback _eventEmitterCallback;
+}
+- (void)setEventEmitterCallback:(EventEmitterCallbackWrapper *)eventEmitterCallbackWrapper;
+
+
+@end
+
 namespace facebook::react {
   /**
    * ObjC++ class for module 'NativeRNMBXCameraModule'
@@ -116,12 +178,12 @@ namespace facebook::react {
 
 @protocol NativeRNMBXChangeLineOffsetsShapeAnimatorModuleSpec <RCTBridgeModule, RCTTurboModule>
 
-- (void)create:(NSInteger)tag
-   coordinates:(NSArray *)coordinates
-   startOffset:(double)startOffset
-     endOffset:(double)endOffset
-       resolve:(RCTPromiseResolveBlock)resolve
-        reject:(RCTPromiseRejectBlock)reject;
+- (void)generate:(NSInteger)tag
+     coordinates:(NSArray *)coordinates
+     startOffset:(double)startOffset
+       endOffset:(double)endOffset
+         resolve:(RCTPromiseResolveBlock)resolve
+          reject:(RCTPromiseRejectBlock)reject;
 - (void)setLineString:(NSInteger)tag
           coordinates:(NSArray *)coordinates
           startOffset:(double)startOffset
@@ -140,6 +202,16 @@ namespace facebook::react {
               reject:(RCTPromiseRejectBlock)reject;
 
 @end
+
+@interface NativeRNMBXChangeLineOffsetsShapeAnimatorModuleSpecBase : NSObject {
+@protected
+facebook::react::EventEmitterCallback _eventEmitterCallback;
+}
+- (void)setEventEmitterCallback:(EventEmitterCallbackWrapper *)eventEmitterCallbackWrapper;
+
+
+@end
+
 namespace facebook::react {
   /**
    * ObjC++ class for module 'NativeRNMBXChangeLineOffsetsShapeAnimatorModule'
@@ -157,6 +229,16 @@ namespace facebook::react {
          reject:(RCTPromiseRejectBlock)reject;
 
 @end
+
+@interface NativeRNMBXImageModuleSpecBase : NSObject {
+@protected
+facebook::react::EventEmitterCallback _eventEmitterCallback;
+}
+- (void)setEventEmitterCallback:(EventEmitterCallbackWrapper *)eventEmitterCallbackWrapper;
+
+
+@end
+
 namespace facebook::react {
   /**
    * ObjC++ class for module 'NativeRNMBXImageModule'
@@ -167,12 +249,45 @@ namespace facebook::react {
   };
 } // namespace facebook::react
 
+@protocol NativeRNMBXLocationModuleSpec <RCTBridgeModule, RCTTurboModule>
+
+- (void)start:(double)minDisplacement;
+- (void)stop;
+- (void)setRequestsAlwaysUse:(BOOL)requestsAlwaysUse;
+- (void)setMinDisplacement:(double)minDisplacement;
+- (void)getLastKnownLocation:(RCTPromiseResolveBlock)resolve
+                      reject:(RCTPromiseRejectBlock)reject;
+- (void)simulateHeading:(double)changesPerSecond
+              increment:(double)increment;
+- (void)setLocationEventThrottle:(double)throttle;
+
+@end
+
+@interface NativeRNMBXLocationModuleSpecBase : NSObject {
+@protected
+facebook::react::EventEmitterCallback _eventEmitterCallback;
+}
+- (void)setEventEmitterCallback:(EventEmitterCallbackWrapper *)eventEmitterCallbackWrapper;
+
+- (void)emitOnLocationUpdate:(NSDictionary *)value;
+@end
+
+namespace facebook::react {
+  /**
+   * ObjC++ class for module 'NativeRNMBXLocationModule'
+   */
+  class JSI_EXPORT NativeRNMBXLocationModuleSpecJSI : public ObjCTurboModule {
+  public:
+    NativeRNMBXLocationModuleSpecJSI(const ObjCTurboModule::InitParams &params);
+  };
+} // namespace facebook::react
+
 @protocol NativeRNMBXMovePointShapeAnimatorModuleSpec <RCTBridgeModule, RCTTurboModule>
 
-- (void)create:(NSInteger)tag
-    coordinate:(NSArray *)coordinate
-       resolve:(RCTPromiseResolveBlock)resolve
-        reject:(RCTPromiseRejectBlock)reject;
+- (void)generate:(NSInteger)tag
+      coordinate:(NSArray *)coordinate
+         resolve:(RCTPromiseResolveBlock)resolve
+          reject:(RCTPromiseRejectBlock)reject;
 - (void)moveTo:(NSInteger)tag
     coordinate:(NSArray *)coordinate
       duration:(double)duration
@@ -180,6 +295,16 @@ namespace facebook::react {
         reject:(RCTPromiseRejectBlock)reject;
 
 @end
+
+@interface NativeRNMBXMovePointShapeAnimatorModuleSpecBase : NSObject {
+@protected
+facebook::react::EventEmitterCallback _eventEmitterCallback;
+}
+- (void)setEventEmitterCallback:(EventEmitterCallbackWrapper *)eventEmitterCallbackWrapper;
+
+
+@end
+
 namespace facebook::react {
   /**
    * ObjC++ class for module 'NativeRNMBXMovePointShapeAnimatorModule'
@@ -197,6 +322,16 @@ namespace facebook::react {
          reject:(RCTPromiseRejectBlock)reject;
 
 @end
+
+@interface NativeRNMBXPointAnnotationModuleSpecBase : NSObject {
+@protected
+facebook::react::EventEmitterCallback _eventEmitterCallback;
+}
+- (void)setEventEmitterCallback:(EventEmitterCallbackWrapper *)eventEmitterCallbackWrapper;
+
+
+@end
+
 namespace facebook::react {
   /**
    * ObjC++ class for module 'NativeRNMBXPointAnnotationModule'
@@ -225,6 +360,16 @@ namespace facebook::react {
                     reject:(RCTPromiseRejectBlock)reject;
 
 @end
+
+@interface NativeRNMBXShapeSourceModuleSpecBase : NSObject {
+@protected
+facebook::react::EventEmitterCallback _eventEmitterCallback;
+}
+- (void)setEventEmitterCallback:(EventEmitterCallbackWrapper *)eventEmitterCallbackWrapper;
+
+
+@end
+
 namespace facebook::react {
   /**
    * ObjC++ class for module 'NativeRNMBXShapeSourceModule'
@@ -248,6 +393,16 @@ namespace facebook::react {
            reject:(RCTPromiseRejectBlock)reject;
 
 @end
+
+@interface NativeRNMBXTileStoreModuleSpecBase : NSObject {
+@protected
+facebook::react::EventEmitterCallback _eventEmitterCallback;
+}
+- (void)setEventEmitterCallback:(EventEmitterCallbackWrapper *)eventEmitterCallbackWrapper;
+
+
+@end
+
 namespace facebook::react {
   /**
    * ObjC++ class for module 'NativeRNMBXTileStoreModule'
@@ -273,6 +428,16 @@ namespace facebook::react {
       reject:(RCTPromiseRejectBlock)reject;
 
 @end
+
+@interface NativeRNMBXViewportModuleSpecBase : NSObject {
+@protected
+facebook::react::EventEmitterCallback _eventEmitterCallback;
+}
+- (void)setEventEmitterCallback:(EventEmitterCallbackWrapper *)eventEmitterCallbackWrapper;
+
+
+@end
+
 namespace facebook::react {
   /**
    * ObjC++ class for module 'NativeRNMBXViewportModule'
@@ -291,3 +456,6 @@ namespace facebook::react {
 
 
 
+
+NS_ASSUME_NONNULL_END
+#endif // rnmapbox_maps_specs_H

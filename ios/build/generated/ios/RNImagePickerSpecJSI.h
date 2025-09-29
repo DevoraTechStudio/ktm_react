@@ -28,8 +28,12 @@ public:
 template <typename T>
 class JSI_EXPORT NativeImagePickerCxxSpec : public TurboModule {
 public:
-  jsi::Value get(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
-    return delegate_.get(rt, propName);
+  jsi::Value create(jsi::Runtime &rt, const jsi::PropNameID &propName) override {
+    return delegate_.create(rt, propName);
+  }
+
+  std::vector<jsi::PropNameID> getPropertyNames(jsi::Runtime& runtime) override {
+    return delegate_.getPropertyNames(runtime);
   }
 
   static constexpr std::string_view kModuleName = "ImagePicker";
@@ -39,11 +43,14 @@ protected:
     : TurboModule(std::string{NativeImagePickerCxxSpec::kModuleName}, jsInvoker),
       delegate_(reinterpret_cast<T*>(this), jsInvoker) {}
 
+
 private:
   class Delegate : public NativeImagePickerCxxSpecJSI {
   public:
     Delegate(T *instance, std::shared_ptr<CallInvoker> jsInvoker) :
-      NativeImagePickerCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {}
+      NativeImagePickerCxxSpecJSI(std::move(jsInvoker)), instance_(instance) {
+
+    }
 
     void launchCamera(jsi::Runtime &rt, jsi::Object options, jsi::Function callback) override {
       static_assert(
@@ -63,6 +70,7 @@ private:
     }
 
   private:
+    friend class NativeImagePickerCxxSpec;
     T *instance_;
   };
 

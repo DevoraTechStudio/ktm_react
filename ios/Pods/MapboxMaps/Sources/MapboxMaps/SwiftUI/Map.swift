@@ -43,15 +43,10 @@ import SwiftUI
 /// ```
 ///
 /// Check out the <doc:SwiftUI-User-Guide> for more information about ``Map`` capabilities, and the <doc:Map-Content-Gestures-User-Guide> for more information about gesture handling.
-#if swift(>=5.8)
-    @_documentation(visibility: public)
-#endif
-@_spi(Experimental)
 @available(iOS 13.0, *)
 public struct Map: UIViewControllerRepresentable {
-    private var viewport: ConstantOrBinding<Viewport>
     var mapDependencies = MapDependencies()
-    private var mapContentVisitor = DefaultMapContentVisitor()
+    private var viewport: ConstantOrBinding<Viewport>
     private let urlOpenerProvider: URLOpenerProvider
 
     @Environment(\.layoutDirection) var layoutDirection
@@ -61,13 +56,10 @@ public struct Map: UIViewControllerRepresentable {
     /// - Parameters:
     ///     - viewport: The camera viewport to display.
     ///     - content: A map content building closure.
-#if swift(>=5.8)
-    @_documentation(visibility: public)
-#endif
     @available(iOSApplicationExtension, unavailable)
     public init(
         viewport: Binding<Viewport>,
-        @MapContentBuilder content: @escaping () -> MapContent
+        @MapContentBuilder content: @escaping () -> some MapContent
     ) {
         self.init(
             _viewport: .binding(viewport),
@@ -80,13 +72,10 @@ public struct Map: UIViewControllerRepresentable {
     /// - Parameters:
     ///     - initialViewport: The camera viewport to display.
     ///     - content: A map content building closure.
-#if swift(>=5.8)
-    @_documentation(visibility: public)
-#endif
     @available(iOSApplicationExtension, unavailable)
     public init(
         initialViewport: Viewport = .styleDefault,
-        @MapContentBuilder content: @escaping () -> MapContent
+        @MapContentBuilder content: @escaping () -> some MapContent
     ) {
         self.init(
             _viewport: .constant(initialViewport),
@@ -97,41 +86,47 @@ public struct Map: UIViewControllerRepresentable {
     private init(
         _viewport: ConstantOrBinding<Viewport>,
         urlOpenerProvider: URLOpenerProvider,
-        content: (() -> MapContent)? = nil
+        content: (() -> any MapContent)? = nil
     ) {
         self.viewport = _viewport
         self.urlOpenerProvider = urlOpenerProvider
-        content?().visit(mapContentVisitor)
+        if let makeContent = content {
+            mapDependencies.mapContent = makeContent
+        }
     }
 
     public func makeCoordinator() -> Coordinator {
         let urlOpener = ClosureURLOpener()
+        sendTelemetry(\.swiftUI)
         let mapView = MapView(frame: .zero, urlOpener: urlOpener)
-        let vc = MapViewController(mapView: mapView)
+        let viewController = MapViewController(mapView: mapView)
 
-        let basicCoordinator = MapBasicCoordinator(
-            setViewport: viewport.setter,
-            mapView: MapViewFacade(from: mapView))
-
-        let viewAnnotationCoordinator = ViewAnnotationCoordinator(
-            viewAnnotationsManager: mapView.viewAnnotations,
-            addViewController: { childVC in
-                vc.addChild(childVC)
-                childVC.didMove(toParent: vc)
+        let mapContentDependencies = MapContentDependencies(
+            layerAnnotations: Ref.weakRef(mapView, property: \.annotations),
+            viewAnnotations: Ref.weakRef(mapView, property: \.viewAnnotations),
+            location: Ref.weakRef(mapView, property: \.location),
+            mapboxMap: Ref { [weak mapView] in mapView?.mapboxMap },
+            addAnnotationViewController: { [weak viewController] childVC in
+                guard let viewController else { return }
+                viewController.addChild(childVC)
+                childVC.didMove(toParent: viewController)
             },
-            removeViewController: { childVC in
+            removeAnnotationViewController: { childVC in
                 childVC.willMove(toParent: nil)
                 childVC.removeFromParent()
             }
         )
 
-        let layerAnnotationCoordinator = LayerAnnotationCoordinator(annotationOrchestrator: mapView.annotations)
+        mapView.mapboxMap.setMapContentDependencies(mapContentDependencies)
+
+        let basicCoordinator = MapBasicCoordinator(
+            setViewport: viewport.setter,
+            mapView: MapViewFacade(from: mapView)
+        )
 
         return Coordinator(
             basic: basicCoordinator,
-            viewAnnotation: viewAnnotationCoordinator,
-            layerAnnotation: layerAnnotationCoordinator,
-            viewController: vc,
+            viewController: viewController,
             urlOpener: urlOpener,
             mapView: mapView)
     }
@@ -139,6 +134,7 @@ public struct Map: UIViewControllerRepresentable {
     public func makeUIViewController(context: Context) -> UIViewController {
         context.coordinator.urlOpener.openURL = urlOpenerProvider.resolve(in: context.environment)
         context.environment.mapViewProvider?.mapView = context.coordinator.mapView
+
         return context.coordinator.viewController
     }
 
@@ -149,15 +145,9 @@ public struct Map: UIViewControllerRepresentable {
             deps: mapDependencies,
             layoutDirection: layoutDirection,
             animationData: context.transaction.viewportAnimationData)
-        context.coordinator.layerAnnotation.update(annotations: mapContentVisitor.annotationGroups)
-        context.coordinator.viewAnnotation.updateAnnotations(to: mapContentVisitor.visitedViewAnnotations)
-        context.coordinator.mapView.location.options = mapContentVisitor.locationOptions
     }
 }
 
-#if swift(>=5.8)
-    @_documentation(visibility: public)
-#endif
 @available(iOS 13.0, *)
 extension Map {
 
@@ -165,34 +155,24 @@ extension Map {
     ///
     /// - Parameters:
     ///     - viewport: The camera viewport to display.
-#if swift(>=5.8)
-    @_documentation(visibility: public)
-#endif
     @available(iOSApplicationExtension, unavailable)
-    public init(
-        viewport: Binding<Viewport>
-    ) {
+    public init(viewport: Binding<Viewport>) {
         self.init(
             _viewport: .binding(viewport),
-            urlOpenerProvider: URLOpenerProvider(),
-            content: nil)
+            urlOpenerProvider: URLOpenerProvider()
+        )
     }
 
     /// Creates a map an initial viewport.
     ///
     /// - Parameters:
     ///     - initialViewport: Initial camera viewport.
-#if swift(>=5.8)
-    @_documentation(visibility: public)
-#endif
     @available(iOSApplicationExtension, unavailable)
-    public init(
-        initialViewport: Viewport = .styleDefault
-    ) {
+    public init(initialViewport: Viewport = .styleDefault) {
         self.init(
             _viewport: .constant(initialViewport),
-            urlOpenerProvider: URLOpenerProvider(),
-            content: nil)
+            urlOpenerProvider: URLOpenerProvider()
+        )
     }
 
     /// Creates a map with a viewport binding.
@@ -206,13 +186,10 @@ extension Map {
     ///     - viewport: The camera viewport to display.
     ///     - urlOpener: A closure that handles attribution url opening.
     ///     - content: A map content building closure.
-#if swift(>=5.8)
-    @_documentation(visibility: public)
-#endif
     public init(
         viewport: Binding<Viewport>,
         urlOpener: @escaping MapURLOpener,
-        @MapContentBuilder content: @escaping () -> MapContent
+        @MapContentBuilder content: @escaping () -> some MapContent
     ) {
         self.init(
             _viewport: .binding(viewport),
@@ -231,13 +208,10 @@ extension Map {
     ///     - initialViewport: The camera viewport to display.
     ///     - urlOpener: A closure that handles attribution url opening.
     ///     - content: A map content building closure.
-#if swift(>=5.8)
-    @_documentation(visibility: public)
-#endif
     public init(
         initialViewport: Viewport = .styleDefault,
         urlOpener: @escaping MapURLOpener,
-        @MapContentBuilder content: @escaping () -> MapContent
+        @MapContentBuilder content: @escaping () -> some MapContent
     ) {
         self.init(
             _viewport: .constant(initialViewport),
@@ -246,15 +220,9 @@ extension Map {
     }
 }
 
-#if swift(>=5.8)
-    @_documentation(visibility: public)
-#endif
 @available(iOS 13.0, *)
 public extension Map {
     /// Sets camera bounds.
-#if swift(>=5.8)
-    @_documentation(visibility: public)
-#endif
     func cameraBounds(_ cameraBounds: CameraBoundsOptions) -> Self {
         copyAssigned(self, \.mapDependencies.cameraBounds, cameraBounds)
     }
@@ -263,78 +231,74 @@ public extension Map {
     ///
     /// - Parameters:
     ///     - mapStyle: A map style configuration.
-#if swift(>=5.8)
-    @_documentation(visibility: public)
-#endif
     func mapStyle(_ mapStyle: MapStyle) -> Self {
         copyAssigned(self, \.mapDependencies.mapStyle, mapStyle)
     }
 
-    /// Configures gesture options.
-#if swift(>=5.8)
-    @_documentation(visibility: public)
-#endif
-    func gestureOptions(_ options: GestureOptions) -> Self {
-        copyAssigned(self, \.mapDependencies.gestureOptions, options)
-    }
-
     /// Sets constraint mode to the map. If not set, `heightOnly` will be in use.
-#if swift(>=5.8)
-    @_documentation(visibility: public)
-#endif
     func constrainMode(_ constrainMode: ConstrainMode) -> Self {
         copyAssigned(self, \.mapDependencies.constrainMode, constrainMode)
     }
-
     /// Sets viewport mode to the map.
-#if swift(>=5.8)
-    @_documentation(visibility: public)
-#endif
     func viewportMode(_ viewportMode: ViewportMode) -> Self {
         copyAssigned(self, \.mapDependencies.viewportMode, viewportMode)
     }
 
     /// Sets ``NorthOrientation`` to the map. If not set, `upwards` will be in use.
-#if swift(>=5.8)
-    @_documentation(visibility: public)
-#endif
     func northOrientation(_ northOrientation: NorthOrientation) -> Self {
         copyAssigned(self, \.mapDependencies.orientation, northOrientation)
     }
 
     /// Sets ``OrnamentOptions`` to the map.
-#if swift(>=5.8)
-    @_documentation(visibility: public)
-#endif
     func ornamentOptions(_ options: OrnamentOptions) -> Self {
         copyAssigned(self, \.mapDependencies.ornamentOptions, options)
     }
 
     /// Sets ``MapViewDebugOptions`` to the map.
-#if swift(>=5.8)
-    @_documentation(visibility: public)
-#endif
     func debugOptions(_ debugOptions: MapViewDebugOptions) -> Self {
         copyAssigned(self, \.mapDependencies.debugOptions, debugOptions)
     }
 
-    /// A Boolean value that indicates whether the underlying `CAMetalLayer` of the `MapView`
-    /// presents its content using a CoreAnimation transaction
-    ///
-    /// See ``MapView/presentsWithTransaction``.
-#if swift(>=5.8)
-    @_documentation(visibility: public)
-#endif
-    func presentsWithTransaction(_ value: Bool) -> Self {
-        copyAssigned(self, \.mapDependencies.presentsWithTransaction, value)
+    /// A boolean value that determines whether the view is opaque. Default is true.
+    func opaque(_ value: Bool) -> Self {
+        copyAssigned(self, \.mapDependencies.isOpaque, value)
     }
+
+    /// The preferred frames per second used for map rendering.
+    /// The system can change the available range of frame rates because of factors in system policies and a person’s preferences.
+    /// Changing this setting maybe beneficial to get smoother experience on devices which support 120 FPS.
+    ///
+    /// - Note: `range` values  have effect only on iOS 15.0 and newer. Value`nil` in any of the parameters is interpreted as using system default value.
+    ///
+    /// - Parameters:
+    ///    - range: Allowed frame rate range. Negative and values less than 1 will be clamped to 1.
+    ///    - preferred: Preferred frame rate.  Negative and values less than 1 will be clamped to 1, while too large values will be clamped to Int.max.
+    func frameRate(range: ClosedRange<Float>? = nil, preferred: Float? = nil) -> Self {
+        copyAssigned(
+            self, \.mapDependencies.frameRate, FrameRate(range: range, preferred: preferred))
+    }
+
+    /// Defines the map presentation mode.
+    ///
+    /// This setting determines whether the underlying `CAMetalLayer` presents its content using a CoreAnimation transaction, controlling `CAMetalLayer.presentsWithTransaction` property.
+    ///
+    /// By default, the value is ``PresentationTransactionMode/automatic``,  meaning the mode will be switched between async and sync depending on the map content, such as view annotations.
+    ///
+    /// If you use a custom View displayed on top of the map that should appear at specific map coordinates, set presentation mode to ``PresentationTransactionMode/sync`` to avoid jitter.
+    /// However, setting ``PresentationTransactionMode/async`` mode can result in faster rendering in some cases.
+    ///
+    /// For more information please refer to `CAMetalLayer.presentsWithTransaction` and ``PresentationTransactionMode``.
+    func presentationTransactionMode(_ value: PresentationTransactionMode) -> Self {
+        copyAssigned(self, \.mapDependencies.presentationTransactionMode, value)
+    }
+
+    /// :nodoc:
+    @available(*, unavailable, message: "Transaction mode is managed automatically, see presentationTransactionMode")
+    func presentsWithTransaction(_: Bool) {}
 
     /// Indicates whether the ``Viewport`` should idle when map receives pan touch input.
     ///
     /// Defaults to `true`.
-#if swift(>=5.8)
-    @_documentation(visibility: public)
-#endif
     func transitionsToIdleUponUserInteraction(_ value: Bool) -> Self {
         copyAssigned(self, \.mapDependencies.viewportOptions.transitionsToIdleUponUserInteraction, value)
     }
@@ -353,9 +317,6 @@ public extension Map {
     /// - Note: ``MapViewAnnotation`` will respect the padding area and will be placed outside of it.
     ///
     /// Defaults to `true`.
-#if swift(>=5.8)
-    @_documentation(visibility: public)
-#endif
     func usesSafeAreaInsetsAsPadding(_ value: Bool) -> Self {
         copyAssigned(self, \.mapDependencies.viewportOptions.usesSafeAreaInsetsAsPadding, value)
     }
@@ -366,11 +327,30 @@ public extension Map {
     /// `UIViewController.additionalSafeAreaInsets`.
     ///
     /// - Note: This property cannot be animated.
-#if swift(>=5.8)
-    @_documentation(visibility: public)
-#endif
     func additionalSafeAreaInsets(_ insets: SwiftUI.EdgeInsets) -> Self {
         copyAssigned(self, \.mapDependencies.additionalSafeArea, insets)
+    }
+
+    /// Collects CPU, GPU resource usage and timings of layers and rendering groups over a user-configurable sampling duration.
+    /// Use the collected information to find which layers or rendering groups might be performing poorly.
+    ///
+    /// Use ``PerformanceStatisticsOptions`` to configure the following collection behaviours:
+    ///     - Which types of sampling to perform, whether cumulative, per-frame, or both.
+    ///     - Duration of sampling in milliseconds. Value 0 forces the collection of performance statistics every frame.
+    ///
+    /// Utilize ``PerformanceStatisticsCallback`` to observe the collected performance statistics. The callback function is invoked
+    /// after the configured sampling duration has elapsed. The callback is invoked on the main thread. The collection process is
+    /// continuous; without user-input, it restarts after each callback invocation.
+    /// - Note: Specifying a negative sampling duration or omitting the callback function will result in no operation, which will be logged for visibility.
+    /// - Note: The statistics collection can be canceled by setting `nil` to the options parameter.
+    /// The callback function will be called every time the configured sampling duration ``PerformanceStatisticsOptions/sasamplingDurationMillis has elapsed.
+    ///
+    /// - Parameters:
+    ///   - options The statistics collection options to collect.
+    ///   - callback The callback to be invoked when performance statistics are available.
+    /// - Returns:  An ``AnyCancelable`` object that can be used to cancel performance statistics collection.
+    func collectPerformanceStatistics(_ options: PerformanceStatisticsOptions?, callback: @escaping (PerformanceStatistics) -> Void) -> Self {
+        copyAssigned(self, \.mapDependencies.performanceStatisticsParameters, options.map { PerformanceStatisticsParameters(options: $0, callback: callback) })
     }
 
     /// Sets the amount of additional safe area insets for the given edges.
@@ -379,9 +359,6 @@ public extension Map {
     /// `UIViewController.additionalSafeAreaInsets`.
     ///
     /// - Note: This property cannot be animated.
-#if swift(>=5.8)
-    @_documentation(visibility: public)
-#endif
     func additionalSafeAreaInsets(_ edges: Edge.Set = .all, _ length: CGFloat) -> Self {
         var copy = self
         copy.mapDependencies.additionalSafeArea.updateEdges(edges, length)
@@ -395,23 +372,17 @@ extension Map {
     /// Map Coordinator.
     public final class Coordinator {
         let basic: MapBasicCoordinator
-        let viewAnnotation: ViewAnnotationCoordinator
-        let layerAnnotation: LayerAnnotationCoordinator
         let viewController: UIViewController
         let urlOpener: ClosureURLOpener
         let mapView: MapView
 
         init(
             basic: MapBasicCoordinator,
-            viewAnnotation: ViewAnnotationCoordinator,
-            layerAnnotation: LayerAnnotationCoordinator,
             viewController: UIViewController,
             urlOpener: ClosureURLOpener,
             mapView: MapView
         ) {
             self.basic = basic
-            self.viewAnnotation = viewAnnotation
-            self.layerAnnotation = layerAnnotation
             self.viewController = viewController
             self.urlOpener = urlOpener
             self.mapView = mapView

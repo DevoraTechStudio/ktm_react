@@ -8,7 +8,7 @@ import CoreLocation
  
  - Note: [Foreign members](https://datatracker.ietf.org/doc/html/rfc7946#section-6.1) which may be present inside are coded only if used `JSONEncoder` or `JSONDecoder` has `userInfo[.includesForeignMembers] = true`.
  */
-public enum GeoJSONObject: Equatable {
+public enum GeoJSONObject: Equatable, Sendable {
     /**
      A [Geometry object](https://datatracker.ietf.org/doc/html/rfc7946#section-3.1) represents points, curves, and surfaces in coordinate space.
      
@@ -33,6 +33,32 @@ public enum GeoJSONObject: Equatable {
     /// Initializes a GeoJSON object representing the given GeoJSON object–convertible instance.
     public init(_ object: GeoJSONObjectConvertible) {
         self = object.geoJSONObject
+    }
+}
+
+extension GeoJSONObject {
+    /// A geometry object.
+    public var geometry: Geometry? {
+        if case let .geometry(geometry) = self {
+            return geometry
+        }
+        return nil
+    }
+    
+    /// A feature object.
+    public var feature: Feature? {
+        if case let .feature(feature) = self {
+            return feature
+        }
+        return nil
+    }
+    
+    /// A feature collection object.
+    public var featureCollection: FeatureCollection? {
+        if case let .featureCollection(featureCollection) = self {
+            return featureCollection
+        }
+        return nil
     }
 }
 
@@ -94,7 +120,7 @@ extension FeatureCollection: GeoJSONObjectConvertible {
 /**
  A GeoJSON object that can contain [foreign members](https://datatracker.ietf.org/doc/html/rfc7946#section-6.1) in arbitrary keys.
  */
-public protocol ForeignMemberContainer {
+public protocol ForeignMemberContainer: Sendable {
     /// [Foreign members](https://datatracker.ietf.org/doc/html/rfc7946#section-6.1) to round-trip to JSON.
     ///
     /// Members are coded only if used `JSONEncoder` or `JSONDecoder` has `userInfo[.includesForeignMembers] = true`.

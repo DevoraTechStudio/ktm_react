@@ -14,6 +14,7 @@ internal protocol StyleSourceManagerProtocol: AnyObject {
     func removeGeoJSONSourceFeatures(forSourceId sourceId: String, featureIds: [String], dataId: String?)
     func addSource(withId id: String, properties: [String: Any]) throws
     func removeSource(withId id: String) throws
+    func removeSourceUnchecked(withId id: String) throws
     func sourceExists(withId id: String) -> Bool
     func sourceProperty(for sourceId: String, property: String) -> StylePropertyValue
     func sourceProperties(for sourceId: String) throws -> [String: Any]
@@ -69,9 +70,26 @@ internal final class StyleSourceManager: StyleSourceManagerProtocol {
     }
 
     internal func addSource(_ source: Source, dataId: String? = nil) throws {
-        if let geoJSONSource = source as? GeoJSONSource {
-            try addGeoJSONSource(geoJSONSource, dataId: dataId)
-        } else {
+        switch source {
+        case let source as CustomRasterSource:
+            guard let options = source.options else {
+                throw StyleError(message: "CustomRasterSource does not have CustomRasterSourceOptions")
+            }
+            try handleExpected {
+                styleManager.addStyleCustomRasterSource(forSourceId: source.id, options: options)
+            }
+            try setVolatileProperties(source)
+        case let source as CustomGeometrySource:
+            guard let options = source.options else {
+                throw StyleError(message: "CustomGeometrySource does not have CustomGeometrySourceOptions")
+            }
+            try handleExpected {
+                styleManager.addStyleCustomGeometrySource(forSourceId: source.id, options: options)
+            }
+            try setVolatileProperties(source)
+        case let source as GeoJSONSource:
+            try addGeoJSONSource(source, dataId: dataId)
+        default:
             try addSourceInternal(source)
         }
     }
@@ -79,14 +97,17 @@ internal final class StyleSourceManager: StyleSourceManagerProtocol {
     private func addSourceInternal(_ source: Source) throws {
         let sourceDictionary = try source.jsonObject(userInfo: [.nonVolatilePropertiesOnly: true])
         try addSource(withId: source.id, properties: sourceDictionary)
+        try setVolatileProperties(source)
+    }
 
+    private func setVolatileProperties(_ source: Source) throws {
         // volatile properties have to be set after the source has been added to the style
         let volatileProperties = try source.jsonObject(userInfo: [.volatilePropertiesOnly: true])
-
         try setSourceProperties(for: source.id, properties: volatileProperties)
     }
 
     func addGeoJSONSourceFeatures(forSourceId sourceId: String, features: [Feature], dataId: String?) {
+        let identifier = UUID()
         let item = DispatchWorkItem { [weak self] in
             guard let self else { return }
             do {
@@ -99,36 +120,51 @@ internal final class StyleSourceManager: StyleSourceManagerProtocol {
                 Log.error(forMessage: "Failed to add features for source with id: \(sourceId), dataId: \(dataId ?? ""), error: \(error)")
             }
         }
-        workItemTracker.add(AnyCancelable(item.cancel), for: sourceId)
+        item.notify(queue: .main) { [weak self] in
+            self?.workItemTracker.removePartialUpdateCancelable(for: sourceId, uuid: identifier)
+        }
+        workItemTracker.addPartialUpdateCancelable(AnyCancelable(item.cancel), for: sourceId, uuid: identifier)
         backgroundQueue.async(execute: item)
     }
 
     private final class WorkItemPerGeoJSONSourceTracker {
-        private var cancellables = [SourceId: CompositeCancelable]()
+        private var cancelables = [SourceId: CompositeCancelable]()
+        private var partialUpdateCancelables = [SourceId: [UUID: Cancelable]]()
 
-        func add(_ cancellable: Cancelable, for sourceId: SourceId) {
-            let compositeCancellable: CompositeCancelable
+        func add(_ cancelable: Cancelable, for sourceId: SourceId) {
+            let compositeCancelable = cancelables[sourceId, default: .init()]
 
-            if let cached = cancellables[sourceId] {
-                compositeCancellable = cached
-            } else {
-                compositeCancellable = CompositeCancelable()
-            }
+            compositeCancelable.add(cancelable)
+            cancelables[sourceId] = compositeCancelable
+        }
 
-            compositeCancellable.add(cancellable)
-            cancellables[sourceId] = compositeCancellable
+        func addPartialUpdateCancelable(_ cancelable: Cancelable, for sourceId: SourceId, uuid: UUID) {
+            var sourceCancelables = partialUpdateCancelables[sourceId, default: .init()]
+
+            sourceCancelables[uuid] = cancelable
+            partialUpdateCancelables[sourceId] = sourceCancelables
+        }
+
+        func removePartialUpdateCancelable(for sourceId: SourceId, uuid: UUID) {
+            var sourceCancelables = partialUpdateCancelables[sourceId, default: .init()]
+
+            sourceCancelables.removeValue(forKey: uuid)
+            partialUpdateCancelables[sourceId] = sourceCancelables
         }
 
         func cancelAll(for sourceId: SourceId) {
-            cancellables.removeValue(forKey: sourceId)?.cancel()
+            cancelables.removeValue(forKey: sourceId)?.cancel()
+            partialUpdateCancelables.removeValue(forKey: sourceId)?.values.forEach { $0.cancel() }
         }
 
         deinit {
-            cancellables.values.forEach { $0.cancel() }
+            cancelables.values.forEach { $0.cancel() }
+            partialUpdateCancelables.values.forEach { $0.values.forEach { $0.cancel() } }
         }
     }
 
     func updateGeoJSONSourceFeatures(forSourceId sourceId: String, features: [Feature], dataId: String?) {
+        let identifier = UUID()
         let item = DispatchWorkItem { [weak self] in
             guard let self else { return }
             do {
@@ -141,12 +177,16 @@ internal final class StyleSourceManager: StyleSourceManagerProtocol {
                 Log.error(forMessage: "Failed to update features for source with id: \(sourceId), dataId: \(dataId ?? ""), error: \(error)")
             }
         }
+        item.notify(queue: .main) { [weak self] in
+            self?.workItemTracker.removePartialUpdateCancelable(for: sourceId, uuid: identifier)
+        }
 
-        workItemTracker.add(AnyCancelable(item.cancel), for: sourceId)
+        workItemTracker.addPartialUpdateCancelable(AnyCancelable(item.cancel), for: sourceId, uuid: identifier)
         backgroundQueue.async(execute: item)
     }
 
     func removeGeoJSONSourceFeatures(forSourceId sourceId: String, featureIds: [String], dataId: String?) {
+        let identifier = UUID()
         let item = DispatchWorkItem { [weak self] in
             guard let self else { return }
             do {
@@ -159,8 +199,11 @@ internal final class StyleSourceManager: StyleSourceManagerProtocol {
                 Log.error(forMessage: "Failed to remove features for source with id: \(sourceId), dataId: \(dataId ?? ""), error: \(error)")
             }
         }
+        item.notify(queue: .main) { [weak self] in
+            self?.workItemTracker.removePartialUpdateCancelable(for: sourceId, uuid: identifier)
+        }
 
-        workItemTracker.add(AnyCancelable(item.cancel), for: sourceId)
+        workItemTracker.addPartialUpdateCancelable(AnyCancelable(item.cancel), for: sourceId, uuid: identifier)
         backgroundQueue.async(execute: item)
     }
 
@@ -175,6 +218,14 @@ internal final class StyleSourceManager: StyleSourceManagerProtocol {
     internal func removeSource(withId id: String) throws {
         try handleExpected {
             return styleManager.removeStyleSource(forSourceId: id)
+        }
+
+        workItemTracker.cancelAll(for: id)
+    }
+
+    internal func removeSourceUnchecked(withId id: String) throws {
+        try handleExpected {
+            return styleManager.removeStyleSourceUnchecked(forSourceId: id)
         }
 
         workItemTracker.cancelAll(for: id)

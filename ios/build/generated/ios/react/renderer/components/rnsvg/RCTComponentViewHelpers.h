@@ -29,7 +29,19 @@ NS_ASSUME_NONNULL_BEGIN
 
 @end
 
+@protocol RCTRNSVGFeBlendViewProtocol <NSObject>
+
+@end
+
 @protocol RCTRNSVGFeColorMatrixViewProtocol <NSObject>
+
+@end
+
+@protocol RCTRNSVGFeCompositeViewProtocol <NSObject>
+
+@end
+
+@protocol RCTRNSVGFeFloodViewProtocol <NSObject>
 
 @end
 

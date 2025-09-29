@@ -1,10 +1,10 @@
 // This file is generated.
-import Foundation
+import UIKit
 
 /// An extruded (3D) polygon.
 ///
 /// - SeeAlso: [Mapbox Style Specification](https://www.mapbox.com/mapbox-gl-style-spec/#layers-fill-extrusion)
-public struct FillExtrusionLayer: Layer {
+public struct FillExtrusionLayer: Layer, Equatable {
 
     // MARK: - Conformance to `Layer` protocol
     /// Unique layer name
@@ -15,7 +15,7 @@ public struct FillExtrusionLayer: Layer {
 
     /// An expression specifying conditions on source features.
     /// Only features that match the filter are displayed.
-    public var filter: Expression?
+    public var filter: Exp?
 
     /// Name of a source description to be used for this layer.
     /// Required for all layer types except ``BackgroundLayer``, ``SkyLayer``, and ``LocationIndicatorLayer``.
@@ -26,7 +26,7 @@ public struct FillExtrusionLayer: Layer {
     /// Required for vector tile sources.
     /// Prohibited for all other source types, including GeoJSON sources.
     public var sourceLayer: String?
-    
+
     /// The slot this layer is assigned to. If specified, and a slot with that name exists, it will be placed at that position in the layer order.
     public var slot: Slot?
 
@@ -40,141 +40,139 @@ public struct FillExtrusionLayer: Layer {
     public var visibility: Value<Visibility>
 
     /// Radius of a fill extrusion edge in meters. If not zero, rounds extrusion edges for a smoother appearance.
-#if swift(>=5.8)
+    /// Default value: 0. Value range: [0, 1]
     @_documentation(visibility: public)
-#endif
     @_spi(Experimental) public var fillExtrusionEdgeRadius: Value<Double>?
 
-    /// Provides a control to futher fine-tune the look of the ambient occlusion on the ground beneath the extruded buildings. Lower values give the effect a more solid look while higher values make it smoother. This property works only with 3D light, i.e. when `lights` root property is defined.
-#if swift(>=5.8)
+    /// Provides a control to futher fine-tune the look of the ambient occlusion on the ground beneath the extruded buildings. Lower values give the effect a more solid look while higher values make it smoother.
+    /// Default value: 0.69. Value range: [0, 1]
     @_documentation(visibility: public)
-#endif
     @_spi(Experimental) public var fillExtrusionAmbientOcclusionGroundAttenuation: Value<Double>?
 
     /// Transition options for `fillExtrusionAmbientOcclusionGroundAttenuation`.
-#if swift(>=5.8)
     @_documentation(visibility: public)
-#endif
     @_spi(Experimental) public var fillExtrusionAmbientOcclusionGroundAttenuationTransition: StyleTransition?
 
-    /// The extent of the ambient occlusion effect on the ground beneath the extruded buildings in meters. This property works only with 3D light, i.e. when `lights` root property is defined.
-#if swift(>=5.8)
+    /// The extent of the ambient occlusion effect on the ground beneath the extruded buildings in meters.
+    /// Default value: 3. Minimum value: 0.
     @_documentation(visibility: public)
-#endif
     @_spi(Experimental) public var fillExtrusionAmbientOcclusionGroundRadius: Value<Double>?
 
     /// Transition options for `fillExtrusionAmbientOcclusionGroundRadius`.
-#if swift(>=5.8)
     @_documentation(visibility: public)
-#endif
     @_spi(Experimental) public var fillExtrusionAmbientOcclusionGroundRadiusTransition: StyleTransition?
 
     /// Controls the intensity of shading near ground and concave angles between walls. Default value 0.0 disables ambient occlusion and values around 0.3 provide the most plausible results for buildings.
+    /// Default value: 0. Value range: [0, 1]
     public var fillExtrusionAmbientOcclusionIntensity: Value<Double>?
 
     /// Transition options for `fillExtrusionAmbientOcclusionIntensity`.
     public var fillExtrusionAmbientOcclusionIntensityTransition: StyleTransition?
 
-    /// Shades area near ground and concave angles between walls where the radius defines only vertical impact. Default value 3.0 corresponds to height of one floor and brings the most plausible results for buildings. This property works only with legacy light. When 3D light is enabled `fill-extrusion-ambient-occlusion-wall-radius` and `fill-extrusion-ambient-occlusion-ground-radius` are used instead.
+    /// Shades area near ground and concave angles between walls where the radius defines only vertical impact. Default value 3.0 corresponds to height of one floor and brings the most plausible results for buildings. This property works only with legacy light. When 3D lights are enabled `fill-extrusion-ambient-occlusion-wall-radius` and `fill-extrusion-ambient-occlusion-ground-radius` are used instead.
+    /// Default value: 3. Minimum value: 0.
     public var fillExtrusionAmbientOcclusionRadius: Value<Double>?
 
     /// Transition options for `fillExtrusionAmbientOcclusionRadius`.
     public var fillExtrusionAmbientOcclusionRadiusTransition: StyleTransition?
 
-    /// Shades area near ground and concave angles between walls where the radius defines only vertical impact. Default value 3.0 corresponds to height of one floor and brings the most plausible results for buildings. This property works only with 3D light, i.e. when `lights` root property is defined.
-#if swift(>=5.8)
+    /// Shades area near ground and concave angles between walls where the radius defines only vertical impact. Default value 3.0 corresponds to height of one floor and brings the most plausible results for buildings.
+    /// Default value: 3. Minimum value: 0.
     @_documentation(visibility: public)
-#endif
     @_spi(Experimental) public var fillExtrusionAmbientOcclusionWallRadius: Value<Double>?
 
     /// Transition options for `fillExtrusionAmbientOcclusionWallRadius`.
-#if swift(>=5.8)
     @_documentation(visibility: public)
-#endif
     @_spi(Experimental) public var fillExtrusionAmbientOcclusionWallRadiusTransition: StyleTransition?
 
     /// The height with which to extrude the base of this layer. Must be less than or equal to `fill-extrusion-height`.
+    /// Default value: 0. Minimum value: 0.
     public var fillExtrusionBase: Value<Double>?
 
     /// Transition options for `fillExtrusionBase`.
     public var fillExtrusionBaseTransition: StyleTransition?
 
     /// The base color of the extruded fill. The extrusion's surfaces will be shaded differently based on this color in combination with the root `light` settings. If this color is specified as `rgba` with an alpha component, the alpha component will be ignored; use `fill-extrusion-opacity` to set layer opacity.
+    /// Default value: "#000000".
     public var fillExtrusionColor: Value<StyleColor>?
 
     /// Transition options for `fillExtrusionColor`.
     public var fillExtrusionColorTransition: StyleTransition?
 
-    /// This parameter defines the range for the fade-out effect before an automatic content cutoff on pitched map views. The automatic cutoff range is calculated according to the minimum required zoom level of the source and layer. The fade range is expressed in relation to the height of the map view. A value of 1.0 indicates that the content is faded to the same extent as the map's height in pixels, while a value close to zero represents a sharp cutoff. When the value is set to 0.0, the cutoff is completely disabled. Note: The property has no effect on the map if terrain is enabled.
+    /// This parameter defines the range for the fade-out effect before an automatic content cutoff on pitched map views. Fade out is implemented by scaling down and removing buildings in the fade range in a staggered fashion. Opacity is not changed. The fade range is expressed in relation to the height of the map view. A value of 1.0 indicates that the content is faded to the same extent as the map's height in pixels, while a value close to zero represents a sharp cutoff. When the value is set to 0.0, the cutoff is completely disabled. Note: The property has no effect on the map if terrain is enabled.
+    /// Default value: 0. Value range: [0, 1]
     public var fillExtrusionCutoffFadeRange: Value<Double>?
 
-    /// The color of the flood light effect on the walls of the extruded buildings. This property works only with 3D light, i.e. when `lights` root property is defined.
-#if swift(>=5.8)
+    /// Controls the intensity of light emitted on the source features.
+    /// Default value: 0. Minimum value: 0.
+    public var fillExtrusionEmissiveStrength: Value<Double>?
+
+    /// Transition options for `fillExtrusionEmissiveStrength`.
+    public var fillExtrusionEmissiveStrengthTransition: StyleTransition?
+
+    /// The color of the flood light effect on the walls of the extruded buildings.
+    /// Default value: "#ffffff".
     @_documentation(visibility: public)
-#endif
     @_spi(Experimental) public var fillExtrusionFloodLightColor: Value<StyleColor>?
 
     /// Transition options for `fillExtrusionFloodLightColor`.
-#if swift(>=5.8)
     @_documentation(visibility: public)
-#endif
     @_spi(Experimental) public var fillExtrusionFloodLightColorTransition: StyleTransition?
 
-    /// Provides a control to futher fine-tune the look of the flood light on the ground beneath the extruded buildings. Lower values give the effect a more solid look while higher values make it smoother. This property works only with 3D light, i.e. when `lights` root property is defined.
-#if swift(>=5.8)
+    /// Provides a control to futher fine-tune the look of the flood light on the ground beneath the extruded buildings. Lower values give the effect a more solid look while higher values make it smoother.
+    /// Default value: 0.69. Value range: [0, 1]
     @_documentation(visibility: public)
-#endif
     @_spi(Experimental) public var fillExtrusionFloodLightGroundAttenuation: Value<Double>?
 
     /// Transition options for `fillExtrusionFloodLightGroundAttenuation`.
-#if swift(>=5.8)
     @_documentation(visibility: public)
-#endif
     @_spi(Experimental) public var fillExtrusionFloodLightGroundAttenuationTransition: StyleTransition?
 
-    /// The extent of the flood light effect on the ground beneath the extruded buildings in meters. This property works only with 3D light, i.e. when `lights` root property is defined.
-#if swift(>=5.8)
+    /// The extent of the flood light effect on the ground beneath the extruded buildings in meters. Note: this experimental property is evaluated once per tile, during tile initialization. Changing the property value could trigger tile reload. The `feature-state` styling is deprecated and will get removed soon.
+    /// Default value: 0.
     @_documentation(visibility: public)
-#endif
     @_spi(Experimental) public var fillExtrusionFloodLightGroundRadius: Value<Double>?
 
     /// Transition options for `fillExtrusionFloodLightGroundRadius`.
-#if swift(>=5.8)
     @_documentation(visibility: public)
-#endif
     @_spi(Experimental) public var fillExtrusionFloodLightGroundRadiusTransition: StyleTransition?
 
-    /// The intensity of the flood light color. This property works only with 3D light, i.e. when `lights` root property is defined.
-#if swift(>=5.8)
+    /// The intensity of the flood light color.
+    /// Default value: 0. Value range: [0, 1]
     @_documentation(visibility: public)
-#endif
     @_spi(Experimental) public var fillExtrusionFloodLightIntensity: Value<Double>?
 
     /// Transition options for `fillExtrusionFloodLightIntensity`.
-#if swift(>=5.8)
     @_documentation(visibility: public)
-#endif
     @_spi(Experimental) public var fillExtrusionFloodLightIntensityTransition: StyleTransition?
 
-    /// The extent of the flood light effect on the walls of the extruded buildings in meters. This property works only with 3D light, i.e. when `lights` root property is defined.
-#if swift(>=5.8)
+    /// The extent of the flood light effect on the walls of the extruded buildings in meters.
+    /// Default value: 0. Minimum value: 0.
     @_documentation(visibility: public)
-#endif
     @_spi(Experimental) public var fillExtrusionFloodLightWallRadius: Value<Double>?
 
     /// Transition options for `fillExtrusionFloodLightWallRadius`.
-#if swift(>=5.8)
     @_documentation(visibility: public)
-#endif
     @_spi(Experimental) public var fillExtrusionFloodLightWallRadiusTransition: StyleTransition?
 
     /// The height with which to extrude this layer.
+    /// Default value: 0. Minimum value: 0.
     public var fillExtrusionHeight: Value<Double>?
 
     /// Transition options for `fillExtrusionHeight`.
     public var fillExtrusionHeightTransition: StyleTransition?
 
+    /// If a non-zero value is provided, it sets the fill-extrusion layer into wall rendering mode. The value is used to render the feature with the given width over the outlines of the geometry. Note: This property is experimental and some other fill-extrusion properties might not be supported with non-zero line width.
+    /// Default value: 0. Minimum value: 0.
+    @_documentation(visibility: public)
+    @_spi(Experimental) public var fillExtrusionLineWidth: Value<Double>?
+
+    /// Transition options for `fillExtrusionLineWidth`.
+    @_documentation(visibility: public)
+    @_spi(Experimental) public var fillExtrusionLineWidthTransition: StyleTransition?
+
     /// The opacity of the entire fill extrusion layer. This is rendered on a per-layer, not per-feature, basis, and data-driven styling is not available.
+    /// Default value: 1. Value range: [0, 1]
     public var fillExtrusionOpacity: Value<Double>?
 
     /// Transition options for `fillExtrusionOpacity`.
@@ -184,33 +182,32 @@ public struct FillExtrusionLayer: Layer {
     public var fillExtrusionPattern: Value<ResolvedImage>?
 
     /// Indicates whether top edges should be rounded when fill-extrusion-edge-radius has a value greater than 0. If false, rounded edges are only applied to the sides. Default is true.
-#if swift(>=5.8)
+    /// Default value: true.
     @_documentation(visibility: public)
-#endif
     @_spi(Experimental) public var fillExtrusionRoundedRoof: Value<Bool>?
 
     /// The geometry's offset. Values are [x, y] where negatives indicate left and up (on the flat plane), respectively.
+    /// Default value: [0,0].
     public var fillExtrusionTranslate: Value<[Double]>?
 
     /// Transition options for `fillExtrusionTranslate`.
     public var fillExtrusionTranslateTransition: StyleTransition?
 
     /// Controls the frame of reference for `fill-extrusion-translate`.
+    /// Default value: "map".
     public var fillExtrusionTranslateAnchor: Value<FillExtrusionTranslateAnchor>?
 
     /// Whether to apply a vertical gradient to the sides of a fill-extrusion layer. If true, sides will be shaded slightly darker farther down.
+    /// Default value: true.
     public var fillExtrusionVerticalGradient: Value<Bool>?
 
     /// A global multiplier that can be used to scale base, height, AO, and flood light of the fill extrusions.
-#if swift(>=5.8)
+    /// Default value: 1. Minimum value: 0.
     @_documentation(visibility: public)
-#endif
     @_spi(Experimental) public var fillExtrusionVerticalScale: Value<Double>?
 
     /// Transition options for `fillExtrusionVerticalScale`.
-#if swift(>=5.8)
     @_documentation(visibility: public)
-#endif
     @_spi(Experimental) public var fillExtrusionVerticalScaleTransition: StyleTransition?
 
     public init(id: String, source: String) {
@@ -247,6 +244,8 @@ public struct FillExtrusionLayer: Layer {
         try paintContainer.encodeIfPresent(fillExtrusionColor, forKey: .fillExtrusionColor)
         try paintContainer.encodeIfPresent(fillExtrusionColorTransition, forKey: .fillExtrusionColorTransition)
         try paintContainer.encodeIfPresent(fillExtrusionCutoffFadeRange, forKey: .fillExtrusionCutoffFadeRange)
+        try paintContainer.encodeIfPresent(fillExtrusionEmissiveStrength, forKey: .fillExtrusionEmissiveStrength)
+        try paintContainer.encodeIfPresent(fillExtrusionEmissiveStrengthTransition, forKey: .fillExtrusionEmissiveStrengthTransition)
         try paintContainer.encodeIfPresent(fillExtrusionFloodLightColor, forKey: .fillExtrusionFloodLightColor)
         try paintContainer.encodeIfPresent(fillExtrusionFloodLightColorTransition, forKey: .fillExtrusionFloodLightColorTransition)
         try paintContainer.encodeIfPresent(fillExtrusionFloodLightGroundAttenuation, forKey: .fillExtrusionFloodLightGroundAttenuation)
@@ -259,6 +258,8 @@ public struct FillExtrusionLayer: Layer {
         try paintContainer.encodeIfPresent(fillExtrusionFloodLightWallRadiusTransition, forKey: .fillExtrusionFloodLightWallRadiusTransition)
         try paintContainer.encodeIfPresent(fillExtrusionHeight, forKey: .fillExtrusionHeight)
         try paintContainer.encodeIfPresent(fillExtrusionHeightTransition, forKey: .fillExtrusionHeightTransition)
+        try paintContainer.encodeIfPresent(fillExtrusionLineWidth, forKey: .fillExtrusionLineWidth)
+        try paintContainer.encodeIfPresent(fillExtrusionLineWidthTransition, forKey: .fillExtrusionLineWidthTransition)
         try paintContainer.encodeIfPresent(fillExtrusionOpacity, forKey: .fillExtrusionOpacity)
         try paintContainer.encodeIfPresent(fillExtrusionOpacityTransition, forKey: .fillExtrusionOpacityTransition)
         try paintContainer.encodeIfPresent(fillExtrusionPattern, forKey: .fillExtrusionPattern)
@@ -279,7 +280,7 @@ public struct FillExtrusionLayer: Layer {
         let container = try decoder.container(keyedBy: RootCodingKeys.self)
         id = try container.decode(String.self, forKey: .id)
         type = try container.decode(LayerType.self, forKey: .type)
-        filter = try container.decodeIfPresent(Expression.self, forKey: .filter)
+        filter = try container.decodeIfPresent(Exp.self, forKey: .filter)
         source = try container.decodeIfPresent(String.self, forKey: .source)
         sourceLayer = try container.decodeIfPresent(String.self, forKey: .sourceLayer)
         slot = try container.decodeIfPresent(Slot.self, forKey: .slot)
@@ -302,6 +303,8 @@ public struct FillExtrusionLayer: Layer {
             fillExtrusionColor = try paintContainer.decodeIfPresent(Value<StyleColor>.self, forKey: .fillExtrusionColor)
             fillExtrusionColorTransition = try paintContainer.decodeIfPresent(StyleTransition.self, forKey: .fillExtrusionColorTransition)
             fillExtrusionCutoffFadeRange = try paintContainer.decodeIfPresent(Value<Double>.self, forKey: .fillExtrusionCutoffFadeRange)
+            fillExtrusionEmissiveStrength = try paintContainer.decodeIfPresent(Value<Double>.self, forKey: .fillExtrusionEmissiveStrength)
+            fillExtrusionEmissiveStrengthTransition = try paintContainer.decodeIfPresent(StyleTransition.self, forKey: .fillExtrusionEmissiveStrengthTransition)
             fillExtrusionFloodLightColor = try paintContainer.decodeIfPresent(Value<StyleColor>.self, forKey: .fillExtrusionFloodLightColor)
             fillExtrusionFloodLightColorTransition = try paintContainer.decodeIfPresent(StyleTransition.self, forKey: .fillExtrusionFloodLightColorTransition)
             fillExtrusionFloodLightGroundAttenuation = try paintContainer.decodeIfPresent(Value<Double>.self, forKey: .fillExtrusionFloodLightGroundAttenuation)
@@ -314,6 +317,8 @@ public struct FillExtrusionLayer: Layer {
             fillExtrusionFloodLightWallRadiusTransition = try paintContainer.decodeIfPresent(StyleTransition.self, forKey: .fillExtrusionFloodLightWallRadiusTransition)
             fillExtrusionHeight = try paintContainer.decodeIfPresent(Value<Double>.self, forKey: .fillExtrusionHeight)
             fillExtrusionHeightTransition = try paintContainer.decodeIfPresent(StyleTransition.self, forKey: .fillExtrusionHeightTransition)
+            fillExtrusionLineWidth = try paintContainer.decodeIfPresent(Value<Double>.self, forKey: .fillExtrusionLineWidth)
+            fillExtrusionLineWidthTransition = try paintContainer.decodeIfPresent(StyleTransition.self, forKey: .fillExtrusionLineWidthTransition)
             fillExtrusionOpacity = try paintContainer.decodeIfPresent(Value<Double>.self, forKey: .fillExtrusionOpacity)
             fillExtrusionOpacityTransition = try paintContainer.decodeIfPresent(StyleTransition.self, forKey: .fillExtrusionOpacityTransition)
             fillExtrusionPattern = try paintContainer.decodeIfPresent(Value<ResolvedImage>.self, forKey: .fillExtrusionPattern)
@@ -368,6 +373,8 @@ public struct FillExtrusionLayer: Layer {
         case fillExtrusionColor = "fill-extrusion-color"
         case fillExtrusionColorTransition = "fill-extrusion-color-transition"
         case fillExtrusionCutoffFadeRange = "fill-extrusion-cutoff-fade-range"
+        case fillExtrusionEmissiveStrength = "fill-extrusion-emissive-strength"
+        case fillExtrusionEmissiveStrengthTransition = "fill-extrusion-emissive-strength-transition"
         case fillExtrusionFloodLightColor = "fill-extrusion-flood-light-color"
         case fillExtrusionFloodLightColorTransition = "fill-extrusion-flood-light-color-transition"
         case fillExtrusionFloodLightGroundAttenuation = "fill-extrusion-flood-light-ground-attenuation"
@@ -380,6 +387,8 @@ public struct FillExtrusionLayer: Layer {
         case fillExtrusionFloodLightWallRadiusTransition = "fill-extrusion-flood-light-wall-radius-transition"
         case fillExtrusionHeight = "fill-extrusion-height"
         case fillExtrusionHeightTransition = "fill-extrusion-height-transition"
+        case fillExtrusionLineWidth = "fill-extrusion-line-width"
+        case fillExtrusionLineWidthTransition = "fill-extrusion-line-width-transition"
         case fillExtrusionOpacity = "fill-extrusion-opacity"
         case fillExtrusionOpacityTransition = "fill-extrusion-opacity-transition"
         case fillExtrusionPattern = "fill-extrusion-pattern"
@@ -390,6 +399,509 @@ public struct FillExtrusionLayer: Layer {
         case fillExtrusionVerticalGradient = "fill-extrusion-vertical-gradient"
         case fillExtrusionVerticalScale = "fill-extrusion-vertical-scale"
         case fillExtrusionVerticalScaleTransition = "fill-extrusion-vertical-scale-transition"
+    }
+}
+
+extension FillExtrusionLayer {
+    /// An expression specifying conditions on source features.
+    /// Only features that match the filter are displayed.
+    public func filter(_ newValue: Exp) -> Self {
+        with(self, setter(\.filter, newValue))
+    }
+
+    /// Name of a source description to be used for this layer.
+    /// Required for all layer types except ``BackgroundLayer``, ``SkyLayer``, and ``LocationIndicatorLayer``.
+    public func source(_ newValue: String) -> Self {
+        with(self, setter(\.source, newValue))
+    }
+
+    /// Layer to use from a vector tile source.
+    ///
+    /// Required for vector tile sources.
+    /// Prohibited for all other source types, including GeoJSON sources.
+    public func sourceLayer(_ newValue: String) -> Self {
+        with(self, setter(\.sourceLayer, newValue))
+    }
+
+    /// The slot this layer is assigned to.
+    /// If specified, and a slot with that name exists, it will be placed at that position in the layer order.
+    public func slot(_ newValue: Slot?) -> Self {
+        with(self, setter(\.slot, newValue))
+    }
+
+    /// The minimum zoom level for the layer. At zoom levels less than the minzoom, the layer will be hidden.
+    public func minZoom(_ newValue: Double) -> Self {
+        with(self, setter(\.minZoom, newValue))
+    }
+
+    /// The maximum zoom level for the layer. At zoom levels equal to or greater than the maxzoom, the layer will be hidden.
+    public func maxZoom(_ newValue: Double) -> Self {
+        with(self, setter(\.maxZoom, newValue))
+    }
+
+    /// Radius of a fill extrusion edge in meters. If not zero, rounds extrusion edges for a smoother appearance.
+    /// Default value: 0. Value range: [0, 1]
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionEdgeRadius(_ constant: Double) -> Self {
+        with(self, setter(\.fillExtrusionEdgeRadius, .constant(constant)))
+    }
+
+    /// Radius of a fill extrusion edge in meters. If not zero, rounds extrusion edges for a smoother appearance.
+    /// Default value: 0. Value range: [0, 1]
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionEdgeRadius(_ expression: Exp) -> Self {
+        with(self, setter(\.fillExtrusionEdgeRadius, .expression(expression)))
+    }
+
+    /// Provides a control to futher fine-tune the look of the ambient occlusion on the ground beneath the extruded buildings. Lower values give the effect a more solid look while higher values make it smoother.
+    /// Default value: 0.69. Value range: [0, 1]
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionAmbientOcclusionGroundAttenuation(_ constant: Double) -> Self {
+        with(self, setter(\.fillExtrusionAmbientOcclusionGroundAttenuation, .constant(constant)))
+    }
+
+    /// Transition property for `fillExtrusionAmbientOcclusionGroundAttenuation`
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionAmbientOcclusionGroundAttenuationTransition(_ transition: StyleTransition) -> Self {
+        with(self, setter(\.fillExtrusionAmbientOcclusionGroundAttenuationTransition, transition))
+    }
+
+    /// Provides a control to futher fine-tune the look of the ambient occlusion on the ground beneath the extruded buildings. Lower values give the effect a more solid look while higher values make it smoother.
+    /// Default value: 0.69. Value range: [0, 1]
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionAmbientOcclusionGroundAttenuation(_ expression: Exp) -> Self {
+        with(self, setter(\.fillExtrusionAmbientOcclusionGroundAttenuation, .expression(expression)))
+    }
+
+    /// The extent of the ambient occlusion effect on the ground beneath the extruded buildings in meters.
+    /// Default value: 3. Minimum value: 0.
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionAmbientOcclusionGroundRadius(_ constant: Double) -> Self {
+        with(self, setter(\.fillExtrusionAmbientOcclusionGroundRadius, .constant(constant)))
+    }
+
+    /// Transition property for `fillExtrusionAmbientOcclusionGroundRadius`
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionAmbientOcclusionGroundRadiusTransition(_ transition: StyleTransition) -> Self {
+        with(self, setter(\.fillExtrusionAmbientOcclusionGroundRadiusTransition, transition))
+    }
+
+    /// The extent of the ambient occlusion effect on the ground beneath the extruded buildings in meters.
+    /// Default value: 3. Minimum value: 0.
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionAmbientOcclusionGroundRadius(_ expression: Exp) -> Self {
+        with(self, setter(\.fillExtrusionAmbientOcclusionGroundRadius, .expression(expression)))
+    }
+
+    /// Controls the intensity of shading near ground and concave angles between walls. Default value 0.0 disables ambient occlusion and values around 0.3 provide the most plausible results for buildings.
+    /// Default value: 0. Value range: [0, 1]
+    public func fillExtrusionAmbientOcclusionIntensity(_ constant: Double) -> Self {
+        with(self, setter(\.fillExtrusionAmbientOcclusionIntensity, .constant(constant)))
+    }
+
+    /// Transition property for `fillExtrusionAmbientOcclusionIntensity`
+    public func fillExtrusionAmbientOcclusionIntensityTransition(_ transition: StyleTransition) -> Self {
+        with(self, setter(\.fillExtrusionAmbientOcclusionIntensityTransition, transition))
+    }
+
+    /// Controls the intensity of shading near ground and concave angles between walls. Default value 0.0 disables ambient occlusion and values around 0.3 provide the most plausible results for buildings.
+    /// Default value: 0. Value range: [0, 1]
+    public func fillExtrusionAmbientOcclusionIntensity(_ expression: Exp) -> Self {
+        with(self, setter(\.fillExtrusionAmbientOcclusionIntensity, .expression(expression)))
+    }
+
+    /// Shades area near ground and concave angles between walls where the radius defines only vertical impact. Default value 3.0 corresponds to height of one floor and brings the most plausible results for buildings. This property works only with legacy light. When 3D lights are enabled `fill-extrusion-ambient-occlusion-wall-radius` and `fill-extrusion-ambient-occlusion-ground-radius` are used instead.
+    /// Default value: 3. Minimum value: 0.
+    public func fillExtrusionAmbientOcclusionRadius(_ constant: Double) -> Self {
+        with(self, setter(\.fillExtrusionAmbientOcclusionRadius, .constant(constant)))
+    }
+
+    /// Transition property for `fillExtrusionAmbientOcclusionRadius`
+    public func fillExtrusionAmbientOcclusionRadiusTransition(_ transition: StyleTransition) -> Self {
+        with(self, setter(\.fillExtrusionAmbientOcclusionRadiusTransition, transition))
+    }
+
+    /// Shades area near ground and concave angles between walls where the radius defines only vertical impact. Default value 3.0 corresponds to height of one floor and brings the most plausible results for buildings. This property works only with legacy light. When 3D lights are enabled `fill-extrusion-ambient-occlusion-wall-radius` and `fill-extrusion-ambient-occlusion-ground-radius` are used instead.
+    /// Default value: 3. Minimum value: 0.
+    public func fillExtrusionAmbientOcclusionRadius(_ expression: Exp) -> Self {
+        with(self, setter(\.fillExtrusionAmbientOcclusionRadius, .expression(expression)))
+    }
+
+    /// Shades area near ground and concave angles between walls where the radius defines only vertical impact. Default value 3.0 corresponds to height of one floor and brings the most plausible results for buildings.
+    /// Default value: 3. Minimum value: 0.
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionAmbientOcclusionWallRadius(_ constant: Double) -> Self {
+        with(self, setter(\.fillExtrusionAmbientOcclusionWallRadius, .constant(constant)))
+    }
+
+    /// Transition property for `fillExtrusionAmbientOcclusionWallRadius`
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionAmbientOcclusionWallRadiusTransition(_ transition: StyleTransition) -> Self {
+        with(self, setter(\.fillExtrusionAmbientOcclusionWallRadiusTransition, transition))
+    }
+
+    /// Shades area near ground and concave angles between walls where the radius defines only vertical impact. Default value 3.0 corresponds to height of one floor and brings the most plausible results for buildings.
+    /// Default value: 3. Minimum value: 0.
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionAmbientOcclusionWallRadius(_ expression: Exp) -> Self {
+        with(self, setter(\.fillExtrusionAmbientOcclusionWallRadius, .expression(expression)))
+    }
+
+    /// The height with which to extrude the base of this layer. Must be less than or equal to `fill-extrusion-height`.
+    /// Default value: 0. Minimum value: 0.
+    public func fillExtrusionBase(_ constant: Double) -> Self {
+        with(self, setter(\.fillExtrusionBase, .constant(constant)))
+    }
+
+    /// Transition property for `fillExtrusionBase`
+    public func fillExtrusionBaseTransition(_ transition: StyleTransition) -> Self {
+        with(self, setter(\.fillExtrusionBaseTransition, transition))
+    }
+
+    /// The height with which to extrude the base of this layer. Must be less than or equal to `fill-extrusion-height`.
+    /// Default value: 0. Minimum value: 0.
+    public func fillExtrusionBase(_ expression: Exp) -> Self {
+        with(self, setter(\.fillExtrusionBase, .expression(expression)))
+    }
+
+    /// The base color of the extruded fill. The extrusion's surfaces will be shaded differently based on this color in combination with the root `light` settings. If this color is specified as `rgba` with an alpha component, the alpha component will be ignored; use `fill-extrusion-opacity` to set layer opacity.
+    /// Default value: "#000000".
+    public func fillExtrusionColor(_ constant: StyleColor) -> Self {
+        with(self, setter(\.fillExtrusionColor, .constant(constant)))
+    }
+
+    /// The base color of the extruded fill. The extrusion's surfaces will be shaded differently based on this color in combination with the root `light` settings. If this color is specified as `rgba` with an alpha component, the alpha component will be ignored; use `fill-extrusion-opacity` to set layer opacity.
+    /// Default value: "#000000".
+    public func fillExtrusionColor(_ color: UIColor) -> Self {
+        with(self, setter(\.fillExtrusionColor, .constant(StyleColor(color))))
+    }
+
+    /// Transition property for `fillExtrusionColor`
+    public func fillExtrusionColorTransition(_ transition: StyleTransition) -> Self {
+        with(self, setter(\.fillExtrusionColorTransition, transition))
+    }
+
+    /// The base color of the extruded fill. The extrusion's surfaces will be shaded differently based on this color in combination with the root `light` settings. If this color is specified as `rgba` with an alpha component, the alpha component will be ignored; use `fill-extrusion-opacity` to set layer opacity.
+    /// Default value: "#000000".
+    public func fillExtrusionColor(_ expression: Exp) -> Self {
+        with(self, setter(\.fillExtrusionColor, .expression(expression)))
+    }
+
+    /// This parameter defines the range for the fade-out effect before an automatic content cutoff on pitched map views. Fade out is implemented by scaling down and removing buildings in the fade range in a staggered fashion. Opacity is not changed. The fade range is expressed in relation to the height of the map view. A value of 1.0 indicates that the content is faded to the same extent as the map's height in pixels, while a value close to zero represents a sharp cutoff. When the value is set to 0.0, the cutoff is completely disabled. Note: The property has no effect on the map if terrain is enabled.
+    /// Default value: 0. Value range: [0, 1]
+    public func fillExtrusionCutoffFadeRange(_ constant: Double) -> Self {
+        with(self, setter(\.fillExtrusionCutoffFadeRange, .constant(constant)))
+    }
+
+    /// This parameter defines the range for the fade-out effect before an automatic content cutoff on pitched map views. Fade out is implemented by scaling down and removing buildings in the fade range in a staggered fashion. Opacity is not changed. The fade range is expressed in relation to the height of the map view. A value of 1.0 indicates that the content is faded to the same extent as the map's height in pixels, while a value close to zero represents a sharp cutoff. When the value is set to 0.0, the cutoff is completely disabled. Note: The property has no effect on the map if terrain is enabled.
+    /// Default value: 0. Value range: [0, 1]
+    public func fillExtrusionCutoffFadeRange(_ expression: Exp) -> Self {
+        with(self, setter(\.fillExtrusionCutoffFadeRange, .expression(expression)))
+    }
+
+    /// Controls the intensity of light emitted on the source features.
+    /// Default value: 0. Minimum value: 0.
+    public func fillExtrusionEmissiveStrength(_ constant: Double) -> Self {
+        with(self, setter(\.fillExtrusionEmissiveStrength, .constant(constant)))
+    }
+
+    /// Transition property for `fillExtrusionEmissiveStrength`
+    public func fillExtrusionEmissiveStrengthTransition(_ transition: StyleTransition) -> Self {
+        with(self, setter(\.fillExtrusionEmissiveStrengthTransition, transition))
+    }
+
+    /// Controls the intensity of light emitted on the source features.
+    /// Default value: 0. Minimum value: 0.
+    public func fillExtrusionEmissiveStrength(_ expression: Exp) -> Self {
+        with(self, setter(\.fillExtrusionEmissiveStrength, .expression(expression)))
+    }
+
+    /// The color of the flood light effect on the walls of the extruded buildings.
+    /// Default value: "#ffffff".
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionFloodLightColor(_ constant: StyleColor) -> Self {
+        with(self, setter(\.fillExtrusionFloodLightColor, .constant(constant)))
+    }
+
+    /// The color of the flood light effect on the walls of the extruded buildings.
+    /// Default value: "#ffffff".
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionFloodLightColor(_ color: UIColor) -> Self {
+        with(self, setter(\.fillExtrusionFloodLightColor, .constant(StyleColor(color))))
+    }
+
+    /// Transition property for `fillExtrusionFloodLightColor`
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionFloodLightColorTransition(_ transition: StyleTransition) -> Self {
+        with(self, setter(\.fillExtrusionFloodLightColorTransition, transition))
+    }
+
+    /// The color of the flood light effect on the walls of the extruded buildings.
+    /// Default value: "#ffffff".
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionFloodLightColor(_ expression: Exp) -> Self {
+        with(self, setter(\.fillExtrusionFloodLightColor, .expression(expression)))
+    }
+
+    /// Provides a control to futher fine-tune the look of the flood light on the ground beneath the extruded buildings. Lower values give the effect a more solid look while higher values make it smoother.
+    /// Default value: 0.69. Value range: [0, 1]
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionFloodLightGroundAttenuation(_ constant: Double) -> Self {
+        with(self, setter(\.fillExtrusionFloodLightGroundAttenuation, .constant(constant)))
+    }
+
+    /// Transition property for `fillExtrusionFloodLightGroundAttenuation`
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionFloodLightGroundAttenuationTransition(_ transition: StyleTransition) -> Self {
+        with(self, setter(\.fillExtrusionFloodLightGroundAttenuationTransition, transition))
+    }
+
+    /// Provides a control to futher fine-tune the look of the flood light on the ground beneath the extruded buildings. Lower values give the effect a more solid look while higher values make it smoother.
+    /// Default value: 0.69. Value range: [0, 1]
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionFloodLightGroundAttenuation(_ expression: Exp) -> Self {
+        with(self, setter(\.fillExtrusionFloodLightGroundAttenuation, .expression(expression)))
+    }
+
+    /// The extent of the flood light effect on the ground beneath the extruded buildings in meters. Note: this experimental property is evaluated once per tile, during tile initialization. Changing the property value could trigger tile reload. The `feature-state` styling is deprecated and will get removed soon.
+    /// Default value: 0.
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionFloodLightGroundRadius(_ constant: Double) -> Self {
+        with(self, setter(\.fillExtrusionFloodLightGroundRadius, .constant(constant)))
+    }
+
+    /// Transition property for `fillExtrusionFloodLightGroundRadius`
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionFloodLightGroundRadiusTransition(_ transition: StyleTransition) -> Self {
+        with(self, setter(\.fillExtrusionFloodLightGroundRadiusTransition, transition))
+    }
+
+    /// The extent of the flood light effect on the ground beneath the extruded buildings in meters. Note: this experimental property is evaluated once per tile, during tile initialization. Changing the property value could trigger tile reload. The `feature-state` styling is deprecated and will get removed soon.
+    /// Default value: 0.
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionFloodLightGroundRadius(_ expression: Exp) -> Self {
+        with(self, setter(\.fillExtrusionFloodLightGroundRadius, .expression(expression)))
+    }
+
+    /// The intensity of the flood light color.
+    /// Default value: 0. Value range: [0, 1]
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionFloodLightIntensity(_ constant: Double) -> Self {
+        with(self, setter(\.fillExtrusionFloodLightIntensity, .constant(constant)))
+    }
+
+    /// Transition property for `fillExtrusionFloodLightIntensity`
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionFloodLightIntensityTransition(_ transition: StyleTransition) -> Self {
+        with(self, setter(\.fillExtrusionFloodLightIntensityTransition, transition))
+    }
+
+    /// The intensity of the flood light color.
+    /// Default value: 0. Value range: [0, 1]
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionFloodLightIntensity(_ expression: Exp) -> Self {
+        with(self, setter(\.fillExtrusionFloodLightIntensity, .expression(expression)))
+    }
+
+    /// The extent of the flood light effect on the walls of the extruded buildings in meters.
+    /// Default value: 0. Minimum value: 0.
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionFloodLightWallRadius(_ constant: Double) -> Self {
+        with(self, setter(\.fillExtrusionFloodLightWallRadius, .constant(constant)))
+    }
+
+    /// Transition property for `fillExtrusionFloodLightWallRadius`
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionFloodLightWallRadiusTransition(_ transition: StyleTransition) -> Self {
+        with(self, setter(\.fillExtrusionFloodLightWallRadiusTransition, transition))
+    }
+
+    /// The extent of the flood light effect on the walls of the extruded buildings in meters.
+    /// Default value: 0. Minimum value: 0.
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionFloodLightWallRadius(_ expression: Exp) -> Self {
+        with(self, setter(\.fillExtrusionFloodLightWallRadius, .expression(expression)))
+    }
+
+    /// The height with which to extrude this layer.
+    /// Default value: 0. Minimum value: 0.
+    public func fillExtrusionHeight(_ constant: Double) -> Self {
+        with(self, setter(\.fillExtrusionHeight, .constant(constant)))
+    }
+
+    /// Transition property for `fillExtrusionHeight`
+    public func fillExtrusionHeightTransition(_ transition: StyleTransition) -> Self {
+        with(self, setter(\.fillExtrusionHeightTransition, transition))
+    }
+
+    /// The height with which to extrude this layer.
+    /// Default value: 0. Minimum value: 0.
+    public func fillExtrusionHeight(_ expression: Exp) -> Self {
+        with(self, setter(\.fillExtrusionHeight, .expression(expression)))
+    }
+
+    /// If a non-zero value is provided, it sets the fill-extrusion layer into wall rendering mode. The value is used to render the feature with the given width over the outlines of the geometry. Note: This property is experimental and some other fill-extrusion properties might not be supported with non-zero line width.
+    /// Default value: 0. Minimum value: 0.
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionLineWidth(_ constant: Double) -> Self {
+        with(self, setter(\.fillExtrusionLineWidth, .constant(constant)))
+    }
+
+    /// Transition property for `fillExtrusionLineWidth`
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionLineWidthTransition(_ transition: StyleTransition) -> Self {
+        with(self, setter(\.fillExtrusionLineWidthTransition, transition))
+    }
+
+    /// If a non-zero value is provided, it sets the fill-extrusion layer into wall rendering mode. The value is used to render the feature with the given width over the outlines of the geometry. Note: This property is experimental and some other fill-extrusion properties might not be supported with non-zero line width.
+    /// Default value: 0. Minimum value: 0.
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionLineWidth(_ expression: Exp) -> Self {
+        with(self, setter(\.fillExtrusionLineWidth, .expression(expression)))
+    }
+
+    /// The opacity of the entire fill extrusion layer. This is rendered on a per-layer, not per-feature, basis, and data-driven styling is not available.
+    /// Default value: 1. Value range: [0, 1]
+    public func fillExtrusionOpacity(_ constant: Double) -> Self {
+        with(self, setter(\.fillExtrusionOpacity, .constant(constant)))
+    }
+
+    /// Transition property for `fillExtrusionOpacity`
+    public func fillExtrusionOpacityTransition(_ transition: StyleTransition) -> Self {
+        with(self, setter(\.fillExtrusionOpacityTransition, transition))
+    }
+
+    /// The opacity of the entire fill extrusion layer. This is rendered on a per-layer, not per-feature, basis, and data-driven styling is not available.
+    /// Default value: 1. Value range: [0, 1]
+    public func fillExtrusionOpacity(_ expression: Exp) -> Self {
+        with(self, setter(\.fillExtrusionOpacity, .expression(expression)))
+    }
+
+    /// Name of image in sprite to use for drawing images on extruded fills. For seamless patterns, image width and height must be a factor of two (2, 4, 8, ..., 512). Note that zoom-dependent expressions will be evaluated only at integer zoom levels.
+    public func fillExtrusionPattern(_ constant: String) -> Self {
+        with(self, setter(\.fillExtrusionPattern, .constant(.name(constant))))
+    }
+
+    /// Name of image in sprite to use for drawing images on extruded fills. For seamless patterns, image width and height must be a factor of two (2, 4, 8, ..., 512). Note that zoom-dependent expressions will be evaluated only at integer zoom levels.
+    public func fillExtrusionPattern(_ expression: Exp) -> Self {
+        with(self, setter(\.fillExtrusionPattern, .expression(expression)))
+    }
+
+    /// Indicates whether top edges should be rounded when fill-extrusion-edge-radius has a value greater than 0. If false, rounded edges are only applied to the sides. Default is true.
+    /// Default value: true.
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionRoundedRoof(_ constant: Bool) -> Self {
+        with(self, setter(\.fillExtrusionRoundedRoof, .constant(constant)))
+    }
+
+    /// Indicates whether top edges should be rounded when fill-extrusion-edge-radius has a value greater than 0. If false, rounded edges are only applied to the sides. Default is true.
+    /// Default value: true.
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionRoundedRoof(_ expression: Exp) -> Self {
+        with(self, setter(\.fillExtrusionRoundedRoof, .expression(expression)))
+    }
+
+    /// The geometry's offset. Values are [x, y] where negatives indicate left and up (on the flat plane), respectively.
+    /// Default value: [0,0].
+    public func fillExtrusionTranslate(x: Double, y: Double) -> Self {
+        with(self, setter(\.fillExtrusionTranslate, .constant([x, y])))
+    }
+
+    /// Transition property for `fillExtrusionTranslate`
+    public func fillExtrusionTranslateTransition(_ transition: StyleTransition) -> Self {
+        with(self, setter(\.fillExtrusionTranslateTransition, transition))
+    }
+
+    /// The geometry's offset. Values are [x, y] where negatives indicate left and up (on the flat plane), respectively.
+    /// Default value: [0,0].
+    public func fillExtrusionTranslate(_ expression: Exp) -> Self {
+        with(self, setter(\.fillExtrusionTranslate, .expression(expression)))
+    }
+
+    /// Controls the frame of reference for `fill-extrusion-translate`.
+    /// Default value: "map".
+    public func fillExtrusionTranslateAnchor(_ constant: FillExtrusionTranslateAnchor) -> Self {
+        with(self, setter(\.fillExtrusionTranslateAnchor, .constant(constant)))
+    }
+
+    /// Controls the frame of reference for `fill-extrusion-translate`.
+    /// Default value: "map".
+    public func fillExtrusionTranslateAnchor(_ expression: Exp) -> Self {
+        with(self, setter(\.fillExtrusionTranslateAnchor, .expression(expression)))
+    }
+
+    /// Whether to apply a vertical gradient to the sides of a fill-extrusion layer. If true, sides will be shaded slightly darker farther down.
+    /// Default value: true.
+    public func fillExtrusionVerticalGradient(_ constant: Bool) -> Self {
+        with(self, setter(\.fillExtrusionVerticalGradient, .constant(constant)))
+    }
+
+    /// Whether to apply a vertical gradient to the sides of a fill-extrusion layer. If true, sides will be shaded slightly darker farther down.
+    /// Default value: true.
+    public func fillExtrusionVerticalGradient(_ expression: Exp) -> Self {
+        with(self, setter(\.fillExtrusionVerticalGradient, .expression(expression)))
+    }
+
+    /// A global multiplier that can be used to scale base, height, AO, and flood light of the fill extrusions.
+    /// Default value: 1. Minimum value: 0.
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionVerticalScale(_ constant: Double) -> Self {
+        with(self, setter(\.fillExtrusionVerticalScale, .constant(constant)))
+    }
+
+    /// Transition property for `fillExtrusionVerticalScale`
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionVerticalScaleTransition(_ transition: StyleTransition) -> Self {
+        with(self, setter(\.fillExtrusionVerticalScaleTransition, transition))
+    }
+
+    /// A global multiplier that can be used to scale base, height, AO, and flood light of the fill extrusions.
+    /// Default value: 1. Minimum value: 0.
+    @_documentation(visibility: public)
+    @_spi(Experimental)
+    public func fillExtrusionVerticalScale(_ expression: Exp) -> Self {
+        with(self, setter(\.fillExtrusionVerticalScale, .expression(expression)))
+    }
+}
+
+@available(iOS 13.0, *)
+extension FillExtrusionLayer: MapStyleContent, PrimitiveMapContent {
+    func visit(_ node: MapContentNode) {
+        node.mount(MountedLayer(layer: self))
     }
 }
 

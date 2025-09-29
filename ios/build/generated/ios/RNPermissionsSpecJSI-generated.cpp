@@ -24,7 +24,7 @@ static jsi::Value __hostFunction_NativeRNPermissionsCxxSpecJSI_openSettings(jsi:
 static jsi::Value __hostFunction_NativeRNPermissionsCxxSpecJSI_check(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
   return static_cast<NativeRNPermissionsCxxSpecJSI *>(&turboModule)->check(
     rt,
-    args[0].asString(rt)
+    count <= 0 ? throw jsi::JSError(rt, "Expected argument in position 0 to be passed") : args[0].asString(rt)
   );
 }
 static jsi::Value __hostFunction_NativeRNPermissionsCxxSpecJSI_checkNotifications(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
@@ -35,31 +35,31 @@ static jsi::Value __hostFunction_NativeRNPermissionsCxxSpecJSI_checkNotification
 static jsi::Value __hostFunction_NativeRNPermissionsCxxSpecJSI_request(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
   return static_cast<NativeRNPermissionsCxxSpecJSI *>(&turboModule)->request(
     rt,
-    args[0].asString(rt)
+    count <= 0 ? throw jsi::JSError(rt, "Expected argument in position 0 to be passed") : args[0].asString(rt)
   );
 }
 static jsi::Value __hostFunction_NativeRNPermissionsCxxSpecJSI_requestNotifications(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
   return static_cast<NativeRNPermissionsCxxSpecJSI *>(&turboModule)->requestNotifications(
     rt,
-    args[0].asObject(rt).asArray(rt)
+    count <= 0 ? throw jsi::JSError(rt, "Expected argument in position 0 to be passed") : args[0].asObject(rt).asArray(rt)
   );
 }
 static jsi::Value __hostFunction_NativeRNPermissionsCxxSpecJSI_checkMultiple(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
   return static_cast<NativeRNPermissionsCxxSpecJSI *>(&turboModule)->checkMultiple(
     rt,
-    args[0].asObject(rt).asArray(rt)
+    count <= 0 ? throw jsi::JSError(rt, "Expected argument in position 0 to be passed") : args[0].asObject(rt).asArray(rt)
   );
 }
 static jsi::Value __hostFunction_NativeRNPermissionsCxxSpecJSI_requestMultiple(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
   return static_cast<NativeRNPermissionsCxxSpecJSI *>(&turboModule)->requestMultiple(
     rt,
-    args[0].asObject(rt).asArray(rt)
+    count <= 0 ? throw jsi::JSError(rt, "Expected argument in position 0 to be passed") : args[0].asObject(rt).asArray(rt)
   );
 }
 static jsi::Value __hostFunction_NativeRNPermissionsCxxSpecJSI_shouldShowRequestRationale(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
   return static_cast<NativeRNPermissionsCxxSpecJSI *>(&turboModule)->shouldShowRequestRationale(
     rt,
-    args[0].asString(rt)
+    count <= 0 ? throw jsi::JSError(rt, "Expected argument in position 0 to be passed") : args[0].asString(rt)
   );
 }
 static jsi::Value __hostFunction_NativeRNPermissionsCxxSpecJSI_checkLocationAccuracy(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
@@ -75,7 +75,7 @@ static jsi::Value __hostFunction_NativeRNPermissionsCxxSpecJSI_openPhotoPicker(j
 static jsi::Value __hostFunction_NativeRNPermissionsCxxSpecJSI_requestLocationAccuracy(jsi::Runtime &rt, TurboModule &turboModule, const jsi::Value* args, size_t count) {
   return static_cast<NativeRNPermissionsCxxSpecJSI *>(&turboModule)->requestLocationAccuracy(
     rt,
-    args[0].asString(rt)
+    count <= 0 ? throw jsi::JSError(rt, "Expected argument in position 0 to be passed") : args[0].asString(rt)
   );
 }
 

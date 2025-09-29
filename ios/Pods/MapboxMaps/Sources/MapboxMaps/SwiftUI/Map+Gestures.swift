@@ -1,6 +1,32 @@
-#if swift(>=5.8)
-    @_documentation(visibility: public)
-#endif
+/// Creates handlers that will be called when the map gestures such as Pan, Pinch, Rotate, Zoom and others happen.
+///
+/// See ``GestureType`` for more information.
+public struct MapGestureHandlers {
+    /// Called when a gesture has begun.
+    public var onBegin: ((GestureType) -> Void)?
+
+    /// Called when a gesture has ended. The second argument informs whether there will be a deceleration animation. Use ``MapGestureHandlers/onAnimationEnd`` to handle the animation end.
+    public var onEnd: ((GestureType, Bool) -> Void)?
+
+    /// Called when deceleration animations triggered due to a gesture have ended.
+    public var onAnimationEnd: ((GestureType) -> Void)?
+
+    /// Creates gesture handlers.
+    ///
+    /// - Parameters:
+    ///   - onBegin: Called when a gesture has begun.
+    ///   - onEnd: Called when a gesture has ended.  The second argument informs whether there will be a deceleration animation. Use `onAnimationEnd` to handle the animation end.
+    ///   - onEndAnimation: Called when deceleration animation triggered due to a gesture has ended.
+    public init(
+        onBegin: ((GestureType) -> Void)? = nil,
+        onEnd: ((GestureType, Bool) -> Void)? = nil,
+        onEndAnimation: ((GestureType) -> Void)? = nil) {
+        self.onBegin = onBegin
+        self.onEnd = onEnd
+        self.onAnimationEnd = onEndAnimation
+    }
+}
+
 @available(iOS 13.0, *)
 public extension Map {
     /// Adds a tap gesture handler to the map.
@@ -11,10 +37,7 @@ public extension Map {
     ///
     /// - Parameters:
     ///  - action: The action to perform.
-#if swift(>=5.8)
-    @_documentation(visibility: public)
-#endif
-    func onMapTapGesture(perform action: @escaping (MapContentGestureContext) -> Void) -> Self {
+    func onMapTapGesture(perform action: @escaping (InteractionContext) -> Void) -> Self {
         copyAssigned(self, \.mapDependencies.onMapTap, action)
     }
 
@@ -24,10 +47,7 @@ public extension Map {
     ///
     /// - Parameters:
     ///  - action: The action to perform.
-#if swift(>=5.8)
-    @_documentation(visibility: public)
-#endif
-    func onMapLongPressGesture(perform action: @escaping (MapContentGestureContext) -> Void) -> Self {
+    func onMapLongPressGesture(perform action: @escaping (InteractionContext) -> Void) -> Self {
         copyAssigned(self, \.mapDependencies.onMapLongPress, action)
     }
 
@@ -38,9 +58,6 @@ public extension Map {
     /// - Parameters:
     ///  - layerId: The identifier of the layers.
     ///  - action: The action to perform. Return `true` in action if tap has been handled, or `false` to let event propagate to the layers or annotations below.
-#if swift(>=5.8)
-    @_documentation(visibility: public)
-#endif
     func onLayerTapGesture(_ layerId: String, perform action: @escaping MapLayerGestureHandler) -> Self {
         var updated = self
         updated.mapDependencies.onLayerTap[layerId] = action
@@ -54,12 +71,25 @@ public extension Map {
     /// - Parameters:
     ///  - layerId: The identifier of the layers.
     ///  - action: The action to perform. Return `true` in action if tap has been handled, or `false` to let event propagate to the layers or annotations below.
-#if swift(>=5.8)
-    @_documentation(visibility: public)
-#endif
     func onLayerLongPressGesture(_ layerId: String, perform action: @escaping MapLayerGestureHandler) -> Self {
         var updated = self
         updated.mapDependencies.onLayerLongPress[layerId] = action
         return updated
+    }
+
+    /// Configures gesture options.
+    func gestureOptions(_ options: GestureOptions) -> Self {
+        copyAssigned(self, \.mapDependencies.gestureOptions, options)
+    }
+
+    /// Sets handlers for common map gestures such as Pan, Pinch, Rotate, Zoom and others.
+    ///
+    /// - Important: This is different to Map Content gestures, such as Tap and Long Press. To handle them use
+    ///  ``Map/onMapTapGesture(perform:)`` and ``Map/onMapLongPressGesture(perform:)`` modifiers.
+    ///
+    /// - Parameters:
+    ///   - handlers: Gesture handlers.
+    func gestureHandlers(_ handlers: MapGestureHandlers) -> Self {
+        copyAssigned(self, \.mapDependencies.gestureHandlers, handlers)
     }
 }

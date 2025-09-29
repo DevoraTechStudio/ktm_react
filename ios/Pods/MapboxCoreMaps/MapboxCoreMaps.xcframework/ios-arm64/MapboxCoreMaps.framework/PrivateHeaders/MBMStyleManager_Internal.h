@@ -10,10 +10,13 @@
 @class MBMCoordinateBounds;
 @class MBMCustomGeometrySourceOptions;
 @class MBMCustomRasterSourceOptions;
+@class MBMCustomRasterSourceTileData;
+@class MBMFeaturesetDescriptor;
 @class MBMGeoJSONSourceData;
 @class MBMImage;
 @class MBMImageContent;
 @class MBMImageStretches;
+@class MBMImportPosition;
 @class MBMLayerPosition;
 @class MBMRuntimeStylingOptions;
 @class MBMStyleObjectInfo;
@@ -56,6 +59,18 @@ __attribute__((visibility ("default")))
 - (void)setStyleJSONForJson:(nonnull NSString *)json;
 - (void)setStyleJSONForJson:(nonnull NSString *)json
              stylingOptions:(nonnull MBMRuntimeStylingOptions *)stylingOptions;
+/**
+ * Load the style glyphs from a provided URL.
+ *
+ * @param url URL where the glyphs should be loaded from.
+ */
+- (void)setStyleGlyphURLForUrl:(nonnull NSString *)url;
+/**
+ * Get the glyph URL of the current style in use.
+ *
+ * @return A string containing a glyph URI.
+ */
+- (nonnull NSString *)getStyleGlyphURL __attribute((ns_returns_retained));
 - (nonnull MBMCameraOptions *)getStyleDefaultCamera __attribute((ns_returns_retained));
 /**
  * Returns the map style's transition options. By default, the style parser will attempt
@@ -83,6 +98,22 @@ __attribute__((visibility ("default")))
  */
 - (nonnull NSArray<MBMStyleObjectInfo *> *)getStyleImports __attribute((ns_returns_retained));
 - (nonnull MBXExpected<NSNull *, NSString *> *)removeStyleImportForImportId:(nonnull NSString *)importId __attribute((ns_returns_retained));
+- (nonnull MBXExpected<NSNull *, NSString *> *)addStyleImportFromURIForImportId:(nonnull NSString *)importId
+                                                                            uri:(nonnull NSString *)uri
+                                                                         config:(nullable NSDictionary<NSString *, id> *)config
+                                                                 importPosition:(nullable MBMImportPosition *)importPosition __attribute((ns_returns_retained));
+- (nonnull MBXExpected<NSNull *, NSString *> *)addStyleImportFromJSONForImportId:(nonnull NSString *)importId
+                                                                            json:(nonnull NSString *)json
+                                                                          config:(nullable NSDictionary<NSString *, id> *)config
+                                                                  importPosition:(nullable MBMImportPosition *)importPosition __attribute((ns_returns_retained));
+- (nonnull MBXExpected<NSNull *, NSString *> *)updateStyleImportWithURIForImportId:(nonnull NSString *)importId
+                                                                               uri:(nonnull NSString *)uri
+                                                                            config:(nullable NSDictionary<NSString *, id> *)config __attribute((ns_returns_retained));
+- (nonnull MBXExpected<NSNull *, NSString *> *)updateStyleImportWithJSONForImportId:(nonnull NSString *)importId
+                                                                               json:(nonnull NSString *)json
+                                                                             config:(nullable NSDictionary<NSString *, id> *)config __attribute((ns_returns_retained));
+- (nonnull MBXExpected<NSNull *, NSString *> *)moveStyleImportForImportId:(nonnull NSString *)importId
+                                                           importPosition:(nullable MBMImportPosition *)importPosition __attribute((ns_returns_retained));
 - (nonnull MBXExpected<id, NSString *> *)getStyleImportSchemaForImportId:(nonnull NSString *)importId __attribute((ns_returns_retained));
 - (nonnull MBXExpected<NSDictionary<NSString *, MBMStylePropertyValue *> *, NSString *> *)getStyleImportConfigPropertiesForImportId:(nonnull NSString *)importId __attribute((ns_returns_retained));
 - (nonnull MBXExpected<MBMStylePropertyValue *, NSString *> *)getStyleImportConfigPropertyForImportId:(nonnull NSString *)importId
@@ -92,6 +123,7 @@ __attribute__((visibility ("default")))
 - (nonnull MBXExpected<NSNull *, NSString *> *)setStyleImportConfigPropertyForImportId:(nonnull NSString *)importId
                                                                                 config:(nonnull NSString *)config
                                                                                  value:(nonnull id)value __attribute((ns_returns_retained));
+- (nonnull NSArray<MBMFeaturesetDescriptor *> *)getStyleFeaturesets __attribute((ns_returns_retained));
 - (nonnull MBXExpected<NSNull *, NSString *> *)addStyleLayerForProperties:(nonnull id)properties
                                                             layerPosition:(nullable MBMLayerPosition *)layerPosition __attribute((ns_returns_retained));
 - (nonnull MBXExpected<NSNull *, NSString *> *)addStyleCustomLayerForLayerId:(nonnull NSString *)layerId
@@ -120,6 +152,12 @@ __attribute__((visibility ("default")))
  * @return The list containing the information about existing style layer objects.
  */
 - (nonnull NSArray<MBMStyleObjectInfo *> *)getStyleLayers __attribute((ns_returns_retained));
+/**
+ * Returns slots available in the style and its imports.
+ *
+ * @return The list of slots identifiers.
+ */
+- (nonnull NSArray<NSString *> *)getStyleSlots __attribute((ns_returns_retained));
 /**
  * Gets the value of style layer property.
  *
@@ -185,6 +223,7 @@ __attribute__((visibility ("default")))
 - (nonnull MBXExpected<NSNull *, NSString *> *)updateStyleImageSourceImageForSourceId:(nonnull NSString *)sourceId
                                                                                 image:(nonnull MBMImage *)image __attribute((ns_returns_retained));
 - (nonnull MBXExpected<NSNull *, NSString *> *)removeStyleSourceForSourceId:(nonnull NSString *)sourceId __attribute((ns_returns_retained));
+- (nonnull MBXExpected<NSNull *, NSString *> *)removeStyleSourceUncheckedForSourceId:(nonnull NSString *)sourceId __attribute((ns_returns_retained));
 /**
  * Checks whether a given style source exists.
  *
@@ -214,6 +253,22 @@ __attribute__((visibility ("default")))
  * @return The style atmosphere property value.
  */
 - (nonnull MBMStylePropertyValue *)getStyleAtmospherePropertyForProperty:(nonnull NSString *)property __attribute((ns_returns_retained));
+- (nonnull MBXExpected<NSNull *, NSString *> *)setStyleSnowForProperties:(nonnull id)properties __attribute((ns_returns_retained));
+/**
+ * Gets the value of a style snow property.
+ *
+ * @param property The style snow property name.
+ * @return The style snow property value.
+ */
+- (nonnull MBMStylePropertyValue *)getStyleSnowPropertyForProperty:(nonnull NSString *)property __attribute((ns_returns_retained));
+- (nonnull MBXExpected<NSNull *, NSString *> *)setStyleRainForProperties:(nonnull id)properties __attribute((ns_returns_retained));
+/**
+ * Gets the value of a style rain property.
+ *
+ * @param property The style rain property name.
+ * @return The style rain property value.
+ */
+- (nonnull MBMStylePropertyValue *)getStyleRainPropertyForProperty:(nonnull NSString *)property __attribute((ns_returns_retained));
 - (nonnull MBXExpected<NSNull *, NSString *> *)setStyleAtmospherePropertyForProperty:(nonnull NSString *)property
                                                                                value:(nonnull id)value __attribute((ns_returns_retained));
 - (nonnull MBXExpected<NSNull *, NSString *> *)setStyleTerrainForProperties:(nonnull id)properties __attribute((ns_returns_retained));
@@ -276,12 +331,7 @@ __attribute__((visibility ("default")))
 - (nonnull MBXExpected<NSNull *, NSString *> *)addStyleCustomRasterSourceForSourceId:(nonnull NSString *)sourceId
                                                                              options:(nonnull MBMCustomRasterSourceOptions *)options __attribute((ns_returns_retained));
 - (nonnull MBXExpected<NSNull *, NSString *> *)setStyleCustomRasterSourceTileDataForSourceId:(nonnull NSString *)sourceId
-                                                                                      tileId:(nonnull MBMCanonicalTileID *)tileId
-                                                                                       image:(nullable MBMImage *)image __attribute((ns_returns_retained));
-- (nonnull MBXExpected<NSNull *, NSString *> *)invalidateStyleCustomRasterSourceTileForSourceId:(nonnull NSString *)sourceId
-                                                                                         tileId:(nonnull MBMCanonicalTileID *)tileId __attribute((ns_returns_retained));
-- (nonnull MBXExpected<NSNull *, NSString *> *)invalidateStyleCustomRasterSourceRegionForSourceId:(nonnull NSString *)sourceId
-                                                                                           bounds:(nonnull MBMCoordinateBounds *)bounds __attribute((ns_returns_retained));
+                                                                                       tiles:(nonnull NSArray<MBMCustomRasterSourceTileData *> *)tiles __attribute((ns_returns_retained));
 /**
  * Check if the style is completely loaded.
  *
@@ -292,5 +342,7 @@ __attribute__((visibility ("default")))
  *
  */
 - (BOOL)isStyleLoaded;
+- (void)cancelStyleLoading;
+- (BOOL)isStyleLoadingFinished;
 
 @end

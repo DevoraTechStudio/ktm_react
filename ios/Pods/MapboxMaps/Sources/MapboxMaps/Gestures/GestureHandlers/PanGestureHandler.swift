@@ -167,10 +167,23 @@ internal final class PanGestureHandler: GestureHandler, PanGestureHandlerProtoco
 }
 
 extension PanGestureHandler: UIGestureRecognizerDelegate {
-    internal func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer,
-                                    shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool {
-        return self.gestureRecognizer === gestureRecognizer &&
-        (otherGestureRecognizer is UIRotationGestureRecognizer || otherGestureRecognizer is UIPinchGestureRecognizer)
+    func gestureRecognizer(
+        _ gestureRecognizer: UIGestureRecognizer,
+        shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer
+    ) -> Bool {
+        guard gestureRecognizer === self.gestureRecognizer else { return false }
+        /// The map can be used inside a scroll view which has it's own `PanGestureRecognizer` and they should be mutually exclusive.
+        /// This will introduce problems for client who are going to implement custom `DragGesture` in SwiftUI, but it's considered as rare case.
+        /// That's said`gestureRecognizer.attachedToSameView` check is skipped here.
+
+        switch otherGestureRecognizer {
+        case is UIRotationGestureRecognizer:
+            return true
+        case is UIPinchGestureRecognizer:
+            return true
+        default:
+            return false
+        }
     }
 }
 

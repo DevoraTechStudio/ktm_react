@@ -42,9 +42,9 @@ void RNMBXImagesEventEmitter::onImageMissing(OnImageMissing $event) const {
     auto $payload = jsi::Object(runtime);
     $payload.setProperty(runtime, "type", $event.type);
 {
-  auto payload = jsi::Object(runtime);
-  payload.setProperty(runtime, "imageKey", $event.payload.imageKey);
-  $payload.setProperty(runtime, "payload", payload);
+  auto payloadRenamed = jsi::Object(runtime);
+  payloadRenamed.setProperty(runtime, "imageKey", $event.payloadRenamed.imageKey);
+  $payload.setProperty(runtime, "payloadRenamed", payloadRenamed);
 }
     return $payload;
   });

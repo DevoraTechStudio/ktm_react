@@ -1,10 +1,10 @@
 // This file is generated.
-import Foundation
+import UIKit
 
-/// A light that has a direction and is located at infinite, so its rays are parallel. Simulates the sun light and it can cast shadows
+/// A light that has a direction and is located at infinite distance, so its rays are parallel. It simulates the sun light and can cast shadows.
 ///
 /// - SeeAlso: [Mapbox Style Specification](https://www.mapbox.com/mapbox-gl-style-spec/#light)
-public struct DirectionalLight: Codable, StyleEncodable {
+public struct DirectionalLight: Codable, StyleEncodable, Equatable {
 
     /// Unique light name
     public let id: String
@@ -13,27 +13,32 @@ public struct DirectionalLight: Codable, StyleEncodable {
     public let type: LightType = .directional
 
     /// Enable/Disable shadow casting for this light
+    /// Default value: false.
     public var castShadows: Value<Bool>?
 
     /// Color of the directional light.
+    /// Default value: "#ffffff".
     public var color: Value<StyleColor>?
 
     /// Transition property for `color`
     public var colorTransition: StyleTransition?
 
     /// Direction of the light source specified as [a azimuthal angle, p polar angle] where a indicates the azimuthal angle of the light relative to north (in degrees and proceeding clockwise), and p indicates polar angle of the light (from 0 degree, directly above, to 180 degree, directly below).
+    /// Default value: [210,30]. Minimum value: [0,0]. Maximum value: [360,90].
     public var direction: Value<[Double]>?
 
     /// Transition property for `direction`
     public var directionTransition: StyleTransition?
 
     /// A multiplier for the color of the directional light.
+    /// Default value: 0.5. Value range: [0, 1]
     public var intensity: Value<Double>?
 
     /// Transition property for `intensity`
     public var intensityTransition: StyleTransition?
 
     /// Determines the shadow strength, affecting the shadow receiver surfaces final color. Values near 0.0 reduce the shadow contribution to the final color. Values near to 1.0 make occluded surfaces receive almost no directional light. Designed to be used mostly for transitioning between values 0 and 1.
+    /// Default value: 1. Value range: [0, 1]
     public var shadowIntensity: Value<Double>?
 
     /// Transition property for `shadowIntensity`
@@ -97,4 +102,98 @@ public struct DirectionalLight: Codable, StyleEncodable {
     }
 }
 
+extension DirectionalLight {
+    /// Enable/Disable shadow casting for this light
+    /// Default value: false.
+    public func castShadows(_ constant: Bool) -> Self {
+        with(self, setter(\.castShadows, .constant(constant)))
+    }
+
+    /// Enable/Disable shadow casting for this light
+    /// Default value: false.
+    public func castShadows(_ expression: Exp) -> Self {
+        with(self, setter(\.castShadows, .expression(expression)))
+    }
+
+    /// Color of the directional light.
+    /// Default value: "#ffffff".
+    public func color(_ constant: StyleColor) -> Self {
+        with(self, setter(\.color, .constant(constant)))
+    }
+
+    /// Color of the directional light.
+    /// Default value: "#ffffff".
+    public func color(_ color: UIColor) -> Self {
+        with(self, setter(\.color, .constant(StyleColor(color))))
+    }
+
+    /// Transition property for `color`
+    public func colorTransition(_ transition: StyleTransition) -> Self {
+        with(self, setter(\.colorTransition, transition))
+    }
+
+    /// Color of the directional light.
+    /// Default value: "#ffffff".
+    public func color(_ expression: Exp) -> Self {
+        with(self, setter(\.color, .expression(expression)))
+    }
+
+    /// Direction of the light source specified as [a azimuthal angle, p polar angle] where a indicates the azimuthal angle of the light relative to north (in degrees and proceeding clockwise), and p indicates polar angle of the light (from 0 degree, directly above, to 180 degree, directly below).
+    /// Default value: [210,30]. Minimum value: [0,0]. Maximum value: [360,90].
+    public func direction(azimuthal: Double, polar: Double) -> Self {
+        with(self, setter(\.direction, .constant([azimuthal, polar])))
+    }
+
+    /// Transition property for `direction`
+    public func directionTransition(_ transition: StyleTransition) -> Self {
+        with(self, setter(\.directionTransition, transition))
+    }
+
+    /// Direction of the light source specified as [a azimuthal angle, p polar angle] where a indicates the azimuthal angle of the light relative to north (in degrees and proceeding clockwise), and p indicates polar angle of the light (from 0 degree, directly above, to 180 degree, directly below).
+    /// Default value: [210,30]. Minimum value: [0,0]. Maximum value: [360,90].
+    public func direction(_ expression: Exp) -> Self {
+        with(self, setter(\.direction, .expression(expression)))
+    }
+
+    /// A multiplier for the color of the directional light.
+    /// Default value: 0.5. Value range: [0, 1]
+    public func intensity(_ constant: Double) -> Self {
+        with(self, setter(\.intensity, .constant(constant)))
+    }
+
+    /// Transition property for `intensity`
+    public func intensityTransition(_ transition: StyleTransition) -> Self {
+        with(self, setter(\.intensityTransition, transition))
+    }
+
+    /// A multiplier for the color of the directional light.
+    /// Default value: 0.5. Value range: [0, 1]
+    public func intensity(_ expression: Exp) -> Self {
+        with(self, setter(\.intensity, .expression(expression)))
+    }
+
+    /// Determines the shadow strength, affecting the shadow receiver surfaces final color. Values near 0.0 reduce the shadow contribution to the final color. Values near to 1.0 make occluded surfaces receive almost no directional light. Designed to be used mostly for transitioning between values 0 and 1.
+    /// Default value: 1. Value range: [0, 1]
+    public func shadowIntensity(_ constant: Double) -> Self {
+        with(self, setter(\.shadowIntensity, .constant(constant)))
+    }
+
+    /// Transition property for `shadowIntensity`
+    public func shadowIntensityTransition(_ transition: StyleTransition) -> Self {
+        with(self, setter(\.shadowIntensityTransition, transition))
+    }
+
+    /// Determines the shadow strength, affecting the shadow receiver surfaces final color. Values near 0.0 reduce the shadow contribution to the final color. Values near to 1.0 make occluded surfaces receive almost no directional light. Designed to be used mostly for transitioning between values 0 and 1.
+    /// Default value: 1. Value range: [0, 1]
+    public func shadowIntensity(_ expression: Exp) -> Self {
+        with(self, setter(\.shadowIntensity, .expression(expression)))
+    }
+}
+
+@available(iOS 13.0, *)
+extension DirectionalLight: MapStyleContent, PrimitiveMapContent {
+    func visit(_ node: MapContentNode) {
+        node.mount(MountedUniqueProperty(keyPath: \.lights.directional, value: self))
+    }
+}
 // End of generated file.

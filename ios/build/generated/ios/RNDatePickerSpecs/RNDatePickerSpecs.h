@@ -14,6 +14,11 @@
 #ifndef __cplusplus
 #error This file must be compiled as Obj-C++. If you are importing it, you must change your file extension to .mm.
 #endif
+
+// Avoid multiple includes of RNDatePickerSpecs symbols
+#ifndef RNDatePickerSpecs_H
+#define RNDatePickerSpecs_H
+
 #import <Foundation/Foundation.h>
 #import <RCTRequired/RCTRequired.h>
 #import <RCTTypeSafety/RCTConvertHelpers.h>
@@ -26,6 +31,8 @@
 #import <vector>
 
 
+NS_ASSUME_NONNULL_BEGIN
+
 @protocol NativeRNDatePickerSpec <RCTBridgeModule, RCTTurboModule>
 
 - (void)closePicker;
@@ -34,6 +41,16 @@
 - (void)addListener:(NSString *)eventName;
 
 @end
+
+@interface NativeRNDatePickerSpecBase : NSObject {
+@protected
+facebook::react::EventEmitterCallback _eventEmitterCallback;
+}
+- (void)setEventEmitterCallback:(EventEmitterCallbackWrapper *)eventEmitterCallbackWrapper;
+
+
+@end
+
 namespace facebook::react {
   /**
    * ObjC++ class for module 'NativeRNDatePicker'
@@ -44,3 +61,5 @@ namespace facebook::react {
   };
 } // namespace facebook::react
 
+NS_ASSUME_NONNULL_END
+#endif // RNDatePickerSpecs_H

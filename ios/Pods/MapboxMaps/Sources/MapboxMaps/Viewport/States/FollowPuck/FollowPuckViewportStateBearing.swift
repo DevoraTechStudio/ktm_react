@@ -2,7 +2,7 @@
 /// setting ``CameraOptions-swift.struct/bearing``.
 ///
 /// - SeeAlso: ``LocationOptions/puckBearing``
-public enum FollowPuckViewportStateBearing: Codable, Hashable {
+public enum FollowPuckViewportStateBearing: Codable, Hashable, Sendable {
 
     /// ``FollowPuckViewportState`` sets ``CameraOptions-swift.struct/bearing`` to a constant value.
     ///
@@ -24,15 +24,17 @@ public enum FollowPuckViewportStateBearing: Codable, Hashable {
     ///   - ``LocationManager``
     ///   - ``Location/course``
     case course
+}
 
-    internal func evaluate(with data: PuckRenderingData) -> CLLocationDirection? {
+extension FollowPuckViewportStateBearing {
+    func evaluate(with state: FollowPuckViewportState.RenderingState) -> CLLocationDirection? {
         switch self {
         case .constant(let value):
             return value
         case .heading:
-            return data.heading?.direction
+            return state.heading
         case .course:
-            return data.location.bearing
+            return state.bearing
         }
     }
 }
