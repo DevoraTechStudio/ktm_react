@@ -24,16 +24,17 @@ import { launchImageLibrary } from "react-native-image-picker";
 import apiConstant from "../api/apiConstant";
 import ImageViewer from "react-native-image-zoom-viewer";
 import Modal from "react-native-modal";
+import { getSocket } from "../componets/socket";
 
 const Message = ({ route, navigation }) => {
-  const socket = io("http://3.144.221.56:3004");
+  const socket = io("https://admin.ktm-logistics.com/");
   const { item } = route.params;
 
   const [messages, setMessages] = useState([]);
   const [isConnected, setIsConnected] = useState(false);
   const [driver, setDriver] = useState("");
   const [visible, setVisible] = React.useState(false);
-  const [imagee, setImagee] = React.useState([(url = "")]);
+const [imagee, setImagee] = React.useState([{ url: "" }]);
   // useEffect(() => {
   //   dataaaaaaset();
   //   const fetchDataAndHandleSocket = async () => {
@@ -176,6 +177,7 @@ const Message = ({ route, navigation }) => {
 
           socket.on("connect_error", (error) => {
             console.error("Connection error:", error.message);
+            console.log("Details: ", error);
             setIsConnected(false);
           });
 
@@ -258,6 +260,50 @@ const Message = ({ route, navigation }) => {
     };
   }, []);
 
+// useEffect(() => {
+//   dataaaaaaset();
+//   const fetchData = async () => {
+//     const DriverData = await getData("DriverData");
+//     setDriver(DriverData);
+// console.log("DriverDataDriverData",DriverData);
+
+//     const socket = getSocket(); // same socket instance
+// console.log("Socket connected??", socket.connected);
+//     socket.on("connect", () => {
+//       console.log("Connected to server");
+//       socket.emit("fetch history", {
+//         senderId: DriverData._id,
+//         receiverId: item._id,
+//         tripid: "123456",
+//       });
+
+//       socket.emit("mark as read", {
+//         senderId: item._id,
+//         receiverId: DriverData._id,
+//       });
+//     });
+
+//     socket.on("chat history", (chatHistory) => {
+//       // handle history
+//     });
+
+//     socket.on("private message", (newMessage) => {
+//       // handle new msg
+//     });
+//   };
+
+//   fetchData();
+
+//   return () => {
+//     const socket = getSocket();
+//     console.log("Socket connected?........", socket.connected);
+//     socket.off("chat history");
+//     socket.off("private message");
+//     socket.off("connect");
+//     socket.off("disconnect");
+//   };
+// }, []);
+
   const onSend = useCallback((messages = []) => {
     const messageText = messages[0]?.text || "";
     sendMessage(messageText); // Send message through the socket
@@ -266,12 +312,15 @@ const Message = ({ route, navigation }) => {
   const dataaaaaaset = async () => {
     const DriverData = await getData("DriverData");
     setDriver(DriverData);
+    console.log("DriverDataDriverData",DriverData);
+    
   };
 
   const sendMessage = async (messageText) => {
     const DriverData = await getData("DriverData");
     // console.log('DriverData', DriverData);
-
+// const socket = getSocket();
+console.log("Socket connected?232323", socket.connected);
     const newMessage = {
       senderId: DriverData._id,
       token: DriverData.verifytoken,
@@ -298,7 +347,8 @@ const Message = ({ route, navigation }) => {
 
   const sendImageMessage = async (imageMessage) => {
     const DriverData = await getData("DriverData");
-
+// const socket = getSocket();
+console.log("Socket connected?=-=-=-=-", socket.connected);
     const newMessage = {
       senderId: DriverData._id,
       token: DriverData.verifytoken,

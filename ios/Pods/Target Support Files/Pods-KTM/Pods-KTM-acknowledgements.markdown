@@ -8366,9 +8366,9 @@ SOFTWARE.
 
 ## react-native-document-picker
 
-MIT License
+The MIT License (MIT)
 
-Copyright (c) 2016 Elyx0
+Copyright (c) 2025 Vojtech Novak
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

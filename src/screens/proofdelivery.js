@@ -30,7 +30,7 @@ import apiConstant from "../api/apiConstant";
 import Loader from "../componets/loder";
 import Modal from "react-native-modal";
 import { Medium, Regular, SemiBold } from "../constant/styles";
-import DocumentPicker from "react-native-document-picker";
+// import DocumentPicker from "react-native-document-picker";
 import RNFS from "react-native-fs";
 import { RFValue } from "react-native-responsive-fontsize";
 import SelectDropdown from "react-native-select-dropdown";
@@ -160,57 +160,57 @@ const ProofDelivery = ({ navigation, route }) => {
       }
     });
   };
-  const handleDocumentSelection = async (imageKey, baseKey, mimeTypeKey) => {
-    try {
-      const result = await DocumentPicker.pick({
-        type: [DocumentPicker.types.allFiles],
-      });
+  // const handleDocumentSelection = async (imageKey, baseKey, mimeTypeKey) => {
+  //   try {
+  //     const result = await DocumentPicker.pick({
+  //       type: [DocumentPicker.types.allFiles],
+  //     });
 
-      if (result && result.length > 0) {
-        const uri = result[0].uri;
-        const fileType = result[0].type;
-        const isImage = fileType.startsWith("image/");
+  //     if (result && result.length > 0) {
+  //       const uri = result[0].uri;
+  //       const fileType = result[0].type;
+  //       const isImage = fileType.startsWith("image/");
 
-        setFormData((prevData) => ({
-          ...prevData,
-          [imageKey]: uri,
-          [mimeTypeKey]: fileType,
-        }));
+  //       setFormData((prevData) => ({
+  //         ...prevData,
+  //         [imageKey]: uri,
+  //         [mimeTypeKey]: fileType,
+  //       }));
 
-        if (isImage) {
-          const base64Data = await RNFS.readFile(uri, "base64");
-          setFormData((prevData) => ({ ...prevData, [baseKey]: base64Data }));
-        } else {
-          const base64Data = await RNFS.readFile(uri, "base64");
-          setFormData((prevData) => ({ ...prevData, [baseKey]: base64Data }));
-          // setFormData((prevData) => ({ ...prevData, [baseKey]: uri }));
-        }
+  //       if (isImage) {
+  //         const base64Data = await RNFS.readFile(uri, "base64");
+  //         setFormData((prevData) => ({ ...prevData, [baseKey]: base64Data }));
+  //       } else {
+  //         const base64Data = await RNFS.readFile(uri, "base64");
+  //         setFormData((prevData) => ({ ...prevData, [baseKey]: base64Data }));
+  //         // setFormData((prevData) => ({ ...prevData, [baseKey]: uri }));
+  //       }
 
-        // const fileType = result[0].type;
-        // const isImage = fileType.startsWith("image/");
+  //       // const fileType = result[0].type;
+  //       // const isImage = fileType.startsWith("image/");
 
-        // setFormData({ ...formData, [imageKey]: uri }); // Store URI
+  //       // setFormData({ ...formData, [imageKey]: uri }); // Store URI
 
-        // if (isImage) {
-        //   // Convert image to base64
-        //   const base64Data = await RNFS.readFile(uri, "base64");
-        //   setFormData((prevData) => ({ ...prevData, [baseKey]: base64Data }));
-        // } else {
-        //   // Non-image file (e.g., PDF), just store the URI
-        //   setFormData((prevData) => ({ ...prevData, [baseKey]: uri }));
-        // }
+  //       // if (isImage) {
+  //       //   // Convert image to base64
+  //       //   const base64Data = await RNFS.readFile(uri, "base64");
+  //       //   setFormData((prevData) => ({ ...prevData, [baseKey]: base64Data }));
+  //       // } else {
+  //       //   // Non-image file (e.g., PDF), just store the URI
+  //       //   setFormData((prevData) => ({ ...prevData, [baseKey]: uri }));
+  //       // }
 
-        // Hide the modal after selection
-        setModalVisible1(false);
-        setModalVisible2(false);
-        setModalVisible3(false);
-      }
-    } catch (err) {
-      if (!DocumentPicker.isCancel(err)) {
-        // console.error("Error selecting document:", err);
-      }
-    }
-  };
+  //       // Hide the modal after selection
+  //       setModalVisible1(false);
+  //       setModalVisible2(false);
+  //       setModalVisible3(false);
+  //     }
+  //   } catch (err) {
+  //     if (!DocumentPicker.isCancel(err)) {
+  //       // console.error("Error selecting document:", err);
+  //     }
+  //   }
+  // };
 
 //   const validate = () => {
 //     const newErrors = {};

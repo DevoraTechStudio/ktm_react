@@ -137,9 +137,11 @@ const TrailerInfo = () => {
                 Alert.alert("Success", "File downloaded successfully!");
                 console.log("File saved to:", localFilePath);
             } else {
+                setLoading(false);
                 Alert.alert("Error", "Failed to download file.");
             }
         } catch (error) {
+            setLoading(false);
             Alert.alert("Error", "Something went wrong while downloading.");
             console.error("File download error:", error);
         } finally {
@@ -191,9 +193,11 @@ const TrailerInfo = () => {
                         Alert.alert('Error', 'No app found to open this file. Make sure an appropriate app is installed.');
                     });
             } else {
+                setLoading(false);
                 Alert.alert('Download Failed', 'Failed to download the file');
             }
         } catch (error) {
+            setLoading(false);
             console.error('File download error:', error);
             Alert.alert('Error', 'Failed to download the file');
         }

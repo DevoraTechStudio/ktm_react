@@ -262,6 +262,8 @@ const Delivery = ({ navigation }) => {
   //   }
   // };
   const handleFileOpen = async (url) => {
+    console.log("urlurl",url);
+    
     setLoading(true);
     const fileName = url.split("/").pop(); // Extract the file name from the URL
     const localFilePath = `${RNFS.DocumentDirectoryPath}/${fileName}`; // Path to save the file locally
@@ -276,7 +278,7 @@ const Delivery = ({ navigation }) => {
 
       // Check if the download was successful
       if (downloadResult.statusCode === 200) {
-        console.log("File downloaded successfully:", localFilePath);
+        console.log("File downloaded successfully:", downloadResult);
 
         // Open the file using FileViewer with the correct MIME type
         FileViewer.open(localFilePath, {

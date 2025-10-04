@@ -46,7 +46,6 @@ const EmailVerification = ({ navigation }) => {
             },
         })
             .then((res) => {
-                console.log("loginnnnn", res.data);
                 setloding(false);
                 if (res.data.success) {
                     console.log("successssssss", res.data);
@@ -54,14 +53,15 @@ const EmailVerification = ({ navigation }) => {
                     // navigation.navigate("Password", { mail: email });
                 } else {
                     // navigation.navigate("Otp", { mail: email });
-                    console.log("loginfalsennnn");
+                    console.log("loginfalsennnn",res.data);
                     setloding(false);
-                    Alert.alert(res.data.message);
+                    Alert.alert('Error',res.data.message);
                 }
             })
             .catch((err) => {
                 setloding(false);
                 console.log("errorrrrrr", err);
+                   Alert.alert('catch',err);
             });
     };
     return (

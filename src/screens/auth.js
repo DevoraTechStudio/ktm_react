@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { getData } from "../utils/storeData.js";
 import { Image, StatusBar, View } from "react-native";
 import { IMAGES } from "../constant/images.js";
+import { useNavigationState } from "@react-navigation/native";
 const Auth = (props) => {
   const getAuthData = async () => {
     const auth = await getData("DriverData");
@@ -14,7 +15,10 @@ const Auth = (props) => {
       console.log("Login");
     }
   };
-
+  const currentRoute = useNavigationState((state) => state.routes[state.index]);
+  useEffect(() => {
+    console.log("📌 Current Screen:", currentRoute?.name);
+  }, [currentRoute]);
   useEffect(() => {
     getAuthData();
   }, []);

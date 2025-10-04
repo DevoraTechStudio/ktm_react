@@ -341,6 +341,8 @@ const Drivers = ({ navigation }) => {
             disabled={!item?.drugtest && true}
             onPress={() => {
               handleFileOpen(`${apiConstant.image}${item.drugtest}`)
+              console.log("item.drugtest",item.drugtest);
+              
               // setImagee([{ url: `${apiConstant.image}${item.drugtest}` }])
               // setVisible(true);
             }}
@@ -635,10 +637,14 @@ const Drivers = ({ navigation }) => {
     return mimeTypes[extension] || 'application/octet-stream';  // Default MIME type
   };
   const handleFileOpen = async (url) => {
+    console.log("urlurl",url);
+    
     setLoading(true);
     const fileName = url.split('/').pop();  // Extract the file name from the URL
     const localFilePath = `${RNFS.DocumentDirectoryPath}/${fileName}`;  // Path to save the file locally
     const mimeType = getMimeType(fileName);  // Get the MIME type based on the file extension
+    console.log("enter in this");
+    
 
     try {
       // Download the file
@@ -646,6 +652,7 @@ const Drivers = ({ navigation }) => {
         fromUrl: url,
         toFile: localFilePath,
       }).promise;
+console.log("downloadResult",downloadResult);
 
       // Check if the download was successful
       if (downloadResult.statusCode === 200) {
@@ -664,6 +671,8 @@ const Drivers = ({ navigation }) => {
           });
       } else {
         setLoading(false);
+        console.log("errorrrrr");
+        
         Alert.alert('Oops...!', 'somthing went wrong');
       }
     } catch (error) {

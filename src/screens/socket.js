@@ -4,7 +4,7 @@ import { io } from "socket.io-client";
 
 
 
-const socket = io("http://3.144.221.56:3004");
+const socket = io("https://admin.ktm-logistics.com/");
 
 // socket.on('connect', () => {
 //   console.log('Connected to server===========');

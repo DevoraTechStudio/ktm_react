@@ -23,7 +23,8 @@ import RNFS from "react-native-fs";
 import Loader from "../componets/loder";
 import Modal from "react-native-modal";
 import { launchImageLibrary } from "react-native-image-picker";
-import DocumentPicker from "react-native-document-picker";
+import * as DocumentPicker from "@react-native-documents/picker";
+// import DocumentPicker from "react-native-document-picker";
 import api from "../api/apiCall";
 import axios from "axios";
 
@@ -149,50 +150,80 @@ const DocumentList = () => {
       console.log("error", err);
     }
   };
-  const handleDocumentSelection = async () => {
-    console.log('typeeee==', typeeee);
-    try {
-      const result = await DocumentPicker.pick({
-        type: [DocumentPicker.types.allFiles],
-      });
+  // const handleDocumentSelection = async () => {
+  //   console.log('typeeee==', typeeee);
+  //   try {
+  //     const result = await DocumentPicker.pick({
+  //       type: [DocumentPicker.types.allFiles],
+  //     });
 
-      if (result && result.length > 0) {
-        const uri = result[0].uri;
-        const fileType = result[0].type;
-        console.log("Selected file:", result[0]);
+  //     if (result && result.length > 0) {
+  //       const uri = result[0].uri;
+  //       const fileType = result[0].type;
+  //       console.log("Selected file:", result[0]);
 
-        let base64Data = null;
+  //       let base64Data = null;
 
-        // Check if the file is an image and convert it to base64
-        if (fileType.startsWith("image/")) {
-          // Read the image file and convert it to base64
-          base64Data = await RNFS.readFile(uri, "base64");
-          // console.log("Base64 encoded image:", base64Data);
-          setBase(base64Data);
-          handleUpload(base64Data, result[0].type);
-          // setSelectedFiles([
-          //   { uri, type: "image", base64: base64Data },
-          //   ...selectedFiles,
-          // ]);
-        } else {
-          // For non-image documents, don't convert to base64
-          // setSelectedFiles([{ uri, type: "document" }, ...selectedFiles]);
-          base64Data = await RNFS.readFile(uri, "base64");
-          // console.log("Base64 encoded image:", base64Data);
-          setBase(base64Data);
-          handleUpload(base64Data, result[0].type);
-        }
+  //       // Check if the file is an image and convert it to base64
+  //       if (fileType.startsWith("image/")) {
+  //         // Read the image file and convert it to base64
+  //         base64Data = await RNFS.readFile(uri, "base64");
+  //         // console.log("Base64 encoded image:", base64Data);
+  //         setBase(base64Data);
+  //         handleUpload(base64Data, result[0].type);
+  //         // setSelectedFiles([
+  //         //   { uri, type: "image", base64: base64Data },
+  //         //   ...selectedFiles,
+  //         // ]);
+  //       } else {
+  //         // For non-image documents, don't convert to base64
+  //         // setSelectedFiles([{ uri, type: "document" }, ...selectedFiles]);
+  //         base64Data = await RNFS.readFile(uri, "base64");
+  //         // console.log("Base64 encoded image:", base64Data);
+  //         setBase(base64Data);
+  //         handleUpload(base64Data, result[0].type);
+  //       }
 
-        toggleModal2(false);
-      }
-    } catch (err) {
-      if (DocumentPicker.isCancel(err)) {
-        // User canceled the picker
-      } else {
-        console.error("Error selecting document:", err);
-      }
+  //       toggleModal2(false);
+  //     }
+  //   } catch (err) {
+  //     if (DocumentPicker.isCancel(err)) {
+  //       // User canceled the picker
+  //     } else {
+  //       console.error("Error selecting document:", err);
+  //     }
+  //   }
+  // };
+ 
+ const handleDocumentSelection = async () => {
+  console.log('typeeee==', typeeee);
+  try {
+    const result = await DocumentPicker.pick({
+      type: [DocumentPicker.types.allFiles],
+    });
+
+    if (result && result.length > 0) {
+      const uri = result[0].uri;
+      const fileType = result[0].type;
+      console.log("Selected file:", result[0]);
+
+      let base64Data = await RNFS.readFile(uri, "base64");
+
+      setBase(base64Data);
+      handleUpload(base64Data, fileType);
+
+      toggleModal2(false);
     }
-  };
+  } catch (err) {
+    if (DocumentPicker.isCancel(err)) {
+      // user cancelled
+    } else {
+      console.error("Error selecting document:", err);
+    }
+  }
+};
+
+ 
   const handleDownloadFile = async (url, no) => {
     const hasPermission = await requestStoragePermission();
     if (!hasPermission) {

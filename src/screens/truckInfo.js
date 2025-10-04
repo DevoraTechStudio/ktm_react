@@ -226,9 +226,11 @@ const TruckInfo = () => {
                 Alert.alert("Success", "File downloaded successfully!");
                 console.log("File saved to:", localFilePath);
             } else {
+                setLoading(false);
                 Alert.alert("Error", "Failed to download file.");
             }
         } catch (error) {
+            setLoading(false);
             Alert.alert("Error", "Something went wrong while downloading.");
             console.error("File download error:", error);
         } finally {

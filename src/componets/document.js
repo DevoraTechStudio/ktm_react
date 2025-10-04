@@ -12,7 +12,8 @@ import {
 } from "react-native";
 import Modal from "react-native-modal";
 import { launchImageLibrary } from "react-native-image-picker";
-import DocumentPicker from "react-native-document-picker";
+// import DocumentPicker from "react-native-document-picker";
+import * as DocumentPicker from "@react-native-documents/picker";
 import { Colors } from "../constant/colors";
 import { Medium, Regular, SemiBold } from "../constant/styles";
 import { IMAGES } from "../constant/images";
@@ -31,48 +32,7 @@ const Documentss = ({ title, typee, data, dataaaaa }) => {
   const [url, seturl] = useState("");
   const [base, setBase] = useState("");
   const [loading, setLoading] = useState(false);
-  // const handleDelete = async () => {
-  //   if (indexToDelete !== null) {
-  //     const DriverData = await getData("DriverData");
-
-  //     const requestData = {
-  //       driverid: DriverData._id,
-  //       token: DriverData.verifytoken,
-  //       tripid: dataaaaa._id,
-  //       docid: data._id,
-  //       doctype:
-  //         typee === "tenderimg"
-  //           ? "tenderimg"
-  //           : typee === "deliveryproof"
-  //             ? "deliveryproof"
-  //             : typee === "lumperfee"
-  //               ? "lumperfee"
-  //               : typee === "extradoc"
-  //                 ? "extradoc"
-  //                 : typee === "expenseimg"
-  //                   ? "expenseimg"
-  //                   : "",
-  //     };
-  //     try {
-  //       const res = await api.deliverydocumentdelet(requestData);
-  //       console.log("requestData", requestData);
-  //       console.log("@@@@@@@@@@@@", res.data);
-
-  //       if (res.data.success) {
-  //         // navigation.navigate("Expense");
-  //       } else {
-  //         Alert.alert(res.data.message);
-  //       }
-  //     } catch (err) {
-  //       console.log("error", err);
-  //     }
-  //     setSelectedFiles((prevItems) =>
-  //       prevItems.filter((_, itemIndex) => itemIndex !== indexToDelete)
-  //     );
-  //     setIndexToDelete(null);
-  //     toggleModal();
-  //   }
-  // };
+ 
   const handleDelete = async () => {
     if (indexToDelete !== null) {
       const DriverData = await getData("DriverData");
@@ -216,49 +176,49 @@ const Documentss = ({ title, typee, data, dataaaaa }) => {
       console.log("error", err);
     }
   };
-  const handleDocumentSelection = async () => {
-    try {
-      const result = await DocumentPicker.pick({
-        type: [DocumentPicker.types.allFiles],
-      });
+  // const handleDocumentSelection = async () => {
+  //   try {
+  //     const result = await DocumentPicker.pick({
+  //       type: [DocumentPicker.types.allFiles],
+  //     });
 
-      if (result && result.length > 0) {
-        const uri = result[0].uri;
-        const fileType = result[0].type;
-        console.log("Selected file:", result[0]);
+  //     if (result && result.length > 0) {
+  //       const uri = result[0].uri;
+  //       const fileType = result[0].type;
+  //       console.log("Selected file:", result[0]);
 
-        let base64Data = null;
+  //       let base64Data = null;
 
-        // Check if the file is an image and convert it to base64
-        if (fileType.startsWith("image/")) {
-          // Read the image file and convert it to base64
-          base64Data = await RNFS.readFile(uri, "base64");
-          // console.log("Base64 encoded image:", base64Data);
-          setBase(base64Data);
-          handleExpense(base64Data, result[0].type);
-          setSelectedFiles([
-            { uri, type: "image", base64: base64Data },
-            ...selectedFiles,
-          ]);
-        } else {
-          // For non-image documents, don't convert to base64
-          setSelectedFiles([{ uri, type: "document" }, ...selectedFiles]);
-          base64Data = await RNFS.readFile(uri, "base64");
-          // console.log("Base64 encoded image:", base64Data);
-          setBase(base64Data);
-          handleExpense(base64Data, result[0].type);
-        }
+  //       // Check if the file is an image and convert it to base64
+  //       if (fileType.startsWith("image/")) {
+  //         // Read the image file and convert it to base64
+  //         base64Data = await RNFS.readFile(uri, "base64");
+  //         // console.log("Base64 encoded image:", base64Data);
+  //         setBase(base64Data);
+  //         handleExpense(base64Data, result[0].type);
+  //         setSelectedFiles([
+  //           { uri, type: "image", base64: base64Data },
+  //           ...selectedFiles,
+  //         ]);
+  //       } else {
+  //         // For non-image documents, don't convert to base64
+  //         setSelectedFiles([{ uri, type: "document" }, ...selectedFiles]);
+  //         base64Data = await RNFS.readFile(uri, "base64");
+  //         // console.log("Base64 encoded image:", base64Data);
+  //         setBase(base64Data);
+  //         handleExpense(base64Data, result[0].type);
+  //       }
 
-        toggleModal2(false);
-      }
-    } catch (err) {
-      if (DocumentPicker.isCancel(err)) {
-        // User canceled the picker
-      } else {
-        console.error("Error selecting document:", err);
-      }
-    }
-  };
+  //       toggleModal2(false);
+  //     }
+  //   } catch (err) {
+  //     if (DocumentPicker.isCancel(err)) {
+  //       // User canceled the picker
+  //     } else {
+  //       console.error("Error selecting document:", err);
+  //     }
+  //   }
+  // };
   // const handleDocumentSelection = async () => {
   //   try {
   //     const result = await DocumentPicker.pick({
@@ -283,6 +243,41 @@ const Documentss = ({ title, typee, data, dataaaaa }) => {
   //     }
   //   }
   // };
+  
+  const handleDocumentSelection = async () => {
+  try {
+    const result = await DocumentPicker.pick({
+      type: [DocumentPicker.types.allFiles],
+    });
+
+    if (result && result.length > 0) {
+      const uri = result[0].uri;
+      const fileType = result[0].type;
+      console.log("Selected file:", result[0]);
+
+      let base64Data = await RNFS.readFile(uri, "base64");
+
+      if (fileType.startsWith("image/")) {
+        setBase(base64Data);
+        handleExpense(base64Data, result[0].type);
+        setSelectedFiles([{ uri, type: "image", base64: base64Data }, ...selectedFiles]);
+      } else {
+        setBase(base64Data);
+        handleExpense(base64Data, result[0].type);
+        setSelectedFiles([{ uri, type: "document" }, ...selectedFiles]);
+      }
+
+      toggleModal2(false);
+    }
+  } catch (err) {
+    if (DocumentPicker.isCancel(err)) {
+      // user cancelled
+    } else {
+      console.error("Error selecting document:", err);
+    }
+  }
+};
+  
   const ImagesView = ({ index, item }) => (
     <View key={index} style={styles.itemContainer}>
       {item?.type === "image" ? (

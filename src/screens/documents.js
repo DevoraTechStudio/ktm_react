@@ -17,7 +17,6 @@ import { Medium, Regular, SemiBold, title } from "../constant/styles";
 import { IMAGES } from "../constant/images";
 import Modal from "react-native-modal";
 import { launchImageLibrary } from "react-native-image-picker";
-import DocumentPicker from "react-native-document-picker";
 import Documentss from "../componets/document";
 import Expense from "./expense";
 import Input from "../componets/input";

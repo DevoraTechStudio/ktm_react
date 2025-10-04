@@ -91,6 +91,13 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+         release {
+    //   if (project.hasProperty('MYAPP_UPLOAD_STORE_FILE')) {
+        storeFile file(MYAPP_UPLOAD_STORE_FILE)
+        storePassword MYAPP_UPLOAD_STORE_PASSWORD
+        keyAlias MYAPP_UPLOAD_KEY_ALIAS
+        keyPassword MYAPP_UPLOAD_KEY_PASSWORD
+      }
     }
     buildTypes {
         debug {
@@ -99,24 +106,25 @@ android {
         release {
             // Caution! In production, you need to generate your own keystore file.
             // see https://reactnative.dev/docs/signed-apk-android.
-            signingConfig signingConfigs.debug
-            minifyEnabled enableProguardInReleaseBuilds
-            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+            // signingConfig signingConfigs.release
+            // minifyEnabled enableProguardInReleaseBuilds
+            // proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+             signingConfig signingConfigs.release
+      shrinkResources false
+      minifyEnabled false
+      proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
 }
-
 dependencies {
-    // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
-   implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlinVersion" 
-    implementation 'com.mapbox.maps:android:10.18.0'
-    implementation 'com.mapbox.mapboxsdk:mapbox-sdk-turf:6.11.0'// Replace with the version you want to use
-    // implementation 'com.mapbox.mapboxsdk:mapbox-android-sdk:9.6.1'
-    // implementation 'com.mapbox.mapboxsdk:mapbox-android-plugin-annotation-v8:0.8.0'
-    // implementation 'com.mapbox.mapboxsdk:mapbox-android-plugin-locationlayer:0.11.0'
-
-// implementation("com.mapbox.maps:android:11.4.1")
+    implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk7:$kotlinVersion")
+    
+    // Mapbox Maps SDK v10
+    implementation('com.mapbox.maps:android:10.18.0')
+    
+    // Optional: Mapbox Turf (only if you need it)
+    implementation('com.mapbox.mapboxsdk:mapbox-sdk-turf:6.11.0')
 
     if (hermesEnabled.toBoolean()) {
         implementation("com.facebook.react:hermes-android")
@@ -124,6 +132,7 @@ dependencies {
         implementation jscFlavor
     }
 }
+
 project.ext.react = [
-    enableHermes: true,  // clean and rebuild if changing
+    enableHermes: true
 ]

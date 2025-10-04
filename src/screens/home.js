@@ -37,15 +37,15 @@ import socket from "./socket";
 
 const { width } = Dimensions.get("window");
 
-const Home = ({ }) => {
+const Home = ({}) => {
   const navigation = useNavigation();
   const [modalVisible, setModalVisible] = useState(false);
   const [trips, setTrips] = useState([]);
   const [pretrips, setpreTrips] = useState([]);
   const [loading, setLoding] = useState(true);
-  const [driverdata, setDriverData] = useState("");
-  const [deliverisData, setdeliverisData] = useState("");
-  const [curruntData, setcurentData] = useState("");
+  const [driverdata, setDriverData] = useState({}); // object
+  const [deliverisData, setdeliverisData] = useState(0); // number
+  const [curruntData, setcurentData] = useState([]); // array
   // console.log("DriverData", driverdata);
   // const plannedTrips = [
   //   { id: 1, clientName: "Client Name" },
@@ -68,16 +68,16 @@ const Home = ({ }) => {
     return true;
   }, []);
 
-useFocusEffect(
-  useCallback(() => {
-    const subscription = BackHandler.addEventListener(
-      "hardwareBackPress",
-      handleBackPress
-    );
+  useFocusEffect(
+    useCallback(() => {
+      const subscription = BackHandler.addEventListener(
+        "hardwareBackPress",
+        handleBackPress
+      );
 
-    return () => subscription.remove(); // ✅ correct cleanup
-  }, [handleBackPress])
-);
+      return () => subscription.remove(); // ✅ correct cleanup
+    }, [handleBackPress])
+  );
 
   const handleSnapToItem = (index) => {
     setActiveIndex(index);
@@ -276,8 +276,7 @@ useFocusEffect(
               style={{ flexDirection: "row", justifyContent: "space-between" }}
             >
               <Text style={styles.eight}>
-                {" "}
-                {deliverisData ? deliverisData : 0}{" "}
+                {deliverisData ? deliverisData : 0}
               </Text>
               <Image source={IMAGES.right} style={{ height: 40, width: 40 }} />
             </View>
@@ -292,7 +291,10 @@ useFocusEffect(
               style={{ flexDirection: "row", justifyContent: "space-between" }}
             >
               <Text style={styles.dol}>
-                ${driverdata.totalincome ? driverdata.totalincome : "0"}{" "}
+                $
+                {driverdata?.totalincome
+                  ? Number(driverdata.totalincome).toFixed(2)
+                  : "0.00"}
               </Text>
               <Image source={IMAGES.dollar} style={{ height: 38, width: 38 }} />
             </View>
@@ -309,7 +311,6 @@ useFocusEffect(
                   discriprion={"There is no trip on your right now."}
                   titile={"No Current Trip Yet!"}
                 />
-
               );
             }}
             renderItem={({ item, index }) => {
@@ -321,23 +322,26 @@ useFocusEffect(
                     }
                     style={styles.jordan}
                   > */}
-                  <View  style={styles.jordan}>
+                  <View style={styles.jordan}>
                     <Text style={styles.jordantext}>
-                      {item.clientname.clientname}
-                      {/* {trips.length > 0 ? trips[2]?.clientname : "No client name"}0 */}
+                      {item?.clientname?.clientname || "No Client"}
                     </Text>
                     <Text style={styles.id}>{"#ktm" + item.uniquetripid}</Text>
                     <TouchableOpacity
                       onPress={() => {
-                        console.log('====');
-                        navigation.navigate("PreeMap", { item: item })
+                        console.log("====");
+                        navigation.navigate("PreeMap", { item: item });
                       }}
                       style={{
                         position: "absolute",
                         right: 100,
                         top: 5,
-                      }}>
-                      <Image source={IMAGES.map} style={{ height: 50, width: 30 }} />
+                      }}
+                    >
+                      <Image
+                        source={IMAGES.map}
+                        style={{ height: 50, width: 30 }}
+                      />
                     </TouchableOpacity>
                     <View
                       style={[
@@ -347,8 +351,8 @@ useFocusEffect(
                             item.tripstatus == 0
                               ? "#0000ff1a"
                               : item.tripstatus == 1
-                                ? "#e7772c1a"
-                                : "#2ab3001a",
+                              ? "#e7772c1a"
+                              : "#2ab3001a",
                         },
                       ]}
                     >
@@ -360,18 +364,18 @@ useFocusEffect(
                               item.tripstatus == 0
                                 ? "#0000ff"
                                 : item.tripstatus == 1
-                                  ? "#e7772c"
-                                  : "#2ab300",
+                                ? "#e7772c"
+                                : "#2ab300",
                           },
                         ]}
                       >
                         {item.tripstatus == 0
                           ? "Pending"
                           : item.tripstatus == 1
-                            ? "En Route"
-                            : item.tripstatus == 2
-                              ? "Deliverd"
-                              : ""}
+                          ? "En Route"
+                          : item.tripstatus == 2
+                          ? "Deliverd"
+                          : ""}
                       </Text>
                     </View>
                     <FlatList
@@ -436,8 +440,8 @@ useFocusEffect(
                         onPress={() =>
                           navigation.navigate("OdometerMiles", { item: item })
                         }
-                      // onPress={() => navigation.navigate("OdometerMiles",{tripid:trips.length > 0 ? trips[2]._id : 1})}
-                      // onPress={() =>    navigation.navigate("MapViewScreen", { item: trips[2]})}
+                        // onPress={() => navigation.navigate("OdometerMiles",{tripid:trips.length > 0 ? trips[2]._id : 1})}
+                        // onPress={() =>    navigation.navigate("MapViewScreen", { item: trips[2]})}
                       >
                         <Text style={styles.callText}>Start Trip</Text>
                       </TouchableOpacity>
@@ -455,6 +459,7 @@ useFocusEffect(
           <FlatList
             bounces={false}
             data={curruntData}
+            keyExtractor={(item, index) => item._id || index.toString()}
             ListEmptyComponent={() => {
               return (
                 <Vector
@@ -488,8 +493,8 @@ useFocusEffect(
                             item.tripstatus == 0
                               ? "#0000ff1a"
                               : item.tripstatus == 1
-                                ? "#e7772c1a"
-                                : "#2ab3001a",
+                              ? "#e7772c1a"
+                              : "#2ab3001a",
                         },
                       ]}
                     >
@@ -501,18 +506,18 @@ useFocusEffect(
                               item.tripstatus == 0
                                 ? "#0000ff"
                                 : item.tripstatus == 1
-                                  ? "#e7772c"
-                                  : "#2ab300",
+                                ? "#e7772c"
+                                : "#2ab300",
                           },
                         ]}
                       >
                         {item.tripstatus == 0
                           ? "Pending"
                           : item.tripstatus == 1
-                            ? "En Route"
-                            : item.tripstatus == 2
-                              ? "Deliverd"
-                              : ""}
+                          ? "En Route"
+                          : item.tripstatus == 2
+                          ? "Deliverd"
+                          : ""}
                       </Text>
                     </View>
                     <FlatList
@@ -705,10 +710,11 @@ useFocusEffect(
                 scrollAnimationDuration={1000}
                 autoPlayInterval={1500}
                 onSnapToItem={handleSnapToItem}
-                mode="parallax"
+                // mode="parallax"
                 modeConfig={{
                   parallaxScrollingScale: 0.9,
                   parallaxScrollingOffset: 65,
+                  //  parallaxAdjacentItemScale: 0.75, // 👈 Add this (default missing)
                 }}
                 renderItem={({ item, index }) => (
                   <TouchableOpacity
@@ -723,8 +729,8 @@ useFocusEffect(
                           index == 1
                             ? Colors.yellow
                             : index == 2
-                              ? Colors.darkblue
-                              : Colors.purple,
+                            ? Colors.darkblue
+                            : Colors.purple,
                       },
                     ]}
                   >

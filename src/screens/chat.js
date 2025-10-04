@@ -22,6 +22,7 @@ import api from "../api/apiCall";
 import apiConstant from "../api/apiConstant";
 import Modal from "react-native-modal";
 import { io } from "socket.io-client";
+import { initSocket } from "../componets/socket";
 
 const chatData = [
   // Example chat data
@@ -47,38 +48,74 @@ const Chat = ({ navigation }) => {
   });
 
   useEffect(() => {
-    // Handle API call for chat list
-    // HandlePod();
+const socket = io("https://admin.ktm-logistics.com/", {
+  query: {
+    userId: driverData?._id,
+  },
+  transports: ["websocket"],   // 🚀 move outside query
+});
 
-    // Initialize socket connection
-    const socket = io("http://3.144.221.56:3004", {
-      query: {
-        userId: driverData?._id, // Replace with the actual user ID
-      },
+  // 🔗 when connected
+  socket.on("connect", () => {
+    console.log("✅ Socket connected:", socket.id);
+  });
+
+  // ❌ when connection fails
+  socket.on("connect_error", (err) => {
+    console.log("❌ Connection error:", err.message);
+  });
+
+  // when disconnected
+  socket.on("disconnect", (reason) => {
+    console.log("⚠️ Disconnected:", reason);
+  });
+
+  // Listen for user status changes
+  socket.on("user status", (data) => {
+    const { userId, status } = data;
+    updateUserStatus(userId, status);
+  });
+
+  // Listen for all online users
+  socket.on("all online users", (users) => {
+    let updatedUsers = {};
+    users.forEach((userId) => {
+      updatedUsers[userId] = "online";
     });
+    setOnlineUsers(updatedUsers);
+  });
 
-    // Listen for individual user status changes (online/offline)
-    socket.on("user status", (data) => {
-      const { userId, status } = data;
-      updateUserStatus(userId, status);
-    });
+  return () => {
+    socket.disconnect();
+  };
+}, [driverData]);
 
-    // Listen for all online users
-    socket.on("all online users", (users) => {
-      let updatedUsers = {};
-      users.forEach((userId) => {
-        updatedUsers[userId] = "online";
-      });
-      setOnlineUsers(updatedUsers);
-    });
-
-    // Clean up the socket connection
-    return () => {
-      socket.disconnect();
-    };
-  }, [driverData]);
 
   // Function to update the status of a user
+ 
+//  useEffect(() => {
+//   const setup = async () => {
+//     const DriverData = await getData("DriverData");
+//     setDriverData(DriverData);
+
+//     // initialize socket globally
+//     const socketInstance = initSocket(DriverData._id);
+
+//     socketInstance.on("user status", (data) => {
+//       updateUserStatus(data.userId, data.status);
+//     });
+
+//     socketInstance.on("all online users", (users) => {
+//       let updatedUsers = {};
+//       users.forEach((userId) => {
+//         updatedUsers[userId] = "online";
+//       });
+//       setOnlineUsers(updatedUsers);
+//     });
+//   };
+//   setup();
+// }, []);
+ 
   const updateUserStatus = (userId, status) => {
     setOnlineUsers((prevState) => ({
       ...prevState,
@@ -106,7 +143,9 @@ const Chat = ({ navigation }) => {
       (msg) => msg.userId.split("-")[index] != item._id
     );
 
-    const lastMessageTime = lastMessageData ? lastMessageData.lastMessageTime : null;
+    const lastMessageTime = lastMessageData
+      ? lastMessageData.lastMessageTime
+      : null;
     const formattedTime = lastMessageTime ? formatTime(lastMessageTime) : "";
 
     return (
@@ -114,7 +153,7 @@ const Chat = ({ navigation }) => {
         onPress={() => navigation.navigate("Message", { item: item })}
         style={styles.chatItem}
       >
-        <View style={{ width: '15%' }}>
+        <View style={{ width: "15%" }}>
           <Image
             defaultSource={IMAGES.user}
             source={
@@ -129,7 +168,7 @@ const Chat = ({ navigation }) => {
               height: 12,
               width: 12,
               borderRadius: 8,
-              backgroundColor: userStatus === 'online' ? 'green' : Colors.gray,
+              backgroundColor: userStatus === "online" ? "green" : Colors.gray,
               position: "absolute",
               right: 2,
               bottom: 2,
@@ -138,13 +177,23 @@ const Chat = ({ navigation }) => {
             }}
           />
         </View>
-        <View style={{ flexDirection: 'row', width: '85%', justifyContent: 'space-between' }}>
+        <View
+          style={{
+            flexDirection: "row",
+            width: "85%",
+            justifyContent: "space-between",
+          }}
+        >
           <View style={styles.chatDetails}>
             <Text numberOfLines={1} style={styles.name}>
               {item.firstname} {item?.lastname}
             </Text>
             {/* <Text numberOfLines={1} style={styles.message}>{lastMessages[index]?.lastMessage}</Text> */}
-            <Text numberOfLines={1} style={styles.message}>{lastMessages[index]?.lastMessageAttachment ? 'Image' : lastMessages[index]?.lastMessage}</Text>
+            <Text numberOfLines={1} style={styles.message}>
+              {lastMessages[index]?.lastMessageAttachment
+                ? "Image"
+                : lastMessages[index]?.lastMessage}
+            </Text>
           </View>
           <View style={styles.chatMeta}>
             <Text style={styles.time}>{formattedTime}</Text>
@@ -351,7 +400,6 @@ const styles = StyleSheet.create({
   },
   modalButton: {
     paddingVertical: 10,
-
   },
   modalButtonText: {
     fontSize: 16,
